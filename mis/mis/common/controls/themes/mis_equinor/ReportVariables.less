@@ -1,0 +1,98 @@
+.misReportVariables {}
+
+.misReportVariables .misVariablesBetweenSpacer {
+	line-height: 3rem;
+}
+
+.sapUiSizeCompact .sapUiForm .misReportVariables .sapMCbBg {
+	left: 0.5rem;
+}
+
+.misReportVariables .misVariableSelectInputContainer {
+	height: auto;
+}
+
+.misReportVariables .misPseudoRadioButton .sapMCbBg {
+	border-radius: 2rem;
+	border-width: 1px;
+	width: 0.9rem;
+	height: 0.9rem;
+}
+
+.misReportVariables .misPseudoRadioButton .sapMCbBg.sapMCbMarkChecked:before {
+	content: "\e255";
+	color: #808080;
+	font-family: "SAP-icons";
+	position: relative;
+	font-size: 0.45rem;
+	left: 0.22rem;
+	top: 0.0925rem;
+}
+
+html[data-sap-ui-browser^="ie"] .misReportVariables .misPseudoRadioButton .sapMCbBg.sapMCbMarkChecked:before {
+	left: 0.03rem
+}
+
+
+.misVariable.misReadOnlyVariable .sapMInputBaseInner {
+	border: 0px solid #bfbfbf;
+	background: transparent;
+}
+
+.misVariable.misReadOnlyVariable .sapMMultiInputBorder {
+	border: 0px solid #bfbfbf;
+	background: transparent;
+}
+
+.misVariable.misReadOnlyVariable .sapMInputBaseDisabled {
+	opacity: 1;
+}
+
+.misVariable {
+	transition: opacity 350ms ease;
+}
+
+/****** Value Help Dialog ******/
+
+.misVariableDialog.sapMDialog {
+
+	.sapMDialogScroll {
+		height: 100%;
+	}
+
+	.sapMDialogScrollCont {
+		height: ~"calc(100% - 5rem)";
+	}
+
+	.misSearchLabel {
+		font-size: 1.25rem;
+		line-height: 2rem;
+		margin-right: 1rem;
+	}
+
+	.misVariablesBetweenSpacer {
+		line-height: 2rem;
+		margin: 0px 0.5rem;
+	}
+
+	.misVariablesInterval {
+		width: 60%;
+		transform: translate(33%, 1rem) scale(1.5);
+	}
+
+	.misSearchField {
+		margin-right: 0.5rem;
+		margin-bottom: 0.75rem;
+	}
+
+	.misSearchButton {
+		margin-bottom: 0.75rem;
+	}
+
+	.misRVTreeContent {
+		flex: none;
+		align-self: center;
+		padding-top: 3px;
+	}
+}
+

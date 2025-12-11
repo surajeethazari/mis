@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: charts/ActionRingChart.js</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: charts/ActionRingChart.js</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>sap.ui.define([
+	"../library", "sap/ui/core/Control", "../BoundItem", "../utils/Utils",
+	"sap/ui/model/Filter", "sap/ui/model/FilterOperator"
+], function(
+	library, Control, BoundItem, Utils,
+	Filter, FilterOperator
+) {
+	"use strict";
+
+	/////////////////////////////////////////////// Hidden Functions ///////////////////////////////////////////////
+
+	/////////////////////////////////////////////// Class Definition ///////////////////////////////////////////////
+
+	/**
+	 * @class
+	 * @name mis.common.controls.cards.chart.ActionRingChart
+	 * @public
+	 */
+	var ActionRingChart = Control.extend("mis.common.controls.cards.chart.ActionRingChart", {
+		metadata: {
+			properties: {
+				showCountInCenter: {
+					type: "boolean",
+					defaultValue: true
+				}
+			},
+			aggregations: {
+				items: {
+					type: "mis.common.controls.cards.charts.NumberChartItem",
+					multiple: true
+				}
+			}
+		},
+
+		renderer: Utils.divRenderer("mis.common.controls.cards.chart.ActionRingChartRenderer", "misChart misActionRingChart")
+	});
+
+
+	/////////////////////////////////////////////// Control Lifecycle //////////////////////////////////////////////
+
+	ActionRingChart.prototype.init = function() {
+		// Control.prototype.init.apply(this, arguments);
+		this._togglePopupBound = this._togglePopup;
+	};
+
+
+	////////////////////////////////////////// Property Getter and Setter //////////////////////////////////////////
+
+	ActionRingChart.prototype.setShowCountInCenter = function(bShow) {
+		if (this.getDomRef()) {
+			this._refreshArcs();
+		}
+		return this.setProperty("showCountInCenter", bShow, true);
+	};
+
+	///////////////////////////////////////// Aggregation Getter and Setter ////////////////////////////////////////
+
+	//////////////////////////////////////////////// Public Methods ////////////////////////////////////////////////
+
+	ActionRingChart.prototype.onAfterRendering = function() {
+		this._initializeDom(this.getDomRef());
+		this._refreshArcs();
+
+		this.getDomRef().appendChild(this._oChart.node());
+	};
+
+
+	///////////////////////////////////////////////// Event Handler ////////////////////////////////////////////////
+
+	/////////////////////////////////////////////// Private Functions //////////////////////////////////////////////
+
+	ActionRingChart.prototype._togglePopup = function(mData) {
+		var oSvg = this.ownerSVGElement || this;
+		var oPopup = oSvg.querySelector("g.popup");
+		var oText = oSvg.querySelector("g.popup > text");
+		if (mData) {
+			oPopup.style.opacity = "1";
+			oText.textContent = mData.popupText;
+		} else if (!oPopup.contains(d3.event.toElement)) {
+			oPopup.style.opacity = "0";
+			oText.textContent = "";
+		}
+	};
+
+
+	ActionRingChart.prototype._initializeDom = function(oDom) {
+		if (this._oTitle) {
+			// Dom already created...
+			return;
+		}
+
+		this._oTitle = Utils.createDiv("Actions");
+		this._oSubTitle = Utils.createDiv("By status");
+		this._oChart = d3.select(oDom).append("svg")
+			.style({
+				"width": "100%",
+				"height": "100%",
+				"background": "transparent",
+				"font-size": "10px",
+				"user-select": "none"
+			}).attr({
+				"preserveAspectRatio": "xMidYMid",
+				"viewBox": "0 0 100 100",
+				"stroke-width": "0",
+				"stroke": "#696969",
+				"fill": "transparent"
+			});
+
+		this._oArcs = this._oChart
+			.append("g")
+			.attr("class", "arcs");
+
+		// Background circle
+		var oArc = d3.svg.arc()
+			.innerRadius(27)
+			.outerRadius(48)
+			.startAngle(0)
+			.endAngle(2 * Math.PI);
+		this._oArcs
+			.append("path")
+			.attr("class", "bg")
+			.attr("d", oArc)
+			.attr("fill", "#eeeeee")
+			.attr("stroke-width", "0")
+			.attr("transform", "translate(50, 50)")
+			.on("mouseover", this._togglePopupBound);
+
+		// Action count
+		this._oArcs
+			.append("text")
+			.attr("class", "count")
+			.style({
+				"stroke-width": "0",
+				"fill": "black",
+				"font-size": "20px",
+				"text-anchor": "middle",
+				"dominant-baseline": "central"
+			})
+			.attr("transform", "translate(50, 50)")
+			.text("...");
+
+		// Popup
+		this._oPopup = this._oChart
+			.append("g")
+			.attr("class", "popup")
+			.style("opacity", "0");
+
+		this._oPopup
+			.append("rect")
+			.attr({
+				"width": "75",
+				"height": "20",
+				"fill": "#ffffff",
+				"transform": "translate(13.5, 40)"
+			});
+
+		this._oPopup
+			.append("text")
+			.attr({
+				"stroke-width": "0",
+				"fill": "#000000",
+				"font-size": "10px",
+				"transform": "translate(51.5, 52)"
+			})
+			.style({
+				"background-color": "#ffffff",
+				"text-anchor": "middle",
+				"dominant-baseline": "middle"
+			});
+
+		this._oChart
+			.on("mouseout", this._togglePopupBound);
+
+	};
+
+
+	ActionRingChart.prototype._refreshArcs = function() {
+		var bShowCount = this.getShowCountInCenter();
+		var aItems = this.getItems().filter(function(oItem) {
+			return oItem.getValue() > 0;
+		});
+
+		var fValueSum = aItems.reduce(function(fSum, oItem) {
+			var fValue = oItem.getValue();
+			return fSum + fValue;
+		}, 0);
+
+		var fLastEnd = 0;
+		var aData = aItems.map(function(oItem) {
+			var fValue = oItem.getValue();
+			var fDeltaAngle = (fValue / fValueSum) * 2 * Math.PI;
+			var mData = {
+				popupText: fValue + " - " + oItem.getTitle(),
+				color: oItem.getColor(),
+				startAngle: fLastEnd,
+				endAngle: fLastEnd + fDeltaAngle + 0.04
+			};
+			fLastEnd = fLastEnd + fDeltaAngle;
+			return mData;
+		});
+
+
+		var fnDrawArc = d3.svg.arc()
+			.innerRadius(bShowCount ? 27 : 0)
+			.outerRadius(48)
+			.startAngle(function(mStatus, i) {
+				return mStatus.startAngle;
+			})
+			.endAngle(function(mStatus, i) {
+				return mStatus.endAngle;
+			});
+
+		var fnFillArc = function(mStatus) {
+			return mStatus.color;
+		};
+
+		var oArcs = this._oArcs.selectAll("path.arc").data(aData);
+		oArcs.exit().remove();
+
+
+		// Action count
+		this._oChart
+			.select("text.count")
+			.text(bShowCount ? fValueSum : "");
+
+
+		oArcs
+			.attr("fill", fnFillArc)
+			.attr("d", fnDrawArc);
+
+		oArcs.enter()
+			.append("path")
+			.attr("class", "arc")
+			.attr("d", fnDrawArc)
+			.attr("fill", fnFillArc)
+			.attr("stroke-width", "0")
+			.attr("transform", "translate(50, 50)")
+			.on("mouseover", this._togglePopupBound);
+
+
+		//
+		// oArcs.enter().append("svg:path")
+		// 	.attr("class", "arcs") // assigns a class for easier selecting
+		// 	.attr("transform", "translate(50,50)") // sets position--easier than setting x's and y's
+		// 	.attr("fill", fnFillArc)
+		// 	.attr("d", fnDrawArc);
+	};
+
+	return ActionRingChart;
+
+});</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="mis.common.controls.cards.BoundItem.html">BoundItem</a></li><li><a href="mis.common.controls.cards.Card.html">Card</a></li><li><a href="mis.common.controls.cards.CardGroup.html">CardGroup</a></li><li><a href="mis.common.controls.cards.CardLayout.html">CardLayout</a></li><li><a href="mis.common.controls.cards.chart.ActionRingChart.html">ActionRingChart</a></li><li><a href="mis.common.controls.cards.chart.NumberChartItem.html">NumberChartItem</a></li><li><a href="mis.common.controls.cards.dialogs.CardConfigurationDialog.html">CardConfigurationDialog</a></li><li><a href="mis.common.controls.cards.dialogs.GroupConfigurationDialog.html">GroupConfigurationDialog</a></li><li><a href="mis.common.controls.cards.DomBasedCard.html">DomBasedCard</a></li><li><a href="mis.common.controls.cards.lib.ActionRingChartCard.html">ActionRingChartCard</a></li><li><a href="mis.common.controls.cards.OrgUnitCards.html">OrgUnitCards</a></li><li><a href="mis.common.controls.cards.RiskChartCard.html">RiskChartCard</a></li><li><a href="mis.common.controls.cards.SimpleCard.html">SimpleCard</a></li><li><a href="mis.common.controls.cards.StandardCard.html">StandardCard</a></li><li><a href="mis.common.controls.cards.utils.ConfigurationStore.html">ConfigurationStore</a></li><li><a href="mis.common.controls.cards.utils.MisUtils.html">MisUtils</a></li><li><a href="mis.common.controls.cards.utils.Utils.html">Utils</a></li></ul><h3>Namespaces</h3><ul><li><a href="mis.common.controls.cards.html">cards</a></li><li><a href="mis.common.controls.cards.charts.html">charts</a></li><li><a href="mis.common.controls.cards.constants.html">constants</a></li><li><a href="mis.common.controls.cards.dialogs.html">dialogs</a></li><li><a href="mis.common.controls.cards.lib.html">lib</a></li><li><a href="mis.common.controls.cards.utils.html">utils</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 3.5.5</a> on Mon Sep 24 2018 11:07:09 GMT+0200 (W. Europe Daylight Time)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

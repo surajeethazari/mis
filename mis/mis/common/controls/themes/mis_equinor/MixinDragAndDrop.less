@@ -1,0 +1,33 @@
+
+// Drag and Drop Support
+
+html:not(.misMobile) .sapMList.misDragDropEnabled {
+
+	[data-sap-ui-draggable=true] {
+		cursor: move; // Fallback for IE 11
+		cursor: grab;
+	}
+
+	table {
+		table-layout: auto;
+	}
+
+	.sapMListTblHighlightCell {
+		width: 2rem;
+	}
+	.sapMListTblHighlightCell::before {
+		content: "\00E1FA"; // vertical-grip
+		// content: "\00E1B2"; // paging
+		font-family: 'SAP-icons';
+		margin-left: 1rem;
+	}
+
+	.sapMListTblRow:hover {
+		background-color: rgba(255, 3, 29, 0.09);
+	}
+}
+
+/*
+// No Support for Drag And Drop on mobile
+html.misMobile .sapMList.misDragDropEnabled {}
+*/

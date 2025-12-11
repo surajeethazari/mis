@@ -1,0 +1,38 @@
+<View controllerName="mis.features.mobile.mymis.v2.views.Meetings"
+	xmlns="sap.m"
+	xmlns:l="sap.ui.layout"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:mm="mis.common.controls.mobile"
+	xmlns:c="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	displayBlock="true">
+	<Table id="list">
+		<columns>
+			<Column vAlign="Middle">
+				<Text text="{i18n>generalOrganizationalUnit} &amp; {i18n>generalStartTime}" wrapping="false" />
+			</Column>
+			<Column vAlign="Middle">
+				<Text text="{i18n>generalTitle} &amp; {i18n>generalResponsible}" wrapping="false" />
+			</Column>
+		</columns>
+		<items>
+			<ColumnListItem type="Active" press="onActionItemPress">
+				<cells>
+					<VBox height="6rem" justifyContent="SpaceAround">
+						<Text text="{OrgName}" />
+						<HBox justifyContent="Begin">
+							<Text text="{path: 'StartDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}} " />
+							<Text text=" {path: 'StartTime', type: 'mis.common.types.Time' }" />
+						</HBox>
+					</VBox>
+					<VBox height="6rem" justifyContent="SpaceAround">
+						<Link text="{Subject}" href="{parts: [{path:'ID'}, {path:'PeriodID'}], formatter:'._formatterUrlForMeeting'}" />
+						<Text text="{Owner/FirstName} {Owner/LastName}" />
+
+						<Text text="{ path: 'Organizers', formatter: '._formatterMultiplePeople' }" maxLines="2" />
+					</VBox>
+				</cells>
+			</ColumnListItem>
+		</items>
+	</Table>
+</View>

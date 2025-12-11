@@ -1,0 +1,22 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:c="mis.common.controls"
+	xmlns:core="sap.ui.core" >
+
+	<CustomListItem>
+		<HBox >
+			<VBox class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom sapUiSmallMarginEnd" width="70%">
+				<c:BreakableLink text="{path: 'Summary', formatter: '._formatCommentsSummary'}" press="onTitlePress" wrapping="true" width="{path: 'ChangeProperties', formatter: '.formatLinkWidth'}" />
+				<HBox class="sapMUCAttrContainer"> <!-- Use same class as upload collection for same design -->
+					<ObjectAttribute text="{path: 'ChangedAt', type: 'sap.ui.model.type.DateTime', formatOptions: {style:'short'}}" />
+					<Text text=" · " /><!-- Use non-breaking spaces to make sure spaces are shown -->
+					<ObjectAttribute text="{ChangedByFirstName} {ChangedByLastName}" />
+				</HBox>
+			</VBox>
+			<Button icon="sap-icon://copy" class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom sapUiSmallMarginEnd copyCommentClass" tooltip="{i18n>textObjectCopy}" 
+				visible = "{= !!${ChangeProperties/CanEdit}  &amp;&amp; !!${viewModel>/bShowCopy}}"
+				enabled="{= ${ChangeProperties/CanCopyComment} === true ? true : false}" press="onCopyCommentPress"/> 
+		</HBox>
+	</CustomListItem>	
+	
+</core:FragmentDefinition>

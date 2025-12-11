@@ -1,0 +1,134 @@
+<mvc:View
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:to="mis.common.controls.textobject"
+	xmlns:html="http://www.w3.org/1999/xhtml"
+	controllerName="mis.features.weeklyReports.WeeklyReportDetail"
+	displayBlock="true"
+	xmlns="sap.m"
+	height="100%">
+	<FlexBox direction="Column" fitContainer="true">
+
+		<!-- Container for header area not in scroll area -->
+		<core:Fragment fragmentName="mis.common.textObject.header.TextObjectHeader"
+					   type="XML" />
+
+		<!-- Container for scroll area -->
+		<FlexBox direction="Row" fitContainer="true" class="misScrollContainerWorkaround">
+			<layoutData>
+			   <FlexItemData growFactor="1"/>
+		   </layoutData>
+
+			<ScrollContainer
+				height="100%"
+				width="100%"
+				horizontal="false"
+				vertical="true"
+				focusable="false">
+				<layoutData>
+				   <FlexItemData growFactor="1"/>
+			   	</layoutData>
+
+				<FlexBox direction="Row" fitContainer="true">
+
+					<VBox class="sapUiLargeMarginEnd">
+						<layoutData>
+						   <FlexItemData growFactor="1"/>
+					   	</layoutData>
+						<f:SimpleForm
+							class="noTitleSimpleForm"
+							visible="{= ${viewModel>/bEditable} === false}"
+							editable="false"
+							layout="ResponsiveGridLayout"
+							labelSpanL="3"
+							labelSpanM="3"
+							adjustLabelSpan="false"
+							emptySpanL="0"
+							emptySpanM="0"
+							columnsL="2"
+							columnsM="2">
+							<f:content>
+								<core:Title/>
+								<Label text="{i18n>generalResponsible}"/>
+								<Text text="{PersonResponsible/FirstName} {PersonResponsible/LastName}"/>
+
+								<Label text="{i18n>generalCalendarWeekLabelText}"/>
+								<Text text="{CalendarWeekName}"/>
+
+								<core:Title/>
+								<Label text="{i18n>generalStatus}"/>
+								<Text text="{Status}"/>
+
+								<Label text="{i18n>generalLastChange}"/>
+								<HBox>
+									<Text text="{path: 'ChangedAt', type: 'sap.ui.model.type.DateTime', formatOptions: {style:'short'}} · {ChangedByFirstName} {ChangedByLastName}"/>
+									<Link text="{i18n>generalAll}"
+										  class="sapUiSmallMarginBegin allVersionsLink"
+										  press="onShowVersions"
+										  id="testingIDVersionLink"
+										  visible="{viewModel>/bVersionVisible}"/>
+								</HBox>
+							</f:content>
+						</f:SimpleForm>
+
+						<f:SimpleForm
+							class="noTitleSimpleForm"
+							visible="{= ${viewModel>/bEditable} === true}"
+							editable="true"
+							layout="ResponsiveGridLayout"
+							labelSpanL="3"
+							labelSpanM="3"
+							adjustLabelSpan="false"
+							emptySpanL="0"
+							emptySpanM="0"
+							columnsL="2"
+							columnsM="2">
+							<f:content>
+								<core:Title/>
+								<Label text="{i18n>generalResponsible}" required="true"/>
+								<to:Person id="responsibleEdit" editMode="true" title="{i18n>generalResponsible}" mandatory="true" value="{PersonResp}" initialValue="{PersonResponsible}" />
+
+								<Label text="{i18n>generalCalendarWeekLabelText}" required="true"/>
+								<Select items="{/WRCalendarWeekVHSet}"
+										selectedKey="{CalendarWeekID}"
+										forceSelection="false"
+										change="onCalendarWeekChanged"
+										id="wrCalendarWeekSelect"
+										>
+									<core:Item key="{PeriodID}" text="{PeriodName}" />
+								</Select>
+
+								<core:Title/>
+								<Label text="{i18n>generalStatus}" required="true"/>
+								<Select items="{/WRStatusVHSet}"
+										selectedKey="{StatusID}"
+										forceSelection="false">
+									<core:Item key="{StatusID}" text="{Status}" />
+								</Select>
+
+
+							</f:content>
+						</f:SimpleForm>
+
+						<List items="{path: 'viewModel>/Texts'}" backgroundDesign="Transparent">
+							<CustomListItem class="sapUiMediumMarginTop sapUiSmallMarginBegin">
+									<mis:Panel headerText="{viewModel>TextName}" expanded="true" class="misWRTextPanel">
+										<Text text=""/>
+										<mis:RTE class="misWrText" value="{viewModel>TextData}" editable="{= ${viewModel>/bEditable} &amp;&amp; !${device>/misMobile} }" disabled="{= ${viewModel>/bEditable} &amp;&amp; ${device>/misMobile} }" />
+									</mis:Panel>
+							</CustomListItem>
+						</List>
+
+					</VBox>
+				</FlexBox>
+
+				<core:Fragment fragmentName="mis.common.textObject.TextObjectFooter" type="XML" />
+
+			</ScrollContainer>
+
+		</FlexBox>
+	</FlexBox>
+
+</mvc:View>

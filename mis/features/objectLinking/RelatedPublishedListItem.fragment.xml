@@ -1,0 +1,23 @@
+<CustomListItem xmlns= "sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<FlexBox alignItems="Center"
+		justifyContent="Start">
+		<items>
+			<VBox width="230px"
+				class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom sapUiSmallMarginEnd">
+				<layoutData>
+					<FlexItemData growFactor="1" />
+				</layoutData>
+
+				<Text text="{ObjLinkToRisk/OrgName} (via {ObjLinkToRisk/MappingOrgName})" class="sapUiTinyMarginBottom" />
+
+				<Link text="{i18n>generalPRRisk}" class="sapUiTinyMarginBottom sharedOrgUnitPrefixedLink misSeamlessRiskLink" press="onLinkPressed" />
+
+				<Text text="{path: 'ObjLinkToRisk/ChangedAt', type: 'sap.ui.model.type.DateTime', formatOptions: {style:'short'}} · {ObjLinkToRisk/ChangedByFirstName} {ObjLinkToRisk/ChangedByLastName}" />
+
+			</VBox>
+		</items>
+	</FlexBox>
+</CustomListItem>

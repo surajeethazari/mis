@@ -1,0 +1,23 @@
+<CustomListItem xmlns= "sap.m" xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns:c="mis.common.controls">
+	<FlexBox alignItems="Center" justifyContent="Start">
+		<items>
+			<VBox width="270px" class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom sapUiSmallMarginEnd">
+				<layoutData>
+					<FlexItemData growFactor="1" />
+				</layoutData>
+				<c:PrefixedLink
+					class="sharedOrgUnitPrefixedLink sapUiTinyMarginBottom"
+					href="{ parts: ['ListType', 'OrgID', 'ObjectMISSolutionID'], formatter: '.formatterLink' }"
+					linkText="{ path: 'ListType', formatter: '._formatters.assuranceListTypeToText' }"
+					tooltip="{ path: 'ListType', formatter: '._formatters.assuranceListTypeToText' }"
+					wrapping="true" />
+				<Text text="{OrgName}" class="sapUiSmallMarginEnd" />	
+			</VBox>
+			<c:RemoveConfirmationButton 
+				delete="onDeletePressed"
+				message="{i18n>generalRemoveRelatedConfirmation}"
+				enabled="{viewModel>/bCanRemoveRelated}"
+				visible="{viewModel>/bShowRemoveRelated}"/>
+		</items>
+	</FlexBox>
+</CustomListItem>

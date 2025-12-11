@@ -1,0 +1,22 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core">
+	<ColumnListItem vAlign="Middle" xmlns="sap.m">
+		<cells xmlns="sap.m">
+			<PrefixedLink xmlns="mis.common.controls"
+				createdDate="{path: 'CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+				dueDate="{path: 'StartDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+				createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+				dueDateTooltip="{i18n>textObjectNotificationMeetingDueTooltip}"
+				changeProperties="{ChangeProperties}"
+				class="sapUiTinyMarginBegin sharedOrgUnitPrefixedLink" linkText="{Subject}"
+				href="{parts: ['ID', 'PeriodID', 'MISSolutionID'], formatter:'.urlForMeeting'}"
+				tooltip="{Subject}" wrapping="false" width="10rem"
+				press="onMeetingTitlePressed" />
+	
+			<Text xmlns="sap.m"
+				text="{path: 'StartDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+				tooltip="{i18n>generalDate}"
+				visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }"
+				wrapping="false" />
+		</cells>
+	</ColumnListItem>
+</core:FragmentDefinition>

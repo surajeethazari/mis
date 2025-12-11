@@ -1,0 +1,16 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:l="sap.ui.layout" xmlns:c="mis.common.controls">
+	<CustomListItem>
+		<HBox>
+			<l:VerticalLayout visible="{ path: '', model: 'viewModel', formatter: '.formatterPIVOutComeTrendVisible' }">
+				<core:Fragment fragmentName="mis.features.indicatorVariant.OutcomeTrend" type="XML" />
+			</l:VerticalLayout>
+
+			<l:VerticalLayout class="linkWithTextPrefix">
+				<Text text="{parts: ['viewModel>OrgID', 'viewModel>OrgName', 'viewModel>SharedOrgID'], formatter:'._formatterSharedTextObjectIndicator'}"
+					class="sharedOrgUnit" wrapping="true"
+					visible="{parts: ['viewModel>OrgID', 'viewModel>OrgName', 'viewModel>SharedOrgID'], formatter:'._formatterSharedTextObjectVisible'}" />
+				<Text text="{viewModel>SubjectConcatenated}" wrapping="true"/>
+			</l:VerticalLayout>
+		</HBox>
+	</CustomListItem>
+</core:FragmentDefinition>

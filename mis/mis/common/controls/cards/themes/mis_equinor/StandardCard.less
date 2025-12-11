@@ -1,0 +1,47 @@
+
+.misStandardCard {
+	> .misCardTitleContainer {
+		height: 35px;
+		border-bottom: 0px solid #abdbd8;
+		margin-bottom: 5px;
+
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		align-content: space-around;
+		justify-content: start;
+
+		> .sapMLabel {
+			width: 100%; /* always use two lines */
+			color: black;
+			margin-right: 0.25em;
+			font-size: 1.2rem;
+			line-height: 1.25rem;
+		}
+
+		> .sapMText {
+			color: #888;
+			font-size: 0.875rem;
+			text-overflow: ellipsis;
+			overflow: hidden;
+			white-space: nowrap;
+		}
+	}
+
+	> .misCardContentContainer {
+		margin-top: 3px;
+		height: ~"calc(100% - 43px)";
+	}
+
+	// Wide Cards
+	&.misCardW2 > .misCardTitleContainer,
+	&.misCardW3 > .misCardTitleContainer,
+	&.misCardW4 > .misCardTitleContainer,
+	&.misCardW5 > .misCardTitleContainer {
+		> .sapMLabel {
+			font-size: 24px;
+			line-height: 32px;
+		}
+	}
+
+}

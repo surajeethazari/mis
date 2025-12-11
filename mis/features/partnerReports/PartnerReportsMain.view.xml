@@ -1,0 +1,182 @@
+<mvc:View
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:c="mis.common.controls"
+	xmlns:core="sap.ui.core"
+	xmlns:table="sap.ui.table"
+	xmlns:l="sap.ui.layout"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	controllerName="mis.features.partnerReports.PartnerReportsMain"
+	displayBlock="true"
+	busyIndicatorDelay="0"
+	xmlns="sap.m">
+
+	<ScrollContainer id="mainScrollContainer" height="100%" width="100%" vertical="true" horizontal="false" focusable="false">
+		<VBox>
+			<FlexBox direction="Row" width="100%">
+				<c:CustomBreadcrumbs links="{Breadcrumbs}"
+							 currentLocationText="{OrgName}"
+							 ignoreLastLink="true"
+							 id="OverviewBreadcrumbs">
+							 <c:layoutData>
+								<FlexItemData growFactor="1" minWidth="0"/>
+							</c:layoutData>
+						<Link text="{Description}"
+							 href="{parts:['ObjectID', 'viewModel>/sQuery'], formatter:'._formatterUrlForOrgUnit'}"
+							 />
+				</c:CustomBreadcrumbs>
+
+				<c:StyledSelect items="{periodsModel>/aPeriods}"
+						selectedKey="{periodsModel>/sSelectedPeriod}"
+						change="onPeriodChanged"
+						id="testingIdPeriodSelector"
+						>
+						<c:layoutData>
+							<FlexItemData growFactor="0" />
+						</c:layoutData>
+					<core:Item id="idPeriodTemplate"
+						text="{periodsModel>PeriodName}"
+						key="{periodsModel>PeriodID}"/>
+				</c:StyledSelect>				
+			</FlexBox>
+
+			<HBox class="overview-header">
+				<l:HorizontalLayout>
+					<Title text="{OrgName}"
+						  class="sapUiTinyMarginTop overview-title"
+						  id="testingIDTitle"/>
+					<core:Icon
+						app:favorite="{SingleFavorite}"
+						press="onSetUnsetFavorite"
+						src="{path:'SingleFavorite', formatter:'.formatterFavToIcon'}"
+						tooltip="{path:'SingleFavorite', formatter:'.formatterFavToTooltip'}"
+						class="favoriteIndicator">
+						<core:customData>
+							<core:CustomData key="is-favorite" value="{path:'SingleFavorite', formatter:'.formatterFavToCustomData'}" writeToDom="true" />
+						</core:customData>
+					</core:Icon>
+					<l:layoutData>
+						<FlexItemData growFactor="1" />
+					</l:layoutData>
+				</l:HorizontalLayout>
+				<Button press="onExport"
+					text="{i18n>a2aGlobalReportText}"
+					tooltip="{i18n>a2aGlobalReportTooltip}"
+					id="testingIDExport"
+					class="misButtonExport"/>
+				<Button press="onShowInformationLink"
+					text="{i18n>a2aHelpText}"
+					tooltip="{i18n>meetingInformationItemText}"
+					id="idInformation"
+					class="misButtonInfo"/>		
+			</HBox>
+
+			<IconTabBar
+				id="testingID2ndLevelIconTabBar"
+				class="sapUiResponsiveContentPadding"
+				expandable="false"
+				select="onTabSelect"
+				selectedKey="{viewModel>/sSelectedTabKey}">
+				<layoutData>
+					<FlexItemData growFactor="1" />
+				</layoutData>
+				<items>
+
+					<IconTabFilter key="Overview" text="{i18n>generalOverview}">
+						<!-- Lock Text must be added to every IconTabFilter so it stays in the white area when the tab is switched -->
+						<Text text="{parts: ['LockChangedByFirstName', 'LockChangedByLastName', {path: 'LockChangedAt', type: 'sap.ui.model.type.DateTime', formatOptions: {style:'short'}}], formatter: '._formatterLockMessage'}"
+								class="misLockedMessage"
+								visible="{= ${Locked} === true}"
+								/>
+
+						<FlexBox direction="Row" width="100%">
+							<VBox>
+								<layoutData>
+								   <FlexItemData growFactor="1"/>
+								</layoutData>
+								<core:Fragment fragmentName="mis.features.partnerReports.IndicatorTable" type="XML" />
+							</VBox>
+
+							<Button icon="sap-icon://comment"
+								tooltip="{i18n>generalComments}"
+								text="{= ${viewModel>/sCommentsCount} > 0 ? ${viewModel>/sCommentsCount} : '' }"
+								press="onShowComments"
+								id="testingIDComments"
+								type="Transparent"
+								class="sapUiTinyMarginTop relatedObjectButton misPRCommentButton">
+								<layoutData>
+								   <FlexItemData growFactor="0"/>
+								</layoutData>
+							</Button>
+						</FlexBox>
+					</IconTabFilter>
+
+					<!-- RISKS -->
+					<IconTabFilter
+						visible="{= ${ChangeProperties/AuthDispRisks} || ${ChangeProperties/AuthDispRiskIssues}}"
+						key="Risks"
+						text="{i18n>riskTabTitle}"
+						>
+						<!-- RISKS -->
+						<IconTabBar
+							visible="{ChangeProperties/AuthDispRisks}"
+							id="testingIDRiskIconTabBar"
+							class="secondLevelTabBar secondLevelPRRiskTabBar secondLevelRiskTabBar"
+							expandable="false"
+							select="onSubTabSelect"
+							selectedKey="{viewModel>/sSelectedSubTabKey}">
+							<items>
+								<!-- RISKS -->
+								<IconTabFilter
+									key="Risks"
+									text="{i18n>riskTabSubTitle}"
+									visible="{ChangeProperties/AuthDispRisks}">									
+									<VBox alignItems="Center">
+										<core:Fragment fragmentName="mis.features.partnerReports.RiskCharts" type="XML" />
+									</VBox>
+									<core:Fragment fragmentName="mis.features.partnerReports.RiskTable" type="XML" />
+								</IconTabFilter>
+
+								<!-- ACTIONS WITH RISKS -->
+								<IconTabFilter
+									visible="{= ${ChangeProperties/AuthDispRisks} &amp;&amp; ${ChangeProperties/AuthDispActions} }"
+									key="RiskActions"
+									text="{i18n>riskActionsTabSubTitle}"
+									>									
+									<VBox alignItems="Center">
+										<core:Fragment fragmentName="mis.features.partnerReports.RiskActionsCharts" type="XML" />
+									</VBox>
+										<core:Fragment fragmentName="mis.features.partnerReports.RiskActionsTable" type="XML" />
+
+									<customData>
+										<core:CustomData key="separator" value="true" writeToDom="true" />
+									</customData>
+								</IconTabFilter>
+
+							</items>
+						</IconTabBar>
+
+				</IconTabFilter>
+
+					<!-- ACTIONS -->
+					<IconTabFilter key="Actions" text="{i18n>generalActions}">
+						<!-- Lock Text must be added to every IconTabFilter so it stays in the white area when the tab is switched -->
+						<core:Fragment fragmentName="mis.features.partnerReports.ActionTable" type="XML" />
+					</IconTabFilter>
+
+					<!-- MEETINGS -->
+					<IconTabFilter key="Meetings" text="{i18n>meetingTabTitle}" visible="{ChangeProperties/AuthDispMeetings}">
+						<core:Fragment fragmentName="mis.features.partnerReports.MeetingTable" type="XML" />
+					</IconTabFilter>
+				</items>
+			</IconTabBar>
+
+		</VBox>
+
+		<c:Footer additionalText="{i18n>generalCopyrightText}  - {i18n>misVersion}">
+			<core:Item text="{path: 'RestrictionType', formatter: '._restrictionLevelToText'}" />
+			<core:Item key="{i18n>generalObjectCounter}: " text="{AccessCount/AccessCounter}" />
+		</c:Footer>
+
+	</ScrollContainer>
+
+</mvc:View>

@@ -1,0 +1,28 @@
+<core:FragmentDefinition xmlns="sap.m"
+	xmlns:c="mis.common.controls"
+	xmlns:l="sap.ui.layout"
+	xmlns:core="sap.ui.core">
+	<c:Callout class="misCallout misActionCallout" openDelay="1000" beforeOpen="onBeforeCalloutOpen" visible="{display>/bShowCallouts}">
+		<c:content>
+			<l:VerticalLayout class="sapUiSmallMargin">
+				<l:HorizontalLayout>
+					<Text text="{overview>Status} / " />
+					<core:Icon src="{overview>OutcomeIcon}" color="{overview>OutcomeColor}"
+						class="sapUiTinyMarginBegin" />
+					<Text text="{overview>Outcome}" class="sapUiTinyMarginBegin" />
+				</l:HorizontalLayout>
+				<ProgressIndicator class="sapUiTinyMarginTop"
+					height="20px"
+					percentValue="{path: 'overview>CompletionRate', formatter: '._formatter.completionRate'}"
+					displayValue="{path: 'overview>CompletionRate', formatter: '._formatter.completionRate'}%"
+					tooltip="{i18n>generalCompletion}" showValue="true"
+					state="{ path: 'overview>CompletionRate', formatter: '._formatter._formatterPercent2ValueState' }" />
+				<Text
+					text="{path: 'overview>DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+					class="sapUiTinyMarginTop" />
+				<Text text="{ path: 'overview>PersonResponsibles', formatter: '._formatterMultiplePeople' }"
+					class="sapUiTinyMarginTop" />
+			</l:VerticalLayout>
+		</c:content>
+	</c:Callout>
+</core:FragmentDefinition>

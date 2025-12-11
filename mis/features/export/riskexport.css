@@ -1,0 +1,195 @@
+@page {
+	margin: 0.5cm;
+}
+
+@media not print {
+
+	#content {
+		padding: 0 1.5rem;
+		box-sizing: border-box;
+	}
+
+	.headerArea .header button {
+		display: block;
+	}
+}
+
+html {
+	overflow-x: hidden; /* IE shows strange scrollbars */
+}
+
+
+.misExport {
+	padding-top: 72px;
+}
+
+.misExport, .misExport .sapMText {
+	font-family: Arial, Helvetica, sans-serif;
+}
+
+.sapUiView > .misExportDiagram {
+	font-family: Equinor, 'Lucida Sans', Arial, Helvetica, sans-serif;
+	page-break-after: always;
+	user-select: none;
+	margin: 0 auto;
+	max-width: 90vw;
+	max-height: 90vh;
+}
+
+.sapUiView > .misExportDiagram > svg, .sapUiView > .misExportDiagram > canvas {
+	max-width: 90vw;
+	max-height: 90vh;
+}
+
+.sapUiView > .misExportDiagramRisk {
+}
+.sapUiView > .misExportDiagramRiskSSU {
+}
+.sapUiView > .misExportDiagramRiskIssue {
+}
+
+html[data-sap-ui-browser^=ie] .sapUiView > .misExportDiagramRisk {
+}
+html[data-sap-ui-browser^=ie] .sapUiView > .misExportDiagramRiskSSU {
+}
+html[data-sap-ui-browser^=ie] .sapUiView > .misExportDiagramRiskIssue {
+}
+
+
+.moderisk {
+}
+
+.headerArea {
+	position: absolute;
+	width: 100%;
+	top: 0;
+	left: 0;
+}
+
+.headerArea .header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.headerArea .header button {
+	/* display: none; */
+	margin-right: 1rem;
+	background-color: rgba(255, 255, 255, 0.75);
+	border-radius: 0.25rem;
+	width: 4rem;
+	height: 1.5rem;
+}
+
+.headerArea .header img {
+	height: 90px;
+	padding: 12px;
+	position: absolute;
+	top: 0;
+	right: 0;
+}
+
+.misExportInfo {
+	margin-top: 1rem;
+	margin-bottom: 2rem;
+}
+
+.misExportInfo .sapMText {
+	font-size: 1.1rem;
+	font-style: italic;
+}
+
+.misExportTOC {
+	font-size: 1.6rem;
+}
+
+.misExportTOC li {
+	font-size: 1.6rem;
+	margin-bottom: 10px;
+	margin-top: 10px;
+}
+
+.misExportTOC .actionsHeading {
+	display: none;
+}
+
+.misExportTOC .assuranceHeading {
+	display: none;
+}
+
+.originRiskActions .misExportTOC .actionsHeading,
+.originRiskIssueActions .misExportTOC .actionsHeading {
+	display: list-item;
+}
+
+.originRiskAssurance .misExportTOC .assuranceHeading,
+ .originRiskIssueAssurance .misExportTOC .assuranceHeading {
+	display: list-item;
+}
+
+.sapMText.misExportTitle, .sapMText.misExportSubTitle {
+	font-weight: normal;
+	display: block;
+	margin-top: 1.5rem;
+	width: 100%;
+	white-space: nowrap;
+}
+
+.sapMText.misExportTitle {
+	font-size: 2.6rem;
+	padding-bottom: 1rem;
+	margin-top: 1rem;
+	border-bottom: 5px solid #FF033D;
+}
+
+.sapMText.misExportSubTitle {
+	font-size: 1.6rem;
+}
+
+.misExportDiagram, .headerArea {
+	--webkit-user-select: none;
+	--moz-user-select: none;
+	--ms-user-select: none;
+	user-select: none;
+}
+
+.misExportTable {
+	border: 1px solid black;
+	border-collapse: collapse;
+	margin-bottom: 2rem;
+}
+
+.misExportTable th {
+	text-align: left;
+	font-weight: normal;
+	background-color: #ccc;
+}
+
+.misExportTable th, .misExportTable td {
+	border-top: 1px solid grey;
+	padding: 0.25rem;
+}
+
+.misExportTable.exportSubTable {
+	border: 0px solid transparent;
+	margin-bottom: 0;
+}
+
+.misExportTable.exportSubTable td, .misExportTable.exportSubTable th {
+	border-top: 0px solid transparent;
+}
+
+.exportSubTable tr:first-child td:first-child {
+	border-top: 0px solid transparent ;
+}
+
+
+.misNewPage {
+	page-break-before: always;
+}
+
+.misRiskAnalysisTable {
+	max-width: 40rem;
+	margin-left: 2.25rem;
+}
+

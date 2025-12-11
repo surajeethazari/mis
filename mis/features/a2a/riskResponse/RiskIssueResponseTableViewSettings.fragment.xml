@@ -1,0 +1,252 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:com="mis.common.controls.textobject"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<mis:QuickEditViewSettingsDialog
+		confirm="handleConfirm">
+		<mis:sortItems>
+			<ViewSettingsItem text="{i18n>riskIssueRiskIssueIdLabel}" key="RiskID" enabled="false" />
+			<ViewSettingsItem text="{i18n>generalRiskIssueTitle}" key="Subject" />
+			<ViewSettingsItem text="{i18n>generalImportance}" key="ImportanceID" enabled="false" />
+			<ViewSettingsItem text="{i18n>generalRiskIssueCategoryI}" key="RiskIssueCategory1" />
+			<ViewSettingsItem text="{i18n>generalRiskIssueCategoryII}" key="RiskIssueCategory2" />
+			<ViewSettingsItem text="{i18n>generalRiskOwner}" key="RiskOwnerFilter" enabled="false" />
+		</mis:sortItems>
+		<mis:filterItems>
+			<!-- Tag (formerly: Grouping) -->
+			<ViewSettingsCustomItem
+				text="{i18n>generalRiskIssueTag}"
+				key="Grouping"
+				custom:mobileVisibleCheck="true">
+				<customControl>
+					<mis:TagSearch />
+				</customControl>
+			</ViewSettingsCustomItem>
+
+			<!-- Risk Issue Id -->
+			<ViewSettingsCustomItem
+				text="{i18n>riskIssueRiskIssueIdLabel}"
+				key="RiskID">
+				<customControl>
+					<Input  />
+				</customControl>
+			</ViewSettingsCustomItem>
+
+			<!-- Risk Issue Title -->
+			<ViewSettingsCustomItem
+				text="{i18n>generalRiskIssueTitle}"
+				key="Subject">
+				<customControl>
+					<Input  />
+				</customControl>
+			</ViewSettingsCustomItem>
+
+			<!-- Risk Issue Importance -->
+			<ViewSettingsFilterItem
+				text="{i18n>generalImportance}"
+				key="ImportanceID"
+				items="{vh>/RiskIssueImportanceVHSet}"
+				multiSelect="true">
+				<items>
+					<ViewSettingsItem text="{vh>RiskIssueImportance}" key="ImportanceID|{vh>RiskIssueImportanceID}" />
+				</items>
+			</ViewSettingsFilterItem>
+
+			<!-- Risk Issue Owner -->
+			<ViewSettingsCustomItem				
+				text="{i18n>generalRiskOwner}"
+				key="RiskOwnerFilter">
+				<customControl>
+					<MultiInput
+						showValueHelp="true"
+						valueHelpOnly="true"
+						valueHelpRequest="onValueHelpPersonMulti"
+						enableMultiLineMode="true"
+						/>
+				</customControl>
+			</ViewSettingsCustomItem>
+
+			<!-- Risk Issue Category 1 -->
+			<ViewSettingsFilterItem
+				text="{i18n>riskIssueCategoryIViewSettingsItemText}"
+				key="RiskIssueCategory1ID"
+				items="{vh>/RiskIssueCategoryVHSet}"
+				multiSelect="true"
+				custom:mobileVisibleCheck="true">
+				<items>
+					<ViewSettingsItem text="{vh>RiskIssueCategory}" key="RiskIssueCategory1ID|{vh>RiskIssueCategoryID}" />
+				</items>
+			</ViewSettingsFilterItem>
+
+			<!-- Risk Issue Category 2 -->
+			<ViewSettingsFilterItem
+				text="{i18n>riskIssueCategoryIIViewSettingsItemText}"
+				key="RiskIssueCategory2ID"
+				items="{vh>/RiskIssueCategoryVHSet}"
+				multiSelect="true"
+				custom:mobileVisibleCheck="true">
+				<items>
+					<ViewSettingsItem text="{vh>RiskIssueCategory}" key="RiskIssueCategory2ID|{vh>RiskIssueCategoryID}" />
+				</items>
+			</ViewSettingsFilterItem>
+			
+			<!-- Risk Sharing -->
+			<ViewSettingsFilterItem
+				text="{i18n>riskIssueResponseSharingFilter}"
+				multiSelect="true"
+				key="Shared"
+				>
+				<items>
+					<ViewSettingsItem text="{i18n>generalSharedItems}" key="Shared|true" />
+					<ViewSettingsItem text="{i18n>generalNotSharedItems}" key="Shared|false" />
+				</items>
+			</ViewSettingsFilterItem>
+
+			<!-- Show on risk radar -->
+			<ViewSettingsFilterItem
+				text="{i18n>riskIssueShowOnRadarChart}"
+				key="ShowOnRadarChartFlag"
+				multiSelect="true">
+				<items>
+					<ViewSettingsItem text="{i18n>riskIssueShowOnRadarChartViewSettingsItemText}" key="ShowOnRadarChartFlag|true" />
+					<ViewSettingsItem text="{i18n>riskIssueNotShowOnRadarChartViewSettingsItemText}" key="ShowOnRadarChartFlag|false" />
+				</items>
+			</ViewSettingsFilterItem>
+
+			<!-- Effectiveness of Risk Issue Action -->
+			<ViewSettingsFilterItem
+				text="{i18n>riskEffectivenessActionLabel}"
+				key="EffectivenessRaaID"
+				multiSelect="true"
+				custom:mobileVisibleCheck="true">
+				<items>
+					<ViewSettingsItem text="Satisfactory" key="EffectivenessRaaID|1" />
+					<ViewSettingsItem text="Moderate" key="EffectivenessRaaID|2" />
+					<ViewSettingsItem text="Limited" key="EffectivenessRaaID|3" />
+					<ViewSettingsItem text="Unsatisfactory" key="EffectivenessRaaID|4" />
+				</items>
+			</ViewSettingsFilterItem>
+			
+			<!-- Effectiveness of Risk Issue Assurance -->
+			<ViewSettingsFilterItem
+				text="{i18n>riskEffectivenessAssuranceLabel}"
+				key="EffectivenessAaID"
+				multiSelect="true"
+				custom:mobileVisibleCheck="true">
+				<items>
+					<ViewSettingsItem text="Satisfactory" key="EffectivenessAaID|1" />
+					<ViewSettingsItem text="Moderate" key="EffectivenessAaID|2" />
+					<ViewSettingsItem text="Limited" key="EffectivenessAaID|3" />
+					<ViewSettingsItem text="Unsatisfactory" key="EffectivenessAaID|4" />
+				</items>
+			</ViewSettingsFilterItem>
+
+			<!-- Risk Issue Action Title -->
+			<ViewSettingsCustomItem
+				text="{i18n>a2aActionTitle}"
+				key="ActionFilter/Subject">
+				<customControl>
+					<Input  />
+				</customControl>
+			</ViewSettingsCustomItem>
+			<!-- Risk Issue Action Responsible -->
+			<ViewSettingsCustomItem
+				text="{i18n>a2aActionResponsible}"
+				key="ActionFilter/Responsible">
+				<customControl>
+					<MultiInput
+						showValueHelp="true"
+						valueHelpOnly="true"
+						valueHelpRequest="onValueHelpPersonMulti"
+						enableMultiLineMode="true"
+						 />
+				</customControl>
+			</ViewSettingsCustomItem>
+
+			<!-- Risk Issue Action Notifications -->
+			<ViewSettingsFilterItem
+				text="{i18n>a2aActionNotification}"
+				multiSelect="true"
+				key="ActionFilter/ActionNotifications/IsNew@ActionNotifications/IsSoon@ActionNotifications/IsToday@ActionNotifications/IsOverdue"
+				>
+				<items>
+					<ViewSettingsItem text="{i18n>accessRestrictionNotificationNew}" key="ActionFilter/ActionNotifications/IsNew|true" />
+					<ViewSettingsItem text="{i18n>accessRestrictionNotificationSoon}" key="ActionFilter/ActionNotifications/IsSoon|true" />
+					<ViewSettingsItem text="{i18n>accessRestrictionNotificationToday}" key="ActionFilter/ActionNotifications/IsToday|true" />
+					<ViewSettingsItem text="{i18n>accessRestrictionNotificationOverdue}" key="ActionFilter/ActionNotifications/IsOverdue|true" />
+					<ViewSettingsItem text="{i18n>accessRestrictionNotificationNoNotification}" key="ActionFilter/ActionNotifications/IsOnGoing|true" />
+				</items>
+			</ViewSettingsFilterItem>
+
+			<!-- Action Status -->
+			<ViewSettingsFilterItem
+				text="{i18n>generalActionStatus}"
+				key="ActionFilter/StatusID"
+				items="{vh>/StatusVHSet}"
+				multiSelect="true"
+				custom:mobileVisibleCheck="true">
+				<items>
+					<ViewSettingsItem text="{vh>Status}" key="ActionFilter/StatusID|{vh>StatusID}" />
+				</items>
+			</ViewSettingsFilterItem>
+
+			<!-- Risk Issue Action Outcome -->
+			<ViewSettingsFilterItem
+				text="{i18n>a2aActionOutcome}"
+				key="ActionFilter/OutcomeID"
+				items="{vh>/OutcomeVHSet}"
+				multiSelect="true"
+				custom:mobileVisibleCheck="true">
+				<items>
+					<ViewSettingsItem text="{vh>Outcome}" key="ActionFilter/OutcomeID|{vh>OutcomeID}" />
+				</items>
+			</ViewSettingsFilterItem>
+
+			<!-- Risk Issue Assurance Activity -->
+			<ViewSettingsCustomItem
+				text="{i18n>riskAssuranceActivity}"
+				key="ActivityFilter/ActivitySubject">
+				<customControl>
+					<Input  />
+				</customControl>
+			</ViewSettingsCustomItem>
+
+			<!-- Risk Issue Activity Owner -->
+			<ViewSettingsCustomItem text="{i18n>activityOwnerLabel}" key="ActivityFilter/Owner">
+				<customControl>
+					<MultiInput showValueHelp="true" valueHelpOnly="true" valueHelpRequest="onResponsibleValueHelp" enableMultiLineMode="true" />
+				</customControl>
+			</ViewSettingsCustomItem>
+
+			<!-- Risk Issue Activity Status -->
+			<ViewSettingsFilterItem text="{i18n>activityRelationStatus}" key="ActivityFilter/Status/ID" items="{
+				path: 'vh>/StatusAdvancedVHSet',
+				filters: [{
+					path: 'ObjectName',
+					operator: 'EQ',
+					value1: 'Activity'
+				}]
+			}" multiSelect="true">
+				<items>
+					<ViewSettingsItem text="{vh>StatusText}" key="ActivityFilter/Status/ID|'{vh>StatusID}'" />
+				</items>
+			</ViewSettingsFilterItem>
+
+			<!-- Risk Issue Activity Rating -->
+			<ViewSettingsFilterItem text="{i18n>assuranceActivityRatingFinding}" key="ActivityRating/Rating" items="{vh>/ActivityRatingVHSet}" multiSelect="true">
+				<items>
+					<ViewSettingsItem text="{vh>Rating}" key="ActivityRating/Rating|{vh>Rating}" />
+				</items>
+			</ViewSettingsFilterItem>
+
+			<!-- Risk Issue Finding Classification -->
+			<ViewSettingsFilterItem text="{i18n>assuranceFindingClassificationLabel}" key="AssuranceClassification/Classification" items="{vh>/AssuranceClassificationVHSet}" multiSelect="true">
+				<items>
+					<ViewSettingsItem text="{vh>Classification}" key="AssuranceClassification/Classification|{vh>Classification}" />
+				</items>
+			</ViewSettingsFilterItem>
+		</mis:filterItems>
+	</mis:QuickEditViewSettingsDialog>
+</core:FragmentDefinition>

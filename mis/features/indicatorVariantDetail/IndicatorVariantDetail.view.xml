@@ -1,0 +1,11 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:core="sap.ui.core"
+	xmlns:c="mis.common.controls" controllerName="mis.features.indicatorVariantDetail.IndicatorVariantDetail" displayBlock="true"
+	xmlns="sap.m" height="100%">
+	<FlexBox direction="Column" fitContainer="true">
+		<!-- Container for header area not in scroll area -->
+		<core:Fragment fragmentName="mis.common.textObject.header.TextObjectHeader" type="XML" />
+		<core:Fragment fragmentName="mis.features.indicatorVariantDetail.IVPIVPage" type="XML" />
+	</FlexBox>
+</mvc:View>

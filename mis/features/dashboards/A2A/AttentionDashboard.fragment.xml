@@ -1,0 +1,170 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:viz="sap.viz.ui5.controls"
+	xmlns:viz.data="sap.viz.ui5.data"
+	xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds"
+	xmlns:mis="mis.common.controls"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<!-- Red and Orange SSU risks -->
+	<GenericTile id="idRedOrangeSSURiskTile" class="misGenericTile sapUiTinyMargin"
+	press="onTilePress" busyIndicatorDelay="0">
+		<TileContent >
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="{i18n>redOrangeSSURisksTitle}" class="sapUiTinyMarginTop"/>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button id="idRedOrangeSSURiskFilterButton" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="{= ${viewModel>/bRedOrangeSSURiskFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters" >
+							<customData>
+								<core:CustomData key="is-changed" value="{viewModel>/bRedOrangeSSURiskFilterApplied}" writeToDom="true" />
+							</customData>
+						</Button>
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+					</HBox>
+				</HBox>
+				<VBox>
+					<VBox visible="{= !${viewModel>/bRedOrangeSSURiskTileHasData}}" class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+						<Title text="No Data"/>
+					</VBox>
+					<VBox visible="{viewModel>/bRedOrangeSSURiskTileHasData}">
+						<viz:VizFrame id="idRedOrangeSSURiskChart" uiConfig="{applicationSet:'fiori'}" vizType="column" height="17rem" width="18rem" selectData="onRedOrangeSSURiskDataSelect" ></viz:VizFrame>
+					</VBox>
+				</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+	<!-- 2. Red and Orange BI risks -->
+	<GenericTile id="idRedOrangeBIRiskTile" class="misGenericTile sapUiTinyMargin"
+	press="onTilePress" busyIndicatorDelay="0">
+		<TileContent >
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="{i18n>redOrangeBIRisksTitle}" class="sapUiTinyMarginTop"/>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button id="idRedOrangeBIRiskFilterButton" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="{= ${viewModel>/bRedOrangeBIRiskFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters" >
+							<customData>
+								<core:CustomData key="is-changed" value="{viewModel>/bRedOrangeBIRiskFilterApplied}" writeToDom="true" />
+							</customData>
+						</Button>
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+					</HBox>
+				</HBox>
+				<VBox>
+					<VBox visible="{= !${viewModel>/bRedOrangeBIRiskTileHasData}}" class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+						<Title text="No Data"/>
+					</VBox>
+					<VBox visible="{viewModel>/bRedOrangeBIRiskTileHasData}">
+						<viz:VizFrame id="idRedOrangeBIRiskChart" uiConfig="{applicationSet:'fiori'}" vizType="column" height="17rem" width="18rem" selectData="onRedOrangeBIRiskDataSelect" ></viz:VizFrame>
+					</VBox>
+				</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+	<!-- 3. Risk with overdue actions -->
+	<GenericTile id="idRiskWithOverdueActionsTile" class="misGenericTile sapUiTinyMargin" 
+	press="onTilePress" busyIndicatorDelay="0">
+		<TileContent >
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="{i18n>riskWithOverdueActionsTitle}" class="sapUiTinyMarginTop"/>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button id="idRiskWithOverdueActionsFilterButton" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="{= ${viewModel>/bRiskWithOverdueActionsFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters" >
+							<customData>
+								<core:CustomData key="is-changed" value="{viewModel>/bRiskWithOverdueActionsFilterApplied}" writeToDom="true" />
+							</customData>
+						</Button>
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+					</HBox>
+				</HBox>
+				<VBox>
+					<VBox visible="{= !${viewModel>/bRiskWithOverdueActionsTileHasData}}" class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+						<Title text="No Data"/>
+					</VBox>
+					<VBox visible="{viewModel>/bRiskWithOverdueActionsTileHasData}">
+						<viz:VizFrame id="idRiskWithOverdueActionsChart" uiConfig="{applicationSet:'fiori'}" vizType="column" height="17rem" width="18rem" selectData="onRiskWithOverdueActionsDataSelect" ></viz:VizFrame>
+					</VBox>
+				</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+	<!-- 4. Risk Issue with overdue actions -->
+	<GenericTile id="idRiskIssueWithOverdueActionsTile" class="misGenericTile sapUiTinyMargin" 
+	press="onTilePress" busyIndicatorDelay="0">
+		<TileContent >
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="{i18n>riskIssueWithOverdueActionsTitle}" class="sapUiTinyMarginTop"/>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button id="idRiskIssueWithOverdueActionsFilterButton" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="{= ${viewModel>/bRiskIssueWithOverdueActionsFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters" >
+							<customData>
+								<core:CustomData key="is-changed" value="{viewModel>/bRiskIssueWithOverdueActionsFilterApplied}" writeToDom="true" />
+							</customData>
+						</Button>
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+					</HBox>
+				</HBox>
+				<VBox>
+					<VBox visible="{= !${viewModel>/bRiskIssueWithOverdueActionsTileHasData}}" class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+						<Title text="No Data"/>
+					</VBox>
+					<VBox visible="{viewModel>/bRiskIssueWithOverdueActionsTileHasData}">
+						<viz:VizFrame id="idRiskIssueWithOverdueActionsChart" uiConfig="{applicationSet:'fiori'}" vizType="column" height="17rem" width="18rem" selectData="onRiskIssueWithOverdueActionsDataSelect" ></viz:VizFrame>
+					</VBox>
+				</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+	<!-- 6. Assurance Activities overdue -->
+	<GenericTile id="idActivityOverdueTile" class="misGenericTile sapUiTinyMargin" press="onTilePress" busyIndicatorDelay="0">
+		<TileContent >
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="{i18n>activityOverdueTitle}" class="sapUiTinyMarginTop" wrapping="true"/>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button id="idActivityOverdueFilterButton" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="{= ${viewModel>/bActivityOverdueFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters" >
+							<customData>
+								<core:CustomData key="is-changed" value="{viewModel>/bActivityOverdueFilterApplied}" writeToDom="true" />
+							</customData>
+						</Button>
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+					</HBox>
+				</HBox>
+				<VBox>
+					<VBox visible="{= !${viewModel>/bActivityOverdueTileHasData}}" class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+						<Title text="No Data"/>
+					</VBox>
+					<VBox visible="{viewModel>/bActivityOverdueTileHasData}">
+						<viz:VizFrame id="idActivityOverdueChart" uiConfig="{applicationSet:'fiori'}" vizType="column" height="17rem" width="18rem" selectData="onActivityOverdueDataSelect" ></viz:VizFrame>
+					</VBox>
+				</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+	<!-- 7. Red and Yellow Assurance Findings -->
+	<GenericTile id="idRedAndYellowFindingTile" class="misGenericTile sapUiTinyMargin" press="onTilePress" busyIndicatorDelay="0">
+		<TileContent >
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="{i18n>redAndYellowFindingTitle}" class="sapUiTinyMarginTop"/>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button id="idRedAndYellowFindingFilterButton" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="{= ${viewModel>/bRedAndYellowFindingFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters" >
+							<customData>
+								<core:CustomData key="is-changed" value="{viewModel>/bRedAndYellowFindingFilterApplied}" writeToDom="true" />
+							</customData>
+						</Button>
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+					</HBox>
+				</HBox>
+				<VBox>
+					<VBox visible="{= !${viewModel>/bRedAndYellowFindingTileHasData}}" class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+						<Title text="No Data"/>
+					</VBox>
+					<VBox visible="{viewModel>/bRedAndYellowFindingTileHasData}">
+						<viz:VizFrame id="idRedAndYellowFindingChart" uiConfig="{applicationSet:'fiori'}" vizType="column" height="17rem" width="18rem" selectData="onRedAndYellowFindingDataSelect" ></viz:VizFrame>
+					</VBox>
+				</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+
+</core:FragmentDefinition>

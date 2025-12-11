@@ -1,0 +1,153 @@
+// Layout fallback fro browsers that do not support CSS grid
+html[data-sap-ui-browser^="ie"] .misCardGroupContent,
+html[data-sap-ui-browser="ed12"] .misCardGroupContent,
+html[data-sap-ui-browser="ed13"] .misCardGroupContent,
+html[data-sap-ui-browser="ed14"] .misCardGroupContent,
+html[data-sap-ui-browser="ed15"] .misCardGroupContent,
+html[data-sap-ui-browser="ed16"] .misCardGroupContent {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-start;
+	align-items: flex-start;
+}
+
+
+
+.misCardLayout {
+
+	// Change to 100% and fix outside in layout
+	min-height: ~"calc(100vh - 150px)";
+
+	> .misLayoutControls {
+		position: absolute;
+		right: 1rem;
+		top: 0;
+		height: 2rem;
+		display: flex;
+
+		> .misBtnLayoutControl {
+			width: 2rem;
+			height: 2rem;
+			border-radius: 1rem;
+			background-color: rgba(169, 169, 169, 0.8);
+			cursor: pointer;
+			font-family: SAP-icons;
+			font-size: 1rem;
+			line-height: 2rem;
+			margin-left: 0.6rem;
+			text-align: center;
+		}
+
+		> .misBtnSwitchMode {}
+	}
+
+	> .misCardTrash {
+		display: none;
+		box-sizing: border-box;
+		position: absolute;
+		width: 80px;
+		height: 80px;
+		bottom: 46px;
+		right: 321px;
+		padding: 0.75rem 0 0 2rem;
+
+		background-color: #ff9999;
+
+		font-family: SAP-icons;
+		font-size: 2.5rem;
+		line-height: 4.5rem;
+		border-radius: 5rem 0 0 0;
+	}
+
+	> .misCardLibrary {
+		width: 320px;
+		display: flex;
+		flex-wrap: wrap;
+
+		transition: right 0.5s ease;
+
+		// Change to ??? and fix outside in layout
+		height: ~"calc(100vh - 150px - 2rem)";
+
+		display: flex;
+		flex-wrap: wrap;
+		align-content: flex-start;
+
+		position: absolute;
+		top: 2.3rem;
+		border-left: 1px solid #ccc;
+		background-color: #F6F6F6;
+
+
+		.misCardLibraryEntry {
+			border: 1px solid lightgray;
+			margin: 8px;
+			width: 142px;
+			height: 142px;
+			overflow: hidden;
+			background-color: white;
+		}
+
+		.misCardLibraryEntryName {
+			font-size: 0.875rem;
+			padding: 6px;
+			text-align: center;
+		}
+
+		.misCardLibraryEntryDescription {
+			padding: 6px;
+			font-size: 0.75rem;
+			height: calc(100% - 0.875rem - 24px);
+			background-repeat: no-repeat;
+			background-position: center;
+			background-size: contain;
+		}
+
+	}
+
+
+	.misCardGroupContainer {
+		transition: margin-right 0.5s ease;
+
+		.misCardGroup {
+			display: block;
+			flex-grow: 2;
+		}
+
+		.misCardGroup.misCardLayoutGroupEmpty {
+			display: none;
+		}
+
+		.misCardGroupTitle {
+			display: block;
+			width: 100%;
+			color: #666;
+			font-size: 1.5rem;
+			margin-bottom: 0.5rem;
+			margin-top: 1.5rem;
+		}
+
+		.misCardGroupContent {
+			min-height: 169px; /* Allow drop into empty groups */
+			display: grid;
+			grid-template-columns: repeat(auto-fill, 169px);
+			grid-gap: 1rem;
+		}
+	}
+
+
+}
+
+.misCardLayout.misEditMode {
+	.misCard {
+		outline: 1px dashed blue;
+	}
+
+	.misCardGroupContainer {
+		margin-right: 336px; /* see .misCardLibrary width  */
+
+		.misCardGroup.misCardLayoutGroupEmpty {
+			display: block;
+		}
+	}
+}

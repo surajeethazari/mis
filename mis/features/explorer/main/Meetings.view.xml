@@ -1,0 +1,153 @@
+<mvc:View
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core"
+	xmlns:l="sap.ui.layout"
+	xmlns:u="sap.ui.core.util"
+	xmlns:t="sap.ui.table"
+	xmlns:mis="mis.common.controls"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	controllerName="mis.features.explorer.main.Meetings"
+	displayBlock="true"
+	>
+	<l:FixFlex class="misTableSizingWorkaround">
+		<l:fixContent>
+			<mis:FilterBar id="filterBar" header="{i18n>generalMeetings}" reset="onReset" search="onSearch">
+				<mis:FilterItem type="SolutionA2APR" change="onSolutionChanged" label="{i18n>generalSolution}" tooltip="{i18n>generalSolution}" />
+				<mis:FilterItem type="PeriodPlusEmpty" change="onPeriodFilterChanged" label="{i18n>actionPeriodFilterItemLabel}" tooltip="{i18n>actionPeriodFilterItemLabel}" />
+				<mis:FilterItem type="OrgUnit" mandatory="true" valueHelp="onValueHelpMultipleOrgUnits" label="{i18n>generalOrganizationalUnit}" tooltip="{i18n>actionOrgUnitInputTooltip}" />
+				<mis:FilterItem type="SubLevel" label="{i18n>actionIncSubLevelFilterItemLabel}" tooltip="{i18n>actionIncSubLevelSwitchTooltip}" />				
+				<mis:FilterItem type="NotificationsForMeetings" label="{i18n>generalNotifications}" tooltip="{i18n>generalNotifications}" />
+				<mis:FilterItem type="Title" label="{i18n>generalTitle}" tooltip="{i18n>actionTitleFilterItemLabelTooltip}" />
+				<mis:FilterItem type="MeetingIncludeAgendaTopic" label="{i18n>generalIncludeAgendaTopic}" tooltip="{i18n>generalIncludeAgendaTopic}" />
+				<mis:FilterItem type="StartDateRange" change="onStartDateChanged" mandatory="{viewModel>/bEmptyPeriodSelected}" label="{i18n>generalDate}" tooltip="{i18n>generalDate}" />
+				<mis:FilterItem type="ResponsibleOrOrganizer" valueHelp="onValueHelpPersonMulti" label="{i18n>generalOwnerOrOrganizer}" tooltip="{i18n>generalOwnerOrOrganizer}" />
+				<mis:FilterItem type="MeetingIncludeAgendaTopicResp" label="{i18n>generalIncludeAgendaResponsible}" tooltip="{i18n>generalIncludeAgendaResponsibleTooltip}" />
+
+			</mis:FilterBar>
+		</l:fixContent>
+		<l:flexContent>
+			<mis:QuickEditGridTable
+				id="meetingsTable"
+				selectionMode="None"
+				visibleRowCountMode="Auto"
+				enableEdit="true"
+				allowEdit="{= ${userContext>/AuthEditMeetings} === true}"
+				allowCreate="{= ${userContext>/AuthEditMeetings} === true}"
+				createButtonTooltip="{i18n>meetingNewMeetingQuickEditTableCreateButtonTooltip}"
+				pressNew="onCreateNewMeeting"
+				defaultSorter="SharedOrgNameShort,SharedOrgName,Perspective,Subject"
+				enableColumnFreeze="false"
+				pressLink="onCreateLink"
+				exportType="excel"
+				exportFilename="export_Meetings"
+				hasExport="true">
+				<mis:columns>
+					<t:Column
+						width="10rem"
+						autoResizable="true"
+						sortProperty="SharedOrgNameShort" >
+						<Label text="{i18n>generalOrgNameShort}" wrapping="false"  />
+						<t:template>
+							<Text text="{SharedOrgNameShort}" wrapping="false" />
+						</t:template>
+					</t:Column>
+
+					<t:Column
+						width="11rem"
+						autoResizable="true"
+						sortProperty="SharedOrgName" >
+						<Label text="{i18n>generalOrganizationalUnit}" wrapping="false"  />
+						<t:template>
+							<Text text="{parts:['SharedOrgName', 'OrgName'], formatter:'._formatter.formatterOrgName'}"
+								wrapping="false"
+								tooltip="{parts:['SharedOrgID'], formatter:'._formatterFullPathForOrgID'}"
+								/>
+						</t:template>
+					</t:Column>
+
+
+
+					<t:Column
+						minWidth="192"
+						autoResizable="true"
+						sortProperty="Subject" >
+						<Label text="{i18n>generalTitle}" wrapping="false" tooltip="{i18n>generalTitle}"/>
+						<t:template>
+							<mis:QuickEditTableLink
+								changeProperties="{ChangeProperties}"
+								notificationProperties="{NotificationProperties}"
+								prefix="{
+									parts: ['SharedOrgName', 'OrgName'],
+									formatter:'._formatterSharedOrg'
+								}"
+								class="sharedOrgUnitPrefixedLink misPrefixedLinkNoWrap" >
+								<mis:link>
+									<Link press="onOpenMeeting" tooltip="{Subject}" text="{Subject}" href="{parts: [{path: 'ID'}, {path: 'MISSolutionID'}, {path:'PeriodID'}], formatter:'._formatterUrlForMeetings'}"/>
+								</mis:link>
+								<mis:text>
+									<Text wrapping="false" tooltip="{i18n>authorizationCheckText}" text="{Subject}"/>
+								</mis:text>
+							</mis:QuickEditTableLink>
+						</t:template>
+					</t:Column>
+
+
+					<t:Column
+						width="8rem"
+						autoResizable="true"
+						sortProperty="StartDate" >
+						<Label text="{i18n>generalDate}" wrapping="false" />
+						<t:template>
+							<Text text="{path: 'StartDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+							wrapping="false"
+							tooltip="{i18n>generalDate}"
+							visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>
+					</t:Column>
+
+					<!-- Owner -->
+					<t:Column
+						autoResizable="true"
+						width="10rem">
+						<Label text="{i18n>generalOwner}" wrapping="false" />
+						<t:template>
+							<Text text="{Owner/FirstName} {Owner/LastName}"
+									wrapping="false"
+									visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>
+					</t:Column>
+
+					<!-- Organizer -->
+					<t:Column
+						autoResizable="true"
+						width="10rem">
+						<Label text="{i18n>generalParticipants}" wrapping="false" />
+						<t:template>
+							<Text text="{ path: 'Organizers', formatter: '._formatterMultiplePeople' }"
+									wrapping="false"
+									tooltip="{ path: 'Organizers', formatter: '._formatterMultiplePeople' }"
+									visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>
+					</t:Column>
+
+
+					<t:Column
+						width="11rem"
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						sortProperty="SecurityClassification">
+						<Label text="{i18n>generalSecurityClassification}" wrapping="false" />
+						<t:template>
+							<Text text="{SecurityClassification}"
+								wrapping="false"
+								tooltip="{ path:'SecurityClassificationID', formatter:'._formatterSecurityClassification'}"
+								visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>
+					</t:Column>
+				</mis:columns>
+			</mis:QuickEditGridTable>
+		</l:flexContent>
+	</l:FixFlex>
+</mvc:View>

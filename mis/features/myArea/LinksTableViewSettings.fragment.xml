@@ -1,0 +1,11 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<ViewSettingsDialog
+		confirm="handleConfirm">
+		<sortItems>
+			<ViewSettingsItem text="{i18n>generalDescription}" key="Description" />
+		</sortItems>
+
+	</ViewSettingsDialog>
+</core:FragmentDefinition>

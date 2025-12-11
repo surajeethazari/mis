@@ -1,0 +1,137 @@
+<mvc:View
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:l="sap.ui.layout"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:core="sap.ui.core"
+	xmlns:c="mis.common.controls"
+	controllerName="mis.features.strategicObjective.StrategicObjectiveDetail"
+	displayBlock="true"
+	xmlns="sap.m"
+	height="100%">
+	<FlexBox direction="Column" fitContainer="true">
+
+		<!-- Container for header area not in scroll area -->
+		<core:Fragment fragmentName="mis.common.textObject.header.TextObjectHeader"
+			type="XML" />
+
+		<!-- Container for scroll area -->
+		<FlexBox direction="Row" fitContainer="true" class="misScrollContainerWorkaround">
+			<layoutData>
+				<FlexItemData growFactor="1"/>
+			</layoutData>
+
+			<ScrollContainer
+				height="100%"
+				width="100%"
+				horizontal="false"
+				vertical="true"
+				focusable="false">
+				<layoutData>
+					<FlexItemData growFactor="1"/>
+				</layoutData>
+
+				<FlexBox direction="Row" fitContainer="true">
+
+					<VBox class="misDetailsContent">
+						<layoutData>
+							<FlexItemData growFactor="1"/>
+						</layoutData>
+
+						<f:SimpleForm
+							class="noTitleSimpleForm tablet-simpleForm"
+							visible="{= ${viewModel>/bEditable} === false}"
+							editable="false"
+							layout="ResponsiveGridLayout"
+							labelSpanL="3"
+							labelSpanM="3"
+							adjustLabelSpan="false"
+							emptySpanL="0"
+							emptySpanM="0"
+							columnsL="2"
+							columnsM="2">
+							<f:content>
+								<core:Title/>
+
+								<!-- Security Classification - uses two lines if "display only" is selected -->
+								<core:Fragment fragmentName="mis.common.textObject.SecurityClassification" type="XML" />
+
+								<Label text="{i18n>actionStartEndDateLabelText}"/>
+								<Text text="{path: 'StartDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}} - {path: 'EndDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"/>
+
+								<Label text="{i18n>generalPerspective}"/>
+								<Text text="{Perspective}"/>
+								<Label text="{i18n>generalStrategicPillars}"/>
+								<Text text="{StrategicPillar}"/>
+								<core:Title/>
+								<Label text="{i18n>generalLastChange}"/>
+								<HBox>
+									<Text text="{ parts: ['ChangedAtSubVersion', 'ChangedAt'], formatter: '._formatter.showFirstFilledDateTime' } · {ChangedByFirstName} {ChangedByLastName}"/>
+									<Link text="{i18n>generalAll}"
+										class="sapUiSmallMarginBegin allVersionsLink"
+										press="onShowVersions"
+										visible="{viewModel>/bVersionVisible}"/>
+								</HBox>
+
+							</f:content>
+						</f:SimpleForm>
+
+						<f:SimpleForm
+							class="noTitleSimpleForm tablet-simpleFormEdit"
+							visible="{= ${viewModel>/bEditable} === true}"
+							editable="true"
+							layout="ResponsiveGridLayout"
+							labelSpanL="3"
+							labelSpanM="4"
+							adjustLabelSpan="false"
+							emptySpanL="0"
+							emptySpanM="0"
+							columnsL="2"
+							columnsM="2">
+							<f:content>
+								<core:Title/>
+
+								<!-- Security Classification - uses two lines if "display only" is selected -->
+								<core:Fragment fragmentName="mis.common.textObject.SecurityClassification" type="XML" />
+
+								<Label text="{i18n>actionStartEndDateLabelText}" required="true"/>
+								<HBox class="editTable-startEndDateGrid">
+									<c:DatePicker value="{path: 'StartDate', type: 'sap.ui.model.type.Date', formatOptions: { UTC: true, style:'medium'}}"
+										enabled="{ChangeProperties/CanChangeStartDate}"
+										minDate="{path: '/LowestStartdateStratobj', formatter: '._formatterDateTimeToDate', model: 'textObjectRules'}">
+										<c:layoutData>
+											<l:GridData span="L4 M4 S4" />
+										</c:layoutData>
+									</c:DatePicker>
+									<Text text="-" textAlign="Center">
+										<layoutData>
+											<l:GridData span="L1 M1 S1" />
+										</layoutData>
+									</Text>
+									<c:DatePicker value="{path: 'EndDate', type: 'sap.ui.model.type.Date', formatOptions: { UTC: true, style:'medium'}}"
+										minDate="{path: '/LowestEnddate', formatter: '._formatterStrategicEndDate', model: 'textObjectRules'}"
+										enabled="{ChangeProperties/CanChangeEndDate}"/>
+								</HBox>
+
+								<!--Binding is done in controller because the filters are dynamic-->
+								<Label text="{i18n>generalPerspective}" required="true"/>
+								<Select id="perspectiveSelect" forceSelection="false" selectedKey="{PerspectiveID}"/>
+								<Label text="{i18n>generalStrategicPillars}" required="true"/>
+								<Select id="strategicPillarSelect" forceSelection="false" selectedKey="{StrategicPillarID}"/>
+								<core:Title/>
+
+							</f:content>
+						</f:SimpleForm>
+
+						<Label text="{i18n>generalDescription}"/>
+						<c:RTE id="description" value="{Description}" editable="{= ${viewModel>/bEditable} &amp;&amp; !${device>/misMobile} }" disabled="{= ${viewModel>/bEditable} &amp;&amp; ${device>/misMobile} }" />
+					</VBox>
+				</FlexBox>
+
+				<core:Fragment fragmentName="mis.common.textObject.TextObjectFooter" type="XML" />
+
+			</ScrollContainer>
+
+		</FlexBox>
+	</FlexBox>
+
+</mvc:View>

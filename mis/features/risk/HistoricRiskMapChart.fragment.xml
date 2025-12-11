@@ -1,0 +1,64 @@
+<mis:SimpleFlex
+	vertical="true"
+	id="riskDialogChart"
+	xmlns:layout="sap.ui.layout"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:c="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns="sap.m"
+	class="misDialogChartlayout"
+	>
+	<mis:RiskMapChart
+		id="riskMapChart"
+		monetaryDimension="{viewModel>/MonetaryDimension}"
+		probabilityAxisScale="{viewModel>/ProbabilityAxisScale}"
+		bubbleSize="{viewModel>/BubbleSize}"
+		showYAxis="{viewModel>/ShowMonYAxis}"
+		showYAxis2="{viewModel>/ShowImpYAxis}"
+		showUpsideDownsideLink="{viewModel>/ShowSepUpDown}"
+		items="{viewModel>/versions}"
+		riskShareTotal="{= ${viewModel>/sSelectedRiskShare} === 'Total' }"
+		showAllItems="true"
+		>
+		<mis:items>
+			<mis:RiskMapChartItem
+				ID="{= ${viewModel>isHistoric} ? ${viewModel>PeriodName} : ${viewModel>RiskID}}"
+				RiskID="{= ${viewModel>isHistoric} ? ${viewModel>PeriodName} : ${viewModel>RiskID}}"
+				Opacity="{= ${viewModel>isHistoric} ? 0.4 : 1 }"
+				UpsideProbability="{viewModel>UpsideProbability}"
+				RiskCategoryMarker="{viewModel>RiskCategoryMarker}"
+				DownsideProbability="{viewModel>DownsideProbability}"
+				BackgroundKnowledge="{viewModel>BackgroundKnowledge}"
+				BackgroundKnowledgeID="{viewModel>BackgroundKnowledgeID}"
+				UpsideImpact="{viewModel>UpsideImpact}"
+				DownsideImpact="{viewModel>DownsideImpact}"
+				UpsideFigure="{viewModel>UpsideFigure}"
+				DownsideFigure="{viewModel>DownsideFigure}"
+				Currency="{viewModel>Currency}"
+				UpsideImpactTotal="{viewModel>UpsideImpactTotal}"
+				DownsideImpactTotal="{viewModel>DownsideImpactTotal}"
+				UpsideFigureTotal="{viewModel>UpsideFigureTotal}"
+				DownsideFigureTotal="{viewModel>DownsideFigureTotal}"
+				RiskCategoryMonetary="{viewModel>RiskCategoryMonetary}"
+				RiskCategoryIntegrity="{viewModel>RiskCategoryIntegrity}"
+				RiskCategorySSU="{viewModel>RiskCategorySSU}"
+				ReputationalEffect="{viewModel>ReputationalEffect}"
+				ShowOnPlotChart="true"
+				ShowOnSSUChart="true"
+				MarkerColor="{viewModel>MarkerColor}"
+				Subject="{viewModel>Subject}"
+				RelatedActions="{= ${viewModel>RelatedActions} === undefined ? 0 : ${viewModel>RelatedActions}.length }"
+			/>
+		</mis:items>
+		<mis:legendItems>
+			<mis:ChartLegendItem key="0" text="{i18n>riskLegendWhite}" icon="white" />
+			<mis:ChartLegendItem key="0" text="{i18n>riskLegendBlue}" icon="blue" />
+			<mis:ChartLegendItem key="0" text="{i18n>riskLegendPurple}" icon="purple" />
+			<mis:ChartLegendItem key="1" text="{i18n>riskLegendSquare}" icon="square" />
+			<mis:ChartLegendItem key="1" text="{i18n>riskLegendRedOrange}" icon="marker2" />
+			<mis:ChartLegendItem key="1" text="{i18n>riskLegentSolidLine}" icon="marker1" />
+			<mis:ChartLegendItem key="1" text="{i18n>riskLegentSolidLine}" icon="marker" />
+		</mis:legendItems>
+	</mis:RiskMapChart>
+	<mis:RangeSlider id="timeSlider" visible="{viewModel>/bShowVersions}" />
+</mis:SimpleFlex>

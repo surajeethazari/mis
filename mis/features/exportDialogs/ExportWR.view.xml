@@ -1,0 +1,173 @@
+<mvc:View
+	controllerName="mis.features.exportDialogs.ExportWR"
+	xmlns:l="sap.ui.layout"
+	xmlns:core="sap.ui.core"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:c="mis.common.controls"
+	xmlns:table="sap.ui.table"
+	xmlns="sap.m"
+	width="100%"
+	height="100%">
+
+
+	<IconTabBar  expandable="false"
+				 stretchContentHeight="true"
+				 applyContentPadding="true"
+				 select="onTabSelected"
+				 >
+		<items>
+
+			<IconTabFilter
+				key="weeklyReportSentTable"
+				text="{i18n>generalExportWRSentIconTabText}">
+				<l:FixFlex vertical="true" fixFirst="false">
+					<l:flexContent>
+						<table:Table
+							id="weeklyReportSentTable"
+							threshold="100000"
+							busyIndicatorDelay="0"
+							enableBusyIndicator="true"
+							selectionMode="MultiToggle"
+							visibleRowCountMode="Auto"
+							>
+							<table:columns>
+								<table:Column
+									sortProperty="Subject"
+									filterProperty="Subject">
+									<Label text="{i18n>generalTitle}" />
+									<table:template>
+										<HBox>
+											<l:VerticalLayout class="linkWithTextPrefix">
+												<Text text="{Subject}" wrapping="false"/>
+											</l:VerticalLayout>
+										</HBox>
+									</table:template>
+								</table:Column>
+								<table:Column
+									sortProperty="OrgName"
+									filterProperty="OrgName">
+									<Label text="{i18n>generalOrgUnit}" />
+									<table:template>
+										<Text text="{OrgName}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+									</table:template>
+								</table:Column>
+								<table:Column
+									sortProperty="ChangedAt"
+									filterProperty="ChangedAt">
+									<Label text="{i18n>generalLastChangedLabelText}" />
+									<table:template>
+										<Text text="{path: 'ChangedAt', type: 'sap.ui.model.type.DateTime', formatOptions: {style:'short'}}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+									</table:template>
+								</table:Column>
+							</table:columns>
+						</table:Table>
+
+					</l:flexContent>
+					<l:fixContent>
+
+					</l:fixContent>
+				</l:FixFlex>
+
+			</IconTabFilter>
+			<IconTabFilter
+				key="weeklyReportReceivedTable"
+				text="{i18n>generalExportWRReceivedIconTabText}">
+				<l:FixFlex vertical="true" fixFirst="false">
+					<l:flexContent>
+						<table:Table
+							id="weeklyReportReceivedTable"
+							selectionMode="MultiToggle"
+							threshold="100000"
+							busyIndicatorDelay="0"
+							enableBusyIndicator="true"
+							>
+							<table:columns>
+								<table:Column
+									sortProperty="Subject"
+									filterProperty="Subject">
+									<Label text="{i18n>generalTitle}" />
+									<table:template>
+										<HBox>
+											<l:VerticalLayout class="linkWithTextPrefix">
+												<Text text="{Subject}" wrapping="false"/>
+											</l:VerticalLayout>
+										</HBox>
+									</table:template>
+								</table:Column>
+								<table:Column
+									sortProperty="OrgName"
+									filterProperty="OrgName">
+									<Label text="{i18n>generalOrgUnit}" />
+									<table:template>
+										<Text text="{OrgName}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+									</table:template>
+								</table:Column>
+								<table:Column
+									sortProperty="ChangedAt"
+									filterProperty="ChangedAt">
+									<Label text="{i18n>generalLastChangedLabelText}" />
+									<table:template>
+										<Text text="{path: 'ChangedAt', type: 'sap.ui.model.type.DateTime', formatOptions: {style:'short'}}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+									</table:template>
+								</table:Column>
+							</table:columns>
+						</table:Table>
+					</l:flexContent>
+					<l:fixContent>
+
+					</l:fixContent>
+				</l:FixFlex>
+
+			</IconTabFilter>
+
+			<IconTabFilter
+				key="indicatorTable"
+				text="{i18n>generalIndicators}">
+				<l:FixFlex vertical="true" fixFirst="false">
+					<l:flexContent>
+						<table:Table
+							id="indicatorTable"
+							threshold="100000"
+							busyIndicatorDelay="0"
+							enableBusyIndicator="true"
+							selectionMode="MultiToggle"
+							>
+							<table:columns>
+								<table:Column
+									sortProperty="SubjectConcatenated"
+									filterProperty="SubjectConcatenated">
+									<Label text="{i18n>generalTitle}" />
+									<table:template>
+										<HBox>
+											<l:VerticalLayout class="linkWithTextPrefix">
+												<Text text="{parts: [{path:'OrgID'}, {path:'OrgName'}], formatter:'._formatterSharedTextObjectIndicator'}"
+													class="sharedOrgUnit" />
+												<Text text="{SubjectConcatenated}" wrapping="false"/>
+											</l:VerticalLayout>
+										</HBox>
+									</table:template>
+								</table:Column>
+							</table:columns>
+						</table:Table>
+					</l:flexContent>
+					<l:fixContent>
+						<VBox class="sapUiSmallMarginBegin">
+							<HBox alignItems="Center">
+								<Switch state="{viewModel>/bIncludeComment4Indicator}"/>
+								<Text class="sapUiMediumMarginBegin" text="{i18n>generalExportRelatedComments}"/>
+							</HBox>
+							<HBox alignItems="Center">
+								<Switch state="{viewModel>/bIncludeDescription4IndicatorComment}"/>
+								<Text class="sapUiMediumMarginBegin" text="{i18n>indicatorExportIncludeTextText}"/>
+							</HBox>
+						</VBox>
+					</l:fixContent>
+				</l:FixFlex>
+			</IconTabFilter>
+
+		</items>
+	</IconTabBar>
+
+
+</mvc:View>
+

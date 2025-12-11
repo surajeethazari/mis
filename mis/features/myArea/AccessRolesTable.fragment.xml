@@ -1,0 +1,74 @@
+<mis:QuickEditGridTable
+	id="accessRolesTable"
+	selectionMode="None"
+	visibleRowCountMode="Interactive"
+	visibleRowCount="14"
+	enableEdit="false"
+	allowEdit="false"
+	allowCreate="false"
+	defaultSorter="MISSolutionID,OrgNameShort,OrgName,RoleName"
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core"
+	xmlns:l="sap.ui.layout"
+	xmlns:u="sap.ui.core.util"
+	xmlns:mis="mis.common.controls"
+	xmlns:table="sap.ui.table"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	>
+	<mis:columns>
+		<table:Column
+			width="10%"
+			autoResizable="true"
+			sortProperty="MISSolutionID" >
+			<Label text="{i18n>generalSolution}" wrapping="false"  />
+			<table:template>
+				<Text text="{ path: 'MISSolutionID', formatter: '._formatter.formatterMISSolutionAlias' }" wrapping="false" tooltip="{i18n>generalMISSolution}"/>
+			</table:template>
+		</table:Column>
+
+		<table:Column
+			width="15%"
+			autoResizable="true"
+			sortProperty="OrgNameShort">
+			<Label text="{i18n>generalOrgNameShort}" wrapping="false"  />
+			<table:template>
+				<Text text="{OrgNameShort}" wrapping="false" tooltip="{parts:['OrgID', 'MISSolutionID'], formatter:'._formatterFullPathForOrgID'}"/>
+			</table:template>
+		</table:Column>
+
+		<table:Column
+			width="15%"
+			autoResizable="true"
+			sortProperty="OrgName" >
+			<Label text="{i18n>generalOrganizationalUnit}" wrapping="false" />
+			<table:template>
+				<Text text="{OrgName}" wrapping="false" tooltip="{i18n>generalOrganizationalUnit}" />
+			</table:template>
+		</table:Column>
+
+
+		<table:Column
+			width="15%"
+			autoResizable="true"
+			sortProperty="RoleName" >
+			<Label text="{i18n>accessRole}" wrapping="false" />
+			<table:template>
+				<Text text="{RoleName}" wrapping="false" tooltip="{i18n>accessRole}" />
+			</table:template>
+		</table:Column>
+
+		<table:Column
+			width="15%"
+			autoResizable="true"
+			sortProperty="ReasonForAssignment" >
+			<Label text="{i18n>accessReason}" wrapping="false" />
+			<table:template>
+				<Text  text="{ReasonForAssignment}"
+						wrapping="false"
+						tooltip="{i18n>accessReason}" />
+			</table:template>
+		</table:Column>
+
+	</mis:columns>
+</mis:QuickEditGridTable>

@@ -1,0 +1,301 @@
+.sapMDialog .misDetailsLayout {
+  padding: 0 0 0 1rem;
+}
+@media (max-width: 1024px) {
+  .misDetailsLayout {
+    padding-right: 1rem;
+  }
+  .misDetailsLayout .misDetailsLayoutContent {
+    grid-template-areas: "l" "r" "fl" "ft";
+    grid-template-columns: 100%;
+    grid-template-rows: max-content max-content max-content auto;
+  }
+  .misDetailsLayout .misDetailsLayoutContent > .misDetailsLeft,
+  .misDetailsLayout .misDetailsLayoutContent > .misDetailsRight,
+  .misDetailsLayout .misDetailsLayoutContent > .misDetailsFull {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .misDetailsLayout .misDetailsLayoutContent > .misDetailsLeft > *,
+  .misDetailsLayout .misDetailsLayoutContent > .misDetailsRight > *,
+  .misDetailsLayout .misDetailsLayoutContent > .misDetailsFull > * {
+    margin-top: 0.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .misDetailsLayout .misDetailsLayoutContent {
+    grid-template-areas: "l r" "fl fl" "ft ft";
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: max-content max-content auto;
+  }
+  .misDetailsLayout .misDetailsLayoutContent > .misDetailsLeft,
+  .misDetailsLayout .misDetailsLayoutContent > .misDetailsRight,
+  .misDetailsLayout .misDetailsLayoutContent > .misDetailsFull {
+    display: grid;
+    align-content: start;
+    align-items: start;
+  }
+  .misDetailsLayout .misDetailsLayoutContent > .misDetailsLeft > *,
+  .misDetailsLayout .misDetailsLayoutContent > .misDetailsRight > *,
+  .misDetailsLayout .misDetailsLayoutContent > .misDetailsFull > * {
+    min-width: 0;
+    min-height: 0;
+    overflow: visible;
+  }
+}
+.misDetailsLayout {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  flex-direction: column;
+  height: calc(100%);
+}
+.misDetailsLayout .misPerson,
+.misDetailsLayout .misPersonMulti {
+  font-size: 0.875rem;
+  line-height: 1rem;
+}
+.misDetailsLayout .misDetailsHeader .textObject-header-periodSelector {
+  margin-right: 0.5rem;
+}
+.misDetailsLayout .misDetailsLeft,
+.misDetailsLayout .misDetailsRight,
+.misDetailsLayout .misDetailsFull {
+  grid-gap: 0.85rem;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.misDetailsLayout.misEditMode .misDetailsLayoutContent .misDetailsLeft,
+.misDetailsLayout.misEditMode .misDetailsLayoutContent .misDetailsRight,
+.misDetailsLayout.misEditMode .misDetailsLayoutContent .misDetailsFull {
+  grid-gap: 0.5rem;
+}
+.misDetailsLayout .misDetailsLayoutContent {
+  display: grid;
+  grid-gap: 0.5rem;
+  box-sizing: border-box;
+  padding-right: 2.25rem;
+  padding-top: 1.25rem;
+  padding-left: 1rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.misDetailsLayout .misDetailsLayoutContent > .misDetailsLeft {
+  grid-area: l;
+  grid-template-columns: 23% auto;
+}
+.misDetailsLayout .misDetailsLayoutContent > .misDetailsRight {
+  grid-area: r;
+  grid-template-columns: 23% auto;
+}
+.misDetailsLayout .misDetailsLayoutContent > .misDetailsFull {
+  grid-area: fl;
+  grid-template-columns: 100%;
+  grid-gap: 0;
+}
+.misDetailsLayout .misDetailsLayoutContent > .misDetailsFull .misLabel {
+  margin-top: 1rem;
+  text-align: start;
+}
+.misDetailsLayout .misDetailsLayoutContent > .misDetailsFooter {
+  grid-area: ft;
+  grid-template-columns: 100%;
+}
+.misDetailsLayout .misDetailsLayoutContent .misEditMode .sapMInputBase,
+.misDetailsLayout .misDetailsLayoutContent .misEditMode .sapMSlt {
+  margin-top: -5px;
+}
+.misDetailsLayout .misDetailsLayoutContent .misEditMode .sapMText {
+  vertical-align: middle;
+  margin-top: -2px;
+}
+.misDetailsLayout:not(.misEditMode) .misText > .sapMInputBaseDisabled.sapMInputBaseReadonly {
+  opacity: 1;
+}
+.misDetailsLayout:not(.misEditMode) .misText > .sapMInputBaseDisabled.sapMInputBaseReadonly .sapMInputBaseContentWrapper {
+  background-color: aliceblue;
+  background: transparent;
+}
+.misDetailsLayout .misText {
+  width: 100%;
+}
+.misDetailsLayout .misText .sapMTextArea.sapMInputBaseReadonly .sapMInputBaseContentWrapper.sapMInputBaseReadonlyWrapper {
+  background-color: transparent;
+}
+.misDetailsLayout .misDetailsLeft > .misLabel,
+.misDetailsLayout .misDetailsRight > .misLabel,
+.misDetailsLayout .misDetailsFull > .misLabel {
+  line-height: 1rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  text-align: end;
+  align-self: start;
+  font-size: 0.85rem;
+  color: #666666;
+}
+.misDetailsLayout .misDetailsLeft > .misLabel.misMandatory::before,
+.misDetailsLayout .misDetailsRight > .misLabel.misMandatory::before,
+.misDetailsLayout .misDetailsFull > .misLabel.misMandatory::before {
+  content: "*";
+  position: relative;
+  vertical-align: middle;
+  font-size: 1rem;
+  color: #FF033D;
+  font-weight: bold;
+  line-height: 0;
+  top: 1px;
+}
+.misDetailsLayout .misLastChange {
+  font-size: 0.875rem;
+}
+.misDetailsLayout .misAccess {
+  font-size: 0.875rem;
+}
+.misDetailsLayout .misAccess .sapMCb {
+  padding-left: 1.5rem;
+}
+.misDetailsLayout .misAccess .sapMCb .sapMCbBg {
+  left: 0;
+  top: 0.54rem;
+}
+.misDetailsLayout .misLastChange .sapMLnk {
+  display: inline;
+}
+.misDetailsLayout .misDoubleDate.misEditMode {
+  display: grid;
+  grid-template-columns: 1fr 2rem 1fr;
+  text-align: center;
+}
+.sapUiSizeCozy .misDetailsLayout {
+  grid-template-rows: 9.5rem calc(100% - 10rem);
+}
+.sapUiSizeCozy .misDetailsLayout .misAccess .sapMCb {
+  padding-left: 2rem;
+}
+.sapUiSizeCozy .misDetailsLayout .misAccess .sapMCb .sapMCbBg {
+  top: 0.6rem;
+}
+.sapMDialog.misOrgUnitValueHelp .sapMDialogScrollCont > *,
+.sapMDialog.misValueHelpTreeDialog .sapMDialogScrollCont > * {
+  padding: 0.75rem;
+  box-sizing: border-box;
+}
+.sapMDialog.misValueHelpTreeDialog .sapMTokenizer {
+  border: 1px solid #bfbfbf;
+  width: 100%;
+  border-radius: 5px;
+  background-color: white;
+  line-height: 1.75rem;
+}
+.sapMDialog.misValueHelpTreeDialog .sapMFlexItem > .sapMLabel {
+  font-size: 1rem;
+  color: black;
+  margin-bottom: 0.25rem;
+}
+.misStatusTransitions .misHeaderButtonDisabled {
+  display: inline-flex;
+  height: 1.625rem;
+  line-height: 1.625rem;
+  padding: 1px 0.6rem;
+  margin-right: 0.25rem;
+  cursor: default;
+  border: 0 solid transparent;
+  font-size: 0.85rem;
+  text-shadow: 0 0 0.125rem #fff;
+  outline: 0 solid transparent;
+  color: #999;
+  background-color: #E3E6E8;
+  margin-right: 6px;
+}
+.misStatusTransitions .misHeaderButtonDisabled:last-child {
+  margin-right: 0;
+}
+.misStatusTransitions .misHeaderButtonEnabled {
+  display: inline-flex;
+  height: 1.625rem;
+  line-height: 1.625rem;
+  padding: 1px 0.6rem;
+  margin-right: 0.25rem;
+  cursor: pointer;
+  border: 0 solid transparent;
+  font-size: 0.85rem;
+  text-shadow: 0 0 0.125rem #fff;
+  color: white;
+  background: #FF033D;
+  outline: 0 solid transparent;
+  margin-right: 6px;
+}
+.misStatusTransitions .misHeaderButtonEnabled:last-child {
+  margin-right: 0;
+}
+.misStatusTransitions .misHeaderButtonEnabled:hover {
+  background: #B50C30;
+}
+.misStatusTransitions .misHeaderButtonEnabled:disabled,
+.misStatusTransitions .misHeaderButtonEnabled:disabled:hover {
+  cursor: default;
+  color: #999;
+  background-color: #E3E6E8;
+}
+.misStatusReason {
+  cursor: pointer;
+  margin-left: 0.5rem;
+  line-height: 1.625rem;
+}
+.misStatusReason::before {
+  content: "\E0B1";
+  font-family: SAP-icons;
+  font-size: 1rem;
+  color: #999;
+  background: transparent;
+  font-weight: bold;
+  position: relative;
+  top: -1px;
+}
+.misStatusReason:hover::before {
+  color: black;
+}
+.sapUiTheme-mis_equinor .sapUiBody .sapMPopover.misStatusReasonPopover {
+  padding: 0;
+  border: 1px #FF033D solid;
+  text-align: center;
+  /* box-shadow: 0px 0px 6px 6px white; */
+  /* Additional Padding as in the visual concept:
+	.sapMPopoverScroll {
+		padding: 0.5rem 0;
+	}
+	*/
+}
+.sapUiTheme-mis_equinor .sapUiBody .sapMPopover.misStatusReasonPopover .sapMText {
+  display: block;
+  padding: 0.5rem;
+}
+.sapUiTheme-mis_equinor .sapUiBody .sapMPopover.misStatusReasonPopover .sapMText:not(:first-child) {
+  padding-top: 10px;
+}
+.sapUiTheme-mis_equinor .sapUiBody .sapMPopover.misStatusReasonPopover .sapMText:not(:last-child) {
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 10px;
+}
+.sapUiTheme-mis_equinor .sapUiBody .sapMPopover.misStatusReasonPopover > .sapMPopoverArr {
+  top: -0.55rem;
+}
+.sapUiTheme-mis_equinor .sapUiBody .sapMPopover.misStatusReasonPopover > .sapMPopoverArr:after {
+  border-bottom-color: #FF033D;
+  background-color: #FF033D;
+}
+html.misMobile .misStatusTransitions .misHeaderButtonEnabled,
+html.misMobile .misStatusTransitions .misHeaderButtonDisabled {
+  height: 2.5rem;
+  line-height: 2.5rem;
+}
+html.misMobile .misStatusTransitions .misStatusReason {
+  line-height: 2.5rem;
+}
+.misOrgUnitValueHelp .sapMDialogScroll {
+  height: 100%;
+}
+/*# sourceMappingURL=webapp/mis/common/controls/textobject/themes/mis_equinor/library.css.map */

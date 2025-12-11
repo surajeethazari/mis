@@ -1,0 +1,54 @@
+<core:FragmentDefinition xmlns="sap.m"
+	xmlns:core="sap.ui.core" xmlns:viz="sap.viz.ui5.controls"
+	xmlns:ui="sap.ui.table" xmlns:mis="mis.common.controls">
+	<GenericTile id="myFocusTile" class="misMyFocusTile misGenericTile sapUiTinyMarginBegin sapUiTinyMarginBottom" 
+		visible="{viewModel>/bShowFocusTile}" busyIndicatorDelay="0">
+		<TileContent>
+			<VBox>
+				<HBox alignItems="Center" justifyContent="SpaceBetween">
+					<Label design="Bold" text="{i18n>myFocusTileTitle}"
+						class="sapUiTinyMarginEnd sapUiTinyMarginBegin" />
+					<Select items="{viewModel>/focusTileTextObjects}"
+						selectedKey="{viewModel>/sSelectedTextObject}"
+                        change="onChangeFocusTileTextObject">
+						<core:Item key="{viewModel>key}"
+							text="{viewModel>text}"/>
+					</Select>
+				</HBox>
+				<Toolbar class="sapUiTinyMarginTop misMyFocusTableHeader" design="Solid">
+					<Text class="sapUiTinyMarginBegin" text="{i18n>myFocusListTableTitle}" wrapping="false"/>
+					<ToolbarSpacer/>
+					<Button 
+						class="myFocusListDisplayButton sapUiTinyMarginRight"
+						type="Transparent"
+						enabled="{viewModel>/bAddNewFocusTextObjectButton}" 
+						press="onPressAddNewFocusObjects"
+						icon="sap-icon://add"/>
+					<Button
+						visible="{viewModel>/bMyFocusEditBtn}"
+						type="Transparent"
+						class="myFocusListDisplayButton"
+						press="onTogglePressEditFocusTable"
+						icon="{viewModel>/sMyFocusListTableActionIcon}">
+						<customData>
+							<core:CustomData key="{viewModel>/sMyFocusListIndicatorKey}" value="true" writeToDom="true" />
+						</customData>
+					</Button>
+				</Toolbar>
+				<ScrollContainer height="13rem" width="100%"
+					vertical="true" horizontal="false" focusable="true">
+					 <Table id="idMyFocusTileTable" items="{path: '/FavoriteTextObjectsSet'}" inset="false"
+						 growing="true" growingScrollToLoad="true" >
+						<columns>
+							<Column visible="true"></Column>
+							<Column width="1.2rem" visible="{viewModel>/bShowDeleteIndOnFocusList}"></Column>
+						</columns>
+						<items>
+							<core:Fragment fragmentName="mis.features.dashboards.Dependencies.MyFocusColumnListItem" type="XML" />
+						</items> 
+					</Table>
+				</ScrollContainer>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+</core:FragmentDefinition>

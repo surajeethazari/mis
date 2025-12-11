@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: lib/ObjectListCard.js</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: lib/ObjectListCard.js</h1>
+
+
+
+
+
+
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>sap.ui.define([
+	"../library", "../utils/Utils", "../utils/MisUtils", "../ListCard", "sap/suite/ui/microchart/BulletMicroChart",
+	"sap/suite/ui/microchart/BulletMicroChartData", "sap/ui/model/Filter", "sap/ui/model/FilterOperator",
+	"sap/ui/model/Sorter",
+	"mis/common/constants/constants"
+], function(
+	library, Utils, MisUtils, ListCard, BulletMicroChart,
+	BulletMicroChartData, Filter, FilterOperator,
+	Sorter,
+	constants
+) {
+	"use strict";
+
+	/////////////////////////////////////////////// Hidden Functions ///////////////////////////////////////////////
+
+	/////////////////////////////////////////////// Class Definition ///////////////////////////////////////////////
+
+	/**
+	 * @class
+	 * @name mis.common.controls.cards.lib.ActionRingChartCard
+	 * @public
+	 */
+	var ObjectListCard = ListCard.extend("mis.common.controls.cards.lib.ObjectListCard", {
+		metadata: {
+			properties: {
+				objectType: {
+					type: "string",
+					defaultValue: "Indicator"
+				}
+			}
+		},
+		renderer: "mis.common.controls.cards.CardRenderer"
+	});
+
+
+	/////////////////////////////////////////////// Control Lifecycle //////////////////////////////////////////////
+
+	ObjectListCard.prototype.init = function() {
+		ListCard.prototype.init.apply(this, arguments);
+		this.addStyleClass("misObjectListCard");
+
+		this.addCardOption("objectType", {
+			title: "Object",
+			values: library.constants.ObjectTypes
+		});
+
+		this.setWidth(2);
+		this.setHeight(2);
+		this.setTitle("Indicators");
+		this.setSubtitle("");
+	};
+
+	ObjectListCard.prototype.createContent = function() {};
+
+	////////////////////////////////////////// Property Getter and Setter //////////////////////////////////////////
+
+	ObjectListCard.prototype.setObjectType = function(sObjectType) {
+		this.setProperty("objectType", sObjectType, true);
+		if (this._oListItem) {
+			this._oListItem.destroy();
+		}
+		this.triggerConfigurationChange();
+	};
+
+	///////////////////////////////////////// Aggregation Getter and Setter ////////////////////////////////////////
+	//////////////////////////////////////////////// Public Methods ////////////////////////////////////////////////
+
+
+	ObjectListCard.prototype.getListItem = function() {
+		if (!this._oListItem) {
+			this._oListItem = sap.ui.fragment("mis.common.controls.cards.lib.content.objectlists." + this.getObjectType() + "ListItem", "XML",
+				this);
+		}
+		return this._oListItem;
+	};
+
+	ObjectListCard.prototype.getBindingPath = function(mConfiguration) {
+		var sPath;
+
+		var sObjectType = this.getObjectType();
+		switch (sObjectType) {
+			case "Indicator":
+				sPath = mConfiguration.PeriodID === constants.PERIODS.FUTURE_ID ? "/IndicatorVariantSet" : "/IndicatorPeriodVariantSet";
+				break;
+
+			case "Action":
+			case "Risk":
+			case "RiskIssue":
+			case "StrategicObjective":
+				sPath = "/" + sObjectType + "Set";
+				break;
+
+			default:
+				throw new Error("[ObjectListCard] Invalid object type: " + sObjectType);
+		}
+
+		return sPath;
+	};
+
+	ObjectListCard.prototype.getFilters = function() {
+		return [];
+	};
+
+	ObjectListCard.prototype.getSorters = function() {
+		var aSorters = [];
+
+		var sObjectType = this.getObjectType();
+		switch (sObjectType) {
+			case "Indicator":
+			case "Action":
+			case "Risk":
+			case "RiskIssue":
+			case "StrategicObjective":
+				aSorters = [new Sorter("OverviewPosition", true)];
+				break;
+
+			default:
+				throw new Error("[ObjectListCard] Invalid object type: " + sObjectType);
+		}
+		return aSorters;
+	};
+
+
+	///////////////////////////////////////////////// Event Handler ////////////////////////////////////////////////
+
+	ObjectListCard.prototype.onItemPressed = function(oEvent) {
+		var oRouter = this.getRouter();
+		var oSource = oEvent.getSource();
+		var mObject = oSource.getBindingContext().getObject();
+		var sObjectType = this.getObjectType();
+
+
+		var mRouterMethod = {
+			"Indicator": ["navToPeriodIndicatorVariantDetail", "navToIndicatorVariantDetail"],
+			"Action": "navToAction",
+			"Risk": "navToRisk",
+			"RiskIssue": "navToRiskIssue",
+			"StrategicObjective": "navToStrategicObjective"
+		};
+		var sMethod = mRouterMethod[sObjectType];
+		if (sObjectType === "Indicator") {
+			sMethod = sMethod[mObject.PeriodID === constants.PERIODS.FUTURE_ID ? 1 : 0];
+		}
+
+
+
+		if (sMethod) {
+			oRouter[sMethod](mObject.MISSolutionID, mObject.ID, false, mObject.PeriodID);
+		}
+	};
+
+	/////////////////////////////////////////////// Private Functions //////////////////////////////////////////////
+
+	return ObjectListCard;
+});</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="mis.common.controls.cards.BoundItem.html">BoundItem</a></li><li><a href="mis.common.controls.cards.Card.html">Card</a></li><li><a href="mis.common.controls.cards.CardGroup.html">CardGroup</a></li><li><a href="mis.common.controls.cards.CardLayout.html">CardLayout</a></li><li><a href="mis.common.controls.cards.chart.ActionRingChart.html">ActionRingChart</a></li><li><a href="mis.common.controls.cards.chart.NumberChartItem.html">NumberChartItem</a></li><li><a href="mis.common.controls.cards.dialogs.CardConfigurationDialog.html">CardConfigurationDialog</a></li><li><a href="mis.common.controls.cards.dialogs.GroupConfigurationDialog.html">GroupConfigurationDialog</a></li><li><a href="mis.common.controls.cards.DomBasedCard.html">DomBasedCard</a></li><li><a href="mis.common.controls.cards.lib.ActionRingChartCard.html">ActionRingChartCard</a></li><li><a href="mis.common.controls.cards.OrgUnitCards.html">OrgUnitCards</a></li><li><a href="mis.common.controls.cards.RiskChartCard.html">RiskChartCard</a></li><li><a href="mis.common.controls.cards.SimpleCard.html">SimpleCard</a></li><li><a href="mis.common.controls.cards.StandardCard.html">StandardCard</a></li><li><a href="mis.common.controls.cards.utils.ConfigurationStore.html">ConfigurationStore</a></li><li><a href="mis.common.controls.cards.utils.MisUtils.html">MisUtils</a></li><li><a href="mis.common.controls.cards.utils.Utils.html">Utils</a></li></ul><h3>Namespaces</h3><ul><li><a href="mis.common.controls.cards.html">cards</a></li><li><a href="mis.common.controls.cards.charts.html">charts</a></li><li><a href="mis.common.controls.cards.constants.html">constants</a></li><li><a href="mis.common.controls.cards.dialogs.html">dialogs</a></li><li><a href="mis.common.controls.cards.lib.html">lib</a></li><li><a href="mis.common.controls.cards.utils.html">utils</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 3.5.5</a> on Mon Sep 24 2018 11:07:09 GMT+0200 (W. Europe Daylight Time)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

@@ -1,0 +1,597 @@
+<mvc:View
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:l="sap.ui.layout"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:rte="sap.ui.richtexteditor"
+	xmlns:to="mis.common.controls.textobject"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	controllerName="mis.features.action.ActionDetail"
+	displayBlock="true"
+	xmlns="sap.m"
+	height="100%">
+	<FlexBox direction="Column" fitContainer="true">
+
+		<!-- Container for header area not in scroll area -->
+		<core:Fragment fragmentName="mis.common.textObject.header.TextObjectHeader"
+			type="XML" />
+
+		<!-- Container for scroll area -->
+		<FlexBox direction="Row" fitContainer="true" class="misScrollContainerWorkaround">
+			<layoutData>
+				<FlexItemData growFactor="1"/>
+			</layoutData>
+
+			<ScrollContainer
+				height="100%"
+				width="100%"
+				horizontal="false"
+				vertical="true"
+				focusable="false">
+				<layoutData>
+					<FlexItemData growFactor="1"/>
+				</layoutData>
+
+				<FlexBox direction="Row" fitContainer="true">
+
+					<VBox class="misDetailsContent">
+						<layoutData>
+							<FlexItemData growFactor="1"/>
+						</layoutData>
+						<f:SimpleForm
+							class="noTitleSimpleForm tablet-simpleForm"
+							visible="{= ${viewModel>/bEditable} === false}"
+							editable="false"
+							layout="ResponsiveGridLayout"
+							labelSpanL="4"
+							labelSpanM="4"
+							adjustLabelSpan="false"
+							emptySpanL="0"
+							emptySpanM="0"
+							columnsL="2"
+							columnsM="2">
+							<f:content>
+								<core:Title/>
+
+								<!-- Security Classification - uses two lines if "display only" is selected -->
+								<core:Fragment fragmentName="mis.common.textObject.SecurityClassification" type="XML" />
+
+								<Label text="{i18n>generalResponsible}"/> 
+								<Text text="{ path: 'PersonResponsibles', formatter: '._formatterMultiplePeople' }"/>
+
+								<Label text="{i18n>actionStartEndDateLabelText}"/>
+								<Text text="{path: 'StartDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}} - {path: 'EndDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"/>
+
+								<Label text="{i18n>generalDueDate}"/>
+								<Text text="{path: 'DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"/>
+
+								<Label text="{i18n>generalInitialDueDate}"/>
+								<Text text="{path: 'InitialDueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"/>
+
+								<Label text="{i18n>generalPerspective}"/>
+								<Text text="{Perspective}"/>
+
+								<Label text="{i18n>generalStrategicPillars}" visible="{= ${MISSolutionID} === 'A2A'}"/>
+								<Text text="{StrategicPillar}" visible="{= ${MISSolutionID} === 'A2A'}"/>
+								
+								<Label text="{i18n>actionPurposeAndDesiredOutcome}" visible="{= ${MISSolutionID} === 'A2A'}"/>
+								<Text text="{PurposeDesiredOutcome}" visible="{= ${MISSolutionID} === 'A2A'}"/>
+
+								<Label text="{i18n>actionDescribeAction}" visible="{= ${MISSolutionID} === 'A2A'}"/>
+								<Text text="{DescribeAction}" visible="{= ${MISSolutionID} === 'A2A'}"/>
+
+								<core:Title/>
+								<Label text="{i18n>generalStatus}"/>
+								<Text text="{Status}"/>
+
+								<Label text="{i18n>generalCompletion}"/>
+								<VBox width="6rem">
+									<ProgressIndicator
+										class="sapUiNoMargin"
+										height="20px"
+										percentValue="{path: 'CompletionRate', formatter: '._formatters.completionRate'}"
+										displayValue="{path: 'CompletionRate', formatter: '._formatters.completionRate'}%"
+										tooltip="{i18n>generalCompletion}"
+										showValue="true"
+										state="{ path: 'CompletionRate', formatter: '._formatters._formatterPercent2ValueState' }"
+										/>
+								</VBox>
+
+								<Label text="{i18n>generalOutcome}"/>
+								<HBox class="misOutomeIconNegativeMargin">
+									<core:Icon src="{OutcomeIcon}" color="{OutcomeColor}"/>
+								</HBox>
+
+								<Label text="{i18n>generalPriority}"/>
+								<Text text="{Priority}" tooltip="{i18n>generalPriority}"/>
+
+								<Label text="{i18n>generalTag}"/>
+								<Text text="{Grouping}" tooltip="{i18n>generalTag}" />
+								
+								<Label text="{i18n>generalComments}" visible="{= ${MISSolutionID} === 'A2A'}"/>
+								<Text text="{Comments}" tooltip="{i18n>generalComments}" visible="{= ${MISSolutionID} === 'A2A'}"/>
+
+								<Label text="{i18n>generalLastChange}"/>
+								<HBox>
+									<Text text="{ parts: ['ChangedAtSubVersion', 'ChangedAt'], formatter: '._formatter.showFirstFilledDateTime' } · {ChangedByFirstName} {ChangedByLastName}"/>
+									<Link text="{i18n>generalAll}"
+										class="sapUiSmallMarginBegin allVersionsLink"
+										press="onShowVersions"
+										id="testingIDVersionLink"
+										visible="{viewModel>/bVersionVisible}"/>
+								</HBox>
+							</f:content>
+						</f:SimpleForm>
+
+						<f:SimpleForm
+							id="editForm"
+							class="noTitleSimpleForm tablet-simpleFormEdit"
+							visible="{= ${viewModel>/bEditable} === true}"
+							editable="true"
+							layout="ResponsiveGridLayout"
+							labelSpanL="4"
+							labelSpanM="4"
+							adjustLabelSpan="false"
+							emptySpanL="0"
+							emptySpanM="0"
+							columnsL="2"
+							columnsM="2">
+							<f:content>
+								<core:Title/>
+
+								<!-- Security Classification - uses two lines if "display only" is selected -->
+								<core:Fragment fragmentName="mis.common.textObject.SecurityClassification" type="XML" />
+
+								<Label text="{i18n>generalResponsible}" required="true"/>
+								<to:PersonMulti id="ownerEdit" title="{i18n>generalResponsible}" mandatory="true" editMode="true" value="{editModel>PersonResponsibles}"/>
+
+								<Label text="{i18n>actionStartEndDateLabelText}" required="true"/>
+								<HBox class="editTable-startEndDateGrid">
+									<mis:DatePicker value="{path: 'editModel>StartDate', type: 'sap.ui.model.type.Date', formatOptions: { UTC: true, style:'medium'}}"
+										change="onActionStartDateChanged"
+										enabled="{ChangeProperties/CanChangeStartDate}"
+										minDate="{path: '/LowestStartdateAction', formatter: '._formatterDateTimeToDate', model: 'textObjectRules'}">
+										<mis:layoutData>
+											<l:GridData span="L4 M4 S4" />
+										</mis:layoutData>
+									</mis:DatePicker>
+									<Text text="-" textAlign="Center">
+										<layoutData>
+											<l:GridData span="L1 M1 S1" />
+										</layoutData>
+									</Text>
+
+									<mis:DatePicker value="{path: 'editModel>EndDate', type: 'sap.ui.model.type.Date', formatOptions: { UTC: true, style:'medium'}}"
+										minDate="{= ${viewModel>/bEndDateMinDate} ? ${viewModel>/bEndDateMinDate} : ${textObjectRules>/LowestEnddate}}"
+										enabled="{viewModel>/bEndDateEditable}"/>
+								</HBox>
+
+
+								<Label text="{i18n>generalDueDate}" required="true"/>
+								<mis:DatePicker value="{path: 'editModel>DueDate', type: 'sap.ui.model.type.Date', formatOptions: { UTC: true, style:'medium'}}"
+									minDate="{viewModel>/oActionStartDate}"
+									change="onActionDueDateChanged"
+									enabled="{ChangeProperties/CanChangeEndDate}"/>
+								<!-- is this always enabled? -->
+
+								<Label text="{i18n>generalInitialDueDate}"/>
+								<Text text="{path: 'InitialDueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"/>
+
+								<!--Binding is done in controller because the filters are dynamic-->
+								<Label text="{i18n>generalPerspective}" required="true"/>
+								<Select id="perspectiveSelect" forceSelection="false" selectedKey="{editModel>PerspectiveID}"/>
+
+								<Label text="{i18n>generalStrategicPillars}" required="true" visible="{= ${MISSolutionID} === 'A2A'}"/>
+								<Select id="strategicPillarSelect" forceSelection="false" mandatory="true" selectedKey="{editModel>StrategicPillarID}" visible="{= ${MISSolutionID} === 'A2A'}"/>
+								
+								<Label text="{i18n>actionPurposeAndDesiredOutcome}" visible="{= ${MISSolutionID} === 'A2A'}"/>
+								<TextArea value="{editModel>PurposeDesiredOutcome}" tooltip="{i18n>actionPurposeAndDesiredOutcome}" rows="3" visible="{= ${MISSolutionID} === 'A2A'}"/>
+
+								<Label text="{i18n>actionDescribeAction}" visible="{= ${MISSolutionID} === 'A2A'}"/>
+								<TextArea value="{editModel>DescribeAction}" tooltip="{i18n>actionDescribeAction}" rows="3" visible="{= ${MISSolutionID} === 'A2A'}"/>
+								
+								<core:Title>
+									<core:customData>
+										<core:CustomData key="newGridWithPadding" value="true" writeToDom="true"/>
+									</core:customData>
+								</core:Title>
+								<Label text="{i18n>generalStatus}" required="true"/>
+								<Select id= "actionStatus" items="{vh>/StatusVHSet}" selectedKey="{editModel>StatusID}" change="onStatusChanged">
+									<core:Item key="{vh>StatusID}" text="{vh>Status}" />
+								</Select>
+
+								<Label text="{i18n>generalCompletion}"/>
+								<Select items="{vh>/CompletionRateVHSet}" selectedKey="{editModel>CompletionRate}">
+									<core:Item key="{vh>CompletionRateID}" text="{vh>CompletionRate}%" />
+								</Select>
+
+								<Label text="{i18n>generalOutcome}" required="true"/>
+								<Select items="{vh>/OutcomeVHSet}" selectedKey="{editModel>OutcomeID}">
+									<core:Item key="{vh>OutcomeID}" text="{vh>Outcome}" />
+								</Select>
+
+								<Label text="{i18n>generalPriority}" />
+								<Select items="{path :'vh>/PriorityVHSet'
+									}" selectedKey="{editModel>PriorityID}" forceSelection="false">
+									<core:Item key="{vh>PriorityID}" text="{vh>Priority}" />
+								</Select>
+
+								<Label text="{i18n>generalTag}"/>
+								<Input value="{editModel>Grouping}" tooltip="{i18n>generalTag}" />
+								
+								<Label text="{i18n>generalComments}" visible="{= ${MISSolutionID} === 'A2A'}"/>
+								<TextArea value="{editModel>Comments}" rows="3" tooltip="{i18n>generalComments}" visible="{= ${MISSolutionID} === 'A2A'}"/>
+
+							</f:content>
+						</f:SimpleForm>
+
+						<Panel expandable="true" expanded="true" id="idTasksPanel" class="sapUiNoContentPadding misActionDetailTaskPanel" expand="onTaskPanelExpand">
+							
+							<!-- Action Tasks -->
+							<mis:QuickEditTable
+								id="tasksTable"
+								class="misActionDetailTaskTable"
+								text="{i18n>generalTasks}"
+								allowCreate="{= ${ChangeProperties/AuthEdit} !== false &amp;&amp; ${viewModel>/bEditable}}"
+								enableCreate="{= ${ChangeProperties/CanEdit} === true || ${viewModel>/bEditable} }"
+								allowCreateWhileEditing="true"
+								allowEdit="false"
+								showEditButtons="false"
+								editMode="{= ${viewModel>/bEditable} === true}"
+								fixedLayout="true"
+								showSortingIndicator="false"
+								growing="false"
+								defaultSorter="Sequence"
+								pressNew="onCreateNewTask"
+								pressDisplayActive="onDisplayActiveOnly"
+								allowDisplayActive="true"
+								enableDisplayActive="true"
+								updateFinished="onTaskTableUpdated"
+								itemHeaderText=""
+								>
+								<mis:columns>
+									<Column width="{= ${viewModel>/bEditable} === false || !${device>/misMobile} ? '20%' : '25%'}">
+										<Text text="{i18n>actionTaskTitle}" tooltip="{i18n>actionTaskTitle}" wrapping="false"
+											class="misColumnRequired" />
+									</Column>
+									<!-- Responsible field -->
+									<Column width="{= ${viewModel>/bEditable} === true ? '10rem' : '8rem'}" visible="{= ${viewModel>/bEditable} === false || !${device>/misMobile}}">
+										<Text text="{i18n>generalResponsible}" tooltip="{i18n>generalResponsible}" wrapping="false"
+											class="misColumnRequired"/>
+									</Column>
+									<!-- DueDate field-->
+									<Column width="{= ${viewModel>/bEditable} === true ? '8rem' : '6rem'}" visible="{= ${viewModel>/bEditable} === false || !${device>/misMobile}}">
+										<Text text="{i18n>generalDueDate}" tooltip="{i18n>generalDueDate}" wrapping="false" />
+									</Column>
+									<!-- Responsible & DueDate (stacked) Tablet edit only-->
+									<Column width="10rem" visible="{= ${viewModel>/bEditable} === true &amp;&amp; ${device>/misMobile}}">
+										<Text text="{i18n>generalResponsibleAndDueDate}" tooltip="{i18n>generalResponsibleAndDueDate}" wrapping="true" />
+									</Column>
+									<!-- StatusID field -->
+									<Column width="4rem" visible="{= ${viewModel>/bEditable} === false || !${device>/misMobile}}">
+										<Text text="{i18n>actionStatus}" tooltip="{i18n>actionStatus}" wrapping="false" />
+									</Column>
+									<!-- OutcomeID field-->
+									<Column hAlign="Center" width="5rem" visible="{= ${viewModel>/bEditable} === false || !${device>/misMobile}}">
+										<Text text="{i18n>actionOutcome}" tooltip="{i18n>actionOutcome}" wrapping="true" />
+									</Column>
+									<!-- StatusID & OutcomeID (stacked) Tablet edit only-->
+									<Column width="7.5rem" visible="{= ${viewModel>/bEditable} === true &amp;&amp; ${device>/misMobile}}">
+										<Text text="{i18n>actionStatusAndOutcome}" tooltip="{i18n>actionStatusAndOutcome}" wrapping="true" />
+									</Column>
+									<Column>
+										<Text text="{i18n>generalComment}" tooltip="{i18n>generalComment}" wrapping="false" />
+									</Column>
+									<Column width="2rem" visible="{= ${viewModel>/bEditable} === false}">
+										<Text text="" />
+									</Column>
+									<Column width="7rem" visible="{= ${viewModel>/bEditable} === true}">
+										<Text text="" />
+									</Column>
+								</mis:columns>
+									<mis:additionalItems2>
+											<ToggleButton id= "activeOnlyButton" class="misToggleButton" text="Active Only" type="Transparent" pressed="true" press="onDisplayActiveOnly"/>
+									</mis:additionalItems2>
+								<mis:displayTemplate>
+									<ColumnListItem type="Inactive" visible="{ parts: ['StatusID', 'viewModel>/bActiveTaskOnly'], formatter: '._formatterHideInactiveTasks'}">
+										<cells>
+											<mis:PrefixedLink
+												dueDate="{path: 'DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+												dueDateTooltip="{i18n>textObjectNotificationDueTooltip}"
+												notificationProperties="{NotificationProperties}"
+												changeProperties="{ChangeProperties}"
+												class="sharedOrgUnitPrefixedLink"
+												linkText="{Subject}"
+												tooltip="{i18n>actionTaskTitle}"
+												wrapping="true"
+												enabled="false" />
+
+											<Text text="{ path: 'Responsibles', formatter: '._formatterMultiplePeople' }" wrapping="true" tooltip="{i18n>generalResponsible}"/>
+
+											<Text text="{ path: 'DueDate', type: 'sap.ui.model.type.Date', formatOptions: { UTC: true, style:'short'}}" tooltip="{i18n>generalDueDate}"/>
+
+											<VBox/>
+
+											<Text text="{ path: 'Status' }" tooltip="{i18n>actionStatus}" />
+
+
+											<HBox fitContainer="true" alignItems="Center" justifyContent="Center">
+												<mis:Info icon="{OutcomeIcon}" color="{OutcomeColor}" tooltip="{Outcome}"/>
+											</HBox>
+
+											<VBox/>
+
+											<Text text="{ path: 'TaskComment' }" tooltip="{i18n>generalComment}" />
+
+											<HBox alignItems="Start" justifyContent="Start">
+												<Button icon="sap-icon://globe"
+													visible="{= ${viewModel>/bVersionDisplayed} === false}"
+													tooltip="{i18n>generalExternalLinks}"
+													text="{= ${Links}.length === 0 ? '&#160;' : ${Links}.length }"
+													type="Transparent"
+													class="relatedObjectButton"
+													press="onShowExternalLinks"/>
+											</HBox>
+										</cells>
+									</ColumnListItem>
+								</mis:displayTemplate>
+								<mis:editTemplate>
+									<ColumnListItem type="Inactive" visible="{ parts: ['editModel>StatusID', 'viewModel>/bActiveTaskOnly'], formatter: '._formatterHideInactiveTasks'}">
+										<cells>
+
+											<TextArea width="100%" rows="3" value="{editModel>Subject}" tooltip="{i18n>actionTaskTitle}" height="{= ${device>/misMobile} ? '6rem' : 'auto'}">
+												<layoutData>
+													<FlexItemData growFactor="1" />
+												</layoutData>
+											</TextArea>
+
+											<!-- Responsible edit field Desktop -->
+											<to:PersonMulti editMode="true" value="{editModel>Responsibles}" />
+
+											<!-- DueDate edit field Desktop -->
+											<mis:DatePicker
+												value="{
+													path: 'editModel>DueDate',
+													type: 'sap.ui.model.type.Date',
+													formatOptions: { UTC: true, style:'medium'}
+												}"
+												minDate="{viewModel>/oActionStartDate}"
+												maxDate="{viewModel>/oMaxTaskDueDate}"
+												tooltip="{i18n>generalDueDate}">
+												<mis:layoutData>
+													<FlexItemData growFactor="1" />
+												</mis:layoutData>
+											</mis:DatePicker>
+
+											<!-- Responsible & DueDate (stacked - toggled via column visibility) edit field Tablet -->
+											<VBox>
+												<mis:ValueStateGrid vSpacing="0" hSpacing="0" width="10rem" dummyArrayPropForValueState="{editModel>Responsibles}">
+													<MultiInput
+														width="10rem"
+														tokens="{ path: 'editModel>Responsibles', templateShareable:false}"
+														showValueHelp="true"
+														valueHelpOnly="true"
+														valueHelpRequest="onValueHelpResponsibles"
+														enableMultiLineMode="true">
+														<layoutData>
+															<l:GridData span="L12 M12 S12"/>
+														</layoutData>
+														<tokens>
+															<Token key="{editModel>UserID}" text="{editModel>FirstName} {editModel>LastName}" editable="false" />
+														</tokens>
+													</MultiInput>
+													<mis:layoutData>
+														<FlexItemData growFactor="1" />
+													</mis:layoutData>
+												</mis:ValueStateGrid>
+												<mis:DatePicker
+													value="{
+														path: 'editModel>DueDate',
+														type: 'sap.ui.model.type.Date',
+														formatOptions: { UTC: true, style:'medium'}
+													}"
+													minDate="{viewModel>/oActionStartDate}"
+													maxDate="{viewModel>/oMaxTaskDueDate}"
+													tooltip="{i18n>generalDueDate}">
+													<mis:layoutData>
+														<FlexItemData growFactor="1" />
+													</mis:layoutData>
+												</mis:DatePicker>
+											</VBox>
+
+											<!-- StatusID edit field Desktop -->
+											<Select items="{vh>/StatusVHSet}" selectedKey="{editModel>StatusID}" tooltip="{i18n>actionStatus}" change="onTaskStatusChange">
+												<core:Item key="{vh>StatusID}" text="{vh>Status}" />
+											</Select>
+
+											<!-- OutcomeID edit field Desktop -->
+											<Select items="{vh>/OutcomeVHSet}" selectedKey="{editModel>OutcomeID}" tooltip="{i18n>actionOutcome}">
+												<core:Item key="{vh>OutcomeID}" text="{vh>Outcome}" />
+											</Select>
+
+											<!-- StatusID & OutcomeID (stacked - toggled via column visibility) edit field Tablet -->
+											<VBox>
+												<Select items="{vh>/StatusVHSet}" selectedKey="{editModel>StatusID}" tooltip="{i18n>actionStatus}" width="7.5rem" change="onTaskStatusChange">
+													<core:Item key="{vh>StatusID}" text="{vh>Status}" />
+												</Select>
+
+												<Select items="{vh>/OutcomeVHSet}" selectedKey="{editModel>OutcomeID}" tooltip="{i18n>actionOutcome}" width="7.5rem">
+													<core:Item key="{vh>OutcomeID}" text="{vh>Outcome}" />
+												</Select>
+											</VBox>
+
+											<TextArea value="{editModel>TaskComment}" width="100%" rows="3" maxLength="1000" height="{= ${device>/misMobile} ? '6rem' : 'auto'}" tooltip="{i18n>generalComment}" />
+
+											<VBox/>
+
+											<HBox>
+												<Button icon="sap-icon://arrow-top" tooltip="{i18n>actionTaskMoveUp}"
+													enabled="{editModel>allowUp}" press="onTaskUp" visible="{device>/misNoSupportDragAndDrop}" class="misSequenceButton" />
+												<Button icon="sap-icon://arrow-bottom" tooltip="{i18n>actionTaskMoveDown}"
+													enabled="{editModel>allowDown}" press="onTaskDown" visible="{device>/misNoSupportDragAndDrop}" class="misSequenceButton" />
+												<Button icon="sap-icon://sys-cancel" tooltip="{i18n>generalDeleteButtonText}"
+													type="Transparent" press="onTaskDelete" class="misDeleteButton sapUiSmallMarginBegin" />
+											</HBox>
+
+										</cells>
+									</ColumnListItem>
+								</mis:editTemplate>
+							</mis:QuickEditTable>
+						</Panel>
+						
+						<Label text="{i18n>actionActionSummary}"/>
+						<mis:RTE id="richtexteditor" value="{editModel>Description}" editable="{= ${viewModel>/bEditable} &amp;&amp; !${device>/misMobile} }" disabled="{= ${viewModel>/bEditable} &amp;&amp; ${device>/misMobile} }" />
+
+						<Panel
+							expandable="true"
+							expanded="true"
+							id="idRelatedActionsPanel"
+							class="sapUiNoContentPadding misActionDetailRelatedActionsPanel"
+							>
+							<headerToolbar>
+								<Toolbar class="misRelatedActionToolbar">
+									<Text id="idRelatedActionsTitle" class="misRelatedActionTitle" text="{i18n>generalRelatedActions}" />
+									<ToolbarSpacer/>
+									<ToggleButton 
+										id="starredFilterButton"
+										class="misToggleButton"
+										pressed="false"
+										text="{i18n>generalRelatedActionsStarredButtonText}"
+										visible="{= ${MISSolutionID} === 'A2A'}"
+										press="onToggleStarredOnly"/>
+									<ToggleButton 
+										id="pastActionButton"
+										class="misToggleButton"
+										text="{i18n>generalRelatedActionsToggleButtonText}"
+										pressed="{viewModel>/bActionsFilterActive}"
+										press="onToggleActiveOnly"/>
+									<Button 
+										text="{i18n>generalNewButtonText}" 
+										press="onNewRelatedAction" 
+										enabled="{= ${viewModel>/bEditable} === false &amp;&amp; ${ChangeProperties/CanEdit}  &amp;&amp; ${ChangeProperties/CanCreateRelatedAction}}"
+										visible="{ChangeProperties/AuthEdit}"
+										tooltip="{i18n>actionNewActionQuickEditTableCreateButtonTooltip}"/>
+									<Button 
+										icon="sap-icon://add" 
+										press="onAddRelatedAction" 
+										enabled="{= ${viewModel>/bEditable} === false &amp;&amp; ${ChangeProperties/CanEdit} &amp;&amp; ${ChangeProperties/CanAddRelatedAction}}"
+										visible="{ChangeProperties/AuthEdit}"
+										tooltip="{i18n>relateObjectDialogTitleAction}" />
+								</Toolbar>
+							</headerToolbar>
+							<Table
+								id="relatedActionsTable"
+								class="misActionDetailRelatedActionsTable"
+								>
+								<columns>
+									<Column vAlign="Middle" width="2rem" visible="{= ${MISSolutionID} === 'A2A'}">
+										<Text text="" />										
+									</Column>
+									<Column vAlign="Middle">
+										<Text text="{i18n>generalAction}" wrapping="false" />
+									</Column>
+									<Column vAlign="Middle" width="8rem">
+										<Text text="{i18n>generalResponsible}" wrapping="false" />
+									</Column>
+									<Column vAlign="Middle" hAlign="Begin" width="7rem">
+										<Text text="{i18n>generalDueDate}" wrapping="false" />
+									</Column>
+									<Column vAlign="Middle" width="10rem">
+										<Text text="{i18n>generalOrgUnit}" wrapping="false" />
+									</Column>									
+									<Column vAlign="Middle" width="5rem">
+										<Text text="{i18n>generalStatus}" wrapping="false" />
+									</Column>
+									<Column vAlign="Middle" width="5rem">
+										<Text text="{i18n>generalOutcome}" wrapping="false" />
+									</Column>
+									<Column vAlign="Middle" width="6.5rem">
+										<Text text="{i18n>generalCompletion}" wrapping="false" />
+									</Column>
+									<Column vAlign="Middle" width="5rem">
+										<Text text="{i18n>generalPriority}" wrapping="false" />
+									</Column>
+									<Column vAlign="Middle" width="5rem">
+										<Text text="" wrapping="false" />
+									</Column>
+								</columns>
+								<items>
+									<ColumnListItem type="Inactive" press="onActionItemPress">
+										<cells>
+											<HBox justifyContent="SpaceAround">
+												<core:Icon
+													id="starToggleButton"
+													press="onChangeStarredStatusIcon"
+													src="{path:'RelatedActionStarred', formatter:'.formatterFavIcon'}"
+													noTabStop="true"
+													blocked="{= ${viewModel>/bEditable} || !${viewModel>/bIsAuthEdit}  || ${viewModel>/bActionsFilterActive}}"
+													tooltip="{i18n>generalStarred}"
+													class="favoriteRelatedAction">
+													<core:customData>
+														<core:CustomData key="is-favorite" value="{path:'RelatedActionStarred', formatter:'.formatterFavToCustomData'}" writeToDom="true" />
+													</core:customData>
+												</core:Icon>
+											</HBox>
+
+											<mis:PrefixedLink
+												createdDate="{path: 'CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+												dueDate="{path: 'DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+												createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+												dueDateTooltip="{i18n>textObjectNotificationDueTooltip}"
+												notificationProperties="{ObjLinkToAction/NotificationProperties}"
+												changeProperties="{ObjLinkToAction/ChangeProperties}"
+												prefix="{parts: ['ObjLinkToAction/OrgID', 'ObjLinkToAction/SharedOrgID', 'ObjLinkToAction/OrgName'], formatter:'._formatters.sharedText'}"
+												prefixSeparator=""
+												class="sharedOrgUnitPrefixedLink"
+												linkText="{ObjLinkToAction/Subject}"
+												href="{parts: ['ObjLinkToAction/ID', 'ObjLinkToAction/MISSolutionID', 'ObjLinkToAction/PeriodID'], formatter:'._formatterUrlForAction'}"
+												press="onPressrelatedAction"
+												tooltip="{i18n>generalTitle}"
+												wrapping="true" />
+
+											<Text text="{ path: 'ObjLinkToAction/PersonResponsibles', formatter: '._formatterMultiplePeople' }" tooltip="{i18n>generalResponsible}" visible="{= ${ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+
+											<Text text="{path: 'ObjLinkToAction/DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" tooltip="{i18n>generalDueDate}"
+													visible="{= ${ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+											
+											<Text text="{ObjLinkToAction/SharedOrgName}" tooltip="{i18n>generalOrgUnit}" visible="{= ${ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+
+											<Text text="{ObjLinkToAction/Status}" tooltip="{i18n>generalStatus}" visible="{= ${ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+
+											<HBox fitContainer="true" alignItems="Center" justifyContent="Center" visible="{= ${ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }">
+												<mis:Info tooltip="{ObjLinkToAction/Outcome}" icon="{ObjLinkToAction/OutcomeIcon}" color="{ObjLinkToAction/OutcomeColor}" />
+											</HBox>
+
+											<ProgressIndicator
+												visible="{= ${ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }"
+												height="20px"
+												percentValue="{path: 'ObjLinkToAction/CompletionRate', formatter: '._formatters.completionRate'}"
+												displayValue="{path: 'ObjLinkToAction/CompletionRate', formatter: '._formatters.completionRate'}%"
+												tooltip="{i18n>generalCompletion}"
+												showValue="true"
+												state="{ path: 'ObjLinkToAction/CompletionRate', formatter: '._formatters._formatterPercent2ValueState' }" />
+
+											<Text text="{ObjLinkToAction/Priority}" tooltip="{i18n>generalPriority}" visible="{= ${ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+											<mis:RemoveConfirmationButton 
+												delete="onDeleteRelatedActionPressed"
+												message="{i18n>generalRemoveRelatedConfirmation}"
+												enabled="{viewModel>/bCanRemoveRelated}"
+												visible="{= !${viewModel>/bEditable} &amp;&amp; !${ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} &amp;&amp; ${ObjLinkToAction/ChangeProperties/AuthEdit} }"/>
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+						</Panel>
+					</VBox>
+
+				</FlexBox>
+
+				<core:Fragment fragmentName="mis.common.textObject.TextObjectFooter" type="XML" />
+
+			</ScrollContainer>
+
+		</FlexBox>
+	</FlexBox>
+
+</mvc:View>

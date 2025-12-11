@@ -1,0 +1,305 @@
+<mvc:View
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core"
+	xmlns:l="sap.ui.layout"
+	xmlns:u="sap.ui.core.util"
+	xmlns:mis="mis.common.controls"
+	xmlns:t="sap.ui.table"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	controllerName="mis.features.explorer.main.RiskIssues"
+	displayBlock="true"
+	>
+	<l:FixFlex class="misTableSizingWorkaround">
+		<l:fixContent>
+			<mis:FilterBar id="filterBar" header="{i18n>generalRiskIssue}" reset="onReset" search="onSearch">
+				<core:Fragment fragmentName="mis.features.explorer.main.CommonFilterItems" type="XML" />
+				<mis:FilterItem type="Sharing" label="{i18n>generalSharing}" tooltip="{i18n>generalSharing}" />
+				<mis:FilterItem type="NotificationsForRisks" label="{i18n>generalNotifications}" change="onMultiComboSelectAll" tooltip="{i18n>generalNotifications}" />
+				<mis:FilterItem type="Title" label="{i18n>generalTitle}" tooltip="{i18n>actionTitleFilterItemLabelTooltip}" /> <!-- for input control: tooltip="{i18n>reportTitleInputTooltip}" -->
+				<mis:FilterItem type="RiskIssueCategory" label="{i18n>generalRiskIssueCategoryI}" tooltip="{i18n>generalRiskIssueCategoryI}" />
+				<mis:FilterItem type="RiskIssueCategory" filterProperty="RiskIssueCategory2ID" label="{i18n>generalRiskIssueCategoryII}" tooltip="{i18n>generalRiskIssueCategoryII}" />
+				<mis:FilterItem type="RiskOwner" valueHelp="onValueHelpPersonMulti" label="{i18n>generalRiskOwner}" tooltip="{i18n>generalRiskOwner}" />
+				<mis:FilterItem type="RiskManagers" valueHelp="onValueHelpPersonMulti" label="{i18n>generalRiskManager}" tooltip="{i18n>generalRiskManager}" />
+				<mis:FilterItem type="RiskTrend" label="{i18n>generalTrend}" tooltip="{i18n>generalTrend}" change="onMultiComboSelectAll"/>
+				<mis:FilterItem type="Status" label="{i18n>generalStatus}" tooltip="{i18n>actionStatusFilterItemLabelTooltip}" change="onMultiComboSelectAll"/>
+				<mis:FilterItem type="Importance" label="{i18n>generalImportance}" tooltip="{i18n>generalImportance}" />
+				<mis:FilterItem id="idValRange" type="ValRange" change="onValRangeChange" mandatory="{viewModel>/bValDateMandatory}" label="{i18n>actionValidityRangeFilterItemLabel}" tooltip="{i18n>actionValidityDateRangeSelectionTooltip}" />
+				<mis:FilterItem id="idVStartRange" type="StartRange" change="onStartRangeChange" mandatory="{viewModel>/bStartDateMandatory}" visible="{= ${viewModel>/sSelectedPeriod} === ''? true:false}" label="{i18n>actionStartRangeFilterItemLabel}" tooltip="{i18n>actionStartDateRangeSelectionTooltip}" />
+				<mis:FilterItem type="Group" label="{i18n>generalTag}" tooltip="{i18n>generalTag}" />
+				<mis:FilterItem type="Description" label="{i18n>generalDescription}" tooltip="{i18n>generalDescription}" />
+				<mis:FilterItem type="RiskActionResponse" label="{i18n>generalActionResponse}" tooltip="{i18n>generalActionResponse}" change="onMultiComboSelectAll"/>
+				<mis:FilterItem type="RiskAssuranceResponse" label="{i18n>generalAssuranceResponse}" tooltip="{i18n>generalAssuranceResponse}" change="onMultiComboSelectAll"/>
+				<mis:FilterItem type="ChangedAt" label="{i18n>generalLastChangedLabelText}" tooltip="{i18n>generalLastChangedLabelText}" />
+			</mis:FilterBar>
+		</l:fixContent>
+		<l:flexContent>
+			<mis:QuickEditGridTable
+				id="riskIssuesTable"
+				visibleRowCountMode="Auto"
+				selectionMode="None"
+				allowEdit="false"
+				allowCreate="{= ${userContext>/AuthEditRiskIssues} === true}"
+				createButtonTooltip="{i18n>riskIssueNewIssueButtonTooltip}"
+				pressNew="onCreateNewRiskIssue"
+				defaultSorter="SharedOrgNameShort,SharedOrgName,Subject"
+				enableColumnFreeze="true"
+				fixedColumnCount="3"
+				exportType="excel"
+				pressLink="onCreateLink"
+				exportFilename="export_RiskIssues"
+				hasExport="true"
+				hasActivityExport="true"
+				allowActivityExport="true"
+				>
+				<mis:columns>
+					<t:Column
+						width="9rem"
+						autoResizable="true"
+						sortProperty="SharedOrgNameShort" >
+						<Label text="{i18n>generalOrgNameShort}" wrapping="false"  />
+						<t:template>
+							<Text text="{SharedOrgNameShort}" wrapping="false" />
+						</t:template>
+					</t:Column>
+					<t:Column
+						width="8rem"
+						flexible="false"
+						resizable="true"
+						autoResizable="true"
+						sortProperty="SharedOrgName" >
+						<Label text="{i18n>generalOrganizationalUnit}" tooltip="{i18n>generalOrganizationalUnit}"/>
+						<t:template>
+							<Text text="{parts:['SharedOrgName', 'OrgName'], formatter:'._formatter.formatterOrgName'}" tooltip="{parts:['SharedOrgID'], formatter:'._formatterFullPathForOrgID'}" wrapping="false" />
+						</t:template>
+					</t:Column>
+					<t:Column
+						width="9rem"
+						flexible="false"
+						resizable="true"
+						autoResizable="true"
+						sortProperty="RiskID">
+						<Label text="{i18n>generalId}" tooltip="{i18n>generalId}" />
+						<t:template>
+							<l:FixFlex class="misEllipsisFixFlex" vertical="false" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}">
+								<l:fixContent>
+									<mis:ColoredCircle size="1rem" color="{RiskIssueCategoryColor1}" secondColor="{RiskIssueCategoryColor2}" splitOrientation="Vertical"  />
+								</l:fixContent>
+								<l:flexContent>
+									<Text text="{RiskID}" tooltip="{RiskID}" wrapping="false"/>
+								</l:flexContent>
+							</l:FixFlex>
+						</t:template>
+					</t:Column>
+					<t:Column
+						width="10rem"
+						flexible="false"
+						resizable="true"
+						autoResizable="true"
+						sortProperty="Subject">
+						<Label text="{i18n>generalTitle}" tooltip="{i18n>generalTitle}" />
+						<t:template>
+							<HBox>
+								<core:Icon src="sap-icon://warning"
+									size="14px"
+									class="misNoAttachedActionNotificationIcon sapUiTinyMarginEnd"
+									visible="{= ${NotificationProperties/IsWithoutAction} === true}"
+									tooltip="{i18n>textObjectNotificationRiskNoRelatedActionShortTooltip}"/>
+								<mis:QuickEditTableLink
+									changeProperties="{ChangeProperties}"
+									notificationProperties="{NotificationProperties}"
+									prefix="{
+										parts: ['SharedOrgName', 'OrgName'],
+										formatter:'._formatterSharedOrg'
+									}"
+									class="sharedOrgUnitPrefixedLink misPrefixedLinkNoWrap">
+									<mis:link>
+										<Link press="onOpenRiskIssue" tooltip="{Subject}" text="{Subject}" href="{parts: [{path: 'ID'}, {path: 'MISSolutionID'}, {path:'PeriodID'}], formatter:'._formatterUrlForRiskIssue'}"/>
+									</mis:link>
+									<mis:text>
+										<Text wrapping="false" tooltip="{i18n>authorizationCheckText}" text="{Subject}"/>
+									</mis:text>
+								</mis:QuickEditTableLink>
+							</HBox>
+						</t:template>
+					</t:Column>
+
+					<t:Column
+						width="11rem"
+						flexible="false"
+						resizable="true"
+						autoResizable="true"
+						sortProperty="RiskIssueCategory1">
+						<Label text="{i18n>generalRiskIssueCategoryI}" tooltip="{i18n>generalRiskIssueCategoryI}"/>
+						<t:template>
+							<Text text="{RiskIssueCategory1}" tooltip="{RiskIssueCategory1}" wrapping="false" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>
+					</t:Column>
+					<t:Column
+						width="11rem"
+						flexible="false"
+						resizable="true"
+						autoResizable="true"
+						sortProperty="RiskIssueCategory2">
+						<Label text="{i18n>generalRiskIssueCategoryII}" tooltip="{i18n>generalRiskIssueCategoryII}" />
+						<t:template>
+							<Text text="{RiskIssueCategory2}" tooltip="{RiskIssueCategory2}" wrapping="false" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>
+					</t:Column>
+					
+					<t:Column
+						width="8rem"
+						hAlign="Left"
+						autoResizable="true" 
+						visible="{viewModel>/bA2Aonly}"
+						sortProperty="Owner">
+						<Label text="{i18n>generalRiskOwner}" tooltip="{i18n>generalRiskOwner}"/>
+						<t:template>
+							<Text text="{RiskOwner/FullName}" tooltip="{RiskOwner/FullName}" wrapping="false"/>
+						</t:template>
+					</t:Column>
+					
+					<t:Column
+						width="10rem"
+						hAlign="Left"
+						autoResizable="true" 
+						visible="{viewModel>/bA2Aonly}">
+						<Label text="{i18n>generalRiskManager}" tooltip="{i18n>generalRiskManager}"/>
+						<t:template>
+							<Text text="{path: 'RiskManagers', formatter: '._formatRiskManagers'}" tooltip="{path: 'RiskManagers', formatter: '._formatRiskManagersTooltip'}" wrapping="fa;se"/>
+						</t:template>
+					</t:Column>
+
+					<t:Column
+						width="10rem"
+						flexible="false"
+						resizable="true"
+						autoResizable="true"
+						sortProperty="Importance">
+						<Label text="{i18n>generalImportance}" tooltip="{i18n>generalImportance}"/>
+						<t:template>
+							<Text text="{Importance}" tooltip="{Importance}" wrapping="false" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>
+					</t:Column>
+
+					<t:Column
+						width="4rem"
+						hAlign="Center"
+						sortProperty="TrendID">
+						<Label text="{i18n>generalTrend}" tooltip="{i18n>generalTrend}" />
+						<t:template>
+							<core:Icon width="1em"
+								src="{path: 'TrendID', formatter: '._formatter.riskTrendIDToIcon'}"
+								class="misRiskTrendIcon sapUiTinyMarginEnd"
+								visible="{= ${TrendID} > 0 }"
+								tooltip="{i18n>generalTrend}" 
+								color="{path: 'TrendID', formatter: '._formatter.riskTrendIDToIconColor'}"/>
+						</t:template>
+					</t:Column>
+					
+					<t:Column
+						width="6rem"
+						sortProperty="StatusID">
+						<Label text="{i18n>generalStatus}" tooltip="{i18n>generalStatus}" />
+						<t:template>
+							<Text text="{Status}" tooltip="{i18n>generalStatus}" wrapping="false" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>
+					</t:Column>
+
+					<t:Column						
+						width="10.5rem"
+						autoResizable="true" >
+						<Label text="{i18n>generalActionResponse}" tooltip="{i18n>generalActionResponse}"/>
+						<t:template>
+							<l:FixFlex class="misEllipsisFixFlex" vertical="false">
+								<l:fixContent>
+									<core:Icon class="misRiskEffectivenessMarker sapUiTinyMarginEnd" src="{Effectiveness/EffectivenessRaaIcon}" color="{path: 'Effectiveness/EffectivenessRaaID', formatter: '.setEffectivenessIconColor'}"/>
+								</l:fixContent>
+								<l:flexContent>
+									<Text text="{Effectiveness/EffectivenessRaa}" tooltip="{Effectiveness/EffectivenessRaa}"/>
+								</l:flexContent>
+							</l:FixFlex>
+						</t:template>
+					</t:Column>
+
+					<t:Column						
+						width="10.6rem"
+						autoResizable="true" >
+						<Label text="{i18n>generalAssuranceResponse}" tooltip="{i18n>generalAssuranceResponse}"/>
+						<t:template>
+							<l:FixFlex class="misEllipsisFixFlex" vertical="false">
+								<l:fixContent>
+									<core:Icon class="misRiskEffectivenessMarker" src="{Effectiveness/EffectivenessAaIcon}" color="{path: 'Effectiveness/EffectivenessAaID', formatter: '.setEffectivenessIconColor'}"/>
+								</l:fixContent>
+								<l:flexContent>
+									<Text text="{Effectiveness/EffectivenessAa}" tooltip="{Effectiveness/EffectivenessAa}" />
+								</l:flexContent>
+							</l:FixFlex>
+						</t:template>
+					</t:Column>
+
+					<t:Column
+						width="6.5rem"
+						sortProperty="StartDate">
+						<Label text="{i18n>generalStartDate}" tooltip="{i18n>generalStartDate}"/>
+						<t:template>
+							<Text text="{path: 'StartDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" wrapping="false" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>
+					</t:Column>
+					<t:Column
+						width="6.5rem"
+						sortProperty="EndDate">
+						<Label text="{i18n>generalEndDate}" tooltip="{i18n>generalEndDate}"/>
+						<t:template>
+							<Text text="{path: 'EndDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" wrapping="false" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>
+					</t:Column>
+					<t:Column
+						width="7.5rem"
+						flexible="false"
+						resizable="true"
+						autoResizable="true"
+						sortProperty="Grouping">
+						<Label text="{i18n>generalTag}" tooltip="{i18n>generalTag}"/>
+						<t:template>
+							<Text text="{Grouping}" tooltip="{Grouping}" wrapping="false" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>
+					</t:Column>
+					<t:Column
+						width="7.5rem"
+						flexible="false"
+						resizable="true"
+						autoResizable="true"
+						sortProperty="Perspective">
+						<Label text="{i18n>generalPerspective}" tooltip="{i18n>generalPerspective}"/>
+						<t:template>
+							<Text text="{PerspectiveShort}" tooltip="{Perspective}" wrapping="false" />
+						</t:template>
+					</t:Column>
+					<t:Column
+						width="7.5rem"
+						flexible="false"
+						resizable="true"
+						autoResizable="true"
+						sortProperty="StrategicPillar">
+						<Label text="{i18n>generalStrategicPillars}" tooltip="{i18n>generalStrategicPillars}"/>
+						<t:template>
+							<Text text="{StrategicPillarShort}" tooltip="{StrategicPillar}" wrapping="false" />
+						</t:template>
+					</t:Column>
+					<t:Column
+						width="11rem"
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						sortProperty="SecurityClassification">
+						<Text text="{i18n>generalSecurityClassification}" wrapping="false"  tooltip="{i18n>generalSecurityClassification}"/>
+						<t:template>
+							<Text text="{SecurityClassification}" wrapping="false" tooltip="{ path:'SecurityClassificationID', formatter:'._formatterSecurityClassification'}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>
+					</t:Column>
+				</mis:columns>
+			</mis:QuickEditGridTable>
+		</l:flexContent>
+	</l:FixFlex>
+</mvc:View>

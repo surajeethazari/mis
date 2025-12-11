@@ -1,0 +1,57 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:p="mis.features.riskPublishing" xmlns:mis="mis.common.controls">
+	<!-- Expand Icon -->
+	<core:Icon visible="{status>/bExpandable}" src="{ parts: ['status>/bEnabled', 'status>/bExpandable','status>/bExpanded'], formatter: '._formatterExpandIcon' }" press="onPressExpand" />
+	<!-- Risk Selection -->
+	<CheckBox select="onSelectRisk" />
+	<!--Risk ID and icon-->
+	<VBox alignItems="Center" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<Image src="{Icon}" width="1rem" height="1rem" class=" sapUiTinyMarginTop" />
+					<Text text="{RiskID}" tooltip="{RiskID}" textAlign="Center" wrapping="false" width="5rem" />
+				</VBox>
+	<!-- Description/Title -->
+	<VBox>
+		<mis:PrefixedLink
+			createdDate="{path: 'CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+			createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+			dueDateTooltip="{i18n>textObjectNotificationDueTooltip}"
+			delimitedTooltip="{i18n>textObjectNotificationDelimitedTooltip}"
+			outdatedTooltip="{i18n>textObjectNotificationOutdatedTooltip}"
+			notificationProperties="{NotificationProperties}"
+			changeProperties="{ChangeProperties}"
+			class="sharedOrgUnitPrefixedLink"
+			prefixSeparator=""
+			prefix="{parts: ['OrgID', 'SharedOrgID', 'OrgName'], formatter:'._formatter.sharedText'}"
+			linkText="{Subject}"
+			href="{parts:['ID', 'MISSolutionID', 'PeriodID'], formatter:'._formatter.urlForRisk'}"
+			tooltip="{i18n>generalRiskTitle}"
+			wrapping="false" />
+	</VBox>
+	<!-- Published -->
+	<core:Icon src="{= ${Published} ? 'sap-icon://words/Published' : null }" tooltip="{i18n>generalPublishStatus}" class="misStatusPadding misPublishedIcon"/>
+	<!-- Security -->
+	<Text text="{SecurityClassification}" tooltip="{i18n>generalSecurityLevel}"/>
+	<!-- Changed At -->
+	<Text
+		text="{path: 'ChangedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+		tooltip="{path: 'ChangedAt', type: 'sap.ui.model.type.DateTime', formatOptions: {UTC: true, style:'short'}}"/>
+	<!-- Publish Date -->
+	<Text
+		text="{path: 'PublishDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+		tooltip="{path: 'PublishDate', type: 'sap.ui.model.type.DateTime', formatOptions: {UTC: true, style:'short'}}"/>
+	<!-- Delimit Date -->
+	<Text
+		text="{path: 'DelimitDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+		tooltip="{path: 'DelimitDate', type: 'sap.ui.model.type.DateTime', formatOptions: {UTC: true, style:'short'}}"/>
+	<!-- Link to PR -->
+	<FlexBox justifyContent="SpaceBetween" alignItems="Center">
+		<Link
+			visible="{= ${PBRiskToPRRisk/ID} !== null &amp;&amp; ${Published} === true }"
+			text="{i18n>generalPRRisk}"
+			href="{parts: ['PBRiskToPRRisk/ID', 'PBRiskToPRRisk/MISSolutionID', 'PBRiskToPRRisk/PeriodID'], formatter:'._formatter.urlForRisk'}"
+			class="misLink misPublishedRiskLink"
+			target="_blank">
+		</Link>
+		<!-- Delete Published Risk -->
+		<Button visible="{ChangeProperties/CanDeletePublish}" icon="sap-icon://delete" class="misPublishedRiskDeleteButton" press="onPressDelete" />
+	</FlexBox>
+</core:FragmentDefinition>

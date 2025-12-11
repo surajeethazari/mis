@@ -1,0 +1,573 @@
+<mvc:View
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core"
+	xmlns:l="sap.ui.layout"
+	xmlns:u="sap.ui.core.util"
+	xmlns:mis="mis.common.controls"
+	xmlns:t="sap.ui.table"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	controllerName="mis.features.explorer.main.Findings"
+	displayBlock="true"
+	>
+	<l:FixFlex class="misTableSizingWorkaround">
+		<l:fixContent>
+			<mis:FilterBar id="filterBar" header="{i18n>assuranceFindingsExploreTitle}" reset="onReset" search="onSearch">
+				<mis:FilterItem type="SolutionA2A" label="{i18n>assuranceSolution}" tooltip="{i18n>assuranceSolution}" />
+				<mis:FilterItem type="PeriodPlusEmpty" change="onPeriodFilterChanged" label="{i18n>actionPeriodFilterItemLabel}" tooltip="{i18n>actionPeriodFilterItemLabel}" />
+				<mis:FilterItem type="OrgUnit" mandatory="true" valueHelp="onValueHelpMultipleOrgUnits" label="{i18n>assuranceOrganizationalUnit}" tooltip="{i18n>actionOrgUnitInputTooltip}" />
+				<mis:FilterItem type="SubLevel" label="{i18n>actionIncSubLevelFilterItemLabel}" tooltip="{i18n>actionIncSubLevelSwitchTooltip}" />
+				<mis:FilterItem type="FindingReadyForClosure" label="{i18n>generelReadyForClosure}" tooltip="{i18n>generelReadyForClosure}" />				
+				<mis:FilterItem type="Inactive" visible="{= ${userContext>/CanProcessDeletedItems} === true}" label="{i18n>reportShowDeletedFilterItemLabel}" tooltip="{i18n>actionShowDeletedFilterItemLabelTooltip}" />
+				<mis:FilterItem type="Sharing" label="{i18n>generalSharing}" tooltip="{i18n>generalSharing}" />
+				<mis:FilterItem type="AssuranceFindingStatus" label="{i18n>assuranceStatus}" tooltip="{i18n>assuranceStatus}"/>
+				<mis:FilterItem type="NotificationsForFinding" label="{i18n>assuranceNotifications}" tooltip="{i18n>assuranceNotifications}" />
+				<mis:FilterItem type="NoActionRequired" label="{i18n>noactionRequiredFilter}" tooltip="{i18n>noactionRequiredFilter}" />
+				<mis:FilterItem type="Title" label="{i18n>assuranceTitle}" tooltip="{i18n>assuranceTitle}" />
+				<mis:FilterItem type="Classification" label="{i18n>assuranceClassification}" tooltip="{i18n>assuranceClassification}" />
+				<mis:FilterItem type="PlantID" label="{i18n>assurancePlantFilterTitle}" tooltip="{i18n>assurancePlantFilterTitle}" valueHelp="onValueHelpPlant" />
+				<mis:FilterItem type="AssuranceFunctionArea" valueHelp="onValueHelpFunctionAreas" label="{i18n>assuranceFunctionArea}" tooltip="{i18n>assuranceFunctionArea}" />
+				<mis:FilterItem type="AssuranceProcessArea" valueHelp="onValueHelpProcessAreas" label="{i18n>assuranceProcessArea}" tooltip="{i18n>assuranceProcessArea}" />
+				<mis:FilterItem type="AssuranceRiskCategory" valueHelp="onValueHelpRiskCategory" label="{i18n>assuranceRiskCategory}" tooltip="{i18n>assuranceRiskCategory}" />
+				<mis:FilterItem type="PerformanceStandard" filterProperty="PerfStandardIDFilter" change="onMultiComboSelectAll" label="{i18n>assuranceActivityPerformanceStandard}" tooltip="{i18n>assuranceActivityPerformanceStandard}" />
+				<mis:FilterItem type="ResponsibleMulti" valueHelp="onValueHelpPersonMulti" label="{i18n>assuranceResponsibleForFinding}" tooltip="{i18n>assuranceResponsibleForFinding}" />
+				<mis:FilterItem type="ValRange" id="idFindingValRange" change="onValRangeChanged" label="{i18n>actionValidityRangeFilterItemLabel}" tooltip="{i18n>actionValidityDateRangeSelectionTooltip}" />
+				<mis:FilterItem type="StartRange" id="idFindingStartRange" change="onStartRangeChange" visible="{= ${viewModel>/sSelectedPeriod} === ''? true:false}" label="{i18n>actionStartRangeFilterItemLabel}" tooltip="{i18n>actionStartDateRangeSelectionTooltip}" />
+				<mis:FilterItem type="ActualStartRange" id="idFindingActualStartRange" change="onActualStartRangeChange" visible="{= ${viewModel>/sSelectedPeriod} === ''? true:false}" label="{i18n>assuranceActualStartDate}" tooltip="{i18n>assuranceActualStartDate}" />
+				<mis:FilterItem type="Condition" label="{i18n>assuranceCondition}" tooltip="{i18n>assuranceCondition}" />
+				<mis:FilterItem type="Criteria" label="{i18n>assuranceCriteria}" tooltip="{i18n>assuranceCriteria}" />
+				<mis:FilterItem type="Group" label="{i18n>generalTag}" tooltip="{i18n>generalTag}" />
+
+				<mis:FilterItem type="Title" filterProperty="ActivityInfo/Subject" label="{i18n>assuranceActivityTitle}" tooltip="{i18n>assuranceActivityTitle}" />
+				<mis:FilterItem type="AuditedOrgUnit" filterProperty="ActivityInfo/OrgID" valueHelp="onValueHelpMultipleOrgUnits" label="{i18n>assuranceActivityOrganizationalUnit}" tooltip="{i18n>actionOrgUnitInputTooltip}" />				
+				<mis:FilterItem type="AssuranceType" filterProperty="ActivityInfo/ActivityTypeIDFilter" change="onMultiComboSelectAll" label="{i18n>assuranceActivityType}" tooltip="{i18n>assuranceActivityType}" />
+				<mis:FilterItem type="ActivityRating" filterProperty="ActivityInfo/Rating" label="{i18n>assuranceActivityRatingFinding}" tooltip="{i18n>assuranceActivityRatingFinding}" />
+				<mis:FilterItem type="ActivityFunctionArea" valueHelp="onValueHelpFunctionAreas" label="{i18n>assuranceActivityFunctionArea}" tooltip="{i18n>assuranceActivityFunctionArea}" />
+				<mis:FilterItem type="ActivityProcessArea" valueHelp="onValueHelpProcessAreas" label="{i18n>assuranceActivityProcessArea}" tooltip="{i18n>assuranceActivityProcessArea}" />
+				<mis:FilterItem type="ActivityRiskCategory" valueHelp="onValueHelpRiskCategory" label="{i18n>assuranceActivityRiskCategory}" tooltip="{i18n>assuranceActivityRiskCategory}" />
+				<mis:FilterItem type="Company" filterProperty="ActivityInfo/Company" label="{i18n>assuranceActivityCompany}" tooltip="{i18n>assuranceActivityCompany}" />
+				<mis:FilterItem type="ActivityExternalAssuranceProvider" valueHelp="onValueHelpExtAssuranceProvider" label="{i18n>assuranceActivityExternalAssuranceProvider}" tooltip="{i18n>assuranceActivityExternalAssuranceProvider}" />
+				<mis:FilterItem type="AssuranceProvider" filterProperty="ActivityInfo/AssuranceProvider" label="{i18n>assuranceActivityAssuranceProvider}" tooltip="{i18n>assuranceActivityAssuranceProvider}" />
+				<mis:FilterItem type="AuditedOrgUnit" filterProperty="ActivityInfo/OrgUnitsFilter" valueHelp="onValueHelpMultipleOrgUnits" label="{i18n>assuranceActivityOrgUnitAudited}" tooltip="{i18n>assuranceActivityOrgUnitAudited}" />
+				<mis:FilterItem type="ReportedOrgUnit" filterProperty="ActivityInfo/OrgUnitsReportedFilter" valueHelp="onValueHelpMultipleOrgUnits" label="{i18n>assuranceActivityOrgUnitReported}" tooltip="{i18n>assuranceActivityOrgUnitReported}" />
+				<mis:FilterItem type="ActivityOwner" valueHelp="onValueHelpPersonMulti" label="{i18n>activityOwnerLabel}" tooltip="{i18n>activityOwnerLabel}" />
+				<mis:FilterItem type="ChangedAt" label="{i18n>generalLastChangedLabelText}" tooltip="{i18n>generalLastChangedLabelText}" />
+			</mis:FilterBar>
+		</l:fixContent>
+		<l:flexContent>
+			<mis:QuickEditGridTable
+				id="findingsTable"
+				selectionMode="None"
+				visibleRowCountMode="Auto"
+				enableEdit="true"
+				allowEdit="{= ${userContext>/AuthEditFindings} === true}"
+				allowCreate="false"
+				createButtonTooltip="{i18n>meetingNewMeetingQuickEditTableCreateButtonTooltip}"
+				pressNew="onCreateNewFinding"
+				defaultSorter="SharedOrgNameShort,SharedOrgName,Perspective,Subject"
+				enableColumnFreeze="true"
+				fixedColumnCount="3"
+				pressLink="onCreateLink"
+				exportType="excel"
+				exportFilename="export_AssuranceFindings"
+				hasExport="true">
+				<mis:columns>
+					<!-- Org Structure -->
+					<t:Column
+						width="10rem"
+						autoResizable="true"
+						sortProperty="SharedOrgNameShort" >
+						<Label text="{i18n>assuranceOrgStructure}" wrapping="false"  />
+						<t:template>
+							<Text text="{SharedOrgNameShort}" wrapping="false" />
+						</t:template>
+					</t:Column>
+
+					<!-- Org Unit -->
+					<t:Column
+						width="11rem"
+						autoResizable="true"
+						sortProperty="SharedOrgName" >
+						<Label text="{i18n>assuranceOrganizationalUnit}" wrapping="false"  />
+						<t:template>
+							<Text text="{parts:['SharedOrgName', 'OrgName'], formatter:'._formatter.formatterOrgName'}"
+								wrapping="false"
+								tooltip="{parts:['SharedOrgID'], formatter:'._formatterFullPathForOrgID'}"
+								/>
+						</t:template>
+					</t:Column>
+
+					<!-- Title -->
+					<t:Column
+						minWidth="192"
+						autoResizable="true"
+						sortProperty="Subject" >
+						<Label text="{i18n>assuranceTitle}" wrapping="false" tooltip="{i18n>assuranceTitle}"/>
+						<t:template>
+							<mis:QuickEditTableLink
+								changeProperties="{ChangeProperties}"
+								notificationProperties="{NotificationProperties}"
+								prefix="{
+									parts: ['SharedOrgName', 'OrgName'],
+									formatter:'._formatterSharedOrg'
+								}"
+								class="sharedOrgUnitPrefixedLink misPrefixedLinkNoWrap">
+								<mis:link>
+									<Link press="onOpenFinding" tooltip="{Subject}" text="{Subject}" href="{parts: [{path: 'ID'}, {path: 'MISSolutionID'}, {path:'PeriodID'}], formatter:'._formatterUrlForFinding'}"/>
+								</mis:link>
+								<mis:text>
+									<Text wrapping="false" tooltip="{i18n>authorizationCheckText}" text="{Subject}"/>
+								</mis:text>
+							</mis:QuickEditTableLink>
+						</t:template>
+					</t:Column>
+
+					<!-- Responsibles -->
+					<t:Column
+						autoResizable="true"
+						width="10rem">
+						<Label text="{i18n>assurancePersonResponsible}" wrapping="false" />
+						<t:template>
+							<Text text="{ path: 'PersonResponsibles', formatter: '._formatterMultiplePeople' }"
+									wrapping="false"
+									tooltip="{ path: 'PersonResponsibles', formatter: '._formatterMultiplePeople' }"
+									visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>
+					</t:Column>
+
+
+					<!-- Classification -->
+					<t:Column
+						width="10rem"
+						autoResizable="true"
+						sortProperty="AssuranceClassification/Classification" >
+						<Label text="{i18n>assuranceClassification}" wrapping="false"  />
+						<t:template>
+							<HBox>
+								<core:Icon
+									src="{AssuranceClassification/Icon}"
+									tooltip="{AssuranceClassification/Classification}"
+									class="sapUiTinyMarginEnd"
+									color="{AssuranceClassification/Color}"/>
+								<Text text="{AssuranceClassification/Classification}" />
+							</HBox>
+						</t:template>
+					</t:Column>
+
+					<!-- Status -->
+					<t:Column
+						width="10rem"
+						autoResizable="true"
+						sortProperty="Status/ID" >
+						<Label text="{i18n>assuranceStatus}" wrapping="false"  />
+						<t:template>
+							<Text text="{Status/Text}" wrapping="false" />
+						</t:template>
+					</t:Column>
+
+					<!-- Plant Attribute -->
+					<t:Column
+						width="10rem"
+						autoResizable="true">
+						<Label text="{i18n>assurancePlantFilterTitle}" wrapping="false"  />
+						<t:template>
+							<Text text="{path: 'RelatedPlantID', formatter: '._formatterPlantID'}"
+								tooltip="{path: 'RelatedPlantID', formatter: '._formatterPlantID'}" wrapping="false" />
+						</t:template>
+					</t:Column>
+					
+					<!-- Plant Description -->
+					<t:Column
+						width="10rem"
+						autoResizable="true">
+						<Label text="{i18n>assurancePlantDescription}" wrapping="false"  />
+						<t:template>
+							<Text text="{path: 'RelatedPlantID', formatter: '._formatterPlantDesc'}" 
+									tooltip="{path: 'RelatedPlantID', formatter: '._formatterPlantDesc'}"  wrapping="false" />
+						</t:template>
+					</t:Column>
+
+					<!-- Function Area -->
+					<t:Column
+						width="10rem"
+						autoResizable="true" >
+						<Label text="{i18n>assuranceFunctionAreaShort}" wrapping="true"  />
+						<t:template>
+							<Text
+								text="{ path: 'FunctionAreas', formatter: '._formatterFunctionAreasShort' }"
+								tooltip="{ path: 'FunctionAreas', formatter: '._formatterFunctionAreasShort' }"
+								wrapping="false" />
+						</t:template>
+					</t:Column>
+					<t:Column
+						width="10rem"
+						autoResizable="true" >
+						<Label text="{i18n>assuranceFunctionArea}" wrapping="false"  />
+						<t:template>
+							<Text
+								text="{ path: 'FunctionAreas', formatter: '._formatterFunctionAreas' }"
+								tooltip="{ path: 'FunctionAreas', formatter: '._formatterFunctionAreas' }"
+								wrapping="false" />
+						</t:template>
+					</t:Column>
+
+					<!-- Process Area -->
+					<t:Column
+						width="10rem"
+						autoResizable="true" >
+						<Label text="{i18n>assuranceProcessAreaShort}" wrapping="true"  />
+						<t:template>
+							<Text
+								text="{ path: 'ProcessAreas', formatter: '._formatterProcessAreasShort' }"
+								tooltip="{ path: 'ProcessAreas', formatter: '._formatterProcessAreasShort' }"
+								wrapping="false" />
+						</t:template>
+					</t:Column>
+					<t:Column
+						width="10rem"
+						autoResizable="true" >
+						<Label text="{i18n>assuranceProcessArea}" wrapping="false"  />
+						<t:template>
+							<Text
+								text="{ path: 'ProcessAreas', formatter: '._formatterProcessAreas' }"
+								tooltip="{ path: 'ProcessAreas', formatter: '._formatterProcessAreas' }"
+								wrapping="false" />
+						</t:template>
+					</t:Column>
+
+					<!-- Risk Category -->
+					<t:Column
+						width="10rem"
+						autoResizable="true">
+						<Label text="{i18n>assuranceRiskCategoryShort}" wrapping="false"  />
+						<t:template>
+							<Text
+								text="{ path: 'RiskCategories', formatter: '._formatterRiskCategoriesShort' }"
+								tooltip="{ path: 'RiskCategories', formatter: '._formatterRiskCategoriesShort' }"
+								wrapping="false" />
+						</t:template>
+					</t:Column>
+					<t:Column
+						width="10rem"
+						autoResizable="true">
+						<Label text="{i18n>assuranceRiskCategory}" wrapping="false"  />
+						<t:template>
+							<Text
+								text="{ path: 'RiskCategories', formatter: '._formatterRiskCategories' }"
+								tooltip="{ path: 'RiskCategories', formatter: '._formatterRiskCategories' }"
+								wrapping="false" />
+						</t:template>
+					</t:Column>
+
+					<!-- Performance Standard -->
+					<t:Column
+						width="11rem"
+						autoResizable="true">
+						<Label text="{i18n>assurancePerformanceStandardId}" wrapping="false"  />
+						<t:template>
+							<Text
+								text="{path: 'PerformanceStandard', formatter: '._formatterPerformanceStandardID' }"
+								tooltip="{path: 'PerformanceStandard', formatter: '._formatterPerformanceStandardID' }"
+								wrapping="false" />
+						</t:template>
+					</t:Column>
+					<t:Column
+						width="11rem"
+						autoResizable="true">
+						<Label text="{i18n>assurancePerformanceStandard}" wrapping="false"  />
+						<t:template>
+							<Text
+								text="{path: 'PerformanceStandard', formatter: '._formatterPerformanceStandard' }"
+								tooltip="{path: 'PerformanceStandard', formatter: '._formatterPerformanceStandard' }"
+								wrapping="false" />
+						</t:template>
+					</t:Column>
+
+					<!-- Start Date -->
+					<t:Column
+						width="8rem"
+						autoResizable="true"
+						sortProperty="StartDate" >
+						<Label text="{i18n>assuranceStartDate}" wrapping="false" />
+						<t:template>
+							<Text text="{path: 'StartDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+							wrapping="false"
+							tooltip="{i18n>assuranceStartDate}"
+							visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>
+					</t:Column>
+					
+					<!-- Actual Start Date -->
+					<t:Column
+						width="8rem"
+						autoResizable="true"
+						sortProperty="ActualStartDate" >
+						<Label text="{i18n>assuranceActualStartDate}" wrapping="false" />
+						<t:template>
+							<Text text="{path: 'ActualStartDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+							wrapping="false"
+							tooltip="{i18n>assuranceActualStartDate}"
+							visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>
+					</t:Column>
+
+					<!-- End Date -->
+					<t:Column
+						width="8rem"
+						autoResizable="true"
+						sortProperty="EndDate" >
+						<Label text="{i18n>assuranceEndDate}" wrapping="false" />
+						<t:template>
+							<Text text="{path: 'EndDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+							wrapping="false"
+							tooltip="{i18n>assuranceEndDate}"
+							visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>
+					</t:Column>
+					
+					<!-- Condition -->
+					<t:Column
+						width="8rem"
+						autoResizable="true" >
+						<Label text="{i18n>assuranceCondition}" wrapping="false" />
+						<t:template>
+							<Text text="{Condition}"
+							wrapping="false"
+							tooltip="{Condition}"
+							visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>
+					</t:Column>
+					
+					<!-- Criteria -->
+					<t:Column
+						width="8rem"
+						autoResizable="true">
+						<Label text="{i18n>assuranceCriteria}" wrapping="false" />
+						<t:template>
+							<Text text="{Criteria}"
+							wrapping="false"
+							tooltip="{Criteria}"
+							visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>
+					</t:Column>
+
+					<!-- Tag -->
+					<t:Column
+						width="10rem"
+						autoResizable="true"
+						sortProperty="Grouping" >
+						<Label text="{i18n>assuranceTag}" wrapping="false" />
+						<t:template>
+							<Text text="{Grouping}" wrapping="false" />
+						</t:template>
+					</t:Column>
+
+					<!-- Activity Org Unit -->
+					<t:Column
+						width="10rem"
+						autoResizable="true"
+						sortProperty="ActivityInfo/OrgName" >
+						<Label text="{i18n>assuranceActivityOrganizationalUnitShort}" wrapping="false" />
+						<t:template>
+							<Text text="{ActivityInfo/OrgName}" wrapping="false" />
+						</t:template>
+					</t:Column>
+
+					<!-- Activity Title -->
+					<t:Column
+						width="10rem"
+						autoResizable="true"
+						sortProperty="ActivityInfo/Subject" >
+						<Label text="{i18n>assuranceActivityTitle}" wrapping="false" />
+						<t:template>
+							<Text text="{ActivityInfo/Subject}" wrapping="false" />
+						</t:template>
+					</t:Column>
+
+					<!-- Activity Type -->
+					<t:Column
+						width="10rem"
+						autoResizable="true"
+						sortProperty="ActivityInfo/ActivityTypeIDFilter" >
+						<Label text="{i18n>assuranceActivityType}" wrapping="false" />
+						<t:template>
+							<Text text="{ActivityInfo/ActivityTypeText}" wrapping="false" />
+						</t:template>
+					</t:Column>
+
+					<!-- Activity Rating -->
+					<t:Column
+						width="10rem"
+						autoResizable="true" >
+						<Label text="{i18n>assuranceActivityRatingFinding}" wrapping="false" />
+						<t:template>
+							<HBox>
+								<core:Icon
+									src="{ path: 'RelatedActivities', formatter: '._formatterActivityRatingIcon' }"
+									class="sapUiTinyMarginEnd"
+									color="{ path: 'RelatedActivities', formatter: '._formatterActivityRatingColor' }"/>
+								<Text text="{ path: 'RelatedActivities', formatter: '._formatterActivityRatingText' }" />
+							</HBox>
+						</t:template>
+					</t:Column>
+
+					<!-- Activity Owner -->
+					<t:Column
+						width="10rem"
+						autoResizable="true"
+						sortProperty="ActivityInfo/Owner" >
+						<Label text="{i18n>activityOwnerLabel}" wrapping="false" />
+						<t:template>
+							<Text
+								text="{ActivityInfo/OwnerName}"
+								tooltip="{ActivityInfo/OwnerName}"
+								wrapping="false" />
+								</t:template>
+					</t:Column>
+
+					<!-- Activity Function Area -->
+					<t:Column
+						width="10rem"
+						autoResizable="true" >
+						<Label text="{i18n>assuranceActivityFunctionAreaShort}" wrapping="true"  />
+						<t:template>
+							<Text
+								text="{ path: 'RelatedActivities', formatter: '._formatterActivityFunctionAreasShort' }"
+								tooltip="{ path: 'RelatedActivities', formatter: '._formatterActivityFunctionAreasShort' }"
+								wrapping="false" />
+						</t:template>
+					</t:Column>
+					<t:Column
+						width="10rem"
+						autoResizable="true" >
+						<Label text="{i18n>assuranceActivityFunctionArea}" wrapping="false"  />
+						<t:template>
+							<Text
+								text="{ path: 'RelatedActivities', formatter: '._formatterActivityFunctionAreas' }"
+								tooltip="{ path: 'RelatedActivities', formatter: '._formatterActivityFunctionAreas' }"
+								wrapping="false" />
+						</t:template>
+					</t:Column>
+
+					<!-- Activity Process Area -->
+					<t:Column
+						width="10rem"
+						autoResizable="true" >
+						<Label text="{i18n>assuranceActivityProcessAreaShort}" wrapping="true"  />
+						<t:template>
+							<Text
+								text="{ path: 'RelatedActivities', formatter: '._formatterActivityProcessAreasShort' }"
+								tooltip="{ path: 'RelatedActivities', formatter: '._formatterActivityProcessAreasShort' }"
+								wrapping="false" />
+						</t:template>
+					</t:Column>
+					<t:Column
+						width="10rem"
+						autoResizable="true" >
+						<Label text="{i18n>assuranceActivityProcessArea}" wrapping="false"  />
+						<t:template>
+							<Text
+								text="{ path: 'RelatedActivities', formatter: '._formatterActivityProcessAreas' }"
+								tooltip="{ path: 'RelatedActivities', formatter: '._formatterActivityProcessAreas' }"
+								wrapping="false" />
+						</t:template>
+					</t:Column>
+
+					<!-- Activity Risk Category -->
+					<t:Column
+						width="10rem"
+						autoResizable="true" >
+						<Label text="{i18n>assuranceActivityRiskCategoryShort}" wrapping="false"  />
+						<t:template>
+							<Text
+								text="{ path: 'RelatedActivities', formatter: '._formatterActivityRiskCategoryShort' }"
+								tooltip="{ path: 'RelatedActivities', formatter: '._formatterActivityRiskCategoryShort' }"
+								wrapping="false" />
+						</t:template>
+					</t:Column>
+					<t:Column
+						width="10rem"
+						autoResizable="true" >
+						<Label text="{i18n>assuranceActivityRiskCategory}" wrapping="false"  />
+						<t:template>
+							<Text
+								text="{ path: 'RelatedActivities', formatter: '._formatterActivityRiskCategory' }"
+								tooltip="{ path: 'RelatedActivities', formatter: '._formatterActivityRiskCategory' }"
+								wrapping="false" />
+						</t:template>
+					</t:Column>
+
+					<!-- Activity Company -->
+					<t:Column
+						width="10rem"
+						autoResizable="true"
+						sortProperty="ActivityInfo/Company" >
+						<Label text="{i18n>assuranceActivityCompany}" wrapping="false"  />
+						<t:template>
+							<Text text="{ActivityInfo/Company}" wrapping="false" />
+						</t:template>
+					</t:Column>
+
+					<!-- Activity External Assurance Provider -->
+					<t:Column
+						width="10rem"
+						autoResizable="true">
+						<Label text="{i18n>assuranceActivityExternalAssuranceProvider}" wrapping="false"  />
+						<t:template>
+							<Text text="{path: 'RelatedActivities', formatter: '._formatterActivityExternalAssuranceProviders'}" tooltip="{path: 'RelatedActivities', formatter: '._formatterActivityExternalAssuranceProviders'}" wrapping="false" />							
+						</t:template>
+					</t:Column>
+
+					<!-- Activity Assurance Provider -->
+					<t:Column
+						width="10rem"
+						autoResizable="true"
+						sortProperty="ActivityInfo/AssuranceProvider" >
+						<Label text="{i18n>assuranceActivityAssuranceProvider}" wrapping="false"  />
+						<t:template>
+							<Text text="{ActivityInfo/AssuranceProvider}" wrapping="false" />
+						</t:template>
+					</t:Column>
+
+
+					<!-- ActivityAuditedOrgName -->
+					<t:Column
+						width="10rem"
+						autoResizable="true" >
+						<Label text="{i18n>assuranceActivityOrgUnitAudited}" wrapping="false"  />
+						<t:template>
+							<Text text="{ path: 'RelatedActivities', formatter: '._formatterActivityOrgUnits' }" wrapping="false" />
+						</t:template>
+					</t:Column>
+					
+					<!-- ActivityReportedOrgName -->
+					<t:Column
+						width="10rem"
+						autoResizable="true" >
+						<Label text="{i18n>assuranceActivityOrgUnitReported}" wrapping="false"  />
+						<t:template>
+							<Text text="{ path: 'RelatedActivities', formatter: '._formatterActivityOrgUnitsReported' }" wrapping="false" />
+						</t:template>
+					</t:Column>
+
+
+					<!-- Security Classification -->
+					<t:Column
+						width="11rem"
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						sortProperty="SecurityClassification">
+						<Label text="{i18n>generalSecurityClassification}" wrapping="false" />
+						<t:template>
+							<Text text="{SecurityClassification}"
+								wrapping="false"
+								tooltip="{ path:'SecurityClassificationID', formatter:'._formatterSecurityClassification'}"
+								visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>
+					</t:Column>
+				</mis:columns>
+			</mis:QuickEditGridTable>
+		</l:flexContent>
+	</l:FixFlex>
+</mvc:View>

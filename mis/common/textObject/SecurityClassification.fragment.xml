@@ -1,0 +1,36 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:l="sap.ui.layout">
+<!-- new mode -->
+	<Label visible="{= ${viewModel>/bShowSecurityClassification} &amp;&amp; !!${viewModel>/bNewMode} }" text="{i18n>textObjectLimitAccess}" />
+	<Text visible="{= ${viewModel>/bShowSecurityClassification} &amp;&amp; !!${viewModel>/bNewMode} }"
+			class="misSecurityClassificationText"
+			text="{viewModel>/sDefaultRestriction}"
+			tooltip="{ path: 'viewModel>/sDefaultRestrictionID', formatter: '._restrictionLevelToLongText' }" />
+	<Label visible="{= ${viewModel>/bShowSecurityClassification} &amp;&amp; !!${viewModel>/bNewMode} }" text=" " />
+	<CheckBox visible="{= ${viewModel>/bShowSecurityClassification} &amp;&amp; !!${viewModel>/bNewMode}}"
+				selected="{viewModel>/bDefaultTitleVisible}"
+				enabled="false"
+				text="{i18n>generalDisplayTitleOnly}"
+				class="misSecurityClassificationCBNotNew misCBRBFullOpacity"/>
+
+<!-- everything else -->
+	<Label visible="{= ${viewModel>/bShowSecurityClassification} &amp;&amp; !${viewModel>/bNewMode} &amp;&amp; !${viewModel>/bPRRiskAndPublished}}" text="{i18n>textObjectLimitAccess}" class="misSecurityClassificationLabel"/>
+	<l:HorizontalLayout class="misSecurityClassificationBox">
+		<Text visible="{= ${viewModel>/bShowSecurityClassification} &amp;&amp; !${viewModel>/bNewMode} &amp;&amp; !${viewModel>/bPRRiskAndPublished}}"
+				class="misSecurityClassificationText"
+				text="{SecurityClassification}"
+				tooltip="{ path: 'SecurityClassificationID', formatter: '._restrictionLevelToLongText' }" />
+		<core:Icon press="onLimitAccess"
+			src="sap-icon://role"
+			decorative="false"
+			color="#666666"
+			class="sapUiTinyMarginBegin misSecurityClassificationAccessUserIcon"
+			visible="{= ${Restriction} !== undefined &amp;&amp; ${Restriction/RestrictionUser}.length > 0}"
+			tooltip="{i18n>generalSecurityClassificationAccessGrantedTooltip}" />
+	</l:HorizontalLayout>
+	<Label visible="{= ${viewModel>/bShowSecurityClassification} &amp;&amp; !${viewModel>/bNewMode} &amp;&amp; !${viewModel>/bPRRiskAndPublished}}" text=" " />
+	<CheckBox visible="{= ${viewModel>/bShowSecurityClassification} &amp;&amp; !${viewModel>/bNewMode} &amp;&amp; !${viewModel>/bPRRiskAndPublished}}"
+			selected="{ChangeProperties/RestrictionOnlyTitleDisplay}"
+			enabled="false"
+			text="{i18n>generalDisplayTitleOnly}"
+			class="misSecurityClassificationCBNotNew misCBRBFullOpacity" />
+</core:FragmentDefinition>

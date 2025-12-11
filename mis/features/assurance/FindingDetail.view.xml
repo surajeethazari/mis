@@ -1,0 +1,87 @@
+<mvc:View controllerName="mis.features.assurance.FindingDetail" displayBlock="true" height="100%" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" xmlns:core="sap.ui.core" xmlns:mis="mis.common.controls">
+	<DetailsLayout id="details" editMode="{= ${viewModel>/bEditable} === true}" xmlns="mis.common.controls.textobject">
+		<header>
+			<core:Fragment fragmentName="mis.common.textObject.header.head" type="XML" />
+			<core:Fragment fragmentName="mis.common.textObject.header.title" type="XML" />
+			<core:Fragment fragmentName="mis.common.textObject.header.messages" type="XML" />
+			<core:Fragment fragmentName="mis.common.textObject.header.buttons" type="XML" />
+		</header>
+		<relations>
+			<core:Fragment fragmentName="mis.common.textObject.TextObjectButtonBar" type="XML" />
+		</relations>
+		<left>
+			<Access
+				title="{i18n>textObjectLimitAccess}"
+				value="{= !!${viewModel>/bNewMode} ? ${viewModel>/sDefaultRestriction} : ${SecurityClassification} }"
+				titleOnly="{= !!${viewModel>/bNewMode} ? ${viewModel>/bDefaultTitleVisible} : ${ChangeProperties/RestrictionOnlyTitleDisplay} }"
+				hasUsers="{= ${Restriction} !== undefined &amp;&amp; ${Restriction/RestrictionUser}.length > 0}"
+				press="onLimitAccess"
+				visible="{viewModel>/bShowSecurityClassification}" />
+
+			<PersonMulti title="{i18n>assuranceResponsible}" value="{PersonResponsibles}" tooltip="{i18n>findingRespTooltip}"/>
+
+			<DoubleDate
+				title="{i18n>assuranceStartEndDate}"
+				value="{StartDate}"
+				min="{textObjectRules>/LowestStartdateActivity}"
+				enabled="{ChangeProperties/CanChangeStartDate}"
+				value2="{EndDate}"
+				enabled2="false"
+				mandatory="true"
+				errorMessageFieldName="Start Date" 
+				tooltip="{i18n>findingSEDateTooltip}"/>
+			<Date 				
+				title="{i18n>assuranceActualStartDate}"
+			 	value="{ActualStartDate}" 
+				min="{ActualStartDate}"
+			 	enabled="false"  
+			 	tooltip="{i18n>assuranceActualStartDate}"/>
+		</left>
+		<right>
+			<ReadOnly title="{i18n>assuranceStatus}" value="{Status/Text}" tooltip="{i18n>findingStatusTooltip}"/>
+			<ReadOnly enabled="false"  title="{i18n>assuranceType}" value="{= !!${viewModel>/bNewMode} ? ${viewModel>/ActivityInfo/ActivityTypeText} : ${ActivityInfo/ActivityTypeText}}"  tooltip="{i18n>findingATTooltip}"/>
+			<Classification title="{i18n>assuranceClassification}" select="onClassificationSelected" 
+				tooltip="{i18n>findingClassTooltip}" enabled="{ChangePropertiesSpecific/CanEditClassification}" />
+			<!-- <ProcessAreaMulti id="ProcessAreaInput" title="{i18n>assuranceProcessArea}" value="{= !!${viewModel>/bNewMode} ? ${viewModel>/ProcessAreas} : ${ProcessAreas}}" 
+				enabled="{ChangePropertiesSpecific/CanEditProcessAreas}" tooltip="{i18n>findingPATooltip}"/> -->
+			<FunctionAreaMulti id="FunctionAreaInput" title="{i18n>assuranceFunctionArea}"  tooltip="{i18n>assuranceFAFindingTooltip}" 
+				value="{= !!${viewModel>/bNewMode} ? ${viewModel>/FunctionAreas} : ${FunctionAreas}}" enabled="{ChangePropertiesSpecific/CanEditFunctionAreas}"/>
+			<RiskCategoryMulti id="RiskCatInput" title="{i18n>assuranceRiskCategory}" value="{= !!${viewModel>/bNewMode} ? ${viewModel>/RiskCategories} : ${RiskCategories}}" 
+				enabled="{ChangePropertiesSpecific/CanEditRiskCategories}" tooltip="{i18n>findingRCTooltip}"/>
+			<PerformanceStandardCombo title="{i18n>assuranceActivityPerformanceStandard}" value="{PerformanceStandard}" 
+				enabled="{ChangePropertiesSpecific/CanEditPerfStandard}" tooltip="{i18n>findingPSTooltip}"/> 
+			<String title="{i18n>assuranceTag}" value="{Grouping}" tooltip="{i18n>findingTagTooltip}"/>
+			<LastChange
+				title="{i18n>assuranceLastChange}"
+				textobject="{}"
+				linkVisible="{viewModel>/bVersionVisible}"
+				linkTitle="{i18n>generalAll}"
+				linkPress="onShowVersions"
+				visible="{= !${viewModel>/bEditable} }"
+				/>
+
+		</right>
+		<full>
+			<ExpandedTitle editMode="{= ${viewModel>/bEditable}}" title="{i18n>assuranceCondition}" value="{Condition}" 
+				enabled="{ChangePropertiesSpecific/CanEditCondition}" tooltip="{i18n>findingConditionTooltip}"/>
+			<Text title="{i18n>assuranceCriteria}" value="{Criteria}" enabled="{ChangePropertiesSpecific/CanEditCriteria}" tooltip="{i18n>findingCriteriaTooltip}"/>
+			<Text title="{i18n>assuranceConsequence}" value="{Consequence}" enabled="{ChangePropertiesSpecific/CanEditConsequence}" tooltip="{i18n>findingConsTooltip}"/>
+			<Text title="{i18n>assuranceCause}" value="{Cause}" enabled="{ChangePropertiesSpecific/CanEditCause}" tooltip="{i18n>findingCauseTooltip}"/>
+			<Text title="{i18n>assuranceRecommendation}" value="{Recommendations}" enabled="{ChangePropertiesSpecific/CanEditRecommendations}" tooltip="{i18n>findingRecomenTooltip}"/>
+			<Text title="{i18n>assuranceClosingCriteria}" value="{ClosingCriteria}" enabled="{ChangePropertiesSpecific/CanEditClosingCriteria}" tooltip="{i18n>findingClosingCriTooltip}"/>				
+			<Text title="{i18n>assuranceLearnings}" value="{Learnings}" enabled="{ChangePropertiesSpecific/CanEditLearnings}" tooltip="{i18n>findingLearningTooltip}"/>		
+
+			<Checkbox
+				title="{i18n>assuranceNoActionRequired}"
+				visible="{AssuranceClassification/DisplayNoActionRequired}"
+				enabled="{ChangePropertiesSpecific/CanEditNoActionRequired}"
+				value="{NoActionRequired}"
+				/>
+
+			<core:Fragment fragmentName="mis.features.assurance.FindingActions" type="XML" />
+		</full>
+		<footer>
+			<core:Fragment fragmentName="mis.common.textObject.TextObjectFooter" type="XML" />
+		</footer>
+	</DetailsLayout>
+</mvc:View>

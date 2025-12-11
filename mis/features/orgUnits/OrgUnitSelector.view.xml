@@ -1,0 +1,94 @@
+<mvc:View
+	controllerName="mis.features.orgUnits.OrgUnitSelector"
+	xmlns:l="sap.ui.layout"
+	xmlns:core="sap.ui.core"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:t="sap.ui.table"
+	xmlns:c="mis.common.controls"
+	xmlns="sap.m"
+	width="100%"
+	height="100%">
+
+	<FlexBox direction="Column" fitContainer="true">
+		<HBox alignItems="Center" visible="{viewModel>/bShowSolutionSelect}" class="misSolutionSelector">
+			<Label text="{i18n>generalSolution}:" class="sapUiTinyMarginEnd"/>
+			<Select id="solutionSelect" change="onSolutionChanged" items="{path: 'vh>/MISSolutionSet'}">
+				<core:Item key="{vh>MISSolutionID}" text="{path: 'vh>MISSolutionID', formatter: '._formatterMISSolutionID'}"/>
+			</Select>
+		</HBox>
+		<Toolbar>
+			<SegmentedButton selectedKey="{viewModel>/sSelectedTab}" width="100%">
+				<items>
+					<SegmentedButtonItem key="orgs"
+						text="{i18n>generalSelectOrgStructureSegmentedButtonItemText}" />
+					<SegmentedButtonItem key="favs"
+						text="{i18n>generalSelectFavoritesSegmentedButtonItemText}" />
+				</items>
+			</SegmentedButton>
+		</Toolbar>
+  		<FlexBox direction="Row" fitContainer="true">
+			<layoutData>
+				<FlexItemData growFactor="1"/>
+			</layoutData>
+
+			<FlexBox fitContainer="true" visible="{= ${viewModel>/sSelectedTab} === 'orgs'}" direction="Column">
+				<SearchField id="orgHierarchySearchField" liveChange="onFilterOrgHierarchy" class="misSearchField" />
+				<t:TreeTable
+					id="orgHierarchyTree"
+					class="misTableNoLines orgUnitSelector misOrUnit"
+					enableSelectAll="false"
+					columnHeaderVisible="false"
+					visibleRowCountMode="Auto"
+					selectionBehavior="RowOnly"
+					selectionMode="Single"
+					toggleOpenState="onTreeToggleOpenState"
+					rowSelectionChange="onTreeSelectionChange"
+					>
+					<t:columns>
+						<t:Column>
+							<Label text="Name" />
+							<t:template>
+								<Text text="{orgHierarchy>OrgName}" class="misOrgName"/>
+							</t:template>
+						</t:Column>
+					</t:columns>
+					<t:layoutData>
+						<FlexItemData growFactor="1"/>
+					</t:layoutData>
+				</t:TreeTable>
+			</FlexBox>
+
+			<ScrollContainer
+				height="100%"
+				width="100%"
+				visible="{= ${viewModel>/sSelectedTab} === 'favs'}"
+				horizontal="false"
+				vertical="true"
+				focusable="false">
+				<layoutData>
+				<FlexItemData growFactor="1"/>
+				</layoutData>
+				<List
+					id="favoritesList"
+					width="100%"
+					class="sapThemeFontFamily"
+					mode="SingleSelectMaster"
+					itemPress="onFavoritesSelectionChange"
+					selectionChange="onFavoritesSelectionChange"
+					includeItemInSelection="true">
+				</List>
+			</ScrollContainer>
+		</FlexBox>
+
+		<MultiInput id="selectionInput" tokens="{path: 'viewModel>/aSelectedOrgUnits', templateShareable: 'true'}"
+			showValueHelp="false" tokenChange="onSelectionChange" visible="{viewModel>/bTokensVisible}">
+			<tokens>
+				<core:Fragment fragmentName="mis.features.orgUnits.SelectionToken" type="XML" />
+			</tokens>
+			<layoutData>
+				<FlexItemData growFactor="0"/>
+			</layoutData>
+		</MultiInput>
+	</FlexBox>
+</mvc:View>
+

@@ -1,0 +1,44 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:mis="mis.common.controls">
+
+	<core:Fragment fragmentName="mis.features.textObjectLinking.fragments.SearchField" type="XML"/>
+
+	<Table id="linkableObjectsTable" xmlns:core="sap.ui.core" xmlns="sap.m">
+		<columns>
+			<Column width="2rem">
+				<Text text="" />
+			</Column>
+			<Column width="25%">
+				<Label text="{i18n>generalPerspective}" />
+			</Column>
+			<Column width="5rem">
+				<Text text="" />
+			</Column>
+			<Column>
+				<Label text="{i18n>generalTitle}" />
+			</Column>
+			<Column width="15%">
+				<Label text="{i18n>generalStartDate}" />
+			</Column>
+			<Column width="15%">
+				<Label text="{i18n>generalEndDate}" />
+			</Column>
+		</columns>
+		<items>
+			<ColumnListItem press="onItemPress" type="{path: 'vh>_enabled', formatter: '._formatterRowType' }"
+				visible="{= ${viewModel>/bIsQuickAdd} || ${vh>ChangeProperties/AuthOnlyTitleDisplay} === false }">
+				<cells>
+					<CheckBox enabled="{vh>_enabled}" selected="{vh>_selected}" select="onItemPress" />
+					<Text text="{vh>Perspective}" />
+					<core:Icon visible="{= ${vh>_iconVisible} === true }" src="{vh>_icon}" class="misRelationIcon" />
+					<Text text="{vh>Subject}" />
+					<Text
+						text="{path: 'vh>StartDate', type: 'sap.ui.model.type.Date', formatOptions: { UTC: true, style:'short'}}"
+						visible="{= ${vh>ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+					<Text
+						text="{path: 'vh>EndDate', type: 'sap.ui.model.type.Date', formatOptions: { UTC: true, style:'short'}}"
+						visible="{= ${vh>ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+				</cells>
+			</ColumnListItem>
+		</items>
+	</Table>
+</core:FragmentDefinition>

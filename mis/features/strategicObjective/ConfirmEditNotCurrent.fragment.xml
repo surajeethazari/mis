@@ -1,0 +1,5 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<VBox justifyContent="SpaceBetween">
+		<Text width="100%" text="{i18n>strategicObjectiveConfirmEditOldVersionText}" />
+	</VBox>
+</core:FragmentDefinition>

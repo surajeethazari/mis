@@ -1,0 +1,127 @@
+.misStatusTransitions {
+	.misHeaderButtonDisabled {
+		display: inline-flex;
+
+		height: 1.625rem;
+		line-height: 1.625rem;
+		padding: 1px 0.6rem;
+		margin-right: 0.25rem;
+
+		cursor: default;
+		border: 0 solid transparent;
+		font-size: 0.85rem;
+		text-shadow: 0 0 0.125rem #fff;
+		outline: 0 solid transparent;
+		color: #999;
+		background-color: #E3E6E8;
+		margin-right: 6px;
+		&:last-child {
+			margin-right: 0
+		}
+	}
+	.misHeaderButtonEnabled  {
+		display: inline-flex;
+
+		height: 1.625rem;
+		line-height: 1.625rem;
+		padding: 1px 0.6rem;
+		margin-right: 0.25rem;
+
+		cursor: pointer;
+		border: 0 solid transparent;
+		font-size: 0.85rem;
+		text-shadow: 0 0 0.125rem #fff;
+		color: white;
+		background: #FF033D;
+		outline: 0 solid transparent;
+		margin-right: 6px;
+
+		&:last-child {
+			margin-right: 0
+		}
+
+		&:hover {
+			background: #B50C30;
+		}
+
+		&:disabled,
+		&:disabled:hover {
+			cursor: default;
+			color: #999;
+			background-color: #E3E6E8;
+		}
+
+	}
+}
+
+
+.misStatusReason {
+	cursor: pointer;
+	margin-left: 0.5rem;
+	line-height: 1.625rem;
+
+	&::before {
+		content: "\E0B1";
+		font-family: SAP-icons;
+		font-size: 1rem;
+		color: #999;
+		background: transparent;
+		font-weight: bold;
+		position: relative;
+		top: -1px;
+	}
+	&:hover::before {
+		color: black;
+	}
+}
+
+.sapUiTheme-mis_equinor .sapUiBody .sapMPopover.misStatusReasonPopover {
+	padding: 0;
+	border: 1px #FF033D solid;
+	text-align: center;
+	/* box-shadow: 0px 0px 6px 6px white; */
+
+	/* Additional Padding as in the visual concept:
+	.sapMPopoverScroll {
+		padding: 0.5rem 0;
+	}
+	*/
+
+	.sapMText {
+		display: block;
+		padding: 0.5rem;
+
+		&:not(:first-child) {
+			padding-top: 10px;
+		}
+
+		&:not(:last-child) {
+			border-bottom: 1px solid #ccc;
+			padding-bottom: 10px;
+		}
+	}
+
+	> .sapMPopoverArr {
+		top: -0.55rem;
+
+		&:after {
+			border-bottom-color: #FF033D;
+			background-color: #FF033D;
+		}
+	}
+}
+
+
+
+//// iPad Specific Styles
+
+html.misMobile .misStatusTransitions {
+	.misHeaderButtonEnabled, .misHeaderButtonDisabled {
+		height: 2.5rem;
+		line-height: 2.5rem;
+	}
+
+	.misStatusReason {
+		line-height: 2.5rem;
+	}
+}

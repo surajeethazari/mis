@@ -1,0 +1,34 @@
+<!-- 
+Additional buttons for the PIV Detail screen
+the hbox is only used as a container to be able to iterate over the controls
+-->
+<HBox xmlns="sap.m">
+	<Button text="{i18n>reportTemplateRestoreButtonText}" 
+			tooltip="{i18n>reportTemplateRestoreButtonText}"
+			press="onRestorePIVPressed"
+			visible="{ChangeProperties/RestoreIsVisible}"
+			enabled="{ChangeProperties/RestoreIsEnabled}"
+			/>
+	<Button text="{i18n>appPublishButtonText}" 
+			tooltip="{i18n>appPublishButtonText}"
+			press="onPublishPressed"
+			visible="{ChangeProperties/PublishIsVisible}"
+			enabled="{ChangeProperties/PublishIsEnabled}"
+			/>
+	<Button text="{i18n>appSetOutcomeTrendButtonText}" 
+			press="onSetOutcomeAndTrendPressed"
+			visible="{ChangeProperties/SetOutcomeTrendIsVisible}"
+			enabled="{ChangeProperties/SetOutcomeTrendIsEnabled}"
+			/>
+	<Button text="{i18n>appPublishManuallyButtonText}" 
+			press="onPublishManuallyPressed"
+			visible="{ChangeProperties/PublishManuallyIsVisible}"
+			enabled="{ChangeProperties/PublishManuallyIsEnabled}"
+			/>
+	<Button text="{i18n>appDepublishButtonText}" 
+			tooltip="{i18n>appDepublishButtonText}"
+			press="onDepublishPressed"
+			visible="{ChangeProperties/DepublishIsVisible}"
+			enabled="{ChangeProperties/DepublishIsEnabled}"
+			/>
+</HBox>

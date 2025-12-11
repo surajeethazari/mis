@@ -1,0 +1,24 @@
+<VBox visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}" xmlns="sap.m" xmlns:core="sap.ui.core" class="misNumeric">
+
+		<HBox class="misNumeric" alignItems="Center" visible="{= !${device>/misMobile} }">
+			<Select tooltip="{i18n>generalImpact}" selectedKey="{UpsideImpact}" forceSelection="false">
+				<core:Item key="0" text="" />
+				<core:Item key="3" text="High" />
+				<core:Item key="2" text="Medium" />
+				<core:Item key="1" text="Low" />
+			</Select>
+			<core:Icon src="sap-icon://arrow-top" color="#808080" size="0.5rem" class="sapUiTinyMarginBegin"/>
+			</HBox>
+			<HBox class="misNumeric" alignItems="Center" visible="{= !${device>/misMobile} }">
+			<Select tooltip="{i18n>generalImpact}" selectedKey="{DownsideImpact}" forceSelection="false">
+				<core:Item key="0" text="" />
+				<core:Item key="1" text="Very Low" />
+				<core:Item key="2" text="Low" />
+				<core:Item key="3" text="Medium" />
+				<core:Item key="4" text="High" />
+				<core:Item key="5" text="Very High" />
+			</Select>
+			<core:Icon src="sap-icon://arrow-bottom" color="#808080" size="0.5rem" class="sapUiTinyMarginBegin"/>
+		</HBox>		
+
+</VBox>

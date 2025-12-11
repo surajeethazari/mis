@@ -1,0 +1,20 @@
+<CustomListItem xmlns= "sap.m" xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns:c="mis.common.controls">
+	<FlexBox alignItems="Center" justifyContent="Start">
+		<items>
+			<VBox class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom sapUiSmallMarginEnd">
+				<layoutData>
+					<FlexItemData growFactor="1" />
+				</layoutData>
+				<Link text="{OrgName}" press="onOrgUnitSelected" href="{ path: 'OrgID', formatter: '.getSharedLink' }"/>
+				<Text text="{Perspective}" />
+				<Text text="{path: 'SharedAt', type: 'sap.ui.model.type.DateTime', formatOptions: {style:'short'}} · {SharedByFirstName} {SharedByLastName}"
+					  visible="{= ${SharedByAvailable} === true}"/>
+			</VBox>
+			<c:RemoveConfirmationButton 
+				delete="onDeleteSharedObjects"
+				message="{i18n>generalRemoveRelatedConfirmation}"
+				enabled="{viewModel>/bEditAllowed}"
+				visible="{CanEdit}"/>
+		</items>
+	</FlexBox>
+</CustomListItem>

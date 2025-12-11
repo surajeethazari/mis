@@ -1,0 +1,17 @@
+<mvc:View
+	controllerName="mis.features.errorPages.NotAuthorized"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m">
+
+	<MessagePage
+		title="{i18n>notAuthorizedTitle}"
+		text="{i18n>notAuthorizedText}"
+		icon="{sap-icon://document}"
+		id="page"
+		class="misErrorPage">
+		<customDescription>
+			<Link id="link" text="{i18n>backToWorklist}" press="onLinkPressed" />
+		</customDescription>
+	</MessagePage>
+
+</mvc:View>

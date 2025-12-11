@@ -1,0 +1,41 @@
+<core:FragmentDefinition xmlns="sap.m"
+	xmlns:core="sap.ui.core" xmlns:viz="sap.viz.ui5.controls"
+	xmlns:ui="sap.ui.table" xmlns:mis="mis.common.controls">
+	<GenericTile id="rolesTile" class="misMyFocusTile misGenericTile sapUiTinyMarginBegin sapUiTinyMarginBottom"
+		visible="false" busyIndicatorDelay="0">
+		<TileContent>
+			<VBox>
+				<HBox alignItems='Center'
+					class='sapUiTinyMarginTop sapUiTinyMarginBottom'>
+					<Label design="Bold" text="{i18n>myRoleTileTitle}"
+						class='sapUiTinyMarginBegin sapUiTinyMarginEnd' />
+				</HBox>
+				<Toolbar class="sapUiTinyMarginTop misMyFocusTableHeader" design="Solid">
+						<Text  text="{i18n>myRoleTableTitle}" wrapping="false" class="sapUiTinyMarginBegin"/>						
+				</Toolbar>
+				<ScrollContainer height="{= ${device>/system/tablet} || ${device>/system/phone}? '9rem':'12.4rem'}" width="100%"
+					vertical="true" focusable="true">					
+					 <Table id="idRolesTileTable" inset="false"
+						 growing="true" growingScrollToLoad="true" growingThreshold="{=${RolesData>/}.length}"  items="{path: 'RolesData>/'}" noDataText="{i18n>myRoleTableNoDataText}">
+						<columns>
+							<Column class="misMyRoleTable">					
+								<Text text="" />
+							</Column>
+						</columns>
+						<items>
+							<ColumnListItem>
+								<cells>						
+									<Text text = "{parts: ['RolesData>MISSolutionID','RolesData>OrgName','RolesData>RoleName'], formatter: '._formatRoleTableItem'}"
+									maxLines="3" class="sapUiTinyMarginBegin"/>
+								</cells>
+							</ColumnListItem>
+						</items> 
+					</Table> 
+				</ScrollContainer>
+				<VBox alignItems="End" class="focusObjectAddNewBtn sapUiTinyMarginTop">
+					<Link class="misAccessITLink" text="{i18n>myRoleAccessITLink}" press="handleLinkPress" href="https://accessit.equinor.com"/>
+				</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+</core:FragmentDefinition>

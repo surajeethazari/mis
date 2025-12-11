@@ -1,0 +1,29 @@
+<Dialog xmlns="sap.m" xmlns:c="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	type="Message"
+	class="misPIVSaveDialog"
+	title="{i18n>appSaveQuestionPeriodIndicatorSaveDialog}">
+	<content>
+		<VBox visible="{viewModel>/bShowtargetChoice}">
+			<Text text="{i18n>appNotificationPeriodIndicatorSaveDialogPart1} {PeriodName} {i18n>appNotificationPeriodIndicatorSaveDialogPart2}" />
+			<VBox>
+				<RadioButton selected="true" text="{i18n>appCurrentPeriodOnlyIndicatorSaveDialog}" groupName="target" select="onSelectionChanged" c:value="current" />
+				<RadioButton text="{i18n>appAllPeriodIndicatorSaveDialog}" groupName="target" select="onSelectionChanged" c:value="upcoming" />
+			</VBox>
+		</VBox>
+		<VBox>
+			<Text text=" " />
+			<Text text="{i18n>appNotificationPeriodIndicatorSaveDialogPart3}" />
+			<VBox>
+				<RadioButton text="{i18n>appDepublishPeriodIndicatorSaveDialog}" groupName="action" select="onSelectionChanged" c:value="depublish" enabled="{viewModel>/bEnableSaveAndDepublish}" />
+				<RadioButton text="{i18n>appPublishPeriodIndicatorSaveDialog}" groupName="action" select="onSelectionChanged" c:value="publish" enabled="{viewModel>/bEnableSaveAndPublish}" />
+				<RadioButton selected="true" text="{i18n>appNothingPeriodIndicatorSaveDialog}" groupName="action" select="onSelectionChanged" c:value="save"  />
+			</VBox>
+		</VBox>
+	</content>
+	<beginButton>
+		<Button text="{i18n>appSaveButtonText}" press="onOk" />
+	</beginButton>
+	<endButton>
+		<Button text="{i18n>appCancelButtonText}" press="onCancel" />
+	</endButton>
+</Dialog>

@@ -1,0 +1,43 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:l="sap.ui.layout"
+	xmlns="sap.m">
+	<VBox class="sapUiBigMargin" width="100%" id="riskRadarChartOptions">
+		<f:SimpleForm maxContainerCols="2" editable="true" layout="ResponsiveGridLayout" title="{i18n>riskRadarChartOptionsSimpleFormTitle}" labelSpanL="3" labelSpanM="4" emptySpanL="4" emptySpanM="2" columnsL="1" columnsM="1" class="sapUiSizeCompact editableForm ">
+			<f:content class="sapUiFormTitleH4 sapUiLargeMarginTopBottom">
+				<Label text="{i18n>riskRadarChartScaleLabelText}" class="sapUiFormTitleH4  sapUiLargeMarginTop" />
+				<Select width="100%" enabled="{viewModel>/bEditChartOptionsAllowed}" class="sapUiLargeMarginTop" selectedKey="{optionModel>/ScaleID}" id="fiRadarScale" tooltip="{i18n>riskRadarChartScaleLabelText}">
+					<core:Item text="{i18n>riskRadarChartScaleNo}" key=""/>
+					<core:Item text="{i18n>riskRadarChartScaleL1}" key="1"/>
+					<core:Item text="{i18n>riskRadarChartScaleL2}" key="2"/>
+					<core:Item text="{i18n>riskRadarChartScaleL3}" key="3"/>
+				</Select>
+				
+				<Label text="{i18n>riskRadarChartSectorLabelText}" class="sapUiFormTitleH4  sapUiMediumMarginTop" />
+				<Select width="100%" enabled="{viewModel>/bEditChartOptionsAllowed}" class="sapUiMediumMarginTop" selectedKey="{optionModel>/Sectors}" 
+						change="onSectorSelect" id="fiRadarSector" tooltip="{i18n>riskRadarChartSectorLabelText}">
+					<core:Item text="{i18n>riskRadarChartSectorNo}" key=""/>
+					<core:Item text="{i18n>riskRadarChartSector2}" key="2"/>
+					<core:Item text="{i18n>riskRadarChartSector3}" key="3"/>
+					<core:Item text="{i18n>riskRadarChartSector4}" key="4"/>
+				</Select>
+				
+				<Label text="{i18n>riskRadarChartSectorName1}" class="sapUiFormTitleH4 sapUiSmallMarginTop" />
+				<TextArea id="sectorTitle1" value="{optionModel>/SectorName1}" maxLength="20" rows="1" width="40%" enabled="{viewModel>/bEditChartOptionsAllowed}" 
+					required="true" visible="{= ${optionModel>/Sectors} !== ''}" class="sapUiSmallMarginTop"/>
+				
+				<Label text="{i18n>riskRadarChartSectorName2}" class="sapUiFormTitleH4 sapUiSmallMarginTop" />
+				<TextArea id="sectorTitle2" value="{optionModel>/SectorName2}" maxLength="20" rows="1" width="40%" enabled="{viewModel>/bEditChartOptionsAllowed}" 
+					required="true" visible="{= ${optionModel>/Sectors} !== ''}" class="sapUiSmallMarginTop"/>
+				
+				<Label text="{i18n>riskRadarChartSectorName3}" class="sapUiFormTitleH4 sapUiSmallMarginTop" />
+				<TextArea id="sectorTitle3" value="{optionModel>/SectorName3}" maxLength="20" rows="1" width="40%" enabled="{viewModel>/bEditChartOptionsAllowed}"
+					required="true" visible="{= ${optionModel>/Sectors} === '3' || ${optionModel>/Sectors} === '4'}" class="sapUiSmallMarginTop"/>
+				
+				<Label text="{i18n>riskRadarChartSectorName4}" class="sapUiFormTitleH4 sapUiSmallMarginTop" />
+				<TextArea id="sectorTitle4" value="{optionModel>/SectorName4}" maxLength="20" rows="1"  width="40%" enabled="{viewModel>/bEditChartOptionsAllowed}" 
+					required="true" visible="{= ${optionModel>/Sectors} === '4'}" class="sapUiSmallMarginTop"/>
+			</f:content>
+		</f:SimpleForm>
+	</VBox>
+</core:FragmentDefinition>

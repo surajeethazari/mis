@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: RiskChartCard.js</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: RiskChartCard.js</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>sap.ui.define([
+	"./library",
+	"./StandardCard",
+	"./utils/Utils",
+	"sap/m/Label",
+	"sap/m/Text",
+	"sap/m/Dialog",
+	"sap/ui/model/Filter",
+	"sap/ui/model/FilterOperator",
+	"mis/common/constants/constants",
+	"mis/common/controls/Container",
+	"mis/features/riskChartDialog/RiskMapChartDialog.controller",
+	"mis/features/riskChartDialog/RiskSSUChartDialog.controller"
+], function(
+	library, StandardCard, Utils, Label, Text, Dialog, Filter, FilterOperator,
+	constants, Container, RiskMapChartDialog, RiskSSUChartDialog
+) {
+	"use strict";
+
+	/////////////////////////////////////////////// Hidden Functions ///////////////////////////////////////////////
+
+
+
+	/////////////////////////////////////////////// Class Definition ///////////////////////////////////////////////
+
+	/**
+	 * @class
+	 * @extends mis.common.controls.cards.StandardCard
+	 * @name mis.common.controls.cards.RiskChartCard
+	 */
+	var RiskChartCard = StandardCard.extend("mis.common.controls.cards.RiskChartCard", {
+		renderer: "mis.common.controls.cards.CardRenderer"
+	});
+
+
+	/////////////////////////////////////////////// Control Lifecycle //////////////////////////////////////////////
+
+
+	RiskChartCard.prototype.init = function() {
+		this.addStyleClass("misRiskChartCard");
+		this.setBusy(true);
+		StandardCard.prototype.init.apply(this, arguments);
+	};
+
+	////////////////////////////////////////// Property Getter and Setter //////////////////////////////////////////
+
+	///////////////////////////////////////// Aggregation Getter and Setter ////////////////////////////////////////
+
+	//////////////////////////////////////////////// Public Methods ////////////////////////////////////////////////
+
+	///////////////////////////////////////// RiskChartCard "API" //////////////////////////////////////////
+
+
+	/**
+	 * @public
+	 * @function
+	 * @name mis.common.controls.cards.Card#getItemAggregationName
+	 */
+	RiskChartCard.prototype.getItemAggregationName = function() {
+		return "items";
+	};
+
+	/**
+	 * @public
+	 * @function
+	 * @name mis.common.controls.cards.Card#getItemBiningInfo
+	 */
+	RiskChartCard.prototype.getItemBiningInfo = function() {
+		return {
+			path: "/RiskSet"
+		};
+	};
+
+	/**
+	 * @public
+	 * @function
+	 * @name mis.common.controls.cards.Card#getChartType
+	 */
+	RiskChartCard.prototype.getChartType = function() {
+		throw new Error("[RiskChartCard] getChartType must be overwritten in sub-class");
+	};
+
+
+	/**
+	 * @public
+	 * @function
+	 * @name mis.common.controls.cards.Card#setChartItem
+	 */
+	RiskChartCard.prototype.setChartItem = function(oChartItem) {
+		this._oChartItem = oChartItem;
+	};
+
+	/**
+	 * @public
+	 * @function
+	 * @name mis.common.controls.cards.Card#setChart
+	 */
+	RiskChartCard.prototype.setChart = function(oChart) {
+		this._oChart = oChart;
+		this.removeAllContent();
+		this.addContent(oChart);
+	};
+
+	///////////////////////////////////////////////// Event Handler ////////////////////////////////////////////////
+
+	RiskChartCard.prototype.onConfigurationChange = function() {
+		var mConfiguration = this.getConfiguration();
+		if (!this._oChart || !mConfiguration) {
+			return;
+		}
+
+		this._oChart.bindElement("/ChartOptionSet(" +
+			"MISSolutionID='" + mConfiguration.MISSolutionID + "'," +
+			"OrgID='" + mConfiguration.OrgID + "'," +
+			"ChartType='" + this.getChartType() + "'" +
+			")");
+
+		var sAggregationName = this.getItemAggregationName();
+		var mBindingInfo = this.getItemBiningInfo();
+		mBindingInfo.length = 999;
+		mBindingInfo.filters = [
+			new Filter("MISSolutionID", FilterOperator.EQ, mConfiguration.MISSolutionID),
+			new Filter("PeriodID", FilterOperator.EQ, mConfiguration.PeriodID),
+			new Filter("OrgID", FilterOperator.EQ, mConfiguration.OrgID)
+		];
+		mBindingInfo.template = this._oChartItem;
+
+		this.setBusy(true);
+		this._oChart.bindAggregation(sAggregationName, mBindingInfo);
+
+		Utils.bindingGotData(this._oChart, sAggregationName).then(this.setBusy.bind(this, false, undefined)).then(function() {
+			// Workaround for SSU Chart and Risk Radar
+			// TODO: Investigate Charts and why they sometimes do not update/render correctly
+			var sType = this.getChartType();
+			if (sType === constants.CHART_OPTIONS.MATRIX || sType === constants.CHART_OPTIONS.RADAR) {
+				/* eslint-disable sap-timeout-usage */
+				setTimeout(this._oChart.invalidate.bind(this._oChart), 250);
+				/* eslint-enable sap-timeout-usage */
+			}
+
+		}.bind(this));
+	};
+
+	/////////////////////////////////////////////// Private Functions //////////////////////////////////////////////
+
+
+	return RiskChartCard;
+
+});</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="mis.common.controls.cards.BoundItem.html">BoundItem</a></li><li><a href="mis.common.controls.cards.Card.html">Card</a></li><li><a href="mis.common.controls.cards.CardGroup.html">CardGroup</a></li><li><a href="mis.common.controls.cards.CardLayout.html">CardLayout</a></li><li><a href="mis.common.controls.cards.chart.ActionRingChart.html">ActionRingChart</a></li><li><a href="mis.common.controls.cards.chart.NumberChartItem.html">NumberChartItem</a></li><li><a href="mis.common.controls.cards.dialogs.CardConfigurationDialog.html">CardConfigurationDialog</a></li><li><a href="mis.common.controls.cards.dialogs.GroupConfigurationDialog.html">GroupConfigurationDialog</a></li><li><a href="mis.common.controls.cards.DomBasedCard.html">DomBasedCard</a></li><li><a href="mis.common.controls.cards.lib.ActionRingChartCard.html">ActionRingChartCard</a></li><li><a href="mis.common.controls.cards.OrgUnitCards.html">OrgUnitCards</a></li><li><a href="mis.common.controls.cards.RiskChartCard.html">RiskChartCard</a></li><li><a href="mis.common.controls.cards.SimpleCard.html">SimpleCard</a></li><li><a href="mis.common.controls.cards.StandardCard.html">StandardCard</a></li><li><a href="mis.common.controls.cards.utils.ConfigurationStore.html">ConfigurationStore</a></li><li><a href="mis.common.controls.cards.utils.MisUtils.html">MisUtils</a></li><li><a href="mis.common.controls.cards.utils.Utils.html">Utils</a></li></ul><h3>Namespaces</h3><ul><li><a href="mis.common.controls.cards.html">cards</a></li><li><a href="mis.common.controls.cards.charts.html">charts</a></li><li><a href="mis.common.controls.cards.constants.html">constants</a></li><li><a href="mis.common.controls.cards.dialogs.html">dialogs</a></li><li><a href="mis.common.controls.cards.lib.html">lib</a></li><li><a href="mis.common.controls.cards.utils.html">utils</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 3.5.5</a> on Mon Sep 24 2018 11:07:09 GMT+0200 (W. Europe Daylight Time)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

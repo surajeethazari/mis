@@ -1,0 +1,540 @@
+<View controllerName="mis.features.solutionExport.ExportMeeting"
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:l="sap.ui.layout"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:c="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns:html="http://www.w3.org/1999/xhtml"
+	displayBlock="true"
+	class="misMeetingExport">
+
+	<mis:ExportHeader id="header" />
+
+
+	<Text class="misExportTitle" text="{viewModel>/oMeeting/Subject}" />
+
+	<VBox class="misExportInfo">
+		<HBox>
+			<Text text="Reporting Period:" class="sapUiTinyMarginEnd"/>
+			<Text text="{viewModel>/sPeriod}"/>
+		</HBox>
+		<HBox>
+			<Text text="Organizational Unit:" class="sapUiTinyMarginEnd"/>
+			<Text text="{viewModel>/oMeeting/OrgName}"/>
+		</HBox>
+		<HBox>
+			<Text text="Meeting Date:" class="sapUiTinyMarginEnd"/>
+			<Text text="{path: 'viewModel>/oMeeting/StartDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"/>
+		</HBox>
+
+		<HBox>
+			<Text text="Owner:" class="sapUiTinyMarginEnd"/>
+			<Text text="{viewModel>/oMeeting/Owner/FirstName} {viewModel>/oMeeting/Owner/LastName}"/>
+		</HBox>
+	</VBox>
+
+	<Text class="misExportSubTitle" text="{i18n>exportRiskTOC}" />
+
+	<!-- TODO add sublevel -->
+	<List items="{viewModel>/aComments}" showNoData="false" showSeparators="None">
+		<CustomListItem>
+			<Text text="{viewModel>TocNumber} {viewModel>Summary}" class="tocLevel2"/>
+		</CustomListItem>
+	</List>
+
+	<!-- TOC -->
+
+	<html:ol class="misExportTOC">
+		<html:li class="misExportTOCLevel1">Meeting</html:li>
+		<html:li class="misExportTOCLevel1">Agenda</html:li>
+		<html:li class="misExportTOCLevel1">Topics</html:li>
+		<List items="{viewModel>/oMeeting/Topics}" showNoData="false" showSeparators="None">
+			<CustomListItem>
+				<Text text="{viewModel>TocNumber} {viewModel>Subject}" class="tocLevel2"/>
+				<VBox>
+					<Text text="{viewModel>TocNumberLinks} Links" class="tocLevel3" visible="{= ${viewModel>Links}.length > 0}"/>
+					<Text text="{viewModel>TocNumberAttachments} Attachments" class="tocLevel3" visible="{= ${viewModel>Attachments}.length > 0}"/>
+					<Text text="{viewModel>TocNumberComments} Comments" class="tocLevel3" visible="{= ${viewModel>Comments}.length > 0}"/>
+
+					<List items="{viewModel>OrgUnits}" showNoData="false" showSeparators="None" visible="{= ${viewModel>OrgUnits}.length > 0}">
+						<CustomListItem>
+							<Text text="{viewModel>TocNumber} Overview - {viewModel>OrgName}" class="tocLevel3"/>
+						</CustomListItem>
+					</List>
+
+					<Text text="{viewModel>TocNumberCharts} Charts" class="tocLevel3" visible="{= ${viewModel>Charts}.length > 0}"/>
+					<Text text="{viewModel>TocNumberRisks} Risks" class="tocLevel3" visible="{= ${viewModel>RelatedRisks}.length > 0}"/>
+					<Text text="{viewModel>TocNumberRiskIsues} Risk Issues" class="tocLevel3" visible="{= ${viewModel>RelatedRiskIssues}.length > 0}"/>
+					<Text text="{viewModel>TocNumberActions} Actions" class="tocLevel3" visible="{= ${viewModel>RelatedActions}.length > 0}"/>
+					<Text text="{viewModel>TocNumberIndicators} Indicators" class="tocLevel3" visible="{= ${viewModel>RelatedIndicators}.length > 0}"/>
+				</VBox>
+			</CustomListItem>
+		</List>
+	</html:ol>
+
+	<!-- CONTENT Meeting -->
+
+	<Text class="misExportSubTitle misNewPage level1Absolute contentVSpacerBottomSmall" text="1. Meeting" />
+
+	<VBox class="">
+		<VBox class="level2Absolute labelText">
+			<HBox>
+				<Label text="DATE: "/>
+				<Text text="{path: 'viewModel>/oMeeting/StartDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" class="misExportTextValue"/>
+			</HBox>
+			<HBox>
+				<Label text="OWNER: "/>
+				<Text text="{viewModel>/oMeeting/Owner/FirstName} {viewModel>/oMeeting/Owner/LastName}" class="misExportTextValue"/>
+			</HBox>
+			<HBox>
+				<Label text="PARTICIPANTS: "/>
+				<Text text="{path: 'viewModel>/oMeeting/Organizers', formatter: '.nameListFormatter'}" class="misExportTextValue"/>
+			</HBox>
+			<VBox class="contentRichText">
+				<Label text="PURPOSE: "/>
+				<core:HTML content="{path: 'viewModel>/oMeeting/Purpose', formatter: '.formatterSanitizeHTML'}"/>
+			</VBox>
+			<VBox class="contentRichText">
+				<Label text="SUMMARY: "/>
+				<core:HTML content="{path: 'viewModel>/oMeeting/Summary', formatter: '.formatterSanitizeHTML'}"/>
+			</VBox>
+	
+			<Text class="level3Absolute level3Title noMarginBottom" text="{viewModel>/oMeeting/RelatedActions/TocNumber} Related Actions" visible="{= ${viewModel>/oMeeting/RelatedActions}.length > 0}"/>
+			<List items="{viewModel>/oMeeting/RelatedActions}" showNoData="false" showSeparators="None" class="">
+				<CustomListItem class="misForceBlock">		
+						<Text class="level4Absolute level4Title" text="{viewModel>ObjLinkToAction/TocNumber} {viewModel>ObjLinkToAction/Subject}"/>
+						<HBox class="level5Absolute labelText">
+							<Label text="RESPONSIBLE: "  class="misExportTextValue"/>
+							<Text text="{ path: 'viewModel>ObjLinkToAction/PersonResponsibles', formatter: '._formatterMultiplePeople' }"  class="misExportTextValue"/>
+						</HBox>
+						<HBox class="level5Absolute labelText">
+							<Label text="ORGANIZATIONAL UNIT: "/> <Text text="{viewModel>ObjLinkToAction/OrgName}"  class="misExportTextValue"/>
+						</HBox>
+						<HBox class="level5Absolute labelText">
+							<Label text="DUE DATE: "/> <Text text="{path: 'viewModel>ObjLinkToAction/DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'medium'}}"  class="misExportTextValue"/>
+						</HBox>
+						<HBox class="level5Absolute labelText">
+							<Label text="STATUS: "/> <Text text="{viewModel>ObjLinkToAction/Status}"  class="misExportTextValue"/>
+						</HBox>
+						<HBox class="level5Absolute labelText">
+							<Label text="OUTCOME: "/> <Text text="{viewModel>ObjLinkToAction/Outcome}"  class="misExportTextValue"/>
+						</HBox>
+						<HBox class="level5Absolute labelText">
+							<Label text="COMPLETION: "/> <Text text="{path: 'viewModel>ObjLinkToAction/CompletionRate', formatter: '.completionRateFormatter'}%"  class="misExportTextValue"/>
+						</HBox>
+						<HBox class="level5Absolute labelText">
+							<Label text="PRIO: "/> <Text text="{viewModel>ObjLinkToAction/Priority}"  class="misExportTextValue"/>
+						</HBox>
+						<List items="{viewModel>ObjLinkToAction/Tasks}" showNoData="false" showSeparators="None"
+								visible="{= ${viewModel>ObjLinkToAction/Tasks}.length > 0 &amp;&amp; ${viewModel>ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }" class="">
+							<CustomListItem class="misForceBlock misObjectPageBreak">
+								<Text class="level5Title level5Absolute" text="{viewModel>TocNumber} Task"/>
+								<HBox class="labelText level6Absolute">
+									<Label text="Title: "/>
+									<Text text="{viewModel>Subject}" class="misExportTextValue"/>
+								</HBox>
+								<HBox class="labelText level6Absolute">
+									<Label text="RESPONSIBLE: "/>
+									<Text text="{ path: 'viewModel>Responsibles', formatter: '._formatterMultiplePeople' }" class="misExportTextValue"/>
+								</HBox>
+								<HBox class="labelText level6Absolute">
+									<Label text="STATUS: "/>
+									<Text text="{viewModel>Status}" class="misExportTextValue"/>
+								</HBox>
+								<HBox class="labelText level6Absolute">
+									<Label text="OUTCOME: "/>
+									<Text text="{viewModel>Outcome}" class="misExportTextValue"/>
+								</HBox>
+								<HBox class="labelText level6Absolute">
+									<Label text="DUE DATE: "/>
+									<Text text="{path: 'viewModel>DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'medium'}}" class="misExportTextValue"/>
+								</HBox>
+								<HBox class="labelText level6Absolute">
+									<Label text="COMMENT: "/>
+									<Text text="{viewModel>TaskComment}" class="misExportTextValue"/>
+								</HBox>
+							</CustomListItem>
+						</List>
+					</CustomListItem>
+				</List>
+			</VBox>
+	</VBox>
+
+
+	<!-- CONTENT Agenda -->
+
+	<Text class="misExportSubTitle misNewPage level1Absolute" text="2. Agenda" />
+
+	<!-- agenda topics list from meetings detail view-->
+	<mis:QuickEditTable
+		class="level2Absolute"
+		id="topicsTable"
+		allowCreate="false"
+		allowEdit="false"
+		fixedLayout="false"
+		growing="false"
+		growingScrollToLoad="false"
+		defaultSorter="Sequence"
+		itemHeaderText="{i18n>meetingAgendaTopicsHeader}"
+		updateFinished="onTopicTableUpdated"
+		>
+		<mis:columns>
+			<Column width="5rem">
+				<Text text="{i18n>generalStartTime}" tooltip="{i18n>generalStartTime}" wrapping="false" />
+			</Column>
+			<Column width="7rem">
+				<Text text="{i18n>meetingDurationTextText}" tooltip="{i18n>meetingDurationTextText}" wrapping="false" />
+			</Column>
+			<Column>
+				<Text text="{i18n>meetingTopicTextText}" wrapping="false" />
+			</Column>
+			<Column width="10%">
+				<Text text="{i18n>generalPurpose}" wrapping="false" />
+			</Column>
+			<Column width="20%">
+				<Text text="{i18n>generalResponsible}" wrapping="true" />
+			</Column>
+			<Column width="12%">
+				<Text text="" />
+			</Column>
+		</mis:columns>
+		<mis:displayTemplate>
+			<ColumnListItem type="Inactive">
+				<cells>
+					<Text text="--:--" class="topicStartTime" />
+
+					<Text text="{viewModel>Duration} Minutes" />
+
+					<Text text="{viewModel>Subject}" />
+
+					<Text text="{ path: 'viewModel>Purpose', formatter: '._formatterPurpose' }" />
+
+					<Text text="{ path: 'viewModel>Responsibles', formatter: '.nameListFormatter' }" wrapping="true" />
+
+					<HBox alignItems="Start" justifyContent="Start">
+						<Button icon="sap-icon://globe"
+							tooltip="{i18n>generalExternalLinks}"
+							text="{= ${viewModel>Links}.length === 0 ? '&#160;' : ${viewModel>Links}.length }"
+							type="Transparent"
+							class="relatedObjectMeetingButton"
+							width="3.0rem"
+							press="onShowExternalLinks"/>
+						<Button icon="sap-icon://attachment"
+							tooltip="{i18n>generalAttachmentButtonTooltip}"
+							text="{= ${viewModel>Attachments}.length === 0 ? '&#160;' : ${viewModel>Attachments}.length }"
+							type="Transparent"
+							class="relatedObjectMeetingButton"
+							width="3.0rem"
+							press="onShowAttachmentsPopover"/>
+						<Button icon="sap-icon://comment"
+							tooltip="{i18n>generalComments}"
+							text="{= ${viewModel>Comments}.length === 0 ? '&#160;' : ${viewModel>Comments}.length }"
+							type="Transparent"
+							class="misIconGroupMarginRight relatedObjectMeetingButton"
+							width="3.0rem"
+							press="onShowComments"/>
+						<Button icon="sap-icon://compare-2"
+							tooltip="{i18n>riskRelatedRiskRiskIssuesTitleText}"
+							text="{= (${viewModel>RelatedRisks}.length + ${viewModel>RelatedRiskIssues}.length) === 0 ? '&#160;' : (${viewModel>RelatedRisks}.length + ${viewModel>RelatedRiskIssues}.length) }"
+							type="Transparent"
+							class="relatedObjectMeetingButton"
+							width="3.0rem"
+							press="onShowRelatedRisks"/>
+						<Button icon="sap-icon://complete"
+							tooltip="{i18n>generalRelatedActions}"
+							text="{= ${viewModel>RelatedActions}.length === 0 ? '&#160;' : ${viewModel>RelatedActions}.length }"
+							type="Transparent"
+							class="relatedObjectMeetingButton"
+							width="3.0rem"
+							press="onShowRelatedActions"/>
+						<Button icon="sap-icon://vertical-bar-chart"
+							tooltip="{i18n>indicatorRelatedTitleText}"
+							text="{= ${viewModel>RelatedIndicators}.length === 0 ? '&#160;' : ${viewModel>RelatedIndicators}.length }"
+							type="Transparent"
+							class="relatedObjectMeetingButton"
+							width="3.0rem"
+							press="onShowRelatedIndicators"/>
+
+						<Button icon="sap-icon://opportunity"
+							tooltip="Links to Organizational Units"
+							text="{= ${viewModel>OrgUnits}.length === 0 ? '&#160;' : ${viewModel>OrgUnits}.length }"
+							type="Transparent"
+							class="misIconGroupMarginLeft relatedObjectMeetingButton"
+							width="3.0rem"
+							press="onShowOrgUnits"/>
+
+					</HBox>
+				</cells>
+			</ColumnListItem>
+		</mis:displayTemplate>
+	</mis:QuickEditTable>
+
+
+	<!-- CONTENT Topics -->
+
+	<Text class="misExportSubTitle misNewPage level1Absolute" text="3. Topics" />
+	<List
+		items="{viewModel>/oMeeting/Topics}"
+		showNoData="false"
+		showSeparators="None"
+		class="">
+		<CustomListItem class="misForceBlock">
+			<l:VerticalLayout class="misForceBlock">
+				<Text class="level2Title level2Absolute noMarginBottom" text="{viewModel>TocNumber} {viewModel>Subject}"/>
+
+				<Text class="level3Absolute level3Title" text="{viewModel>TocNumberLinks} Links" visible="{= ${viewModel>Links}.length > 0}"/>
+				<List items="{viewModel>Links}" showNoData="false" showSeparators="None" visible="{= ${viewModel>Links}.length > 0}">
+					<CustomListItem>
+						<Link class="level4Absolute" text="{parts: ['viewModel>Description', 'viewModel>Link'], formatter: '._formatterLink' }" href="{viewModel>Link}" wrapping="true" target="_blank" />
+					</CustomListItem>
+				</List>
+
+				<Text class="level3Absolute level3Title" text="{viewModel>TocNumberAttachments} Attachments" visible="{= ${viewModel>Attachments}.length > 0}"/>
+				<List items="{viewModel>Attachments}" showNoData="false" showSeparators="None" visible="{= ${viewModel>Attachments}.length > 0}">
+					<CustomListItem>
+						<Text class="level4Absolute" text="{viewModel>Filename}"/>
+					</CustomListItem>
+				</List>
+
+
+				<Text class="level3Absolute level3Title noMarginBottom" text="{viewModel>TocNumberComments} Comments" visible="{= ${viewModel>Comments}.length > 0}"/>
+				<List items="{viewModel>Comments}" showNoData="false" showSeparators="None" visible="{= ${viewModel>Comments}.length > 0}" class="">
+					<CustomListItem class="misForceBlock misObjectPageBreak ">
+						<Text class="level4Title level4Absolute" text="{viewModel>TocNumber} Comment"/>
+						<HBox class="labelText level5Absolute">
+							<Label text="SUMMARY: "/>
+							<Text text="{viewModel>Summary}" class="misExportTextValue"/>
+						</HBox>
+						<VBox class="level5Absolute contentRichText labelText" visible="{= ${viewModel>/oPrintCriterias/IncludeCommentDescription4AgendaTopics} === true}">
+							<Label text="DESCRIPTION: "/>
+							<core:HTML content="{path: 'viewModel>Description', formatter: '.formatterSanitizeHTML'}"/>
+						</VBox>
+					</CustomListItem>
+				</List>
+
+
+				<!--<List items="{viewModel>OrgUnits}" showNoData="false" showSeparators="None" visible="{= ${viewModel>OrgUnits}.length > 0}">
+					<CustomListItem class="misForceBlock misObjectPageBreak">
+						<Text class="level3Absolute level3Title" text="{viewModel>TocNumber} Overview - {viewModel>OrgName}"/>-->
+
+						<!-- Org Unit Overview -->
+						<!--<l:VerticalLayout class="misForceBlock a2aOverview level4Absolute">
+							<core:Fragment fragmentName="mis.features.partnerReports.IndicatorTable" type="XML" />
+						</l:VerticalLayout>
+					</CustomListItem>
+				</List>-->
+
+				<Text class="level3Absolute level3Title noMarginBottom" text="{viewModel>TocNumberCharts} Charts" visible="{= ${viewModel>Charts}.length > 0}"/>
+				<List items="{viewModel>Charts}" showNoData="false" showSeparators="None" visible="{= ${viewModel>Charts}.length > 0}" class="">
+					<CustomListItem class="misForceBlock misObjectPageBreak">
+						<Text class="level4Absolute level4Title" text="{viewModel>TocNumber} Chart"/>
+						<mis:Chart visible="{= ${viewModel>ChartType} === 'M' || ${viewModel>ChartType} === 'P'}" active="true" chartType="{viewModel>ChartType}" orgUnitId="{viewModel>OrgID}" periodId="{viewModel>/sPeriodId}" solutionId="{viewModel>ObjectMISSolutionID}" />
+					</CustomListItem>
+				</List>
+
+
+				<Text class="level3Absolute level3Title noMarginBottom" text="{viewModel>TocNumberRisks} Risks" visible="{= ${viewModel>RelatedRisks}.length > 0}"/>
+				<List items="{viewModel>RelatedRisks}" showNoData="false" showSeparators="None" visible="{= ${viewModel>RelatedRisks}.length > 0}" class="">
+					<CustomListItem class="misForceBlock misObjectPageBreak">
+						<Text class="level4Absolute level4Title" text="{viewModel>TocNumber} Risk"/>
+						<HBox class="level5Absolute labelText">
+							<Label text="TITLE: "/>
+							<Text text="{viewModel>ObjLinkToRisk/Subject}" class="misExportTextValue"/>
+						</HBox>
+						<HBox class="level5Absolute labelText" visible="{= ${viewModel>ObjLinkToRisk/ChangeProperties/AuthOnlyTitleDisplay} === false }">
+							<Label text="PERSPECTIVE: "/>
+							<Text text="{viewModel>ObjLinkToRisk/Perspective}" class="misExportTextValue"/>
+						</HBox>
+						<HBox class="level5Absolute labelText" visible="{= ${viewModel>ObjLinkToRisk/ChangeProperties/AuthOnlyTitleDisplay} === false }">
+							<Label text="RISK CATEGORY: "/>
+							<Text text="{viewModel>ObjLinkToRisk/RiskCategory}" class="misExportTextValue"/>
+						</HBox>
+						<HBox class="level5Absolute labelText" visible="{= ${viewModel>ObjLinkToRisk/ChangeProperties/AuthOnlyTitleDisplay} === false }">
+							<Label text="REFERENCE VALUE DESCRIPTION: "/>
+							<Text text="{viewModel>ObjLinkToRisk/ReferenceValue}" class="misExportTextValue"/>
+						</HBox>
+						<HBox class="level5Absolute labelText" visible="{= ${viewModel>ObjLinkToRisk/ChangeProperties/AuthOnlyTitleDisplay} === false }">
+							<Label text="RISK FACTORS DESCRIPTION: "/>
+							<Text text="{viewModel>ObjLinkToRisk/RiskFactors}" class="misExportTextValue"/>
+						</HBox>
+						<HBox class="level5Absolute labelText">
+							<Label text="TREND: "/> <mis:Info class="misRiskTrendInfoExport" text="{viewModel>ObjLinkToRisk/Trend}" icon="{path: 'viewModel>ObjLinkToRisk/TrendID', formatter: '._formatter.riskTrendIDToIcon'}"/>
+						</HBox>
+						<HBox class="level5Absolute labelText" visible="{= ${viewModel>ObjLinkToRisk/ChangeProperties/AuthOnlyTitleDisplay} === false }">
+							<Label text="IMPACT DESCRIPTION: "/>
+							<Text text="{viewModel>ObjLinkToRisk/ImpactDescription}" class="misExportTextValue"/>
+						</HBox>
+					</CustomListItem>
+				</List>
+
+
+				<Text class="level3Absolute level3Title noMarginBottom" text="{viewModel>TocNumberActions} Actions" visible="{= ${viewModel>RelatedActions}.length > 0}"/>
+				<List items="{viewModel>RelatedActions}" showNoData="false" showSeparators="None" visible="{= ${viewModel>RelatedActions}.length > 0}" class="">
+					<CustomListItem class="misForceBlock misObjectPageBreak">
+						<Text class="level4Absolute level4Title" text="{viewModel>TocNumber} Action"/>
+						<HBox class="level5Absolute labelText">
+							<Label text="TITLE: "/>
+							<Text text="{viewModel>ObjLinkToAction/Subject}" class="misExportTextValue"/>
+						</HBox>
+						<HBox class="level5Absolute labelText" visible="{= ${viewModel>ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }">
+							<Label text="PERSPECTIVE: "/>
+							<Text text="{viewModel>ObjLinkToAction/Perspective}" class="misExportTextValue"/>
+						</HBox>
+						<HBox class="level5Absolute labelText" visible="{= ${viewModel>ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }">
+							<Label text="RESPONSIBLE: "/>
+							<Text text="{viewModel>ObjLinkToAction/PersonResponsibles/FirstName} {viewModel>ObjLinkToAction/PersonResponsibles/LastName}" class="misExportTextValue"/>
+						</HBox>
+						<HBox class="level5Absolute labelText" visible="{= ${viewModel>ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }">
+							<Label text="COMPLETION: "/>
+							<Text text="{path: 'viewModel>ObjLinkToAction/CompletionRate', formatter: '.completionRateFormatter'}%" class="misExportTextValue"/>
+						</HBox>
+						<HBox class="level5Absolute labelText" visible="{= ${viewModel>ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }">
+							<Label text="STATUS: "/>
+							<Text text="{viewModel>ObjLinkToAction/Status}" class="misExportTextValue"/>
+						</HBox>
+						<HBox class="level5Absolute labelText" visible="{= ${viewModel>ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }">
+							<Label text="START DATE: "/>
+							<Text text="{path: 'viewModel>ObjLinkToAction/StartDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'medium'}}" class="misExportTextValue"/>
+						</HBox>
+						<HBox class="level5Absolute labelText" visible="{= ${viewModel>ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }">
+							<Label text="END DATE: "/>
+							<Text text="{path: 'viewModel>ObjLinkToAction/EndDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'medium'}}" class="misExportTextValue"/>
+						</HBox>
+						<HBox class="level5Absolute labelText" visible="{= ${viewModel>ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }">
+							<Label text="DUE DATE: "/>
+							<Text text="{path: 'viewModel>ObjLinkToAction/DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'medium'}}" class="misExportTextValue"/>
+						</HBox>
+						<VBox class="level5Absolute contentRichText labelText" visible="{= ${viewModel>/oPrintCriterias/IncludeDescription4Action} === true &amp;&amp; ${viewModel>ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }">
+							<Label text="DESCRIPTION: "/>
+							<core:HTML content="{path: 'viewModel>ObjLinkToAction/Description', formatter: '.formatterSanitizeHTML'}"/>
+						</VBox>
+
+						<List items="{viewModel>ObjLinkToAction/Tasks}" showNoData="false" showSeparators="None"
+								visible="{= ${viewModel>ObjLinkToAction/Tasks}.length > 0 &amp;&amp; ${viewModel>/oPrintCriterias/IncludeTasks4Action} === true &amp;&amp; ${viewModel>ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }" class="">
+							<CustomListItem class="misForceBlock misObjectPageBreak">
+								<Text class="level5Title level5Absolute" text="{viewModel>TocNumber} Task"/>
+								<HBox class="labelText level6Absolute">
+									<Label text="Title: "/>
+									<Text text="{viewModel>Subject}" class="misExportTextValue"/>
+								</HBox>
+								<HBox class="labelText level6Absolute">
+									<Label text="RESPONSIBLE: "/>
+									<Text text="{ path: 'viewModel>Responsibles', formatter: '._formatterMultiplePeople' }" class="misExportTextValue"/>
+								</HBox>
+								<HBox class="labelText level6Absolute">
+									<Label text="STATUS: "/>
+									<Text text="{viewModel>Status}" class="misExportTextValue"/>
+								</HBox>
+								<HBox class="labelText level6Absolute">
+									<Label text="OUTCOME: "/>
+									<Text text="{viewModel>Outcome}" class="misExportTextValue"/>
+								</HBox>
+								<HBox class="labelText level6Absolute">
+									<Label text="DUE DATE: "/>
+									<Text text="{path: 'viewModel>DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'medium'}}" class="misExportTextValue"/>
+								</HBox>
+								<HBox class="labelText level6Absolute">
+									<Label text="COMMENT: "/>
+									<Text text="{viewModel>TaskComment}" class="misExportTextValue"/>
+								</HBox>
+							</CustomListItem>
+						</List>
+
+
+					</CustomListItem>
+				</List>
+
+
+				<Text class="level3Absolute level3Title noMarginBottom" text="{viewModel>TocNumberIndicators} Indicators" visible="{= ${viewModel>RelatedIndicators}.length > 0}"/>
+				<!-- IV -->
+				<List items="{viewModel>RelatedIndicators}" showNoData="false" showSeparators="None" visible="{= ${viewModel>RelatedIndicators}.length > 0 &amp;&amp; ${viewModel>/bIsPIVMode} === false}" class="">
+					<CustomListItem class="misForceBlock misObjectPageBreak">
+						<Text class="level4Absolute level4Title" text="{viewModel>TocNumber} Indicator"/>
+						<HBox class="level5Absolute labelText">
+							<Label text="TITLE: "/>
+							<Text text="{viewModel>ObjLinkToIndicator/SubjectConcatenated}" class="misExportTextValue"/>
+						</HBox>
+						<HBox class="level5Absolute labelText" binding="{viewModel>ObjLinkToIndicator}" visible="{= ${viewModel>ObjLinkToIndicator/ChangeProperties/AuthOnlyTitleDisplay} === false }">
+							<Label text="OUTCOME: "/>
+							<core:Fragment fragmentName="mis.features.solutionExport.IndicatorOutcome" type="XML" />
+						</HBox>
+						<HBox class="level5Absolute labelText" binding="{viewModel>ObjLinkToIndicator}" visible="{= ${viewModel>ObjLinkToIndicator/ChangeProperties/AuthOnlyTitleDisplay} === false }">
+							<Label text="TREND: "/>
+							<core:Fragment fragmentName="mis.features.solutionExport.IndicatorTrend" type="XML" />
+						</HBox>
+						<HBox class="level5Absolute labelText">
+							<Label text="TARGET: "/> <Text text="{viewModel>ObjLinkToIndicator/IVTarget}" class="misExportTextValue"/>
+						</HBox>
+
+					</CustomListItem>
+				</List>
+				<!-- PIV -->
+				<List items="{viewModel>RelatedIndicators}" showNoData="false" showSeparators="None" visible="{= ${viewModel>RelatedIndicators}.length > 0 &amp;&amp; ${viewModel>/bIsPIVMode} === true }" class="">
+					<CustomListItem class="misForceBlock misObjectPageBreak">
+						<Text class="level4Absolute level4Title" text="{viewModel>TocNumber} Indicator"/>
+						<HBox class="level5Absolute labelText">
+							<Label text="TITLE: "/>
+							<Text text="{viewModel>ObjLinkToIndPerVar/SubjectConcatenated}" class="misExportTextValue"/>
+						</HBox>
+						<l:VerticalLayout class="misForceBlock" visible="{= ${viewModel>ObjLinkToIndPerVar/ChangeProperties/AuthOnlyTitleDisplay} === false }">
+							<HBox class="level5Absolute labelText" binding="{viewModel>ObjLinkToIndPerVar}">
+								<Label text="OUTCOME: "/>
+								<core:Fragment fragmentName="mis.features.solutionExport.IndicatorOutcome" type="XML" />
+							</HBox>
+							<HBox class="level5Absolute labelText" binding="{viewModel>ObjLinkToIndPerVar}">
+								<Label text="TREND: "/>
+								<core:Fragment fragmentName="mis.features.solutionExport.IndicatorTrend" type="XML" />
+							</HBox>
+
+							<HBox class="level5Absolute labelText" visible="{viewModel>ObjLinkToIndPerVar/DisplayListAAA}">
+								<Label text="ACTUAL: "/>
+								<Text text="{= ${viewModel>ObjLinkToIndPerVar/ActualNull} !== true ? ${viewModel>ObjLinkToIndPerVar/Actual} : ''}" class="misExportTextValue"/>
+							</HBox>
+							<HBox class="level5Absolute labelText" visible="{viewModel>ObjLinkToIndPerVar/DisplayListAAA}">
+								<Label text="ACTUAL YTD: "/>
+								<Text text="{= ${viewModel>ObjLinkToIndPerVar/ActualYTDNull} !== true ? ${viewModel>ObjLinkToIndPerVar/ActualYtd} : ''}" class="misExportTextValue"/>
+							</HBox>
+							<HBox class="level5Absolute labelText" visible="{viewModel>ObjLinkToIndPerVar/DisplayListAAA}">
+								<Label text="AVERAGE 12m: "/>
+								<Text text="{= ${viewModel>ObjLinkToIndPerVar/Average12MNull} !== true ? ${viewModel>ObjLinkToIndPerVar/Average12m} : ''}" class="misExportTextValue"/>
+							</HBox>
+							<HBox class="level5Absolute labelText" visible="{viewModel>ObjLinkToIndPerVar/DisplayListForecast}">
+								<Label text="FORECAST: "/>
+								<Text text="{= ${viewModel>ObjLinkToIndPerVar/ForecastNull} !== true ? ${viewModel>ObjLinkToIndPerVar/Forecast} : ''}" class="misExportTextValue"/>
+							</HBox>
+							<HBox class="level5Absolute labelText" visible="{viewModel>ObjLinkToIndPerVar/DisplayListTarget}">
+								<Label text="TARGET: "/>
+								<Text text="{= ${viewModel>ObjLinkToIndPerVar/TargetNull} !== true ? ${viewModel>ObjLinkToIndPerVar/Target} : ''}" class="misExportTextValue"/>
+							</HBox>
+
+							<mis:ExportReport url="{viewModel>ObjLinkToIndPerVar/IndicatorHtmlURL}" contentClass="{ path: 'viewModel>ObjLinkToIndPerVar/ReportResultURLType', formatter: '.formatterIndicatorTypeClass' }" />
+
+							<List items="{viewModel>ObjLinkToIndPerVar/Comments}" showNoData="false" showSeparators="None"
+								visible="{= ${viewModel>ObjLinkToIndPerVar/Comments}.length > 0 &amp;&amp; ${viewModel>/oPrintCriterias/IncludeComment4Indicators} === true }" class="">
+								<CustomListItem class="misForceBlock misObjectPageBreak">
+									<Text class="level5Title  level5Absolute" text="{viewModel>TocNumber} Comment"/>
+									<HBox class="labelText level6Absolute">
+										<Label text="SUMMARY: "/>
+										<Text text="{viewModel>Summary}" class="misExportTextValue"/>
+									</HBox>
+									<VBox class="level6Absolute contentRichText labelText" visible="{= ${viewModel>/oPrintCriterias/IncludeDescription4IndicatorComment} === true}">
+										<Label text="DESCRIPTION: "/>
+										<core:HTML content="{path: 'viewModel>Description', formatter: '.formatterSanitizeHTML'}"/>
+									</VBox>
+								</CustomListItem>
+							</List>
+						</l:VerticalLayout>
+
+					</CustomListItem>
+				</List>
+
+
+			</l:VerticalLayout>
+		</CustomListItem>
+	</List>
+	<html:div class="misExportFooter">
+		<Text text="Produced {path: 'viewModel>/dateNow', type: 'sap.ui.model.type.DateTime', formatOptions: {UTC: false, style:'medium'}} © 2020 Equinor"/>
+	</html:div>
+
+</View>

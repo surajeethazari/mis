@@ -1,0 +1,254 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:c="mis.common.controls"
+	xmlns:core="sap.ui.core"
+	xmlns:viz="sap.viz.ui5.controls"
+	xmlns:viz.data="sap.viz.ui5.data"
+	xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<Toolbar class="misChartviewToolbar sapUiSmallMarginBottom" >
+		<content>
+			<ToolbarSpacer/>
+			<Button id="idGlobalFilter"
+				 icon="sap-icon://filter"
+				text="{i18n>globalFilters}" 
+				class="misLiveReportsFilterButtons"
+				tooltip="{i18n>globalFilters}" 
+				press="onPressFilters"/>
+
+			<c:MenuButton class="misMyAreaAddMenuButton" icon="sap-icon://add" enabled="{overviewRoot>ChangeProperties/CanEditA2A}"
+				visible="{viewModel>/bShowMenuButton}">
+				<Menu id="myAreaAddMenu" class="misMyAreaAddMenu" itemSelected="onAddTextObject">	
+					<MenuItem text="{i18n>generalRisk}" icon="sap-icon://compare-2"  custom:type="R" enabled="{userContext>/AuthEditRisks}"/>
+					<MenuItem text="{i18n>generalRiskIssue}" icon="sap-icon://compare-2" custom:type="RI" enabled="{userContext>/AuthEditRiskIssues}"/>
+					<MenuItem text="{i18n>generalTaskRisksLabel}" icon="sap-icon://compare-2"  custom:type="TR" enabled="true"/>
+					<MenuItem text="{i18n>generalAction}" icon="sap-icon://complete" custom:type="A" enabled="{userContext>/AuthEditActions}"/>	
+					<MenuItem text="{i18n>riskAssuranceActivity}" icon="sap-icon://shield" custom:type="AC" enabled="{userContext>/AuthEditActivities}"/>
+					<MenuItem text="{i18n>generalMeeting}" icon="sap-icon://SAP-icons-TNT/start-timer-event" custom:type="ME" enabled="{userContext>/AuthEditMeetings}"/>	
+				</Menu>
+			</c:MenuButton>	
+		</content>
+	</Toolbar>
+
+	<!-- Action Tile -->
+	<GenericTile id="idActionTile" class="misGenericTile sapUiTinyMarginBegin sapUiTinyMarginBottom" busyIndicatorDelay="0"  visible="{= ${viewModel>/bActionTileVisible} === '0' ? false:true}">
+		<TileContent>
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="1. {i18n>myActionTileTitle}" class="sapUiTinyMarginTop"/>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button id="idActionFilterButton" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="{= ${viewModel>/bActionFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+							<customData>
+								<core:CustomData key="is-changed" value="{viewModel>/bActionFilterApplied}" writeToDom="true" />
+							</customData>
+						</Button>
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+					</HBox>
+				</HBox>
+				<VBox>
+					<VBox visible="{= !${viewModel>/bActionTileHasData}}" class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+						<Title text="No Data"/>
+					</VBox>
+					<VBox visible="{viewModel>/bActionTileHasData}">
+						<viz:VizFrame id="idActionChart" uiConfig="{applicationSet:'fiori'}" vizType="pie" height="17rem" width="18rem" selectData="onActionDataSelect" ></viz:VizFrame>
+					</VBox>
+				</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+
+	<!-- Task from Action Tile -->
+	<GenericTile id="idTaskFromActionTile" class="misGenericTile sapUiTinyMarginBegin"  busyIndicatorDelay="0"  visible="{= ${viewModel>/bTaskFromActionTileVisible} === '0' ? false:true}">
+		<TileContent >
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="2. {i18n>myAreaTaskTileTitle}" class="sapUiTinyMarginTop"/>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button id="idTaskFromActionFilterButton" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="{= ${viewModel>/bTaskFromActionFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+							<customData>
+								<core:CustomData key="is-changed" value="{viewModel>/bTaskFromActionFilterApplied}" writeToDom="true" />
+							</customData>
+						</Button>
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+					</HBox>
+				</HBox>
+				<VBox>
+					<VBox visible="{= !${viewModel>/bTaskFromActionTileHasData}}" class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+						<Title text="No Data"/>
+					</VBox>
+					<VBox visible="{viewModel>/bTaskFromActionTileHasData}">
+						<viz:VizFrame id="idTaskFromActionChart" uiConfig="{applicationSet:'fiori'}" vizType="bar" height="17rem" width="18rem" selectData="onTaskFromActionDataSelect" ></viz:VizFrame>
+					</VBox>
+				</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+
+	<!-- Risk Tile -->
+	<GenericTile id="idRiskTile" class="misGenericTile sapUiTinyMarginBegin" busyIndicatorDelay="0"  visible="{= ${viewModel>/bRiskTileVisible} === '0' ? false:true}">
+		<TileContent >
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="3. {i18n>myAreaRiskTileTitle}" class="sapUiTinyMarginTop"/>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button id="idRiskFilterButton" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="{= ${viewModel>/bRiskFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters" >
+							<customData>
+								<core:CustomData key="is-changed" value="{viewModel>/bRiskFilterApplied}" writeToDom="true" />
+							</customData>
+						</Button>
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+					</HBox>
+				</HBox>
+				<VBox>
+					<VBox visible="{= !${viewModel>/bRiskTileHasData}}" class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+						<Title text="No Data"/>
+					</VBox>
+					<VBox visible="{viewModel>/bRiskTileHasData}">
+						<viz:VizFrame id="idRiskChart" uiConfig="{applicationSet:'fiori'}" vizType="column" height="17rem" width="18rem" selectData="onRiskDataSelect" ></viz:VizFrame>
+					</VBox>
+				</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+
+	<!-- Risk Issue Tile -->
+	<GenericTile id="idRiskIssueTile" class="misGenericTile sapUiTinyMarginBegin" busyIndicatorDelay="0" visible="{= ${viewModel>/bRiskIssueTileVisible} === '0' ? false:true}">
+		<TileContent >
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="4. {i18n>myAreaRiskIssueTileTitle}" class="sapUiTinyMarginTop"/>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button id="idRiskIssueFilterButton" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="{= ${viewModel>/bRiskIssueFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+							<customData>
+								<core:CustomData key="is-changed" value="{viewModel>/bRiskIssueFilterApplied}" writeToDom="true" />
+							</customData>
+						</Button>
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+					</HBox>
+				</HBox>
+				<VBox>
+					<VBox visible="{= !${viewModel>/bRiskIssueTileHasData}}" class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+						<Title text="No Data"/>
+					</VBox>
+					<VBox visible="{viewModel>/bRiskIssueTileHasData}">
+						<viz:VizFrame id="idRiskIssueChart" uiConfig="{applicationSet:'fiori'}" vizType="column" height="17rem" width="18rem" selectData="onRiskIssueDataSelect" ></viz:VizFrame>
+					</VBox>
+				</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+
+	<!-- Task Risk Tile -->
+	<GenericTile id="idTaskRiskTile" class="misGenericTile sapUiTinyMarginBegin" busyIndicatorDelay="0" visible="{= ${viewModel>/bTaskRiskTileVisible} === '0' ? false:true}">
+		<TileContent >
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="5. {i18n>myAreaTaskRiskTileTitle}" class="sapUiTinyMarginTop"/>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button id="idTaskRiskFilterButton" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="{= ${viewModel>/bTaskRiskFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters" >
+							<customData>
+								<core:CustomData key="is-changed" value="{viewModel>/bTaskRiskFilterApplied}" writeToDom="true" />
+							</customData>
+						</Button>
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen"  press="onGraphTilePress"/>
+					</HBox>
+				</HBox>
+				<VBox>
+					<VBox visible="{= !${viewModel>/bTaskRiskTileHasData}}" class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+						<Title text="No Data"/>
+					</VBox>
+					<VBox visible="{viewModel>/bTaskRiskTileHasData}">
+						<viz:VizFrame id="idTaskRiskChart" uiConfig="{applicationSet:'fiori'}" vizType="column" height="17rem" width="18rem" selectData="onTaskRiskDataSelect" ></viz:VizFrame>
+					</VBox>
+				</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+
+	<!-- Assurance Activities Tile -->
+	<GenericTile id="idAssuranceActivityTile" class="misAssActivityTile sapUiTinyMarginBegin sapUiTinyMarginBottom" busyIndicatorDelay="0" visible="{= ${viewModel>/bAssuranceActivityTileVisible} === '0' ? false:true}">
+		<TileContent>
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="6. {i18n>myAssuranceActivitiesTileTitle}" class="sapUiTinyMarginTop"/>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button id="idAssuranceActivityFilterButton" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="{= ${viewModel>/bAssuranceActivityFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+							<customData>
+								<core:CustomData key="is-changed" value="{viewModel>/bAssuranceActivityFilterApplied}" writeToDom="true" />
+							</customData>
+						</Button>
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+					</HBox>
+				</HBox>
+				<VBox>
+					<VBox visible="{= !${viewModel>/bAssuranceActivityTileHasData}}" class="misAssActivityTile" justifyContent="Center" alignItems="Center">
+						<Title text="No Data"/>
+					</VBox>
+					<VBox visible="{viewModel>/bAssuranceActivityTileHasData}">
+						<viz:VizFrame id="idAssuranceActivityChart" uiConfig="{applicationSet:'fiori'}" vizType="stacked_bar" height="17rem" width="36rem" selectData="onAssuranceActivityDataSelect" ></viz:VizFrame>
+					</VBox>
+				</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+
+	<!-- Assurance Finding Tile -->
+	<GenericTile id="idAssuranceFindingTile" class="misGenericTile sapUiTinyMarginBegin sapUiTinyMarginBottom" busyIndicatorDelay="0" visible="{= ${viewModel>/bAssuranceFindingTileVisible} === '0' ? false:true}">
+		<TileContent >
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" wrapping="true" text="7. {i18n>myAreaAssuranceFindingTileTitle}" class="sapUiTinyMarginTop"/>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button id="idAssuranceFindingFilterButton" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="{= ${viewModel>/bAssuranceFindingFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+							<customData>
+								<core:CustomData key="is-changed" value="{viewModel>/bAssuranceFindingFilterApplied}" writeToDom="true" />
+							</customData>
+						</Button>
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+					</HBox>
+				</HBox>
+				<VBox>
+					<VBox visible="{= !${viewModel>/bAssuranceFindingTileHasData}}" class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+						<Title text="No Data"/>
+					</VBox>
+					<VBox visible="{viewModel>/bAssuranceFindingTileHasData}">
+						<viz:VizFrame id="idAssuranceFindingChart" uiConfig="{applicationSet:'fiori'}" vizType="stacked_bar" height="17rem" width="18rem" selectData="onAssuranceFindingDataSelect" ></viz:VizFrame>
+					</VBox>
+				</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+
+	<!-- Assurance Action Tile -->
+	<GenericTile id="idAssuranceActionTile" class="misGenericTile sapUiTinyMarginBegin sapUiTinyMarginBottom" busyIndicatorDelay="0" visible="{= ${viewModel>/bAssuranceActionTileVisible} === '0' ? false:true}">
+		<TileContent>
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="8. {i18n>myAssuranceActionsTileTitle}" class="sapUiTinyMarginTop"/>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button id="idAssuranceActionFilterButton" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="{= ${viewModel>/bAssuranceActionFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+							<customData>
+								<core:CustomData key="is-changed" value="{viewModel>/bAssuranceActionFilterApplied}" writeToDom="true" />
+							</customData>
+						</Button>
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+					</HBox>
+				</HBox>
+				<VBox>
+					<VBox visible="{= !${viewModel>/bAssuranceActionTileHasData}}" class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+						<Title text="No Data"/>
+					</VBox>
+					<VBox visible="{viewModel>/bAssuranceActionTileHasData}">
+						<viz:VizFrame id="idAssuranceActionChart" uiConfig="{applicationSet:'fiori'}" vizType="pie" height="17rem" width="18rem" selectData="onAssuranceActionDataSelect" ></viz:VizFrame>
+					</VBox>	
+				</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+	
+	<core:Fragment fragmentName="mis.features.dashboards.Dependencies.MyMeetingsTile" type="XML" />	
+	<core:Fragment fragmentName="mis.features.dashboards.Dependencies.MyFocusTile" type="XML" />	
+	<core:Fragment fragmentName="mis.features.dashboards.Dependencies.MyBookmarksTile" type="XML" />
+	<core:Fragment fragmentName="mis.features.dashboards.Dependencies.MyFavoritesTile" type="XML" />	
+	<core:Fragment fragmentName="mis.features.dashboards.Dependencies.MyRolesTile" type="XML" />
+</core:FragmentDefinition>

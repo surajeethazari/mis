@@ -1,0 +1,452 @@
+<mvc:View
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:l="sap.ui.layout"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:to="mis.common.controls.textobject"
+	controllerName="mis.features.meeting.MeetingDetail"
+	displayBlock="true"
+	xmlns="sap.m"
+	height="100%">
+	<FlexBox direction="Column" fitContainer="true">
+
+		<!-- Container for header area not in scroll area -->
+		<core:Fragment fragmentName="mis.common.textObject.header.TextObjectHeader" type="XML" />
+
+		<!-- Container for scroll area -->
+		<FlexBox direction="Row" fitContainer="true" class="misScrollContainerWorkaround">
+			<layoutData>
+				<FlexItemData growFactor="1"/>
+			</layoutData>
+			<ScrollContainer
+				class="meetingDetails"
+				height="100%"
+				width="100%"
+				horizontal="false"
+				vertical="true"
+				focusable="false">
+				<layoutData>
+					<FlexItemData growFactor="1"/>
+				</layoutData>
+
+				<VBox class="misDetailsContent">
+
+					<!-- Meeting Details Form -->
+					<mis:HideableContent id="detailsArea">
+
+						<!-- Display form -->
+						<f:SimpleForm
+							id="displayForm"
+							class="noTitleSimpleForm tablet-simpleForm"
+							visible="{= ${viewModel>/bEditable} === false}"
+							editable="false"
+							layout="ResponsiveGridLayout"
+							labelSpanL="3"
+							labelSpanM="3"
+							adjustLabelSpan="false"
+							emptySpanL="0"
+							emptySpanM="0"
+							columnsL="2"
+							columnsM="2">
+							<f:content>
+								<core:Title/>
+
+								<!-- Security Classification - uses two lines if "display only" is selected -->
+								<core:Fragment fragmentName="mis.common.textObject.SecurityClassification" type="XML" />
+
+								<Label text="{i18n>generalDate}"/>
+								<Text text="{ path: 'StartDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"/>
+
+								<Label text="{i18n>generalStartTime}"/>
+								<Text text="{ path: 'StartTime', type: 'mis.common.types.Time' }"/>
+
+								<Label text="{i18n>generalEndTime}"/>
+								<Text text="{ path: 'EndTime', type: 'mis.common.types.Time' }"/>
+
+								<core:Title/>
+								<Label text="{i18n>generalOwner}"/>
+								<Text text="{Owner/FirstName} {Owner/LastName}"/>
+
+								<Label text="{i18n>generalParticipants}"/>
+								<Text text="{ path: 'Organizers', formatter: '._formatterMultiplePeople' }"/>
+
+							</f:content>
+						</f:SimpleForm>
+
+						<!-- Edit form -->
+						<f:SimpleForm
+							id="editForm"
+							class="noTitleSimpleForm tablet-simpleFormEdit"
+							visible="{= ${viewModel>/bEditable} === true}"
+							editable="true"
+							layout="ResponsiveGridLayout"
+							labelSpanL="3"
+							labelSpanM="3"
+							adjustLabelSpan="false"
+							emptySpanL="0"
+							emptySpanM="0"
+							columnsL="2"
+							columnsM="2">
+							<f:content>
+								<core:Title/>
+
+								<!-- Security Classification - uses two lines if "display only" is selected -->
+								<core:Fragment fragmentName="mis.common.textObject.SecurityClassification" type="XML" />
+
+								<Label text="{i18n>generalDate}" required="true"/>
+								<mis:DatePicker value="{path: 'editModel>StartDate', type: 'sap.ui.model.type.Date', formatOptions: { UTC: true, style:'medium'}}"
+									enabled="{ChangeProperties/CanChangeStartDate}"
+									minDate="{path: 'viewModel>/LowestMeetingStartdate', formatter: '._formatterDateTimeToDate', model: 'textObjectRules'}"/>
+
+
+								<Label text="{i18n>generalStartTime}" required="true"/>
+								<MaskInput mask="__:__" placeholderSymbol="-" placeholder="Enter Start Time" width="100%" change="onTopicTableUpdated" value="{
+								path: 'editModel>StartTime',
+								type: 'mis.common.types.Time'
+							}">
+									<rules>
+										<MaskInputRule maskFormatSymbol="_" regex="[0-9]" />
+									</rules>
+								</MaskInput>
+
+								<!--
+							<TimePicker value="{ path: 'StartTime', type: 'sap.ui.model.type.Time', formatOptions: { UTC: true, style:'short'} }" placeholder="Start Time" />
+							-->
+
+								<Label text="{i18n>generalEndTime}"/>
+								<MaskInput mask="__:__" placeholderSymbol="-" placeholder="Enter End Time" width="100%" value="{
+								path: 'editModel>EndTime',
+								type: 'mis.common.types.Time'
+							}">
+									<rules>
+										<MaskInputRule maskFormatSymbol="_" regex="[0-9]" />
+									</rules>
+								</MaskInput>
+
+								<core:Title>
+									<core:customData>
+										<core:CustomData key="newGridWithPadding" value="true" writeToDom="true"/>
+									</core:customData>
+								</core:Title>
+
+								<Label text="{i18n>generalOwner}" required="true"/>
+								<to:Person id="ownerEdit" editMode="true" value="{editModel>OwnerID}" initialValue="{editModel>Owner}" /> <!-- OwnerID is not a real Property, changed in controller -->
+								<!-- TODO: Multi select with max one token -->
+
+								<Label text="{i18n>generalParticipants}"/>
+								<to:PersonMulti id="organizerEdit" editMode="true" value="{editModel>Organizers}" />
+							</f:content>
+						</f:SimpleForm>
+
+
+						<Title text="{i18n>generalPurpose}"/>
+						<mis:RTE id="richtexteditor" value="{Purpose}" editable="{= ${viewModel>/bEditable} &amp;&amp; !${device>/misMobile} }" disabled="{= ${viewModel>/bEditable} &amp;&amp; ${device>/misMobile} }" />
+
+					</mis:HideableContent>
+
+
+					<!-- Meeting Topics -->
+					<mis:QuickEditTable
+						id="topicsTable"
+						allowCreate="{= ${ChangeProperties/AuthEdit} !== false &amp;&amp; ${viewModel>/bEditable} }"
+						enableCreate="{= ${ChangeProperties/CanEdit} === true || ${viewModel>/bEditable} }"
+						allowCreateWhileEditing="true"
+						allowEdit="false"
+						showEditButtons="false"
+						editMode="{= ${viewModel>/bEditable} === true}"
+						fixedLayout="false"
+						showSortingIndicator="false"
+						growing="false"
+						defaultSorter="Sequence"
+						updateFinished="onTopicTableUpdated"
+						pressNew="onCreateNewTopic"
+						itemHeaderText="{i18n>meetingAgendaTopicsHeader}"
+						>
+						<mis:columns>
+							<Column width="5rem">
+								<Text text="{i18n>generalStartTime}" tooltip="{i18n>generalStartTime}" wrapping="false" />
+							</Column>
+							<Column width="7rem">
+								<Text text="{i18n>meetingDurationTextText}" tooltip="{i18n>meetingDurationTextText}" wrapping="false" />
+							</Column>
+							<Column>
+								<Text text="{i18n>meetingTopicTextText}" wrapping="false" />
+							</Column>
+							<Column width="10%">
+								<Text text="{i18n>generalPurpose}" wrapping="false" />
+							</Column>
+							<Column width="20%">
+								<Text text="{i18n>generalResponsible}" wrapping="true" />
+							</Column>
+							<Column width="12%">
+								<Text text="" />
+							</Column>
+						</mis:columns>
+						<mis:displayTemplate>
+							<ColumnListItem type="Inactive">
+								<cells>
+									<Text text="--:--" class="topicStartTime" />
+
+									<Text text="{Duration} Minutes" />
+
+									<Text text="{Subject}" />
+
+									<Text text="{ path: 'Purpose', formatter: '._formatterPurpose' }" />
+
+									<Text text="{ path: 'Responsibles', formatter: '._formatterMultiplePeople' }" wrapping="true" />
+
+									<HBox alignItems="Start" justifyContent="Start">
+										<Button icon="sap-icon://globe"
+											tooltip="{i18n>generalExternalLinks}"
+											text="{= ${Links}.length === 0 ? '&#160;' : ${Links}.length }"
+											type="Transparent"
+											class="relatedObjectMeetingButton"
+											width="3.0rem"
+											press="onShowExternalLinks"/>
+										<Button icon="sap-icon://attachment"
+											tooltip="{i18n>generalAttachmentButtonTooltip}"
+											text="{= ${Attachments}.length === 0 ? '&#160;' : ${Attachments}.length }"
+											type="Transparent"
+											class="relatedObjectMeetingButton"
+											width="3.0rem"
+											press="onShowAttachmentsPopover"/>
+										<Button icon="sap-icon://comment"
+											tooltip="{i18n>generalComments}"
+											text="{= ${Comments}.length === 0 ? '&#160;' : ${Comments}.length }"
+											type="Transparent"
+											class="misIconGroupMarginRight relatedObjectMeetingButton"
+											width="3.0rem"
+											press="onShowComments"/>
+										<Button icon="sap-icon://goal"
+											tooltip="{i18n>strategicObjectiveRelatedStratObjTitleText}"
+											text="{= ${RelatedStrategicObjectives}.length === 0 ? '&#160;' : ${RelatedStrategicObjectives}.length }"
+											type="Transparent"
+											class="relatedObjectMeetingButton"
+											width="3.0rem"
+											visible="{= ${viewModel>/sMISSolution} !== 'PR'}"
+											press="onShowRelatedStrategicObjectives"/>
+										<Button icon="sap-icon://compare-2"
+											tooltip="Related Risks{= ${viewModel>/sMISSolution} === 'A2A' ? ' / Risk Issues / TRM Risks / Charts' : '' }"
+											text="{= (${RelatedRisks}.length + ${RelatedRiskIssues}.length + ${Charts}.length + ${RelatedRiskTrm}.length) === 0 ? '&#160;' : (${RelatedRisks}.length + ${RelatedRiskIssues}.length + ${Charts}.length + ${RelatedRiskTrm}.length) }"
+											type="Transparent"
+											class="relatedObjectMeetingButton"
+											width="3.0rem"
+											press="onShowRelatedRisks"/>
+										<Button icon="sap-icon://complete"
+											tooltip="{i18n>generalRelatedActions}"
+											text="{= ${RelatedActions}.length === 0 ? '&#160;' : ${RelatedActions}.length }"
+											type="Transparent"
+											class="relatedObjectMeetingButton"
+											width="3.0rem"
+											press="onShowRelatedActions"/>
+										<Button icon="sap-icon://vertical-bar-chart"
+											tooltip="{i18n>indicatorRelatedTitleText}"
+											text="{= ${RelatedIndicators}.length === 0 ? '&#160;' : ${RelatedIndicators}.length }"
+											type="Transparent"
+											class="relatedObjectMeetingButton"
+											width="3.0rem"
+											press="onShowRelatedIndicators"/>
+										<Button icon="sap-icon://shield"
+											tooltip="{i18n>assuranceRelatedPopoverTitle}"
+											text="{= (${RelatedActivities}.length + ${RelatedFindings}.length) + ${AssuranceLists}.length === 0 ? '&#160;' : (${RelatedActivities}.length + ${RelatedFindings}.length) + ${AssuranceLists}.length }"
+											type="Transparent"
+											class="relatedObjectMeetingButton"
+											width="3.0rem"
+											visible="{= ${viewModel>/sMISSolution} === 'A2A'}"
+											press="onShowrelatedAssuranceObjects"/>
+										<Button icon="sap-icon://opportunity"
+											tooltip="Links to Organizational Units"
+											text="{= ${OrgUnits}.length === 0 ? '&#160;' : ${OrgUnits}.length }"
+											type="Transparent"
+											class="misIconGroupMarginLeft relatedObjectMeetingButton"
+											width="3.0rem"
+											press="onShowOrgUnits"/>
+									</HBox>
+								</cells>
+							</ColumnListItem>
+						</mis:displayTemplate>
+						<mis:editTemplate>
+							<ColumnListItem type="Inactive">
+								<cells>
+									<Text text="--:--" class="topicStartTime" />
+
+									<HBox justifyContent="SpaceAround" alignItems="Center">
+										<Input value="{
+										path: 'editModel>Duration',
+										type: 'sap.ui.model.type.Integer'
+									}" change="onTopicTableUpdated" width="3rem"/>
+										<Text text="Minutes" />
+									</HBox>
+
+									<Input value="{editModel>Subject}" maxLength="240" />
+
+									<Select selectedKey="{editModel>Purpose}">
+										<core:Item key="1" text="{i18n>meetingInformationItemText}" />
+										<core:Item key="2" text="{i18n>meetingDecisionItemText}" />
+										<core:Item key="3" text="{i18n>meetingDiscussionItemText}" />
+									</Select>
+
+									<to:PersonMulti editMode="true" value="{editModel>Responsibles}" />
+
+									<HBox>
+										<Button icon="sap-icon://arrow-top" enabled="{editModel>allowUp}" press="onTopicUp" visible="{device>/misNoSupportDragAndDrop}" class="misSequenceButton" />
+										<Button icon="sap-icon://arrow-bottom" enabled="{editModel>allowDown}" press="onTopicDown" visible="{device>/misNoSupportDragAndDrop}" class="misSequenceButton" />
+										<Button icon="sap-icon://sys-cancel" type="Transparent" press="onTopicDelete" class="misDeleteButton misIconGroupMarginLeft" />
+									</HBox>
+
+								</cells>
+							</ColumnListItem>
+						</mis:editTemplate>
+					</mis:QuickEditTable>
+
+					<Title text="{i18n>generalMeetingSummary}" class="sapUiSmallMarginTop"/>
+					<mis:RTE id="richtexteditorSummary" value="{Summary}" editable="{= ${viewModel>/bEditable} &amp;&amp; !${device>/misMobile} }" disabled="{= ${viewModel>/bEditable} &amp;&amp; ${device>/misMobile} }" />
+
+					<Panel
+							expandable="true"
+							expanded="true"
+							id="idRelatedActionsPanel"
+							class="sapUiNoContentPadding misActionDetailRelatedActionsPanel sapUiSmallMarginTop"
+							>
+							<headerToolbar>
+								<Toolbar class="misRelatedActionToolbar">
+									<Text id="idRelatedActionsTitle" class="misRelatedActionTitle" text="{i18n>generalRelatedActions}" />
+									<ToolbarSpacer/>
+									<ToggleButton 
+										id="starredFilterButton"
+										class="misToggleButton"
+										pressed="false"
+										text="{i18n>generalRelatedActionsStarredButtonText}"
+										visible="{= ${MISSolutionID} === 'A2A'}"
+										press="onToggleStarredOnly"/>
+									<ToggleButton 
+										id="pastActionButton"
+										class="misToggleButton"
+										text="{i18n>generalRelatedActionsToggleButtonText}"
+										pressed="{viewModel>/bActionsFilterActive}"
+										press="onToggleActiveOnly"/>
+									<Button 
+										text="{i18n>generalNewButtonText}" 
+										press="onNewRelatedActionMeeting" 
+										enabled="{= ${viewModel>/bEditable} === false &amp;&amp; ${ChangeProperties/CanEdit}  &amp;&amp; ${ChangeProperties/CanCreateRelatedAction}}"
+										visible="{ChangeProperties/AuthEdit}"
+										tooltip="{i18n>actionNewActionQuickEditTableCreateButtonTooltip}"/>
+									<Button 
+										icon="sap-icon://add" 
+										press="onAddRelatedAction" 
+										enabled="{= ${viewModel>/bEditable} === false &amp;&amp; ${ChangeProperties/CanEdit} &amp;&amp; ${ChangeProperties/CanAddRelatedAction}}"
+										visible="{ChangeProperties/AuthEdit}"
+										tooltip="{i18n>relateObjectDialogTitleAction}" />
+								</Toolbar>
+							</headerToolbar>
+							<Table
+								id="relatedActionsTable"
+								class="misActionDetailRelatedActionsTable"
+								>
+								<columns>
+									<Column vAlign="Middle" width="2rem" visible="{= ${MISSolutionID} === 'A2A'}">
+										<Text text="" />										
+									</Column>
+									<Column vAlign="Middle">
+										<Text text="{i18n>generalAction}" wrapping="false" />
+									</Column>
+									<Column vAlign="Middle" width="8rem">
+										<Text text="{i18n>generalResponsible}" wrapping="false" />
+									</Column>
+									<Column vAlign="Middle" hAlign="Begin" width="7rem">
+										<Text text="{i18n>generalDueDate}" wrapping="false" />
+									</Column>
+									<Column vAlign="Middle" width="10rem">
+										<Text text="{i18n>generalOrgUnit}" wrapping="false" />
+									</Column>									
+									<Column vAlign="Middle" width="5rem">
+										<Text text="{i18n>generalStatus}" wrapping="false" />
+									</Column>
+									<Column vAlign="Middle" width="5rem">
+										<Text text="{i18n>generalOutcome}" wrapping="false" />
+									</Column>
+									<Column vAlign="Middle" width="6.5rem">
+										<Text text="{i18n>generalCompletion}" wrapping="false" />
+									</Column>
+									<Column vAlign="Middle" width="5rem">
+										<Text text="{i18n>generalPriority}" wrapping="false" />
+									</Column>
+									<Column vAlign="Middle" width="5rem">
+										<Text text="" wrapping="false" />
+									</Column>
+								</columns>
+								<items>
+									<ColumnListItem type="Inactive" press="onActionItemPress">
+										<cells>
+											<HBox justifyContent="SpaceAround">
+												<core:Icon
+													id="starToggleButton"
+													press="onChangeStarredStatusIcon"
+													src="{path:'RelatedActionStarred', formatter:'.formatterFavIcon'}"
+													noTabStop="true"
+													tooltip="{i18n>generalStarred}"
+													class="favoriteRelatedAction">
+													<core:customData>
+														<core:CustomData key="is-favorite" value="{path:'RelatedActionStarred', formatter:'.formatterFavToCustomData'}" writeToDom="true" />
+													</core:customData>
+												</core:Icon>
+											</HBox>
+
+											<mis:PrefixedLink
+												createdDate="{path: 'CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+												dueDate="{path: 'DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+												createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+												dueDateTooltip="{i18n>textObjectNotificationDueTooltip}"
+												notificationProperties="{ObjLinkToAction/NotificationProperties}"
+												changeProperties="{ObjLinkToAction/ChangeProperties}"
+												prefix="{parts: ['ObjLinkToAction/OrgID', 'ObjLinkToAction/SharedOrgID', 'ObjLinkToAction/OrgName'], formatter:'._formatters.sharedText'}"
+												prefixSeparator=""
+												class="sharedOrgUnitPrefixedLink"
+												linkText="{ObjLinkToAction/Subject}"
+												href="{parts: ['ObjLinkToAction/ID', 'ObjLinkToAction/MISSolutionID', 'ObjLinkToAction/PeriodID'], formatter:'._formatterUrlForAction'}"
+												press="onPressrelatedAction"
+												tooltip="{i18n>generalTitle}"
+												wrapping="true" />
+
+											<Text text="{ path: 'ObjLinkToAction/PersonResponsibles', formatter: '._formatterMultiplePeople' }" tooltip="{i18n>generalResponsible}" visible="{= ${ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+
+											<Text text="{path: 'ObjLinkToAction/DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" tooltip="{i18n>generalDueDate}"
+													visible="{= ${ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+											
+											<Text text="{ObjLinkToAction/SharedOrgName}" tooltip="{i18n>generalOrgUnit}" visible="{= ${ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+											
+											<Text text="{ObjLinkToAction/Status}" tooltip="{i18n>generalStatus}" visible="{= ${ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+
+											<HBox fitContainer="true" alignItems="Center" justifyContent="Center" visible="{= ${ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }">
+												<mis:Info tooltip="{ObjLinkToAction/Outcome}" icon="{ObjLinkToAction/OutcomeIcon}" color="{ObjLinkToAction/OutcomeColor}" />
+											</HBox>
+
+											<ProgressIndicator
+												visible="{= ${ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }"
+												height="20px"
+												percentValue="{path: 'ObjLinkToAction/CompletionRate', formatter: '._formatters.completionRate'}"
+												displayValue="{path: 'ObjLinkToAction/CompletionRate', formatter: '._formatters.completionRate'}%"
+												tooltip="{i18n>generalCompletion}"
+												showValue="true"
+												state="{ path: 'ObjLinkToAction/CompletionRate', formatter: '._formatters._formatterPercent2ValueState' }" />
+
+											<Text text="{ObjLinkToAction/Priority}" tooltip="{i18n>generalPriority}" visible="{= ${ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+											<mis:RemoveConfirmationButton 
+												delete="onDeleteRelatedActionPressed"
+												message="{i18n>generalRemoveRelatedConfirmation}"
+												enabled="{viewModel>/bCanRemoveRelated}"
+												visible="{= !${viewModel>/bEditable} &amp;&amp; !${ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} &amp;&amp; ${ObjLinkToAction/ChangeProperties/AuthEdit} }"/>
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+						</Panel>
+					<core:Fragment fragmentName="mis.common.textObject.TextObjectFooter" type="XML" />
+				</VBox>
+
+			</ScrollContainer>
+		</FlexBox>
+
+	</FlexBox>
+</mvc:View>

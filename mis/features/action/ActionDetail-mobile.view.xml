@@ -1,0 +1,56 @@
+<mvc:View
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:l="sap.ui.layout"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:core="sap.ui.core"
+	xmlns:c="mis.common.controls"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	controllerName="mis.features.action.ActionDetail-mobile"
+	displayBlock="true"
+	xmlns="sap.m"
+	height="100%">
+
+	<FlexBox direction="Column" fitContainer="true">
+		<core:Fragment
+			fragmentName="mis.common.textObject.header.TextObjectHeader"
+			type="XML" />
+		<ScrollContainer
+			height="100%"
+			width="100%"
+			horizontal="false"
+			vertical="true"
+			focusable="false">
+			<layoutData>
+				<FlexItemData growFactor="1"/>
+			</layoutData>
+			<l:Grid defaultSpan="L12 M12 S12">
+				<l:content>
+					<Label text="{i18n>generalResponsible}"/>
+					<Text text="{PersonResponsible/FirstName} {PersonResponsible/LastName}"/>
+
+					<Label text="{i18n>actionStartEndDateLabelText}"/>
+					<Text text="{path: 'StartDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}} - {path: 'EndDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"/>
+
+					<Label text="{i18n>generalPerspective}"/>
+					<Text text="{Perspective}"/>
+
+
+					<Label text="{i18n>generalStatus}"/>
+					<Text text="{Status}"/>
+
+					<Label text="{i18n>generalCompletion}"/>
+					<Text text="{path: 'CompletionRate', formatter: '._formatterCompletionRate'}%"/>
+
+					<Label text="{i18n>generalOutcome}"/>
+					<HBox>
+						<core:Icon src="{OutcomeIcon}" color="{OutcomeColor}"/>
+					</HBox>
+
+					<Label text="{i18n>generalTag}"/>
+					<Text text="{Grouping}" tooltip="{i18n>generalTag}" />
+
+				</l:content>
+			</l:Grid>
+		</ScrollContainer>
+	</FlexBox>
+</mvc:View>

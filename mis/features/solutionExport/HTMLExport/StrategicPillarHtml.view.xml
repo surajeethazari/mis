@@ -1,0 +1,46 @@
+<View controllerName="mis.features.solutionExport.ExportHtml"
+	xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:mis="mis.common.controls"
+	xmlns:l="sap.ui.layout" xmlns:u="sap.ui.core.util"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:html="http://www.w3.org/1999/xhtml" displayBlock="true"
+	class="misMeetingExport">
+
+	<mis:ExportHeader id="header" />
+
+	<Text class="misExportTitle"
+		text="MIS Strategic Pillars Overview" />
+	<mis:ExportInfo />
+
+	<Text class="misExportSubTitle" text="{i18n>exportRiskTOC}" />
+	<Text class="misExportTOCLevel1 misExportSubTitle"
+		text="1. Strategic Pillars Overview" />
+
+	<Text
+		class="misExportSubTitle misNewPage level1Absolute contentVSpacerBottomSmall sapUiLargeMarginTop"
+		text="1. Strategic Pillars Overview" />
+		
+	<HBox class="levelRelative labelText">
+			<Label text="AMBITION STATEMENT: "/>
+			<Text text="{viewModel>/oOrgUnit/AmbitionStatement}" class="misExportTextValue"/>
+		</HBox>
+		
+	<StrategicPillars
+			exportMode="true"
+			xmlns="mis.features.strategicPillars"
+			active="{= !!${viewModel>/oOrgUnit} }"
+			modelName="viewModel"
+			binding="{viewModel>/oOrgUnit}"
+			periodID="{viewModel>/sPeriodID}"			
+			maxActions="{overviewSettings>/solutions/A2A/maxActions}"
+			maxStrategicObjectives="{overviewSettings>/solutions/A2A/maxStrategicObjectives}"
+			maxIndicators="{overviewSettings>/solutions/A2A/maxIndicators}"
+			maxRiskRiskIssues="{overviewSettings>/solutions/A2A/maxRiskRiskIssues}"
+			class="sapUiSmallMarginTop sapUiTinyMarginBottom"
+		/>
+		
+		<html:div class="misExportFooter">
+		<Text
+			text="Produced {path: 'viewModel>/dateNow', type: 'sap.ui.model.type.DateTime', formatOptions: {UTC: false, style:'medium'}} © 2025 Equinor" />
+	</html:div>
+	</View>

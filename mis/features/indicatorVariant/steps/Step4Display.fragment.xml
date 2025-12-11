@@ -1,0 +1,182 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:core="sap.ui.core"
+	xmlns:c="mis.common.controls"
+	xmlns:mis="mis.common.controls"
+	xmlns:l="sap.ui.layout"
+	xmlns:rv="mis.common.controls.reportvariables"
+	>
+
+<f:SimpleForm 
+	editable="true"
+	layout="ResponsiveGridLayout"
+	labelSpanL="3"
+	labelSpanM="3"
+	adjustLabelSpan="false"
+	emptySpanL="0"
+	emptySpanM="0"
+	columnsL="1"
+	columnsM="1"
+	title="{i18n>indicatorStep4SimpleFormTitle}">
+	<f:content>
+		<Link text="{i18n>indicatorStep4LinkText}" press="onReviewGoToStep4" visible="{= ${viewModel>/bCreateMode} === true}"/>
+		
+<!-- ENABLE TARGET AND FORECAST CHECKBOX -->
+
+		<Label text=""/>
+		<CheckBox text="{i18n>indicatorEnableTargetForecasteCheckBoxText}" enabled="false" selected="{DisplayTargetForecast}" class="misCBRBFullOpacity"/>
+		
+		<Label text="{i18n>reportTemplateGeneralLabel}" visible="{= ${DisplayTargetForecast} === true}"/>
+		
+<!-- INITIAL TAB CHECKBOX -->
+
+		<Label text=""/>
+		<CheckBox text="{i18n>indicatorOpenAsInitialTabLabelText}" 
+				selected="{TargetForecastInitialTab}"
+				enabled="false"
+				visible="{= ${DisplayTargetForecast} === true}"
+				class="misCBRBFullOpacity"
+				/>
+		
+<!-- GENERATING METHOD RADIOBUTTONS -->
+
+		<Label text="{i18n>indicatorGenerateStep2LabelText}" 
+			visible="{= ${DisplayTargetForecast} === true}"/>
+		<mis:ValueStateGrid vSpacing="0" hSpacing="0" 
+							visible="{= ${DisplayTargetForecast} === true}"
+							dummyStringPropForValueState="{TargetForecastGeneratingMethod}">
+			<RadioButtonGroup columns="3" enabled="false" selectedIndex="{path: 'TargetForecastGeneratingMethod', mode: 'sap.ui.model.BindingMode.OneWay', type: 'mis.common.types.RadioButtonGroupIndex'}">
+				<layoutData>
+					<l:GridData span="L12 M12 S12"/>
+				</layoutData>
+				<buttons>
+					<RadioButton text="DUMMY FOR OFFSET" visible="false"/>
+					<RadioButton text="{i18n>indicatorManualRadioButtonText}" class="misCBRBFullOpacity"/>
+					<RadioButton text="{i18n>indicatorAutomaticRadioButtonText}" class="misCBRBFullOpacity"/>
+					<RadioButton text="{i18n>generalExternalReference}" class="misCBRBFullOpacity"/>
+				</buttons>
+			</RadioButtonGroup>
+		</mis:ValueStateGrid>
+		
+<!-- EXTERNAL REFERENCE URL -->
+
+		<Label text="{i18n>generalURL}" visible="{viewModel>/bStep4ExternalReferenceURLVisible}"/>
+		<mis:ValueStateGrid vSpacing="0" hSpacing="0" 
+							visible="{viewModel>/bStep4ExternalReferenceURLVisible}"
+							dummyStringPropForValueState="{TargetForecastExternalReferenceURL}">
+			<Link text="{TargetForecastExternalReferenceURL}" press="openExternalReferenceURL" wrapping="true">
+				<layoutData>
+					<l:GridData span="L12 M12 S12"/>
+				</layoutData>
+			</Link>
+		</mis:ValueStateGrid>
+		
+<!-- FAKE ALWAYS LIVE MODE RADIOBUTTONS FOR EXTERNAL REFERENCE URL ONLY TO DISPLAY TO THE USER THAT THIS IS LIVE -->
+		<Label text="" visible="{viewModel>/bStep4ExternalReferenceURLVisible}"/>
+		<RadioButtonGroup columns="2" 
+						selectedIndex="1" 
+						enabled="false"
+						visible="{viewModel>/bStep4ExternalReferenceURLVisible}">
+			<buttons>
+				<RadioButton text="DUMMY FOR OFFSET" visible="false"/>
+				<RadioButton text="{i18n>generalLive}" class="misCBRBFullOpacity"/>
+				<RadioButton text="{i18n>generalPublished}" class="misCBRBFullOpacity"/>
+			</buttons>
+		</RadioButtonGroup>	
+		
+		
+<!-- STEP4 REPORTTEMPLATE VALUEHELP -->
+		<Label text="{i18n>reportTemplateGeneralLabel}" visible="{= ${DisplayTargetForecast} === true}"/>
+		<mis:ValueStateGrid vSpacing="0" hSpacing="0" 
+							visible="{= ${DisplayTargetForecast} === true}"
+							dummyStringPropForValueState="{TargetForecastTemplateID}">
+			<Link text="{TargetForecastTemplate}" press="openForecastReportTemplate"/>
+		</mis:ValueStateGrid>
+		
+<!-- Syntax for SCA-->
+		<Label text="{i18n>reportTechnologyRadioLabel}"  visible="{= ${DisplayTargetForecast} === true &amp;&amp; ${viewModel>/sStep4TemplateVariableReportTechnologyID} === 'SAC'}"/>
+		<RadioButtonGroup columns="3"
+						selectedIndex="{path: 'TargetForecastSyntax', mode: 'sap.ui.model.BindingMode.OneWay', type: 'mis.common.types.RadioButtonGroupIndex'}"
+						enabled="false"
+						 visible="{= ${DisplayTargetForecast} === true &amp;&amp; ${viewModel>/sStep4TemplateVariableReportTechnologyID} === 'SAC'}">
+			<buttons>
+				<RadioButton text="DUMMY FOR OFFSET" visible="false" />
+				<RadioButton text="{i18n>reportTechnologySACRadio1}" />
+				<RadioButton text="{i18n>reportTechnologySACRadio2}"/>
+				<RadioButton text="{i18n>reportTechnologySACRadio3}"/>
+			</buttons>
+		</RadioButtonGroup>	
+		
+<!-- INVOKEBY RADIOBUTTONS for DS -->
+		<Label text="{i18n>reportInvokeByLabelText}" 
+				visible="{= ${viewModel>/bStep4DSInvokeByVisible} === true}" 
+				required="true"/>
+		<!-- INFO the order of the radio buttons is important -->
+		<mis:ValueStateGrid vSpacing="0" hSpacing="0" 
+							dummyStringPropForValueState="{TargetForecastInvokeBy}"
+							visible="{= ${viewModel>/bStep4DSInvokeByVisible} === true}">
+			<RadioButtonGroup columns="2" enabled="false"
+								selectedIndex="{path: 'TargetForecastInvokeBy', mode: 'sap.ui.model.BindingMode.OneWay', type: 'mis.common.types.RadioButtonGroupIndex'}" 
+								>
+				<layoutData>
+					<l:GridData span="L12 M12 S12"/>
+				</layoutData>
+				<buttons>
+					<RadioButton text="DUMMY FOR OFFSET" visible="false"/>
+					<RadioButton text="{i18n>reportInvokeByQueryLabelText}" class="misCBRBFullOpacity"/>
+					<RadioButton text="{i18n>reportInvokeByBookmarkLabelText}" class="misCBRBFullOpacity"/>
+				</buttons>
+			</RadioButtonGroup>
+		</mis:ValueStateGrid>
+		
+<!-- DS BOOKMARK -->
+
+		<Label text="{i18n>reportBookmarkLabelText}"
+				visible="{= ${DisplayTargetForecast} === true &amp;&amp; ${viewModel>/bStep4DSBookmarkVisible} === true}"/>
+		<VBox visible="{= ${DisplayTargetForecast} === true &amp;&amp; ${viewModel>/bStep4DSBookmarkVisible} === true}">
+			<Text text="{TargetForecastBookmarkID}"/>
+			<Button text="{i18n>reportTemplateTestReportButtonText}" 
+					press="onTestStep4ReportPressed" 
+					class="testReport"
+					/>
+		</VBox>
+
+<!-- DISPLAY MODE for SCA-->
+		<Label text="{i18n>indicatorDisplayModeLabelText}" visible="{= ${DisplayTargetForecast} === true &amp;&amp; ${viewModel>/sStep4TemplateVariableReportTechnologyID} === 'SAC'}"/>
+		<RadioButtonGroup columns="2"
+						selectedIndex="{path: 'TargetforecastPresentmode', type: 'mis.common.types.RadioButtonGroupIndex'}"
+						enabled="false"
+						visible="{= ${DisplayTargetForecast} === true &amp;&amp; ${viewModel>/sStep4TemplateVariableReportTechnologyID} === 'SAC'}">
+			<buttons>
+				<RadioButton text="DUMMY FOR OFFSET" visible="false" />
+				<RadioButton text="{i18n>indicatorDisplayModeEmbedRadioText}" selected="true"/>
+				<RadioButton text="{i18n>indicatorDisplayModePresentRadioText}"/>
+			</buttons>
+		</RadioButtonGroup>	
+		
+<!-- VARIABLES -->
+		<Label text="{i18n>indicatorVariableLabelText}"
+				visible="{= ${DisplayTargetForecast} === true &amp;&amp; ${viewModel>/bStep4VariablesVisible} === true}"/>
+		<VBox>
+			<Button text="{i18n>reportTemplateTestReportButtonText}" 
+					press="onTestStep4ReportDisplayPressed" 
+					visible="{= ${DisplayTargetForecast} === true &amp;&amp; ${viewModel>/bStep4VariablesVisible} === true}"
+					class="testReport"/>
+			<rv:ReportVariables id="idStep4ReportTemplateVariableDisplay"
+								variablePath="{viewModel>/sStep4TemplateVariablePath}"  
+								reportId="{viewModel>/sStep4TemplateVariableReportID}" 
+								reportTechnologyId="{viewModel>/sStep4TemplateVariableReportTechnologyID}"
+								visible="{= ${DisplayTargetForecast} === true &amp;&amp; ${viewModel>/bStep4VariablesVisible} === true}"
+								showPeriodVariableColumn="{EnforceTargetForecastPeriodVar}"
+								allowPeriodVariableChange="false"
+								allowModificationFlagChange="false"
+								columnValueName="{i18n>indicatorReportVariablesValueColumnLabelText}"
+								columnValueTooltip="{i18n>indicatorReportVariablesValueColumnLabelText}"
+								editable="false"/>
+		</VBox>
+		
+	</f:content>
+</f:SimpleForm>
+
+</core:FragmentDefinition>

@@ -1,0 +1,40 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<ViewSettingsDialog
+		confirm="handleConfirm">
+		<sortItems>
+			<ViewSettingsItem text="{i18n>generalOwner}" key="Owner" />
+			<ViewSettingsItem text="{i18n>generalTitle}" key="Subject" />
+			<ViewSettingsItem text="{i18n>generalStatus}" key="Status" />
+			<ViewSettingsItem text="{i18n>generalLastChange}" key="ChangedAt" />
+		</sortItems>
+		<filterItems>
+			<ViewSettingsCustomItem
+				text="{i18n>generalOwner}"
+				key="Owner">
+				<customControl>
+					<Input />
+				</customControl>
+			</ViewSettingsCustomItem>
+			<ViewSettingsCustomItem
+				text="{i18n>generalTitle}"
+				key="Subject">
+				<customControl>
+					<Input  />
+				</customControl>
+			</ViewSettingsCustomItem>
+			<!-- Additional control filter for a property conflicts if this property already has application filters defined 
+			<ViewSettingsFilterItem
+				text="Status"
+				key="StatusID"
+				multiSelect="false">
+				<items>
+					<ViewSettingsItem text="To be Approved" key="StatusID|TA" />
+					<ViewSettingsItem text="Rejected" key="StatusID|RJ" />
+				</items>
+			</ViewSettingsFilterItem>
+			 -->
+		</filterItems>
+	</ViewSettingsDialog>
+</core:FragmentDefinition>

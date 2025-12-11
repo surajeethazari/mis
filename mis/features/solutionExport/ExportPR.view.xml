@@ -1,0 +1,401 @@
+<View controllerName="mis.features.solutionExport.ExportPR"
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:l="sap.ui.layout"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:c="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns:html="http://www.w3.org/1999/xhtml"
+	displayBlock="true">
+
+	<mis:ExportHeader id="header" />
+
+
+	<Text class="misExportTitle" text="{i18n>solutionExportPRTitle} {viewModel>/sPeriod}" />
+
+	<mis:ExportInfo />
+
+	<Text class="misExportSubTitle" text="{i18n>exportRiskTOC}" />
+
+	<!-- TODO add sublevel -->
+
+
+	<Text class="misExportTOCLevel1 misExportSubTitle" visible="{viewModel>/bCommentsTocVisible}" text="{viewModel>/iCommentsTocNumber}. Comments"/>
+		<List class="tocListsLevel1" items="{viewModel>/aComments}" showNoData="false" showSeparators="None">
+			<CustomListItem>
+				<Text text="{viewModel>TocNumber} {viewModel>Summary}" class="tocLevel2"/>
+			</CustomListItem>
+		</List>
+	<Text class="misExportTOCLevel1 misExportSubTitle" visible="{viewModel>/bIndicatorsTocVisible}" text="{viewModel>/iIndicatorsTocNumber}. Indicators"/>
+		<Text text="{viewModel>/iIndicatorsTocNumber}.1 Indicator Overview" class="tocTextLevel2" visible="{= ${viewModel>/oPrintCriterias/IncludeIndicatorOverview} === true}"/>
+		<List class="tocListsLevel1" items="{viewModel>/aPerspectiveWithIndicators}" showNoData="false" showSeparators="None">
+			<CustomListItem>
+				<Text text="{viewModel>TocNumber} {viewModel>Perspective}" class="tocLevel2"/>
+				<List class="tocListsLevel2" items="{viewModel>Indicators}" showNoData="false" showSeparators="None">
+					<CustomListItem>
+						<Text text="{viewModel>TocNumber} {path: 'viewModel>', formatter:'._formatter.formatterSharedTextObject'}{viewModel>SubjectConcatenated}" class="tocLevel3"/>
+					</CustomListItem>
+				</List>
+			</CustomListItem>
+		</List>
+	<Text class="misExportTOCLevel1 misExportSubTitle" visible="{viewModel>/bRisksTocVisible}" text="{viewModel>/iRisksTocNumber}. Risks"/>
+		<List class="tocListsLevel1" items="{viewModel>/aRisks}" showNoData="false" showSeparators="None">
+			<CustomListItem>
+				<Text text="{viewModel>TocNumber} {path: 'viewModel>', formatter:'._formatter.formatterSharedTextObject'}{viewModel>Subject}" class="tocLevel2"/>
+			</CustomListItem>
+		</List>
+	<Text class="misExportTOCLevel1 misExportSubTitle" visible="{viewModel>/bActionsTocVisible}" text="{viewModel>/iActionsTocNumber}. Actions"/>
+		<List class="tocListsLevel1" items="{viewModel>/aActions}" showNoData="false" showSeparators="None">
+			<CustomListItem>
+				<Text text="{viewModel>TocNumber} {path: 'viewModel>', formatter:'._formatter.formatterSharedTextObject'}{viewModel>Subject}" class="tocLevel2"/>
+			</CustomListItem>
+		</List>
+
+
+
+	<Text class="misExportSubTitle misNewPage contentLevel1" visible="{viewModel>/bCommentsTocVisible}" text="{viewModel>/iCommentsTocNumber}. Comments" />
+	<List items="{viewModel>/aComments}"
+			showNoData="false"
+			showSeparators="None"
+			class="contentComment">
+		<CustomListItem class="misObjectPageBreak">
+			<VBox>
+				<Text class="contentLevel2" text="{viewModel>TocNumber} {viewModel>Summary}"/>
+
+				<VBox class="contentLevel3 contentRichText">
+					<Label text="DESCRIPTION:" visible="{= ${viewModel>/oPrintCriterias/IncludeDescription4HeaderComment} === true}"/>
+					<core:HTML content="{path: 'viewModel>Description', formatter: '.formatterSanitizeHTML'}" visible="{= ${viewModel>/oPrintCriterias/IncludeDescription4HeaderComment} === true}"/>
+				</VBox>
+
+				<!-- <Label class="contentLevel3 contentVSpacer" text="DESCRIPTION:" visible="{= ${viewModel>/oPrintCriterias/IncludeDescription4HeaderComment} === true}"/>
+				<core:HTML class="contentLevel3" visible="{= ${viewModel>/oPrintCriterias/IncludeDescription4HeaderComment} === true}" content="{viewModel>Description}" sanitizeContent="true"/> -->
+
+				<Text class="contentLevel3" text="{viewModel>Attachments/TocNumber} Attachments" visible="{path: 'viewModel>Attachments/results', formatter: '.attachmentsVisibleFormatter'}"/>
+				<VBox class="contentLevel4 contentVSpacer" items="{viewModel>Attachments/results}">
+					<VBox>
+						<Text class="contentLevel4" text="{viewModel>Description}"/>
+					</VBox>
+				</VBox>
+			</VBox>
+		</CustomListItem>
+	</List>
+
+	<Text class="misExportSubTitle misNewPage contentLevel1" visible="{viewModel>/bIndicatorsTocVisible}" text="{viewModel>/iIndicatorsTocNumber}. Indicators" />
+
+	<Text class="contentIndContentLevel2" text="{viewModel>/iIndicatorsTocNumber}.1 Indicator Overview" visible="{= ${viewModel>/oPrintCriterias/IncludeIndicatorOverview} === true}"/>
+	<mis:QuickEditTable
+		id="indicatorsTable"
+		fixedLayout="false"
+		growing="false"
+		growingScrollToLoad="false"
+		defaultGrouping="Perspective"
+		allowCreate="false"
+		allowEdit="false"
+		visible="{= ${viewModel>/oPrintCriterias/IncludeIndicatorOverview} === true}"
+		class="misExportIndicatorOverviewTable"
+		>
+		<mis:columns>
+			<Column width="30%">
+				<Text text="{i18n>generalPerspective}" />
+			</Column>
+			<Column>
+				<Text text="{i18n>generalTitle}" />
+			</Column>
+			<Column width="10%" hAlign="Center">
+				<Text text="" tooltip="{i18n>generalComments}" />
+			</Column>
+			<Column width="10%" hAlign="Center">
+				<Text text="{i18n>generalOutcome}" />
+			</Column>
+			<Column width="10%" hAlign="Center">
+				<Text text="{i18n>generalTrend}" />
+			</Column>
+		</mis:columns>
+		<mis:displayTemplate>
+			<ColumnListItem type="Inactive" press="onIndicatorItemPress">
+				<cells>
+					<Text text="{viewModel>Perspective}" tooltip="{i18n>generalPerspective}" visible="{= ${viewModel>ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+
+					<mis:PrefixedLink
+						notificationProperties="{viewModel>NotificationProperties}"
+						prefix="{parts: [{path:'viewModel>OrgID'}, {path:'viewModel>OrgName'}], formatter:'.formatterSharedTextObjectIndicator'}"
+						class="sharedOrgUnitPrefixedLink"
+						prefixSeparator=""
+						linkText="{viewModel>SubjectConcatenated}"
+						tooltip="{i18n>generalTitle}"
+						wrapping="true"
+						postfixSeparator="{i18n>indicatorTargetPostfixSeparatorWithMargin}"
+						postfix="{viewModel>IVTarget}" />
+
+					<HBox visible="{= ${viewModel>ChangeProperties/AuthOnlyTitleDisplay} === false }">
+						<core:Icon src="sap-icon://comment" class="misIndicatorTableCommentIcon" />
+						<Text text="{= (${viewModel>Comments/results}.length === 0 ? '&#160;' : ${viewModel>Comments/results}.length) }" />
+					</HBox>
+
+					<VBox visible="{= ${viewModel>ChangeProperties/AuthOnlyTitleDisplay} === false }">
+						<core:Fragment fragmentName="mis.features.solutionExport.IndicatorOutcomePR" type="XML" />
+					</VBox>
+
+					<VBox visible="{= ${viewModel>ChangeProperties/AuthOnlyTitleDisplay} === false }">
+						<core:Fragment fragmentName="mis.features.solutionExport.IndicatorTrendPR" type="XML" />
+					</VBox>
+
+				</cells>
+			</ColumnListItem>
+		</mis:displayTemplate>
+	</mis:QuickEditTable >
+	<!-- <VBox items="{viewModel>/aIndicatorOverview}" visible="{= ${viewModel>/oPrintCriterias/IncludeIndicatorOverview} === true}">
+		<VBox>
+			<Text text="{viewModel>TocNumber} {viewModel>SubjectConcatenated}" class="tocLevel3"/>
+		</VBox>
+	</VBox> -->
+
+
+	<List
+		items="{viewModel>/aPerspectiveWithIndicators}"
+		showNoData="false"
+		showSeparators="None"
+		class="contentInd">
+		<CustomListItem class="misIVPIVPerspective">
+			<Text text="{viewModel>TocNumber} {viewModel>Perspective}" class="contentLevel2"/>
+			<List items="{viewModel>Indicators}" showSeparators="None" showNoData="false">
+				<CustomListItem class="misObjectPageBreak contentVSpacer">
+					<VBox class="contentLevel3">
+						<Text class="contentLevel3" text="{viewModel>TocNumber} {path: 'viewModel>', formatter:'._formatter.formatterSharedTextObject'}{viewModel>SubjectConcatenated}" />
+						<VBox class="contentVSpacer contentLevel4" visible="{= ${viewModel>ChangeProperties/AuthOnlyTitleDisplay} === false }">
+							<HBox>
+								<Label text="OUTCOME: "/>
+								<core:Fragment fragmentName="mis.features.solutionExport.IndicatorOutcomePR" type="XML" />
+							</HBox>
+							<HBox>
+								<Label text="TREND: "/>
+								<core:Fragment fragmentName="mis.features.solutionExport.IndicatorTrendPR" type="XML" />
+							</HBox>
+							<HBox visible="{= ${viewModel>PeriodID} === 'FUTURE'}">
+								<Label text="TARGET: "/> <Text text="{viewModel>IVTarget}" class="misExportTextValue"/>
+							</HBox>
+
+							<mis:ExportReport url="{viewModel>IndicatorHtmlURL}" contentClass="{ path: 'viewModel>ReportResultURLType', formatter: '.formatterIndicatorTypeClass' }" />
+
+							<VBox visible="{= ${viewModel>/oPrintCriterias/IncludeComment4Indicator} === true}" items="{viewModel>Comments/results}">
+								<VBox class="contentRichText">
+									<Text text="{viewModel>TocNumber} {viewModel>Summary}" class="contentLevel5"/>
+									<core:HTML visible="{= ${viewModel>/oPrintCriterias/IncludeDescription4IndicatorComment} === true}" content="{path: 'viewModel>Description', formatter: '.formatterSanitizeHTML'}"/>
+								</VBox>
+							</VBox>
+						</VBox>
+					</VBox>
+				</CustomListItem>
+			</List>
+		</CustomListItem>
+	</List>
+
+
+	<Text class="misExportSubTitle misNewPage contentLevel1" visible="{viewModel>/bRisksTocVisible}" text="{viewModel>/iRisksTocNumber}. Risks" />
+
+	<mis:RiskMapChart
+		visible="{viewModel>/oPrintCriterias/IncludeRiskMap}"
+		height="90vh"
+		id="riskMapChart"
+		class="misExportDiagram misExportDiagramRisk"
+		monetaryDimension="{MonetaryDimension}"
+		probabilityAxisScale="{ProbabilityAxisScale}"
+		bubbleSize="{BubbleSize}"
+		showYAxis="{ShowMonYAxis}"
+		showYAxis2="{ShowImpYAxis}"
+		showUpsideDownsideLink="{ShowSepUpDown}"
+		relatedActionsLabel="{i18n>riskChartRelatedActionsLabel}"
+		showReferenceText="true"
+		riskShareTotal="true"
+		>
+		<mis:items>
+			<mis:RiskMapChartItem
+				RiskID="{RiskID}"
+				UpsideProbability="{UpsideProbability}"
+				RiskCategoryMarker="{RiskCategoryMarker}"
+				DownsideProbability="{DownsideProbability}"
+				BackgroundKnowledge="{BackgroundKnowledge}"
+				BackgroundKnowledgeID="{BackgroundKnowledgeID}"
+				UpsideImpact="-1"
+				DownsideImpact="-1"
+				UpsideFigure="-1"
+				DownsideFigure="-1"
+				Currency="{Currency}"
+				UpsideImpactTotal="{UpsideImpactTotal}"
+				DownsideImpactTotal="{DownsideImpactTotal}"
+				UpsideFigureTotal="{UpsideFigureTotal}"
+				DownsideFigureTotal="{DownsideFigureTotal}"
+				RiskCategoryMonetary="{RiskCategoryMonetary}"
+				RiskCategoryIntegrity="{RiskCategoryIntegrity}"
+				RiskCategorySSU="{RiskCategorySSU}"
+				ReputationalEffect="{ReputationalEffect}"
+				ShowOnPlotChart="{ShowOnPlotChartFlag}"
+				ShowOnSSUChart="{ShowOnMatrixChartFlag}"
+				MarkerColor="{MarkerColor}"
+				Subject="{Subject}"
+				RelatedActions="{= ${RelatedActions}.length === 0 ? '&#160;' : ${RelatedActions}.length }"
+				OffsetDownX="{RiskMapOffset/DownsideX}"
+				OffsetDownY="{RiskMapOffset/DownsideY}"
+				OffsetUpX="{RiskMapOffset/UpsideX}"
+				OffsetUpY="{RiskMapOffset/UpsideY}"
+			/>
+		</mis:items>
+		<mis:legendItems>
+			<mis:ChartLegendItem key="0" text="{i18n>riskLegendWhite}" icon="white" />
+			<mis:ChartLegendItem key="0" text="{i18n>riskLegendBlue}" icon="blue" />
+			<mis:ChartLegendItem key="0" text="{i18n>riskLegendPurple}" icon="purple" />
+			<mis:ChartLegendItem key="1" text="{i18n>riskLegendSquare}" icon="square" />
+			<mis:ChartLegendItem key="1" text="{i18n>riskLegendRedOrange}" icon="marker" />
+		</mis:legendItems>
+	</mis:RiskMapChart>
+
+
+	<mis:RiskSSUChart
+		visible="{viewModel>/oPrintCriterias/IncludeRiskSSU}"
+		height="90vh"
+		id="riskSSUChart"
+		class="misExportDiagram misExportDiagramRiskSSU"
+		exportMode="true">
+		<mis:SSUMode>
+			<mis:RiskSSUMode FullDisplay="true" showPopups="false" />
+		</mis:SSUMode>
+		<mis:SSUitems>
+			<mis:RiskMapChartItem
+				RiskID="{RiskID}"
+				UpsideProbability="{UpsideProbability}"
+				DownsideProbability="{DownsideProbability}"
+				BackgroundKnowledge="{BackgroundKnowledge}"
+				BackgroundKnowledgeID="{BackgroundKnowledgeID}"
+				UpsideImpact="{UpsideImpactTotal}"
+				DownsideImpact="{DownsideImpactTotal}"
+				UpsideFigure="{UpsideFigureTotal}"
+				DownsideFigure="{DownsideFigureTotal}"
+				RiskCategoryMonetary="{RiskCategoryMonetary}"
+				RiskCategoryIntegrity="{RiskCategoryIntegrity}"
+				RiskCategorySSU="{RiskCategorySSU}"
+				ReputationalEffect="{ReputationalEffect}"
+				ShowOnPlotChart="{ShowOnPlotChartFlag}"
+				ShowOnSSUChart="{ShowOnMatrixChartFlag}"
+				MarkerColor="{MarkerName}"
+			/>
+		</mis:SSUitems>
+	</mis:RiskSSUChart>
+
+
+
+	<List
+		items="{viewModel>/aRisks}"
+		showNoData="false"
+		showSeparators="None"
+		class="contentRisk">
+		<CustomListItem class="misObjectPageBreak">
+			<VBox class="contentLevel1 contentVSpacer">
+				<Text class="contentLevel1" text="{viewModel>TocNumber} {path: 'viewModel>', formatter:'._formatter.formatterSharedTextObject'}{viewModel>Subject}"/>
+				<VBox visible="{= ${viewModel>ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<HBox class="contentLevel2">
+						<Label text="RISK CATEGORY: "/> <Text text="{viewModel>RiskCategory}" class="misExportTextValue"/>
+					</HBox>
+					<HBox class="contentLevel2">
+						<Label text="REFERENCE VALUE DESCRIPTION: "/> <Text text="{viewModel>ReferenceValue}" class="misExportTextValue"/>
+					</HBox>
+					<HBox class="contentLevel2">
+						<Label text="RISK FACTORS DESCRIPTION: "/> <Text text="{viewModel>RiskFactors}" class="misExportTextValue"/>
+
+					</HBox>
+					<HBox class="contentLevel2">
+						<Label text="TREND: "/> 
+						<mis:Info class="misRiskTrendInfoExport" text="{viewModel>Trend}" icon="{path: 'viewModel>TrendID', formatter: '._formatter.riskTrendIDToIcon'}"/>
+					</HBox>
+					<HBox class="contentLevel2">
+						<Label text="STATUS: " />
+						<Text text="{viewModel>StatusText}"/>
+					</HBox>
+					<HBox class="contentLevel2 contentVSpacerBottom">
+						<Label text="IMPACT DESCRIPTION: "/> <Text text="{viewModel>ImpactDescription}" class="misExportTextValue"/>
+					</HBox>
+
+					<mis:RiskAnalysisTable riskContext="{viewModel>}"  monetary="{viewModel>RiskCategoryMonetary}" editMode="false" showOnlyTotalShare="true" />
+
+					<Text class="contentLevel2 contentVSpacer" text="{viewModel>RelatedActions/TocNumber} Related Actions" visible="{path: 'viewModel>RelatedActions/results', formatter: '.relatedActionsVisibleFormatter'}"/>
+					<VBox class="contentLevel2" items="{viewModel>RelatedActions/results}">
+						<HBox>
+							<Label text="RELATED ACTION TITLE: "/>
+							<Text text="{path: 'viewModel>', formatter:'._formatter.formatterSharedTextObject'}{viewModel>ObjLinkToAction/Subject}" class="misExportTextValue"/>
+						</HBox>
+					</VBox>
+				</VBox>
+			</VBox>
+		</CustomListItem>
+	</List>
+
+
+	<Text class="misExportSubTitle misNewPage contentLevel1" visible="{viewModel>/bActionsTocVisible}" text="{viewModel>/iActionsTocNumber}. Actions" />
+	<List
+		items="{viewModel>/aActions}"
+		showNoData="false"
+		showSeparators="None"
+		class="contentAction">
+		<CustomListItem class="misObjectPageBreak">
+			<VBox class="contentLevel1 contentVSpacer">
+				<Text class="contentLevel1" text="{viewModel>TocNumber} {path: 'viewModel>', formatter:'._formatter.formatterSharedTextObject'}{viewModel>Subject}"/>
+				<HBox class="contentLevel2" visible="{= ${viewModel>ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<Label text="PERSPECTIVE: "/> <Text text="{viewModel>Perspective}" class="misExportTextValue"/>
+				</HBox>
+				<HBox class="contentLevel2" visible="{= ${viewModel>ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<Label text="RESPONSIBLE: "/> <Text text="{ path: 'viewModel>PersonResponsibles', formatter: '._formatterMultiplePeople' }" class="misExportTextValue"/>
+				</HBox>
+				<HBox class="contentLevel2" visible="{= ${viewModel>ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<Label text="COMPLETION: "/> <Text text="{path: 'viewModel>CompletionRate', formatter: '.completionRateFormatter'}%" class="misExportTextValue"/>
+				</HBox>
+				<HBox class="contentLevel2" visible="{= ${viewModel>ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<Label text="OUTCOME: "/> <Text text="{viewModel>Outcome}" class="misExportTextValue"/>
+				</HBox>
+				<HBox class="contentLevel2" visible="{= ${viewModel>ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<Label text="STATUS: "/> <Text text="{viewModel>Status}" class="misExportTextValue"/>
+				</HBox>
+				<HBox class="contentLevel2" visible="{= ${viewModel>ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<Label text="DUE DATE: "/> <Text text="{path: 'viewModel>DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'medium'}}" class="misExportTextValue"/>
+				</HBox>
+				<HBox class="contentLevel2" visible="{= ${viewModel>ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<Label text="START DATE: "/> <Text text="{path: 'viewModel>StartDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'medium'}}" class="misExportTextValue"/>
+				</HBox>
+				<HBox class="contentLevel2" visible="{= ${viewModel>ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<Label text="END DATE: "/> <Text text="{path: 'viewModel>EndDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'medium'}}" class="misExportTextValue"/>
+				</HBox>
+				<Label class="contentLevel2" text="ACTION SUMMARY:" visible="{= ${viewModel>/oPrintCriterias/IncludeDescription4Action} === true &amp;&amp; ${viewModel>ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+				<VBox class="contentLevel2 contentRichText" visible="{= ${viewModel>ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<core:HTML content="{path: 'viewModel>Description', formatter: '.formatterSanitizeHTML'}" visible="{= ${viewModel>/oPrintCriterias/IncludeDescription4Action} === true }"/>
+				</VBox>
+
+				<VBox class="contentLevel2" visible="{= ${viewModel>/oPrintCriterias/IncludeTasks4Action} === true &amp;&amp; ${viewModel>ChangeProperties/AuthOnlyTitleDisplay} === false }" items="{viewModel>Tasks/results}">
+					<VBox class="contentLevel3">
+						<Text class="contentLevel3Header" text="{viewModel>TocNumber} {viewModel>Subject}"/>
+
+						<HBox>
+							<Label text="RESPONSIBLE: " class="misExportTextValue"/>
+							<Text text="{path: 'viewModel>Responsibles/results', formatter: '.nameListFormatter'}"/>
+
+							<!-- TODO expand Responsibles -->
+						</HBox>
+						<HBox>
+							<Label text="STATUS: "/> <Text text="{viewModel>Status}" class="misExportTextValue"/>
+						</HBox>
+						<HBox>
+							<Label text="OUTCOME: "/> <Text text="{viewModel>Outcome}" class="misExportTextValue"/>
+						</HBox>
+						<HBox>
+							<Label text="DUE DATE: "/> <Text text="{path: 'viewModel>DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'medium'}}" class="misExportTextValue"/>
+						</HBox>
+						<HBox>
+							<Label text="COMMENT: "/> <Text text="{viewModel>TaskComment}" class="misExportTextValue"/>
+						</HBox>
+					</VBox>
+				</VBox>
+			</VBox>
+		</CustomListItem>
+	</List>
+	<html:div class="misExportFooter">
+		<Text text="Produced {path: 'viewModel>/dateNow', type: 'sap.ui.model.type.DateTime', formatOptions: {UTC: false, style:'medium'}} © 2020 Equinor"/>
+	</html:div>
+
+</View>

@@ -1,0 +1,21 @@
+<!-- Assurance Activities Template -->
+<CustomListItem xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:c="mis.common.controls">
+	<c:PrefixedLink
+		linkText="{strategicPillarsOverview>Subject}"
+		changeProperties="{strategicPillarsOverview>ChangeProperties}"
+		notificationProperties="{strategicPillarsOverview>NotificationProperties}"
+		createdDate="{path: 'strategicPillarsOverview>CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+		dueDate="{path: 'strategicPillarsOverview>DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+		createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+		dueDateTooltip="{i18n>textObjectNotificationDueTooltip}"
+		changedTooltip=""
+		prefix="{parts: ['strategicPillarsOverview>OrgID', 'strategicPillarsOverview>SharedOrgID', 'strategicPillarsOverview>OrgName'], formatter:'._formatter.sharedText' }"
+		prefixSeparator=""
+		href="{path:'strategicPillarsOverview>ID', formatter:'._formatterUrlForAssuranceActivities'}"
+		class="sharedOrgUnitPrefixedLink"
+		wrapping="true">
+		<c:tooltip>
+            <core:Fragment fragmentName="mis.features.strategicPillars.templates.AssuranceActivitiesCallout" type="XML" />
+        </c:tooltip>
+	</c:PrefixedLink>
+</CustomListItem>

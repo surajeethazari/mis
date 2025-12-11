@@ -1,0 +1,48 @@
+<core:FragmentDefinition xmlns="sap.m"
+	xmlns:core="sap.ui.core" xmlns:viz="sap.viz.ui5.controls"
+	xmlns:ui="sap.ui.table" xmlns:mis="mis.common.controls">
+	<GenericTile id="bookmarksTile" class="misMyFocusTile misGenericTile sapUiTinyMarginBegin sapUiTinyMarginBottom" visible="false" busyIndicatorDelay="0">
+		<TileContent>
+			<VBox>
+				<HBox alignItems='Center'>
+					<Label design="Bold" text="{i18n>myBooksmarksTileTitle}"
+						class=' sapUiTinyMarginEnd sapUiTinyMarginBegin' /> 
+					<ToolbarSpacer width="9.7rem"/>
+					<Button icon="sap-icon://add" type="Transparent" press="onCreateNewLink" class="bookmarkTile"
+						enabled="{viewModel>/bAddNewBookmarkTextObjectButton}"/>
+				</HBox>
+				<Toolbar class="sapUiTinyMarginTop misMyFocusTableHeader" design="Solid">
+					<Text class="sapUiTinyMarginBegin" text="{i18n>generalDescription}" wrapping="false"/>
+					<ToolbarSpacer/>
+					<Button
+						type="Transparent"
+						class="myFocusListDisplayButton"
+						press="onTogglePressEditBookmarkTable"
+						icon="{viewModel>/sMyBookmarkListTableActionIcon}"
+						visible="{= ${/}.length>0}">
+						<customData>
+							<core:CustomData key="{viewModel>/sMyBookmarkListIndicatorKey}" value="true" writeToDom="true" />
+						</customData>
+					</Button>
+				</Toolbar>
+				<ScrollContainer height="13rem" width="100%" horizontal="false" 
+					vertical="true" focusable="true">					 
+					
+					 <Table id="idBookmarkTileTable" inset="false" growing="true" growingScrollToLoad="true" growingThreshold="{=${/}.length}"  class="meetingTable">
+						<columns>
+							<Column>
+								<Text text="" wrapping="false" />
+							</Column>
+							<Column width="1.2rem">
+								<Text text="" wrapping="false" />
+							</Column>
+						</columns>
+						<items>
+							<core:Fragment fragmentName="mis.features.dashboards.Dependencies.MyBookmarkColumnListItem" type="XML" />
+						</items> 
+					</Table> 
+				</ScrollContainer>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+</core:FragmentDefinition>

@@ -1,0 +1,484 @@
+
+<VBox xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:viz="sap.viz.ui5.controls" 
+	xmlns:viz.data="sap.viz.ui5.data" xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds">
+    <!-- Toolbar -->
+	<Toolbar  class="misChartviewToolbar sapUiSmallMarginBottom" >
+		<content>
+			<ToolbarSpacer/>
+			<Button 
+				id="refreshButton"
+				visible="{display>/bRefreshable}"
+				icon="sap-icon://synchronize"
+				tooltip="{i18n>generalReloadData}"
+				press="onPressRefresh"
+				class="misRefreshButton"/>
+			<mis:ActionButton icon="sap-icon://chain-link"
+				press="onPressGlobalGetLink"
+				text="{i18n>generalGetLink}"
+				class="misLiveReportsGetLinkButton"
+				tooltip="{i18n>generalGetLink}"/>
+			<Button
+				id="idGlobalFilter"
+				icon="sap-icon://filter"
+				text="{i18n>globalFilters}" 
+				class="misLiveReportsFilterButtons"
+				tooltip="{i18n>globalFilters}" 
+				press="onPressFilters"/>
+			<ToggleButton
+				text="{i18n>actionIncSubLevelFilterItemLabel}" 
+				class="misChartviewToggleButton"
+				pressed="{display>/bSubLevelBtnPressed}" 
+				tooltip="{i18n>actionIncSubLevelSwitchTooltip}" 
+				press="onPressSubLevel"/>	
+		</content>
+	</Toolbar>
+	
+	<HBox class="historicalChartWrapper">
+    <!-- Report tiles will be listed here-->
+		<!-- 1. Open Finding Graph -->
+		<GenericTile class="misGenericTile sapUiTinyMargin" id="idOpenFindingTile"
+			busyIndicatorDelay="0" visible="{= ${display>/bOpenFindingTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>assuranceActivityTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idOpenFindingFilter" class="misChartViewExpandButton sapUiTinyMarginBegin"  icon="{= ${display>/bOpenFindingFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+								<customData>
+									<core:CustomData key="is-changed" value="{display>/bOpenFindingFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${display>/bOpenFindingTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{display>/bOpenFindingTileHasData}">
+							<viz:VizFrame id="idOpenFindingChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>
+				</VBox>
+			</TileContent>
+		</GenericTile>
+		
+		<!-- 2. Red Finding Graph -->
+		<GenericTile class="misGenericTile sapUiTinyMargin" id="idRedFindingTile"
+			busyIndicatorDelay="0" visible="{= ${display>/bRedFindingTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>assuranceRedFindingTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idRedFindingFilter" class="misChartViewExpandButton sapUiTinyMarginBegin"  icon="{= ${display>/bRedFindingFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+								<customData>
+									<core:CustomData key="is-changed" value="{display>/bRedFindingFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${display>/bRedFindingTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{display>/bRedFindingTileHasData}">
+							<viz:VizFrame id="idRedFindingChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>
+				</VBox>
+			</TileContent>
+		</GenericTile>	
+		
+		<!-- 3. Finding without actions internal activities Graph  -->
+		<GenericTile class="misGenericTile sapUiTinyMargin" id="idFindingWithoutActionInternalTile"
+			busyIndicatorDelay="0" visible="{= ${display>/bFindingWithoutActionInternalTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>assuranceFindingActionTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idFindingWithoutActionInternalFilter" class="misChartViewExpandButton sapUiTinyMarginBegin"  icon="{= ${display>/bFindingWithoutActionInternalFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+								<customData>
+									<core:CustomData key="is-changed" value="{display>/bFindingWithoutActionInternalFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${display>/bFindingWithoutActionInternalTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{display>/bFindingWithoutActionInternalTileHasData}">
+							<viz:VizFrame id="idFindingWithoutActionInternalChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>
+				</VBox>
+			</TileContent>
+		</GenericTile>
+
+		<!-- 4. Finding without actions external activities Graph -->
+		<GenericTile class="misGenericTile sapUiTinyMargin" id="idFindingWithoutActionExternalTile"
+			busyIndicatorDelay="0" visible="{= ${display>/bFindingWithoutActionExternalTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>assuranceFindingWoActionsExternalTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idFindingWithoutActionExternalFilter" class="misChartViewExpandButton sapUiTinyMarginBegin"  icon="{= ${display>/bFindingWithoutActionExternalFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+								<customData>
+									<core:CustomData key="is-changed" value="{display>/bFindingWithoutActionExternalFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${display>/bFindingWithoutActionExternalTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{display>/bFindingWithoutActionExternalTileHasData}">
+							<viz:VizFrame id="idFindingWithoutActionExternalChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>
+				</VBox>
+			</TileContent>
+		</GenericTile>
+
+		<!-- 5. New findings graph -->
+		<GenericTile class="misGenericTile sapUiTinyMargin" id="idNewFindingTile"
+			busyIndicatorDelay="0" visible="{= ${display>/bNewFindingTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>assuNewFindingTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idNewFindingFilter" class="misChartViewExpandButton sapUiTinyMarginBegin"  icon="{= ${display>/bNewFindingFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+								<customData>
+									<core:CustomData key="is-changed" value="{display>/bNewFindingFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${display>/bNewFindingTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{display>/bNewFindingTileHasData}">
+							<viz:VizFrame id="idNewFindingChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>
+				</VBox>
+			</TileContent>
+		</GenericTile>
+
+		<!-- 6. Closed findings graph -->
+		<GenericTile class="misGenericTile sapUiTinyMargin" id="idClosedFindingTile"
+			busyIndicatorDelay="0" visible="{= ${display>/bClosedFindingTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>assuClosedFindingTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idClosedFindingFilter" class="misChartViewExpandButton sapUiTinyMarginBegin"  icon="{= ${display>/bClosedFindingFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+								<customData>
+									<core:CustomData key="is-changed" value="{display>/bClosedFindingFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${display>/bClosedFindingTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{display>/bClosedFindingTileHasData}">
+							<viz:VizFrame id="idClosedFindingChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>
+				</VBox>
+			</TileContent>
+		</GenericTile>
+
+		<!-- 7. Open findings internal activities graph -->
+		<GenericTile class="misGenericTile sapUiTinyMargin" id="idOpenFindingInternalTile"
+			busyIndicatorDelay="0" visible="{= ${display>/bOpenFindingInternalTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>assuOpenFindingInternalTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idOpenFindingInternalFilter" class="misChartViewExpandButton sapUiTinyMarginBegin"  icon="{= ${display>/bOpenFindingInternalFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+								<customData>
+									<core:CustomData key="is-changed" value="{display>/bOpenFindingInternalFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${display>/bOpenFindingInternalTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{display>/bOpenFindingInternalTileHasData}">
+							<viz:VizFrame id="idOpenFindingInternalChart" vizType="dual_combination" height="17rem" width="36rem" selectData="onDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>
+				</VBox>
+			</TileContent>
+		</GenericTile>
+
+		<!-- 8. Open findings external activities graph -->
+		<GenericTile class="misGenericTile sapUiTinyMargin" id="idOpenFindingExternalTile"
+			busyIndicatorDelay="0" visible="{= ${display>/bOpenFindingExternalTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>assuOpenFindingExternalTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idOpenFindingExternalFilter" class="misChartViewExpandButton sapUiTinyMarginBegin"  icon="{= ${display>/bOpenFindingExternalFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+								<customData>
+									<core:CustomData key="is-changed" value="{display>/bOpenFindingExternalFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${display>/bOpenFindingExternalTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{display>/bOpenFindingExternalTileHasData}">
+							<viz:VizFrame id="idOpenFindingExternalChart" vizType="dual_combination" height="17rem" width="36rem" selectData="onDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>
+				</VBox>
+			</TileContent>
+		</GenericTile>
+
+		<!-- 9. Overdue Actions from Red, Yellow and Green Findings graph -->
+		<GenericTile class="misGenericTile sapUiTinyMargin" id="idOverdueActionTile"
+			busyIndicatorDelay="0" visible="{= ${display>/bOverdueActionTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>assuranceOverdueActionsRYGFindingsTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idOverdueActionFilter" class="misChartViewExpandButton sapUiTinyMarginBegin"  icon="{= ${display>/bOverdueActionFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+								<customData>
+									<core:CustomData key="is-changed" value="{display>/bOverdueActionFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${display>/bOverdueActionTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{display>/bOverdueActionTileHasData}">
+							<viz:VizFrame id="idOverdueActionChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>
+				</VBox>
+			</TileContent>
+		</GenericTile>
+		
+		<!-- 10. Overdue Actions from Internal Audits / Verifications Graph -->
+		<GenericTile class="misGenericTile sapUiTinyMargin" id="idOverdueActionInternalTile"
+			busyIndicatorDelay="0" visible="{= ${display>/bOverdueActionInternalTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>assuranceOverdueInternalTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idOverdueActionInternalFilter" class="misChartViewExpandButton sapUiTinyMarginBegin"  icon="{= ${display>/bOverdueActionInternalFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+								<customData>
+									<core:CustomData key="is-changed" value="{display>/bOverdueActionInternalFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${display>/bOverdueActionInternalTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{display>/bOverdueActionInternalTileHasData}">
+							<viz:VizFrame id="idOverdueActionInternalChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>
+				</VBox>
+			</TileContent>
+		</GenericTile>
+		
+		<!-- 11. Overdue Actions from External Audits -->
+		<GenericTile class="misGenericTile sapUiTinyMargin" id="idOverdueActionExternalTile"
+			busyIndicatorDelay="0" visible="{= ${display>/bOverdueActionExternalTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>assuranceOverdueExternalTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idOverdueActionExternalFilter" class="misChartViewExpandButton sapUiTinyMarginBegin"  icon="{= ${display>/bOverdueActionExternalFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+								<customData>
+									<core:CustomData key="is-changed" value="{display>/bOverdueActionExternalFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${display>/bOverdueActionExternalTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{display>/bOverdueActionExternalTileHasData}">
+							<viz:VizFrame id="idOverdueActionExternalChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>
+				</VBox>
+			</TileContent>
+		</GenericTile>
+
+		<!-- 12. Overdue actions internal activities graph -->
+		<GenericTile class="misGenericTile sapUiTinyMargin" id="idOverdueActionInternalActivityTile"
+			busyIndicatorDelay="0" visible="{= ${display>/bOverdueActionInternalActivityTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>assuOverdueActionInternalTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idOverdueActionInternalActivityFilter" class="misChartViewExpandButton sapUiTinyMarginBegin"  icon="{= ${display>/bOverdueActionInternalActivityFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+								<customData>
+									<core:CustomData key="is-changed" value="{display>/bOverdueActionInternalActivityFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${display>/bOverdueActionInternalActivityTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{display>/bOverdueActionInternalActivityTileHasData}">
+							<viz:VizFrame id="idOverdueActionInternalActivityChart" vizType="dual_combination" height="17rem" width="36rem" selectData="onDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>
+				</VBox>
+			</TileContent>
+		</GenericTile>
+
+		<!-- 13. Overdue action external activities graph -->
+		<GenericTile class="misGenericTile sapUiTinyMargin" id="idOverdueActionExternalActivityTile"
+			busyIndicatorDelay="0" visible="{= ${display>/bOverdueActionExternalActivityTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>assuOverdueActionExternalTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idOverdueActionExternalActivityFilter" class="misChartViewExpandButton sapUiTinyMarginBegin"  icon="{= ${display>/bOverdueActionExternalActivityFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+								<customData>
+									<core:CustomData key="is-changed" value="{display>/bOverdueActionExternalActivityFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${display>/bOverdueActionExternalActivityTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{display>/bOverdueActionExternalActivityTileHasData}">
+							<viz:VizFrame id="idOverdueActionExternalActivityChart" vizType="dual_combination" height="17rem" width="36rem" selectData="onDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>
+				</VBox>
+			</TileContent>
+		</GenericTile>
+
+		<!-- 14. Overdue actions classification internal graph -->
+		<GenericTile class="misGenericTile sapUiTinyMargin" id="idOverdueActionInternalActivityOrgLevelTile"
+			busyIndicatorDelay="0" visible="{= ${display>/bOverdueActionInternalActivityOrgLevelTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>assuranceOverdueActionTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idOverdueActionInternalActivityOrgLevelFilter" class="misChartViewExpandButton sapUiTinyMarginBegin"  icon="{= ${display>/bOverdueActionInternalActivityOrgLevelFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+								<customData>
+									<core:CustomData key="is-changed" value="{display>/bOverdueActionInternalActivityOrgLevelFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{display>/tileInfoTextForPriviousMonth}"
+							class="sapUiTinyMarginEnd" />
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${display>/bOverdueActionInternalActivityOrgLevelTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{display>/bOverdueActionInternalActivityOrgLevelTileHasData}">
+							<viz:VizFrame id="idOverdueActionInternalActivityOrgLevelChart" vizType="stacked_column" height="17rem" width="36rem" selectData="onDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>
+				</VBox>
+			</TileContent>
+		</GenericTile>
+
+		<!-- 15. Overdue actions classification external graph  -->
+		<GenericTile class="misGenericTile sapUiTinyMargin" id="idOverdueActionExternalActivityOrgLevelTile"
+			busyIndicatorDelay="0" visible="{= ${display>/bOverdueActionExternalActivityOrgLevelTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>assuranceOAClassExternalTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idOverdueActionExternalActivityOrgLevelFilter" class="misChartViewExpandButton sapUiTinyMarginBegin"  icon="{= ${display>/bOverdueActionExternalActivityOrgLevelFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+								<customData>
+									<core:CustomData key="is-changed" value="{display>/bOverdueActionExternalActivityOrgLevelFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{display>/tileInfoTextForPriviousMonth}"
+							class="sapUiTinyMarginEnd" />
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${display>/bOverdueActionExternalActivityOrgLevelTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{display>/bOverdueActionExternalActivityOrgLevelTileHasData}">
+							<viz:VizFrame id="idOverdueActionExternalActivityOrgLevelChart" vizType="stacked_column" height="17rem" width="36rem" selectData="onDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>
+				</VBox>
+			</TileContent>
+		</GenericTile>
+	</HBox>
+</VBox>

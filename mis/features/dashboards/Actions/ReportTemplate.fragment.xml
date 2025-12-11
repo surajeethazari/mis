@@ -1,0 +1,191 @@
+<VBox xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:viz="sap.viz.ui5.controls" 
+	xmlns:viz.data="sap.viz.ui5.data" xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds">
+    <!-- Toolbar -->
+	<Toolbar  class="misChartviewToolbar sapUiSmallMarginBottom sapUiSmallMarginTop" >
+		<content>
+			<ToolbarSpacer/>
+			<Button 
+				visible="{actionLiveReportsModel>/bRefreshable}"
+				icon="sap-icon://synchronize"
+				tooltip="{i18n>generalReloadData}"
+				press="onPressRefresh"
+				class="misRefreshButton"/>
+			<mis:ActionButton icon="sap-icon://chain-link"
+				press="onPressGlobalGetLink"
+				text="{i18n>generalGetLink}"
+				class="misLiveReportsGetLinkButton"
+				tooltip="{i18n>generalGetLink}"/>
+			<Button
+				id="idGlobalFilter"
+				icon="sap-icon://filter"
+				text="{i18n>globalFilters}" 
+				class="misLiveReportsFilterButtons"
+				tooltip="{i18n>globalFilters}" 
+				press="onPressFilters"/>
+            <ToggleButton
+				text="{i18n>actionAssuranceActionsToggleLabel}" 
+				class="misChartviewToggleButton"
+				pressed="{actionLiveReportsModel>/bShowOnlyAssuranceActions}" 
+				tooltip="{i18n>actionAssuranceActionsSwitchTooltip}" 
+				press="onPressShowOnlyAssuranceAction"/>
+			<ToggleButton
+				text="{i18n>actionExcludeSharingLabel}" 
+				class="misChartviewToggleButton"
+				pressed="{actionLiveReportsModel>/bExcludeSharingBtnPressed}" 
+				tooltip="{i18n>actionExcludeSharingSwitchTooltip}" 
+				press="onPressExcludeSharing"/>
+			<ToggleButton
+				text="{i18n>actionIncSubLevelFilterItemLabel}" 
+				class="misChartviewToggleButton"
+				pressed="{actionLiveReportsModel>/bSubLevelBtnPressed}" 
+				tooltip="{i18n>actionIncSubLevelSwitchTooltip}" 
+				enabled="false"/>	
+		</content>
+	</Toolbar>	
+
+    <!-- Action Live Report Tiles -->
+    <HBox class="liveReportsChartWrapper">
+        <!-- 1. Actions Due Date -->
+        <GenericTile id="idActionsDueDateTile" class="misGenericTile sapUiTinyMargin" busyIndicatorDelay="0" visible="{= ${actionLiveReportsModel>/bActionsDueDateTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>ActionsDueDateTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idActionsDueDateFilter" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="{= ${actionLiveReportsModel>/bActionsDueDateFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+								<customData>
+									<core:CustomData key="is-changed" value="{actionLiveReportsModel>/bActionsDueDateFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${actionLiveReportsModel>/bActionsDueDateTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{actionLiveReportsModel>/bActionsDueDateTileHasData}">
+							<viz:VizFrame id="idActionsDueDateChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onActionsDueDateDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>	
+				</VBox>
+			</TileContent>
+		</GenericTile>
+
+		 <!-- 2. Actions Status -->
+        <GenericTile id="idActionStatusTile" class="misGenericTile sapUiTinyMargin" busyIndicatorDelay="0" visible="{= ${actionLiveReportsModel>/bActionStatusTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>ActionStatusTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idActionStatusFilter" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="{= ${actionLiveReportsModel>/bActionStatusFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+								<customData>
+									<core:CustomData key="is-changed" value="{actionLiveReportsModel>/bActionStatusFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${actionLiveReportsModel>/bActionStatusTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{actionLiveReportsModel>/bActionStatusTileHasData}">
+							<viz:VizFrame id="idActionStatusChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onActionStatusDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>	
+				</VBox>
+			</TileContent>
+		</GenericTile>
+
+		 <!-- 3. Actions Outcome -->
+        <GenericTile id="idActionOutcomeTile" class="misGenericTile sapUiTinyMargin" busyIndicatorDelay="0" visible="{= ${actionLiveReportsModel>/bActionOutcomeTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>ActionOutcomeTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idActionOutcomeFilter" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="{= ${actionLiveReportsModel>/bActionOutcomeFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+								<customData>
+									<core:CustomData key="is-changed" value="{actionLiveReportsModel>/bActionOutcomeFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${actionLiveReportsModel>/bActionOutcomeTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{actionLiveReportsModel>/bActionOutcomeTileHasData}">
+							<viz:VizFrame id="idActionOutcomeChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onActionOutcomeDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>	
+				</VBox>
+			</TileContent>
+		</GenericTile>
+		
+		 <!-- 4. Actions Completion Rate -->
+        <GenericTile id="idActionCRTile" class="misGenericTile sapUiTinyMargin" busyIndicatorDelay="0" visible="{= ${actionLiveReportsModel>/bActionCRTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>ActionCRTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idActionCRFilter" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="{= ${actionLiveReportsModel>/bActionCRFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+								<customData>
+									<core:CustomData key="is-changed" value="{actionLiveReportsModel>/bActionCRFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${actionLiveReportsModel>/bActionCRTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{actionLiveReportsModel>/bActionCRTileHasData}">
+							<viz:VizFrame id="idActionCRChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onActionCRDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>	
+				</VBox>
+			</TileContent>
+		</GenericTile>
+		
+		 <!-- 5. Actions Priority -->
+        <GenericTile id="idActionPriorityTile" class="misGenericTile sapUiTinyMargin" busyIndicatorDelay="0" visible="{= ${actionLiveReportsModel>/bActionPriorityTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>ActionPriorityTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idActionPriorityFilter" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="{= ${actionLiveReportsModel>/bActionPriorityFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+								<customData>
+									<core:CustomData key="is-changed" value="{actionLiveReportsModel>/bActionPriorityFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${actionLiveReportsModel>/bActionPriorityTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{actionLiveReportsModel>/bActionPriorityTileHasData}">
+							<viz:VizFrame id="idActionPriorityChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onActionPriorityDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>	
+				</VBox>
+			</TileContent>
+		</GenericTile>
+    </HBox>
+</VBox>

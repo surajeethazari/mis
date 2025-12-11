@@ -1,0 +1,63 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:mis="mis.common.controls">
+	<HBox class="textObject-messageLine" visible="{= ${ChangeProperties/PRLocked} === true}">
+		<Text text="{i18n>generalOrgTextObjectLock} {ChangeProperties/PRLockChangedByFirstName} {ChangeProperties/PRLockChangedByLastName}, {path: 'ChangeProperties/PRLockChangedAt', type: 'sap.ui.model.type.DateTime', formatOptions: {style:'short'}}" visible="{= ${ChangeProperties/PRLocked} === true}" />
+	</HBox>
+
+	<HBox class="textObject-messageLine" visible="{= ${viewModel>/bLinkToIVVisible} === true}">
+		<mis:PrefixedLink prefix="{i18n>appLinkMessageToIndicatorVariant}" prefixSeparator=" " linkText="{i18n>appLinkTextToIndicatorVariant}" class="emphasizedLink" press="onOpenLinkedIV" wrapping="true" />
+	</HBox>
+
+	<HBox class="textObject-messageLine" visible="{= ${CurrentVersion} === false}">
+		<Text text="{i18n>appNewerVersionExists}" />
+	</HBox>
+
+	<HBox class="textObject-messageLine" visible="{= ${Inactive} === true}">
+		<Text text="{i18n>appDeletedObject}" />
+	</HBox>
+
+	<HBox class="textObject-messageLine" visible="{path:'PublishingMessage', formatter:'._formatterString2Visibility'}">
+		<core:Icon src="sap-icon://error" color="#FF5501" />
+		<Text text="{PublishingMessage}" class="sapUiTinyMarginBegin" />
+	</HBox>
+
+	<HBox class="textObject-messageLine" visible="{= ${IsNotCrossConsistent} === true}">
+		<core:Icon src="sap-icon://alert" color="#F5C864" />
+		<Text text="{= ${viewModel>/bIsReportTemplate} ? ${i18n>appInconsistentReportTemplate} : ${i18n>appInconsistentObject} }" class="sapUiTinyMarginBegin" />
+	</HBox>
+
+	<HBox class="textObject-messageLine" visible="{= ${viewModel>/bEditable} === false &amp;&amp; ${viewModel>/sSharedObjectsCount} > 0 &amp;&amp; !${viewModel>/bPRRiskAndPublished}}">
+		<Text text="{viewModel>/sTextObjectSharedIndicatorText}" class="sapUiTinyMarginEnd" />
+		<Link text="{i18n>appShareLinkClickToShow}" href="{ path: 'OrgID', formatter: '.getSharedLink' }" press="onShowSharedObjects" class="sharedOrgUnitPrefixedLink sharedIndicatorLink" id="testingIDSharedLinks" />
+	</HBox>
+
+	<!-- Show link to A2A risk for published risk if user has A2A access rights -->
+	<HBox class="textObject-messageLine" visible="{= ${viewModel>/bPRRiskAndPublished} }">
+		<Text text="{i18n>appRiskExposedAtAWarning}" visible="{= !${userContext>/CanUseA2A} }" />
+
+		<Text text="{i18n>riskPublishedFromA2A}" visible="{= ${userContext>/CanUseA2A} }" />
+
+		<Text text="{i18n>riskPublishedFromA2AAccessDenied}" class="sapUiTinyMarginEnd" visible="{= ${userContext>/CanUseA2A} &amp;&amp; !${PublishedA2ARiskID} }" />
+
+		<Text text="{i18n>riskPublishedFromA2AAccessGranted}" visible="{= ${userContext>/CanUseA2A} &amp;&amp; !!${PublishedA2ARiskID} }" />
+		<Link href="#/A2A/risk/{PublishedA2ARiskID}/FUTURE" target="_blank" text="{i18n>riskPublishedFromA2ALink}" class="misLink" visible="{= ${userContext>/CanUseA2A} &amp;&amp; !!${PublishedA2ARiskID} }" />
+	</HBox>
+
+	<!-- Show Link to last published version, but only for Indicators (Property "IndVarID" exists) -->
+	<HBox class="textObject-messageLine" visible="{= ${viewModel>/bShowIndicatorPublishedVersionLink} === true }">
+		<Text text="{i18n>indicatorLastPublishedVersionText} {LastPublishedIndicator/PeriodName}{i18n>indicatorLastPublishedVersionText2}" class="misOneSpaceOnEnd" />
+		<Link href="{ parts: ['LastPublishedIndicator/ID', 'LastPublishedIndicator/PeriodID'], formatter: '.getPIVUrl' }" press="onPressIndicatorLastPublished" text="{i18n>indicatorLastPublishedVersionLink}" class="misLink" />
+	</HBox>
+
+	<!-- Show related published items -->
+	<HBox class="textObject-messageLine" visible="{ parts: [ 'viewModel>/bSupportsAtAOnly', 'viewModel>/bPublished' ], formatter: '._formatter.and' }">
+		<Text visible="{= ${viewModel>/sTextObjectTypeName} === 'Risk'}" text="{i18n>appRiskTextObjectExposedRiskText}" class="sapUiTinyMarginEnd" />
+		<Text visible="{= ${viewModel>/sTextObjectTypeName} === 'Action'}" text="{i18n>appRiskTextObjectExposedActionText}" class="sapUiTinyMarginEnd" />
+		<Link text="{i18n>appShareLinkClickToShow}" press="showRelatedPublished" class="sharedIndicatorLink" />
+	</HBox>
+
+	<!-- Assurance Activity: Not all Findings visible message -->
+	<HBox class="textObject-messageLine" visible="{= ${FindingAccessStatus} === 'NOT_ALL' }">
+		<Text text="{i18n>assuranceActivityNotAllFindingsDisplayedMessage}" class="sapUiTinyMarginEnd" />
+	</HBox>
+
+</core:FragmentDefinition>

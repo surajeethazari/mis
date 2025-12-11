@@ -1,0 +1,51 @@
+<l:Grid class="textObject-headerButtonsGrid" defaultSpan="L12 M12 S12" visible="{= ${device>/system/phone} !== true}" xmlns="sap.m" xmlns:l="sap.ui.layout">
+	<l:content>
+		<!-- id is needed here because some screens add special buttons that are not generic e.g. approval stuff on reporting definition -->
+		<OverflowToolbar id="headerButtonToolbar">
+			<layoutData>
+				<l:GridData span="L10 M10 S9" />
+			</layoutData>
+			<Button text="{i18n>textObjectEdit}" tooltip="{i18n>textObjectEdit}" press="onEdit" visible="{= ${viewModel>/bEditVisible} &amp;&amp; ${ChangeProperties/AuthEdit} &amp;&amp; !${viewModel>/bPRRiskAndPublished}}" enabled="{= ${viewModel>/bEditEnabled} &amp;&amp; ${ChangeProperties/CanEditDetail} }" id="testingIDEdit" />
+			<!-- Edit button with changed visibility behaviour special for report definition based on the state of the the object -->
+			<Button text="{i18n>textObjectEdit}" tooltip="{i18n>textObjectEdit}" press="onEdit" visible="{= ${viewModel>/bUseReportDefinitionEditButton} === true &amp;&amp; ${viewModel>/bEditVisible} &amp;&amp; ${ChangeProperties/AuthEdit} &amp;&amp; ${StatusID} !== 'RT'}" enabled="{ChangeProperties/CanEditDetail}" id="idEditReportDefinition" />
+
+			<Button text="{i18n>textObjectSave}" tooltip="{i18n>textObjectSave}" press="onSave" visible="{= ${viewModel>/bSaveVisible} &amp;&amp; ${ChangeProperties/AuthEdit}}" id="testingIDSave" />
+			<!-- TODO how to disable create, how to get the permission in create mode?-->
+ 			<Button text="{i18n>textObjectSave}" tooltip="{i18n>textObjectSave}" press="onCreate" visible="{viewModel>/bCreateVisible}" id="testingIDCreate" /> 
+
+			<Button text="{i18n>textObjectClose}" tooltip="{i18n>textObjectClose}" press="onClose" visible="{viewModel>/bCloseVisible}" id="testingIDClose" />
+<!-- 			<Button text="{i18n>textObjectBack}" tooltip="{i18n>textObjectBack}" press="onBack" visible="{viewModel>/bBackVisible}" id="testingIDBack" /> -->
+			<Button text="{i18n>textObjectCancel}" tooltip="{i18n>textObjectCancel}" press="onCancelEdit" visible="{viewModel>/bCancelEditVisible}" id="testingIDCancelEdit" />
+			<Button text="{i18n>textObjectCancel}" tooltip="{i18n>textObjectCancel}" press="onCancelCreate" visible="{viewModel>/bCancelCreateVisible}" id="testingIDCancelCreate" />
+
+			<Button text="{i18n>textObjectDelete}" tooltip="{i18n>textObjectDelete}" press="onDelete" visible="{= ${viewModel>/bDeleteVisible} &amp;&amp; ${ChangeProperties/AuthDelete} &amp;&amp; !${viewModel>/bPRRiskAndPublished}}" enabled="{= ${viewModel>/bDeleteEnabled} &amp;&amp; ${ChangeProperties/CanDelete}}" id="testingIDDelete" />
+			<!-- Special case ${Published} - even though we cannot delete, we have to enable the button to show an error message when pressed... -->
+			<!-- Edit button with changed visibility behaviour special for report definition based on the state of the the object -->
+			<Button text="{i18n>textObjectDelete}" tooltip="{i18n>textObjectDelete}" press="onDelete" visible="{= ${viewModel>/bUseReportDefinitionDeleteButton} === true &amp;&amp; ${viewModel>/bDeleteVisible} &amp;&amp; ${ChangeProperties/AuthEdit} &amp;&amp; (${StatusID} === 'DR' || ${StatusID} === 'TA' || ${StatusID} === 'RJ')}" enabled="{= ${viewModel>/bDeleteEnabled} &amp;&amp; ${ChangeProperties/CanDelete} &amp;&amp; ${StatusID} !== 'TA' }" id="idDeleteReportDefinition" />
+
+<!-- 			<Button text="{i18n>textObjectLimitAccess}" tooltip="{i18n>textObjectLimitAccess}" enabled="{viewModel>/bLimitAccessEnabled}" visible="{= ${viewModel>/bLimitAccessVisible} &amp;&amp; ${viewModel>/bVersionDisplayed} === false &amp;&amp; !${viewModel>/bPRRiskAndPublished}}" press="onLimitAccess" id="testingIDAccess" /> 
+			<Button text="{i18n>textObjectShare}" tooltip="{i18n>textObjectShare}" enabled="{viewModel>/bShareEnabled}" visible="{= ${viewModel>/bShareVisible} &amp;&amp; !${viewModel>/bPRRiskAndPublished}}" id="testingIDShare" press="onShare" /> -->
+			<Button text="{i18n>textObjectCopy}" tooltip="{i18n>textObjectCopy}" enabled="{= ${viewModel>/bCopyEnabled} &amp;&amp; ${ChangeProperties/CanCopyDetail}}" visible="{= ${viewModel>/bCopyVisible} &amp;&amp; ${ChangeProperties/AuthEdit} &amp;&amp; !${viewModel>/bPRRiskAndPublished}}" id="testingIDCopy" press="onCopy" />
+			<Button text="{i18n>textObjectMove}" tooltip="{i18n>textObjectMove}" enabled="{viewModel>/bMoveEnabled}" visible="{= ${ChangeProperties/CanMove} === true  &amp;&amp; ${viewModel>/bVersionDisplayed} === false}" id="testingIDMove" press="onMove" />
+		</OverflowToolbar>
+		<!-- actually calls "onToggleDetails" in the controller with a boolean and the event as arguments -->
+		<!--  &amp;&amp; ${viewModel>/bEditable} === false -->
+
+		<HBox justifyContent="End">
+			<layoutData>
+				<l:GridData span="L2 M2 S3" />
+			</layoutData>
+			<!-- <Link id="detailsToggler" visible="{= ${viewModel>/bDetailsToggleVisible} === true }" class="detailsToggler" text="Hide Details" press="_onToggleDetails" width="100%" textAlign="End">
+			</Link> -->
+
+			<!-- Maybe will be used again, if OutcomeTrend in front of subject is not accepted
+				<VBox visible="{= ${viewModel>/bOutcomeTrendVisible} === true }" class="sapUiMediumMarginEnd">
+					<HBox class="sapUiTinyMarginTop sapUiTinyMarginEnd" alignContent="End" justifyContent="End">
+						<core:Fragment fragmentName="mis.features.indicatorVariant.OutcomeTrend" type="XML" />
+					</HBox>
+				</VBox>
+				 -->
+		</HBox>
+
+	</l:content>
+</l:Grid>

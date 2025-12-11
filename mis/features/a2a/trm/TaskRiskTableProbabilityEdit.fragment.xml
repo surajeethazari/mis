@@ -1,0 +1,44 @@
+<VBox class="misNumeric" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}" xmlns="sap.m" xmlns:core="sap.ui.core">
+	<HBox alignItems="Center" visible="{= !${device>/misMobile} }">
+		<Input  value="{path: 'UpsideProbability',
+						type: 'mis.common.types.RiskNumber',
+						formatOptions: {
+							minIntegerDigits: 1,
+							minFractionDigits: 0,
+							maxFractionDigits: 0
+						}}"
+				tooltip="{i18n>generalProbability}"
+				enabled="{= ${ChangeProperties/CanEdit} &amp;&amp; ${ChangeProperties/AuthEdit}}"/>
+		<Text text="%"/>
+		<core:Icon src="sap-icon://arrow-top" color="#808080" size="0.5rem" class="sapUiTinyMarginBegin"/>
+	</HBox>
+	<HBox alignItems="Center" visible="{= !${device>/misMobile} }">
+		<Input  value="{path: 'DownsideProbability',
+						type: 'mis.common.types.RiskNumber',
+						formatOptions: {
+							minIntegerDigits: 1,
+							minFractionDigits: 0,
+							maxFractionDigits: 0
+						}}"
+				tooltip="{i18n>generalProbability}"
+				enabled="{= ${ChangeProperties/CanEdit} &amp;&amp; ${ChangeProperties/AuthEdit}}"/>
+		<Text text="%"/>
+		<core:Icon src="sap-icon://arrow-bottom" color="#808080" size="0.5rem" class="sapUiTinyMarginBegin"/>
+	</HBox>
+	<HBox class="misNumeric" visible="{= ${device>/misMobile} === true }">
+		<Text text=" "/> <!-- Dummy Text to keep layout if other controls are not visible -->
+		<Text visible="{= Math.round(${UpsideProbability}) > 0 }"
+			text="{= Math.round(${UpsideProbability})}%"
+			tooltip="{i18n>generalProbability}"
+			class="sapUiTinyMarginEnd" wrapping="false" />
+		<core:Icon visible="{= Math.round(${UpsideProbability}) > 0 }" src="sap-icon://arrow-top" color="#808080" size="0.5rem"/>
+	</HBox>
+	<HBox class="misNumeric" visible="{= ${device>/misMobile} === true }">
+		<Text text=" "/> <!-- Dummy Text to keep layout if other controls are not visible -->
+		<Text visible="{= Math.round(${DownsideProbability}) > 0 }"
+			text="{= Math.round(${DownsideProbability})}%"
+			tooltip="{i18n>generalProbability}"
+			class="sapUiTinyMarginEnd" wrapping="false" />
+		<core:Icon visible="{= Math.round(${DownsideProbability}) > 0 }" src="sap-icon://arrow-bottom" color="#808080" size="0.5rem"/>
+	</HBox>
+</VBox>

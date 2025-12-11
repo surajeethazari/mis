@@ -1,0 +1,7 @@
+<HBox xmlns="sap.m" xmlns:core="sap.ui.core" justifyContent="SpaceAround">
+	<Icon xmlns="sap.ui.core"
+		class="misReorderVisibleIcon"
+		src="sap-icon://{ parts: ['positions>__metadata/type', 'positions>OverviewPosition'], formatter: '._formatterShowOrHideIcon' }"
+		color="{ parts: ['positions>__metadata/type', 'positions>OverviewPosition'], formatter: '._formatterShowOrHideColor' }"
+		tooltip="{ parts: ['positions>__metadata/type', 'positions>OverviewPosition'], formatter: '._formatterShowOrHideTooltip' }" />
+</HBox>

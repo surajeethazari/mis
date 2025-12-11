@@ -1,0 +1,95 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:mis="mis.common.controls" xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<mis:QuickEditViewSettingsDialog confirm="handleConfirm">
+		<mis:sortItems>
+			<ViewSettingsItem text="{i18n>assuranceFindingTitle}" key="Subject" />
+			<ViewSettingsItem text="{i18n>assuranceClassification}" key="AssuranceClassification/Classification" />
+			<ViewSettingsItem text="{i18n>assuranceStatus}" key="Status/ID" />
+			<ViewSettingsItem text="{i18n>assuranceResponsible}" key="PersonResp" />
+			<ViewSettingsItem text="{i18n>assuranceTag}" key="Grouping" />
+			<ViewSettingsItem text="{i18n>assuranceActivityTitle}" key="ActivityInfo/Subject" />			
+		</mis:sortItems>
+		<!--
+		<groupItems>
+			<ViewSettingsItem text="{i18n>assuranceType}" key="ActivityType/ID" />
+			<ViewSettingsItem text="{i18n>assuranceOwner}" key="Owner" />
+			<ViewSettingsItem text="{i18n>assuranceResponsible}" key="PersonResp" />
+			<ViewSettingsItem text="{i18n>assuranceStatus}" key="StatusID" />
+		</groupItems>
+		-->
+		<mis:filterItems>
+
+
+			<ViewSettingsCustomItem
+				text="{i18n>generalOrgUnit}"
+				key="OrgID">
+				<customControl>
+					<MultiInput
+						showValueHelp="true"
+						valueHelpOnly="true"
+						valueHelpRequest="onSelectOrgUnitValueHelp"
+						enableMultiLineMode="true"
+						maxTokens="1"
+						/>
+				</customControl>
+			</ViewSettingsCustomItem>
+
+			<ViewSettingsCustomItem text="{i18n>assuranceFindingTitle}" key="Subject">
+				<customControl>
+					<Input />
+				</customControl>
+			</ViewSettingsCustomItem>
+
+			<ViewSettingsFilterItem text="{i18n>assuranceClassification}"
+				key="AssuranceClassification"
+				items="{path: 'vh>/AssuranceClassificationVHSet'}"
+				multiSelect="true">
+				<items>
+					<ViewSettingsItem text="{vh>Classification}" key="AssuranceClassification/Classification|{vh>Classification}" />
+				</items>
+			</ViewSettingsFilterItem>
+
+			<ViewSettingsFilterItem text="{i18n>assuranceStatus}" key="Status" items="{
+				path: 'vh>/StatusAdvancedVHSet',
+				filters: [{
+					path: 'ObjectName',
+					operator: 'EQ',
+					value1: 'Finding'
+				}]
+			}" multiSelect="true">
+				<items>
+					<ViewSettingsItem text="{vh>StatusText}" key="Status/ID|{vh>StatusID}" />
+				</items>
+			</ViewSettingsFilterItem>
+
+			<ViewSettingsCustomItem text="{i18n>assuranceResponsible}" key="PersonResp">
+				<customControl>
+					<MultiInput showValueHelp="true" valueHelpOnly="true" valueHelpRequest="onResponsibleValueHelp" enableMultiLineMode="true" />
+				</customControl>
+			</ViewSettingsCustomItem>
+			
+			<ViewSettingsFilterItem
+				text="{i18n>generelReadyForClosure}"
+				multiSelect="true"
+				key="RelatedActionCompleted"
+				>
+				<items>
+					<ViewSettingsItem text="{i18n>generalYes}" key="RelatedActionCompleted|true" />
+					<ViewSettingsItem text="{i18n>generalNo}" key="RelatedActionCompleted|false" />
+				</items>
+			</ViewSettingsFilterItem>
+			
+			<ViewSettingsCustomItem text="{i18n>generalTag}" key="Grouping">
+				<customControl>
+					<mis:TagSearch />
+				</customControl>
+			</ViewSettingsCustomItem>
+
+			<ViewSettingsCustomItem text="{i18n>assuranceActivityTitle}" key="ActivityInfo/Subject">
+				<customControl>
+					<Input />
+				</customControl>
+			</ViewSettingsCustomItem>
+			
+		</mis:filterItems>
+	</mis:QuickEditViewSettingsDialog>
+</core:FragmentDefinition>

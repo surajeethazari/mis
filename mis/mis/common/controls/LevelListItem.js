@@ -1,0 +1,60 @@
+sap.ui.define(["./library", "sap/m/StandardListItem"], function(library, StandardListItem) {
+	"use strict";
+
+	/////////////////////////////////////////////// Hidden Functions ///////////////////////////////////////////////
+
+	/////////////////////////////////////////////// Class Definition ///////////////////////////////////////////////
+
+	let LevelListItem = StandardListItem.extend("mis.common.controls.LevelListItem", {
+
+		metadata: {
+			properties: {
+				key: {
+					type: "string",
+					defaultValue: null
+				},
+				parentKey: {
+					type: "string",
+					defaultValue: null
+				},
+				level: {
+					type: "int",
+					defaultValue: 0
+				}
+			}
+		},
+
+		renderer: "sap.m.StandardListItemRenderer"
+
+	});
+
+
+	/////////////////////////////////////////////// Control Lifecycle //////////////////////////////////////////////
+
+	LevelListItem.prototype.init = function() {
+		StandardListItem.prototype.init.apply(this, arguments);
+		this.addStyleClass("misLevelListItem");
+	};
+
+
+	////////////////////////////////////////// Property Getter and Setter //////////////////////////////////////////
+
+	LevelListItem.prototype.setLevel = function(iLevel) {
+		iLevel = Number(iLevel);
+		this.addStyleClass("misLevel" + iLevel);
+		return this.setProperty("level", iLevel);
+	};
+
+
+	///////////////////////////////////////// Aggregation Getter and Setter ////////////////////////////////////////
+
+	//////////////////////////////////////////////// Public Methods ////////////////////////////////////////////////
+
+	///////////////////////////////////////////////// Event Handler ////////////////////////////////////////////////
+
+	/////////////////////////////////////////////// Private Functions //////////////////////////////////////////////
+
+
+	return LevelListItem;
+
+});

@@ -1,0 +1,26 @@
+<Dialog xmlns="sap.m" xmlns:f="sap.ui.layout.form" xmlns:c="mis.common.controls"
+	busyIndicatorDelay="0" contentWidth="500px" title="{i18n>generalNewExLinkDialogTitle}"
+	class="sapUiSizeCompact" horizontalScrolling="false" verticalScrolling="false">
+
+	<f:SimpleForm
+		editable="true"
+		layout="ResponsiveGridLayout"
+		labelSpanS="4"
+		columnsL="1"
+		columnsM="1">
+
+		<Label text="{i18n>generalDescription}" />
+		<Input value="{viewModel>/Description}" maxLength="{path: '/#LinkStore/Description/@maxLength', type: 'sap.ui.model.type.String'}"/>
+
+		<Label text="{i18n>generalURLLinkInputPlaceholder}" required="true" />
+		<Input id="linkInput" value="{viewModel>/Link}" />
+
+	</f:SimpleForm>
+	<beginButton>
+		<Button text="{i18n>generalSaveButtonText}" press="onSaveNewLink" id="savebutton" />
+	</beginButton>
+	<endButton>
+		<Button text="{i18n>generalCancelButtonText}" press="onCancelNewLink" id="cancelbutton"/>
+	</endButton>
+
+</Dialog>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: utils/ConfigurationStore.js</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: utils/ConfigurationStore.js</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>sap.ui.define(["../library", "./Utils", "sap/ui/base/ManagedObject"], function(library, Utils, ManagedObject) {
+	"use strict";
+
+
+	/////////////////////////////////////////////// Hidden Functions ///////////////////////////////////////////////
+
+	/////////////////////////////////////////////// Class Definition ///////////////////////////////////////////////
+
+	/**
+	 * @class
+	 * @name mis.common.controls.cards.utils.ConfigurationStore
+	 * @public
+	 */
+	var ConfigurationStore = ManagedObject.extend("mis.common.controls.cards.utils.ConfigurationStore", {
+		metadata: {
+			properties: {},
+			aggregations: {},
+			events: {}
+		}
+	});
+
+
+	/////////////////////////////////////////////// Control Lifecycle //////////////////////////////////////////////
+
+	ConfigurationStore.prototype.init = function() {
+		this._fnModelAvailable = null;
+		this._fnLoaded = null;
+
+		this._pModelAvailable = new Promise(function(fnResolve) {
+			this._fnModelAvailable = fnResolve;
+		}.bind(this));
+
+		this._pWhenLoaded = new Promise(function(fnResolve) {
+			this._fnLoaded = fnResolve;
+		}.bind(this));
+
+
+		this.attachEvent("modelContextChange", function() {
+			if (this.getModel()) {
+				this._fnModelAvailable();
+			}
+		}.bind(this));
+	};
+
+	////////////////////////////////////////// Property Getter and Setter //////////////////////////////////////////
+
+	///////////////////////////////////////// Aggregation Getter and Setter ////////////////////////////////////////
+
+	//////////////////////////////////////////////// Public Methods ////////////////////////////////////////////////
+
+	/**
+	 * @returns {Promise}
+	 * @public
+	 * @function
+	 */
+	ConfigurationStore.prototype.whenLoaded = function() {
+		return this._pWhenLoaded;
+	};
+
+	/**
+	 * 
+	 * @param {string} sConfigurationId 
+	 * @returns {Promise}
+	 * @public
+	 * @function
+	 */
+	ConfigurationStore.prototype.load = function(sConfigurationId) {
+		var pLoaded = this._pModelAvailable.then(function() {
+			var sPath = "/StorageSet('" + sConfigurationId + "')";
+			var oModel = this.getModel();
+			return Utils.readOData(oModel, sPath);
+		}.bind(this)).then(function(mData) {
+			if (mData.StorageContent) {
+				return JSON.parse(mData.StorageContent);
+			} else {
+				// Rejects the promise
+				throw new Error("Configuration Store cannot communicate with backend");
+			}
+		}, function(oError) {
+			// Workaround for back-end returning a general error instead of 404
+			/* eslint-disable eqeqeq */
+			// This seems to be a data.js issue sometimes the statusCode is an integer, sometimes it is a string... :/
+			if (oError.statusCode != 400) {
+				/* eslint-enable eqeqeq */
+				// TODO: Fix this when the back-end fixed the storage set, must be migrated to different storage for authority-support eventually
+				throw oError;
+			} else {
+				return null;
+			}
+		});
+
+		pLoaded.then(this._fnLoaded);
+
+		return pLoaded;
+
+	};
+
+	/**
+	 * 
+	 * @param {string} sConfigurationId 
+	 * @param {map} mConfigurationData
+	 * @returns {Promise}
+	 * @public
+	 * @function
+	 */
+	ConfigurationStore.prototype.save = function(sConfigurationId, mConfigurationData) {
+		// First try to update, then create on error
+		return this._pModelAvailable.then(function() {
+			var oModel = this.getModel();
+			return Utils.updateOrCreateOdata(oModel, "/StorageSet", sConfigurationId, {
+				StorageKey: sConfigurationId,
+				StorageContent: JSON.stringify(mConfigurationData)
+			});
+		}.bind(this));
+	};
+
+	///////////////////////////////////////////////// Event Handler ////////////////////////////////////////////////
+
+	/////////////////////////////////////////////// Private Functions //////////////////////////////////////////////
+
+
+	return ConfigurationStore;
+
+});</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="mis.common.controls.cards.BoundItem.html">BoundItem</a></li><li><a href="mis.common.controls.cards.Card.html">Card</a></li><li><a href="mis.common.controls.cards.CardGroup.html">CardGroup</a></li><li><a href="mis.common.controls.cards.CardLayout.html">CardLayout</a></li><li><a href="mis.common.controls.cards.chart.ActionRingChart.html">ActionRingChart</a></li><li><a href="mis.common.controls.cards.chart.NumberChartItem.html">NumberChartItem</a></li><li><a href="mis.common.controls.cards.dialogs.CardConfigurationDialog.html">CardConfigurationDialog</a></li><li><a href="mis.common.controls.cards.dialogs.GroupConfigurationDialog.html">GroupConfigurationDialog</a></li><li><a href="mis.common.controls.cards.DomBasedCard.html">DomBasedCard</a></li><li><a href="mis.common.controls.cards.lib.ActionRingChartCard.html">ActionRingChartCard</a></li><li><a href="mis.common.controls.cards.OrgUnitCards.html">OrgUnitCards</a></li><li><a href="mis.common.controls.cards.RiskChartCard.html">RiskChartCard</a></li><li><a href="mis.common.controls.cards.SimpleCard.html">SimpleCard</a></li><li><a href="mis.common.controls.cards.StandardCard.html">StandardCard</a></li><li><a href="mis.common.controls.cards.utils.ConfigurationStore.html">ConfigurationStore</a></li><li><a href="mis.common.controls.cards.utils.MisUtils.html">MisUtils</a></li><li><a href="mis.common.controls.cards.utils.Utils.html">Utils</a></li></ul><h3>Namespaces</h3><ul><li><a href="mis.common.controls.cards.html">cards</a></li><li><a href="mis.common.controls.cards.charts.html">charts</a></li><li><a href="mis.common.controls.cards.constants.html">constants</a></li><li><a href="mis.common.controls.cards.dialogs.html">dialogs</a></li><li><a href="mis.common.controls.cards.lib.html">lib</a></li><li><a href="mis.common.controls.cards.utils.html">utils</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 3.5.5</a> on Mon Sep 24 2018 11:07:09 GMT+0200 (W. Europe Daylight Time)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

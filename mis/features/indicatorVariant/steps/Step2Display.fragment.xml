@@ -1,0 +1,226 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:core="sap.ui.core"
+	xmlns:c="mis.common.controls"
+	xmlns:l="sap.ui.layout"
+	xmlns:mis="mis.common.controls"
+	xmlns:rv="mis.common.controls.reportvariables">
+
+<f:SimpleForm
+	editable="true"
+	layout="ResponsiveGridLayout"
+	labelSpanL="3"
+	labelSpanM="3"
+	adjustLabelSpan="false"
+	emptySpanL="0"
+	emptySpanM="0"
+	columnsL="1"
+	columnsM="1"
+	title="{i18n>indicatorStep2SimpleFormIndTitle}">
+	<f:content>
+		<Link text="{i18n>indicatorStep2LinkText}" press="onReviewGoToStep2" visible="{= ${viewModel>/bCreateMode} === true}"/>
+
+<!-- INITIAL TAB CHECKBOX -->
+	<Label text=""/>
+	<CheckBox text="{i18n>indicatorOpenAsInitialTabLabelText}"
+			selected="{MainInitialTab}"
+			enabled="false"
+			class="misCBRBFullOpacity"/>
+
+
+<!-- GENERATING METHOD RADIOBUTTONS -->
+
+		<Label text="{i18n>indicatorGenerateStep2LabelText}"/>
+		<mis:ValueStateGrid vSpacing="0" hSpacing="0"
+							dummyStringPropForValueState="{GeneratingMethod}">
+			<RadioButtonGroup columns="3" enabled="false" selectedIndex="{path: 'GeneratingMethod', mode: 'sap.ui.model.BindingMode.OneWay', type: 'mis.common.types.RadioButtonGroupIndex'}">
+				<layoutData>
+					<l:GridData span="L12 M12 S12"/>
+				</layoutData>
+				<buttons>
+					<RadioButton text="DUMMY FOR OFFSET" visible="false"/>
+					<RadioButton text="{i18n>indicatorManualRadioButtonText}" class="misCBRBFullOpacity"/>
+					<RadioButton text="{i18n>indicatorAutomaticRadioButtonText}" class="misCBRBFullOpacity"/>
+					<RadioButton text="{i18n>generalExternalReference}" class="misCBRBFullOpacity"/>
+				</buttons>
+			</RadioButtonGroup>
+		</mis:ValueStateGrid>
+
+<!-- EXTERNAL REFERENCE URL -->
+
+		<Label text="{i18n>generalURL}" visible="{viewModel>/bStep2ExternalReferenceURLVisible}"/>
+		<mis:ValueStateGrid vSpacing="0" hSpacing="0"
+							visible="{viewModel>/bStep2ExternalReferenceURLVisible}"
+							dummyStringPropForValueState="{MainExternalReferenceURL}">
+			<Link text="{MainExternalReferenceURL}" press="openExternalReferenceURL" wrapping="true">
+				<layoutData>
+					<l:GridData span="L12 M12 S12"/>
+				</layoutData>
+			</Link>
+		</mis:ValueStateGrid>
+
+<!-- FAKE ALWAYS LIVE MODE RADIOBUTTONS FOR EXTERNAL REFERENCE URL ONLY TO DISPLAY TO THE USER THAT THIS IS LIVE -->
+		<Label text="" visible="{viewModel>/bStep2ExternalReferenceURLVisible}" />
+		<RadioButtonGroup columns="2"
+						selectedIndex="1"
+						enabled="false"
+						visible="{viewModel>/bStep2ExternalReferenceURLVisible}">
+			<buttons>
+				<RadioButton text="DUMMY FOR OFFSET" visible="false"/>
+				<RadioButton text="{i18n>generalLive}" class="misCBRBFullOpacity"/>
+				<RadioButton text="{i18n>generalPublished}" class="misCBRBFullOpacity"/>
+			</buttons>
+		</RadioButtonGroup>
+
+<!-- REPORT TEMPLATE VALUEHELP -->
+
+		<Label text="{i18n>reportTemplateGeneralLabel}" visible="{viewModel>/bReportTemplateVisible}"/>
+		<mis:ValueStateGrid vSpacing="0" hSpacing="0"
+							visible="{viewModel>/bReportTemplateVisible}"
+							dummyStringPropForValueState="{ReportTemplateID}">
+			<Link text="{ReportTemplate}" press="openReportTemplate" href="{path:'ReportTemplateID', formatter:'.formartReportTemplateLink'}"/>
+		</mis:ValueStateGrid>
+
+<!-- PUBLISHING MODE RADIOBUTTONS -->
+
+		<Label text="" visible="{viewModel>/bPublishingModeVisible}"/>
+		<mis:ValueStateGrid vSpacing="0" hSpacing="0"
+							dummyStringPropForValueState="{PublishingMode}"
+							visible="{viewModel>/bPublishingModeVisible}">
+			<RadioButtonGroup columns="2"
+							selectedIndex="{path: 'PublishingMode', mode: 'sap.ui.model.BindingMode.OneWay', type: 'mis.common.types.RadioButtonGroupIndex'}"
+							enabled="false">
+				<layoutData>
+					<l:GridData span="L12 M12 S12"/>
+				</layoutData>
+				<buttons>
+					<RadioButton text="DUMMY FOR OFFSET" visible="false"/>
+					<RadioButton text="{i18n>generalLive}" class="misCBRBFullOpacity"/>
+					<RadioButton text="{i18n>generalPublished}" class="misCBRBFullOpacity"/>
+				</buttons>
+			</RadioButtonGroup>
+		</mis:ValueStateGrid>
+		
+<!-- Syntax for SCA-->
+		<Label text="{i18n>reportTechnologyRadioLabel}" visible="{viewModel>/bStep2DisplayModeSCAVisible}"/>
+		<RadioButtonGroup columns="3"
+						selectedIndex="{path: 'Syntax', mode: 'sap.ui.model.BindingMode.OneWay', type: 'mis.common.types.RadioButtonGroupIndex'}"
+						enabled="false"
+						visible="{viewModel>/bStep2DisplayModeSCAVisible}">
+			<buttons>
+				<RadioButton text="DUMMY FOR OFFSET" visible="false" />
+				<RadioButton text="{i18n>reportTechnologySACRadio1}" />
+				<RadioButton text="{i18n>reportTechnologySACRadio2}"/>
+				<RadioButton text="{i18n>reportTechnologySACRadio3}"/>
+			</buttons>
+		</RadioButtonGroup>		
+
+
+<!-- DISPLAY MODE for SCA-->
+		<Label text="{i18n>indicatorDisplayModeLabelText}" visible="{viewModel>/bStep2DisplayModeSCAVisible}"/>
+		<RadioButtonGroup columns="2"
+						selectedIndex="{path: 'PresentationMode', mode: 'sap.ui.model.BindingMode.OneWay', type: 'mis.common.types.RadioButtonGroupIndex'}"
+						enabled="false"
+						visible="{viewModel>/bStep2DisplayModeSCAVisible}">
+			<buttons>
+				<RadioButton text="DUMMY FOR OFFSET" visible="false" />
+				<RadioButton text="{i18n>indicatorDisplayModeEmbedRadioText}" selected="true"/>
+				<RadioButton text="{i18n>indicatorDisplayModePresentRadioText}"/>
+			</buttons>
+		</RadioButtonGroup>		
+
+<!-- DEFAULT PUBLISHING GROUP CHECKBOX -->
+
+		<Label text="{i18n>indicatorDefaultPublishLabelText}"
+				visible="{viewModel>/bDisableDefaultPublishingGroupVisible}"/>
+		<VBox visible="{viewModel>/bDisableDefaultPublishingGroupVisible}">
+			<Text text="{DefaultPublishingGroup}"/>
+			<CheckBox text="{i18n>indicatorDisableCheckBoxText}"
+					selected="{DisableDefaultPublishingGroup}"
+					enabled="false"
+					class="misCBRBFullOpacity"/>
+		</VBox>
+
+<!-- EXTRA PUBLISHING GROUP SELECT -->
+
+		<Label text="{i18n>indicatorExtraPublishLabelText}" visible="{viewModel>/bExtraPublishingGroupVisible}"/>
+		<Text text="{ExtraPublishingGroup}" visible="{viewModel>/bExtraPublishingGroupVisible}"/>
+
+<!-- OUTCOME AND TREND RADIOBUTTONS -->
+
+		<Label text="{i18n>indicatorOutcomeAndTrendLabelText}" visible="{viewModel>/bOutcomeTrendRadioButtonGroupVisible}"/>
+		<mis:ValueStateGrid vSpacing="0" hSpacing="0"
+							dummyStringPropForValueState="{OutcomeTrendSetting}">
+			<RadioButtonGroup columns="1" enabled="false"
+							selectedIndex="{path: 'OutcomeTrendSetting', mode: 'sap.ui.model.BindingMode.OneWay', type: 'mis.common.types.RadioButtonGroupIndex'}"
+							visible="{viewModel>/bOutcomeTrendRadioButtonGroupVisible}">
+				<layoutData>
+					<l:GridData span="L12 M12 S12"/>
+				</layoutData>
+				<buttons>
+					<RadioButton text="DUMMY FOR OFFSET" visible="false"/>
+					<RadioButton text="{i18n>indicatorAutOutcomeTrendRadioButtonText}" class="misCBRBFullOpacity"/>
+					<RadioButton text="{i18n>indicatorManOutcomeTrendRadioButtonText}" class="misCBRBFullOpacity"/>
+					<RadioButton text="{i18n>indicatorNoOutcomeTrendRadioButtonText}" class="misCBRBFullOpacity"/>
+				</buttons>
+			</RadioButtonGroup>
+		</mis:ValueStateGrid>
+
+<!-- INVOKEBY RADIOBUTTONS for DS -->
+		<Label text="{i18n>reportInvokeByLabelText}"
+				visible="{= ${viewModel>/bStep2DSInvokeByVisible} === true}"
+				/>
+		<!-- INFO the order of the radio buttons is important -->
+		<mis:ValueStateGrid vSpacing="0" hSpacing="0"
+							dummyStringPropForValueState="{InvokeByMain}"
+							visible="{= ${viewModel>/bStep2DSInvokeByVisible} === true}">
+			<RadioButtonGroup columns="2" enabled="false"
+								selectedIndex="{path: 'InvokeByMain', mode: 'sap.ui.model.BindingMode.OneWay', type: 'mis.common.types.RadioButtonGroupIndex'}"
+								>
+				<layoutData>
+					<l:GridData span="L12 M12 S12"/>
+				</layoutData>
+				<buttons>
+					<RadioButton text="DUMMY FOR OFFSET" visible="false"/>
+					<RadioButton text="{i18n>reportInvokeByQueryLabelText}" class="misCBRBFullOpacity"/>
+					<RadioButton text="{i18n>reportInvokeByBookmarkLabelText}" class="misCBRBFullOpacity"/>
+				</buttons>
+			</RadioButtonGroup>
+		</mis:ValueStateGrid>
+
+<!-- DS BOOKMARK -->
+		<Label text="{i18n>reportBookmarkLabelText}"
+				visible="{= ${viewModel>/bStep2DSBookmarkVisible} === true}"/>
+		<VBox visible="{= ${viewModel>/bStep2DSBookmarkVisible} === true}">
+			<Text text="{MainBookmarkID}"/>
+			<Button text="{i18n>reportTemplateTestReportButtonText}"
+					press="onTestStep2ReportPressed"
+					class="testReport"
+					/>
+		</VBox>
+
+<!-- VARIABLES -->
+		<Label text="{i18n>indicatorVariableLabelText}" visible="{viewModel>/bStep2VariablesVisible}"/>
+
+		<VBox visible="{viewModel>/bStep2VariablesVisible}">
+			<Button text="{i18n>reportTemplateTestReportButtonText}"
+					press="onTestStep2ReportDisplayPressed"
+					visible="{viewModel>/bStep2VariablesVisible}"
+					class="testReport"/>
+			<rv:ReportVariables id="idStep2ReportTemplateVariableDisplay"
+								visible="{viewModel>/bStep2VariablesVisible}"
+								variablePath="{viewModel>/sStep2TemplateVariablePath}"
+								reportId="{viewModel>/sStep2TemplateVariableReportID}"
+								reportTechnologyId="{viewModel>/sStep2TemplateVariableReportTechnologyID}"
+								showPeriodVariableColumn="{EnforceReportPeriodVar}"
+								allowPeriodVariableChange="false"
+								allowModificationFlagChange="false"
+								columnValueName="{i18n>indicatorReportVariablesValueColumnLabelText}"
+								columnValueTooltip="{i18n>indicatorReportVariablesValueColumnLabelText}"
+								editable="false"/>
+		</VBox>
+	</f:content>
+</f:SimpleForm>
+
+</core:FragmentDefinition>

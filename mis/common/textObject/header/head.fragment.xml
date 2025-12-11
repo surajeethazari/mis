@@ -1,0 +1,15 @@
+<FlexBox direction="Row" width="100%" xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:mis="mis.common.controls">
+	<mis:ActionButton icon="sap-icon://chain-link" press="onTextobjectUrlIconPressed" popupPosition="BeginTop" class="textObject-fullUrlLinkButton" tooltip="{i18n>generalGetLink}" visible="{= ${viewModel>/bShowFullUrlLinkButton} === true}" />
+	<mis:CustomBreadcrumbs id="breadcrumbs" ignoreLastLink="false" currentLocationText="{viewModel>/sTextObjectTypeName}" class="textObject-header-breadcrumb">
+		<mis:layoutData>
+			<FlexItemData growFactor="1" minWidth="0" />
+		</mis:layoutData>
+	</mis:CustomBreadcrumbs>
+
+	<mis:StyledSelect items="{periodsModel>/aPeriods}" selectedKey="{periodsModel>/sSelectedPeriod}" change="onPeriodChanged" id="testingIdPeriodSelector" visible="{= ${viewModel>/bPeriodSelectorVisible} === true}" enabled="{= ${viewModel>/bPeriodSelectorEnabled} === true &amp;&amp; ${device>/system/phone} !== true }" class="textObject-header-periodSelector">
+		<mis:layoutData>
+			<FlexItemData growFactor="0" />
+		</mis:layoutData>
+		<core:Item id="idPeriodTemplate" text="{periodsModel>PeriodName}" key="{periodsModel>PeriodID}" />
+	</mis:StyledSelect>
+</FlexBox>

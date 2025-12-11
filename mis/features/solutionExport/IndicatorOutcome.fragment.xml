@@ -1,0 +1,16 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" >
+	<VBox>
+		<!-- Live -->
+		<core:Icon src="sap-icon://words/live" color="{viewModel>LastPublishedIndicator/OutcomeColor}" tooltip="{i18n>generalOutcome}"
+			class="misLiveIcon"
+			visible="{= (${viewModel>LastPublishedIndicator/PublishingMode} === '1' &amp;&amp; ${viewModel>LastPublishedIndicator/OutcomeTrendSetting} !== '3') || ${viewModel>GeneratingMethod} === '3' }"/>
+
+		<!-- Not Live -->
+		<core:Icon src="{viewModel>LastPublishedIndicator/OutcomeIcon}" color="{viewModel>LastPublishedIndicator/OutcomeColor}" tooltip="{viewModel>LastPublishedIndicator/PublishingMessage} {i18n>generalOutcome}: {viewModel>LastPublishedIndicator/Outcome}"
+			visible="{= ${viewModel>PublishingMode} !== '1' &amp;&amp; ${viewModel>OutcomeTrendSetting} !== '3' &amp;&amp; ${viewModel>GeneratingMethod} !== '3' }"/>
+
+		<!-- NO OUTCOME-AND-TREND Not Live and not published (should show only one icon) -->
+		<core:Icon src="{viewModel>LastPublishedIndicator/OutcomeIcon}" color="{viewModel>LastPublishedIndicator/OutcomeColor}" tooltip="{viewModel>LastPublishedIndicator/PublishingMessage} {i18n>generalOutcome}: {viewModel>LastPublishedIndicator/Outcome}"
+			visible="{= ${viewModel>LastPublishedIndicator/OutcomeTrendSetting} === '3' &amp;&amp; ${viewModel>LastPublishedIndicator/PublishingMode} !== '1' &amp;&amp; ${viewModel>GeneratingMethod} !== '3' &amp;&amp; ${viewModel>LastPublishedIndicator/PublishingStatusID} !== '1' }"/>
+	</VBox>
+</core:FragmentDefinition>

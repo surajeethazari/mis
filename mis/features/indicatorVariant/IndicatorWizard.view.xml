@@ -1,0 +1,56 @@
+<mvc:View
+	controllerName="mis.features.indicatorVariant.IndicatorWizard"
+	xmlns:l="sap.ui.layout"
+	xmlns:core="sap.ui.core"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:c="mis.common.controls"
+	xmlns:table="sap.ui.table"
+	xmlns="sap.m"
+	width="100%"
+	height="100%"
+	>
+	<Page showHeader="false" 
+			showFooter="true" 
+			showSubHeader="false" 
+			enableScrolling="false">
+		<NavContainer id="wizardNavContainer">
+			<pages>
+				<Page
+				id="wizardContentPage"
+				showHeader="false">
+					<content>
+						<Wizard id="idIndicatorWizard"
+								complete="wizardCompletedHandler"
+								stepActivate="wizardStepActivateHandler"
+								showNextButton="{viewModel>/bWizNextStepEnabled}">
+							<WizardStep id="idStep1"
+										title="{i18n>indicatorStep1WizardStepTitle}"
+										validated="true">
+								<core:Fragment fragmentName="mis.features.indicatorVariant.steps.Step1Edit" type="XML" />
+							</WizardStep>
+							<WizardStep id="idStep2"
+										title="{i18n>indicatorStep2INDWizardStepTitle}"
+										validated="true">
+								<core:Fragment fragmentName="mis.features.indicatorVariant.steps.Step2Edit" type="XML" />
+							</WizardStep>
+							<WizardStep id="idStep3"
+										title="{i18n>generalDrilldown}"
+										validated="true">
+								<core:Fragment fragmentName="mis.features.indicatorVariant.steps.Step3Edit" type="XML" />
+							</WizardStep>
+							<WizardStep id="idStep4"
+										title="{i18n>generalTargetAndForecast}"
+										validated="true">
+								<core:Fragment fragmentName="mis.features.indicatorVariant.steps.Step4Edit" type="XML" />
+							</WizardStep>
+						</Wizard>
+					</content>
+				</Page>
+			</pages>
+		</NavContainer>
+		<footer>
+			<Toolbar id="idWizardFooterToolbar"/>
+		</footer>
+	</Page>
+</mvc:View>
+

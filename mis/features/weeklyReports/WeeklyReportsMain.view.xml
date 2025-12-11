@@ -1,0 +1,244 @@
+<mvc:View
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:c="mis.common.controls"
+	xmlns:core="sap.ui.core"
+	xmlns:table="sap.ui.table"
+	xmlns:l="sap.ui.layout"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	controllerName="mis.features.weeklyReports.WeeklyReportsMain"
+	displayBlock="true"
+	xmlns="sap.m">
+
+	<ScrollContainer id="mainScrollContainer" height="100%" width="100%" vertical="true" horizontal="false" focusable="false">
+		<VBox>
+			<FlexBox direction="Row" width="100%">
+				<c:CustomBreadcrumbs links="{Breadcrumbs}"
+							 currentLocationText="{OrgName}"
+							 ignoreLastLink="true"
+							 id="OverviewBreadcrumbs">
+							 <c:layoutData>
+			 					<FlexItemData growFactor="1" minWidth="0"/>
+			 				</c:layoutData>
+						<Link text="{Description}"
+							 href="{parts:['ObjectID', 'viewModel>/sQuery'], formatter:'._formatterUrlForOrgUnit'}"
+							 />
+				</c:CustomBreadcrumbs>
+
+				<c:StyledSelect items="{periodsModel>/aPeriods}"
+						selectedKey="{periodsModel>/sSelectedPeriod}"
+						change="onPeriodChanged"
+						id="testingIdPeriodSelector"
+						>
+						<c:layoutData>
+							<FlexItemData growFactor="0" />
+						</c:layoutData>
+					<core:Item id="idPeriodTemplate"
+						text="{periodsModel>PeriodName}"
+						key="{periodsModel>PeriodID}"/>
+				</c:StyledSelect>
+			</FlexBox>
+
+			<HBox class="overview-header">
+				<l:HorizontalLayout>
+					<Title text="{OrgName}"
+						  class="sapUiTinyMarginTop overview-title"
+						  id="testingIDTitle"/>
+					<core:Icon
+						app:favorite="{SingleFavorite}"
+						press="onSetUnsetFavorite"
+						src="{path:'SingleFavorite', formatter:'.formatterFavToIcon'}"
+						tooltip="{path:'SingleFavorite', formatter:'.formatterFavToTooltip'}"
+						class="favoriteIndicator">
+						<core:customData>
+							<core:CustomData key="is-favorite" value="{path:'SingleFavorite', formatter:'.formatterFavToCustomData'}" writeToDom="true" />
+						</core:customData>
+					</core:Icon>
+					<l:layoutData>
+						<FlexItemData growFactor="1" />
+					</l:layoutData>
+				</l:HorizontalLayout>
+				<Button press="onExport"
+					text="{i18n>a2aGlobalReportText}"
+					tooltip="{i18n>a2aGlobalReportTooltip}"
+					id="testingIDExport"
+					class="misButtonExport"/>
+				<Button press="onShowInformationLink"
+					text="{i18n>a2aHelpText}"
+					tooltip="{i18n>meetingInformationItemText}"
+					id="idInformation"
+					class="misButtonInfo"/>	
+			</HBox>
+
+			<IconTabBar
+				id="testingID2ndLevelIconTabBar"
+				class="sapUiResponsiveContentPadding"
+				expandable="false"
+				select="onTabSelect"
+				selectedKey="{viewModel>/sSelectedTabKey}">
+				<items>
+
+					<IconTabFilter
+						key="Overview"
+						text="{i18n>generalOverview}">
+
+						<!-- Weekly Reports sent -->
+
+						<Table id="weeklyReportsSentTable" class="sapUiMediumMarginBottom">
+							<headerToolbar>
+								<Toolbar>
+									<Text text="{i18n>monitoringReportWeeklySentTextText}"/>
+									<ToolbarSpacer/>
+									<Button
+										text="{i18n>generalNewButtonText}"
+										tooltip="{i18n>monitoringReportCreateWeeklyReportButtonTooltip}"
+										press="onCreateNewWeeklyReport"
+										visible="{= !${device>/misMobile}}" />
+								</Toolbar>
+							</headerToolbar>
+							<columns>
+								<Column>
+									<Text text="{i18n>monitoringReportOwningOrgUnitTextText}" />
+								</Column>
+								<Column>
+									<Text text="{i18n>generalTitle}" />
+								</Column>
+								<Column>
+									<Text text="{i18n>generalStatus}" />
+								</Column>
+								<Column>
+									<Text text="{i18n>generalResponsible}" />
+								</Column>
+								<Column>
+									<Text text="{i18n>generalLastChange}" />
+								</Column>
+							</columns>
+						</Table>
+
+						<ColumnListItem id="wrSentColumnListItem" type="{= ${ChangeProperties/AuthOnlyTitleDisplay} === true ? 'Inactive' : 'Navigation'}" press="onWRPressed">
+							<cells>
+								<Link text="{OrgName}"
+										wrapping="false"
+										href="{ path:'OrgID', formatter:'._formatterUrlForWROrgUnit'}"
+										visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"
+										/>
+
+								<c:PrefixedLink
+									changeProperties="{ChangeProperties}"
+									class="sharedOrgUnitPrefixedLink"
+									linkText="{Subject}"
+									href="{ path:'ID', formatter:'._formatterUrlForWeeklyReport' }"
+									tooltip="{i18n>generalTitle}"
+									wrapping="false" />
+
+								<HBox visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}">
+									<Text text="{Status}"/>
+									<core:Icon
+										src="sap-icon://words/shared"
+										class="misSharedIcon"
+										tooltip="{i18n>generalShared}"
+										press="onSharedPressed"
+										visible="{= ${Shared} === false &amp;&amp; ${Shares}.length > 0 }"/>
+									<core:Icon
+										src="sap-icon://words/notshared"
+										class="misNotSharedIcon"
+										tooltip="{i18n>generalNotShared}"
+										visible="{= ${Shared} === false &amp;&amp; ${Shares}.length === 0 }"/>
+								</HBox>
+								<Text text="{PersonResponsible/FirstName} {PersonResponsible/LastName}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+								<Text text="{path: 'ChangedAt', type: 'sap.ui.model.type.DateTime', formatOptions: {style:'short'}}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+							</cells>
+						</ColumnListItem>
+
+						<Table id="weeklyReportsReceivedTable"
+								class="sapUiMediumMarginBottom"
+								mode="MultiSelect"
+								selectionChange="onReceivedTableRowSelectionChange">
+							<headerToolbar>
+								<Toolbar>
+									<Text text="{i18n>monitoringReportWeeklyReceivedTextText}"/>
+									<ToolbarSpacer/>
+									<Button text="{i18n>monitoringReportCompileNewReportButtonText}"
+											press="onCompileReport"
+											enabled="{viewModel>/compileReportEnabled}"
+											/>
+								</Toolbar>
+							</headerToolbar>
+							<columns>
+								<Column>
+									<Text text="{i18n>monitoringReportOwningOrgUnitTextText}" />
+								</Column>
+								<Column>
+									<Text text="{i18n>generalTitle}" />
+								</Column>
+								<Column>
+									<Text text="{i18n>generalStatus}" />
+								</Column>
+								<Column>
+									<Text text="{i18n>generalResponsible}" />
+								</Column>
+								<Column>
+									<Text text="{i18n>generalLastChange}" />
+								</Column>
+							</columns>
+						</Table>
+
+						<!-- Indicators -->
+
+						<ColumnListItem id="indicatorColumnListItem" type="Navigation" press="onIndicatorItemPress">
+							<cells>
+								<c:PrefixedLink
+									createdDate="{path: 'CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+									createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+									notificationProperties="{NotificationProperties}"
+									changeProperties="{ChangeProperties}"
+									prefix="{parts: [{path:'OrgID'}, {path:'OrgName'}], formatter:'._formatterSharedTextObjectIndicator'}"
+									class="sharedOrgUnitPrefixedLink"
+									prefixSeparator=""
+									linkText="{SubjectConcatenated}"
+									href="{path:'ID', formatter:'._formatterUrlForIndicator'}"
+									tooltip="{i18n>generalTitle}"
+									wrapping="true" />
+								<Text text="{PublishingStatus}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+								<Text text="{path: 'PublishingDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+							</cells>
+						</ColumnListItem>
+
+						<Table id="indicatorsTable">
+							<headerToolbar>
+								<Toolbar>
+									<Text text="{i18n>monitoringReportIndicatorsWeeklyReportsTextText}"/>
+									<ToolbarSpacer/>
+									<Button
+										text="{i18n>generalNewButtonText}"
+										press="onCreateNewIndicator"
+										visible="{= !${device>/misMobile}}"/>
+								</Toolbar>
+							</headerToolbar>
+							<columns>
+								<Column>
+									<Text text="{i18n>generalTitle}" />
+								</Column>
+								<Column>
+									<Text text="{i18n>generalStatus}" />
+								</Column>
+								<Column>
+									<Text text="{i18n>monitoringReportPublishDateTextText}" />
+								</Column>
+							</columns>
+						</Table>
+
+					</IconTabFilter>
+
+				</items>
+			</IconTabBar>
+
+		</VBox>
+
+		<c:Footer additionalText="{i18n>generalCopyrightText}  - {i18n>misVersion}">
+			<core:Item text="{path: 'RestrictionType', formatter: '._restrictionLevelToText'}" />
+			<core:Item key="{i18n>generalObjectCounter}: " text="{AccessCount/AccessCounter}" />
+		</c:Footer>
+
+	</ScrollContainer>
+
+</mvc:View>

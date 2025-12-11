@@ -1,0 +1,317 @@
+<mis:QuickEditTable
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:l="sap.ui.layout"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	id="trmTable"
+	allowCreate="{= ${ChangeProperties/AuthEditTrmRisks} === true}"
+	enableCreate="{= ${ChangeProperties/CanEditTrmRisk} === true}"
+	createButtonTooltip="{i18n>trmCreateQuickEditGridTableButtonTooltip}"
+	allowEdit="false"
+	enableEdit="false"
+	fixedLayout="true"
+	showSortingIndicator="true"
+	defaultSorter="RiskTrmID"
+	growing="true"
+	growingScrollToLoad="true"
+	growingThreshold="30"
+	pressNew="onCreateNewTRM"
+	dataUpdate="onTRMDataUpdate"
+	optimizations="1"
+	pressSave="_removeErrorMessagesForQuickEditTable"
+	pressCancel="_removeErrorMessagesForQuickEditTable"
+	pressLink="onCreateLink"
+	editModeChange="onTRMTableModeSwitch"
+	exportType="excel"
+	exportFilename="export_Trm"
+	hasExport="true"
+	pressHideChart="onHideChart"
+	>
+	<mis:viewSettingsDialog>
+		<core:Fragment fragmentName="mis.features.a2a.trm.TaskRiskManagementTableViewSettings" type="XML" />
+	</mis:viewSettingsDialog>
+	<mis:additionalItems2>
+		<mis:MenuButton enabled="{= !${viewModel>/bEditMode} &amp;&amp; ${ChangeProperties/AuthEditTrmRisks} }" class="misQuickEditTblHTMLExportButton" text="{i18n>a2aReportText}"
+			menuPosition="EndBottom" >
+			<Menu class="misQuickEditAddMenu" itemSelected="onExportItemSelected" items="{viewModel>/aTaskRiskHTMLExportItems}">
+				<items>
+					<MenuItem text="{viewModel>text}" key="{viewModel>key}" />
+				</items>
+			</Menu>
+		</mis:MenuButton>
+	</mis:additionalItems2>
+	<mis:columns>
+		<Column width="6%">
+			<Text text="{i18n>generalId}" tooltip="{i18n>generalId}" class="misColumnRequired sapUiMediumMarginBegin" />
+		</Column>
+		<Column  width="4%">
+			<Text text="{i18n>trmChartColumnLabel}" tooltip="{i18n>trmChartColumnLabel}" />
+		</Column>
+		<Column width="6%" custom:sortKey="RiskTrmID" >
+			<Text text="{i18n>trmColumnTrimIdLabel}" tooltip="{i18n>trmColumnTrimIdLabel}" class="misColumnRequired" />
+		</Column>
+		<Column width="15%">
+			<Text text="{i18n>trmTitleText}" tooltip="{i18n>trmTitleText}" visible="{= !${device>/misMobile}}"/>
+			<customData>
+				<core:CustomData key="tablettableautowidth" value="true" writeToDom="true"/>
+			</customData>
+		</Column>
+		<Column id="generalTrmRiskFactors" width="12%" visible="{= !${device>/misMobile} }">
+			<Text text="{i18n>generalRiskFactors}" tooltip="{i18n>generalRiskFactors}" wrapping="true" />
+		</Column>
+		<Column id="generalTrmOwner" width="8%"  custom:sortKey="RiskOwnerFilter">
+			<Text text="{i18n>trmRiskOwner}" tooltip="{i18n>trmRiskOwner}" wrapping="true" />
+		</Column>
+		<Column id="generalTaskManager" width="10%">
+			<Text text="{i18n>trmRiskManager}" tooltip="{i18n>trmRiskManager}" />
+		</Column>
+		<Column width="5rem" hAlign="Center" custom:sortKey="TrendID">
+			<Text text="{i18n>generalTrendAndStatus}" tooltip="{i18n>generalTrendAndStatus}" wrapping="true"/>
+		</Column>
+		<Column width="8%" hAlign="End" custom:sortKey="UpsideImpact,DownsideImpact">
+			<Text text="{i18n>generalImpact}" tooltip="{i18n>generalImpact}" />
+		</Column>
+		<Column width="7.2%" hAlign="End" custom:sortKey="UpsideProbability,DownsideProbability">
+			<Text text="{i18n>generalProbability}" tooltip="{i18n>generalProbability}" />
+		</Column>
+		<Column hAlign="Begin" width="5%">
+			<Text text="{i18n>generalActions}" tooltip="{i18n>riskRelatedActions}"/>
+		</Column>
+		<Column width="6%" hAlign="Begin" visible="{= !${device>/misMobile} }" custom:sortKey="Grouping">
+			<Text text="{i18n>generalTag}" wrapping="false" />
+		</Column>
+		<Column width="8%" custom:sortKey="OverviewPosition,StrategicPillarsPosition">
+			<Text text="{i18n>generalOverviewStrategicPillars}" tooltip="{i18n>generalOverviewStrategicPillars}"/>
+		</Column>
+		<Column width="8%" visible="{= !${device>/misMobile} }" custom:sortKey="Perspective,StrategicPillar">
+			<Text text="{i18n>generalPerspectiveAndStrategicPillars}" tooltip="{i18n>generalPerspectiveAndStrategicPillars}"/>
+		</Column>
+	</mis:columns>
+	<mis:displayTemplate>
+		<ColumnListItem class="misTableNavIcon" type="{= ${ChangeProperties/AuthOnlyTitleDisplay} === true ? 'Inactive' : 'Navigation'}" press="onTRMItemPress">
+			<cells>
+				<!-- ID -->
+				<VBox alignItems="Start" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<Text text="{RiskID}" tooltip="{RiskID}" textAlign="Center" wrapping="false" width="5rem"/>
+				</VBox>
+				<!-- TRM Chart -->
+				<HBox alignItems="Center" class="sapUiSizeCompact" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<ToggleButton icon="sap-icon://screen-split-two"  class="misChartAlignment misChartToggleButton sapUiTinyMarginEnd"
+						tooltip="{i18n>trmChartICheckBoxTooltip}" 
+						enabled="{= ${a2a>ChangeProperties/AuthEditTrmRisk} &amp;&amp; ${a2a>ChangeProperties/CanEditTrmRisk} }"
+						pressed="{path: 'ShowOnMatrixChartFlag', mode:'sap.ui.model.BindingMode.OneWay'}"
+						press="onTRMMapToggled" />	
+				</HBox>	
+
+				<VBox visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<Text text="{RiskTrmID}" tooltip="{RiskTrmID}" wrapping="false" width="5rem"/>
+				</VBox>
+
+				<!-- Title  -->
+				<mis:PrefixedLink
+					createdDate="{path: 'CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+					createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+					changedTooltip="{i18n>textObjectNotificationRiskRiskIssueChangedTooltip}"
+					notificationProperties="{NotificationProperties}"
+					changeProperties="{ChangeProperties}"
+					prefix="{parts: [{path:'OrgID'}, {path:'OrgName'}], formatter:'._formatterSharedTextObjectIndicator'}"
+				    class="sharedOrgUnitPrefixedLink"
+					prefixSeparator=""
+					linkText="{Subject}"
+					href="{path:'ID', formatter:'._formatterUrlForRiskTrm'}"
+					tooltip="{i18n>generalTitle}"
+					wrapping="true"
+					/>
+
+				<!-- Risk Factors ID  -->
+				<Text text="{path: 'RiskFactorTypes', formatter: '._formatRiskFactorTypes'}" maxLines="3" tooltip="{path: 'RiskFactorTypes', formatter: '._formatRiskFactorTypes'}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+				
+				<!-- Risk Owner -->
+				<Text text="{RiskOwner/FullName}" tooltip="{RiskOwner/FullName}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false &amp;&amp; !${device>/misMobile}}"/>
+				
+				<Text class="misTrimRiskManagers" text="{path: 'RiskManagers', formatter: '._formatterMultiplePeople'}"  tooltip="{path: 'RiskManagers', formatter: '._formatTrmRiskManagersTooltip'}"/>
+				
+				<!-- Trend and Status-->
+				<VBox direction="Column">
+					<core:Icon width="2rem"
+								src="{path: 'TrendID', formatter: '._formatter.riskTrendIDToIcon'}"
+								color="{path: 'TrendID', formatter: '._formatter.riskTrendIDToIconColor'}"
+								class="misRiskTrendIcon sapUiSizeCompact sapUiTinyMarginBottom"
+								visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false &amp;&amp; ${TrendID} > 0 }"								
+								tooltip="{i18n>generalTrend}" 
+								/>
+					<Text text="{Status}" tooltip="{i18n>generalStatus}"/>
+				</VBox>
+				
+				<!-- Impact -->
+				<core:Fragment fragmentName="mis.features.a2a.trm.TaskImpactTable" type="XML" />
+
+				<!-- Probability -->
+				<core:Fragment fragmentName="mis.features.a2a.trm.TaskRiskTableProbability" type="XML" />				
+
+
+				<!-- BLANK -->
+				<HBox width="4rem" alignItems="Center" justifyContent="Start" class="sapUiSizeCompact"
+					visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}">
+					<core:Icon src="sap-icon://warning"
+							size="14px"
+							class="misNoAttachedActionNotificationIcon"
+							visible="{= ${NotificationProperties/IsWithoutAction} === true}"
+							tooltip="{i18n>textObjectNotificationRiskNoRelatedActionShortTooltip}"/>
+					<Button icon="sap-icon://complete"
+							tooltip="{i18n>generalRelatedActions}"
+							text="{= ${RelatedActions}.length === 0 ? '&#160;' : ${RelatedActions}.length }"
+							type="Transparent"
+							class="relatedObjectButton sapUiTinyMarginRight"
+							press="onShowRelatedActionsPopoverForTRMRisk"/>
+				</HBox>
+
+				<Text text="{Grouping}" tooltip="{i18n>generalTag}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+
+				<!-- Overview -->
+				<VBox direction="Column">
+					<Switch
+						class="misOverviewSwitch"
+						state="{= ${OverviewPosition} !== 9999 }"
+						customTextOn=" "
+						customTextOff=" "
+						change="._overviewTools.onOverViewPositionChanged"
+						enabled="{= !!${a2a>ChangeProperties/CanEditOverview} &amp;&amp; !!${a2a>ChangeProperties/AuthEditTrmRisks} &amp;&amp; ${PerspectiveID} !== ''}"
+						tooltip="{i18n>generalPositionOnOverviewPerspectives}" />
+					<Switch
+						class="misOverviewSwitch"
+						state="{= ${StrategicPillarsPosition} !== 9999 }"
+						customTextOn=" "
+						customTextOff=" "
+						change="._overviewTools.onOverViewStrategicPillarChanged"
+						enabled="{= !!${a2a>ChangeProperties/CanEditOverview} &amp;&amp; !!${a2a>ChangeProperties/AuthEditTrmRisks} &amp;&amp; ${StrategicPillarID} !== ''}"
+						tooltip="{i18n>generalPositionOnOverviewStrategicPillars}" />
+				</VBox>
+				
+				<!-- Perspective and Strategic Pillars -->
+				<VBox direction="Column">
+					<Text text="{PerspectiveShort}" tooltip="{Perspective}" class="sapUiSmallMarginBottom" />
+					<Text text="{StrategicPillarShort}" tooltip="{StrategicPillar}" />
+				</VBox>
+
+			</cells>
+		</ColumnListItem>
+	</mis:displayTemplate>
+	<mis:editTemplate>
+		<ColumnListItem type="Inactive">
+			<cells>
+				<!-- ID -->
+				<VBox visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}">
+					<Input
+						visible="{= !${device>/misMobile} }"
+						value="{RiskID}"
+						maxLength="{path: '/#Risk/RiskID/@maxLength', type: 'sap.ui.model.type.String'}"
+						enabled="{= ${ChangeProperties/CanEdit} &amp;&amp; ${ChangeProperties/AuthEdit}}"
+						tooltip="{i18n>generalRiskId}"/>
+
+					<l:VerticalLayout visible="{= ${device>/misMobile} === true }" >
+						<Text text="{RiskID}" tooltip="{i18n>generalRiskId}" textAlign="Center" wrapping="false" width="4rem"/>
+					</l:VerticalLayout>
+
+				</VBox>
+
+				<!-- Chart 1&2 -->
+				<HBox alignItems="Center" class="sapUiSizeCompact" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<ToggleButton icon="sap-icon://screen-split-two" enabled="false" 
+						class="misChartToggleButton misChartAlignment sapUiTinyMarginEnd"
+						tooltip="{i18n>trmChartICheckBoxTooltip}" pressed="{path: 'ShowOnMatrixChartFlag', mode:'sap.ui.model.BindingMode.OneWay'}"/>					
+				</HBox>
+
+				<Input
+						visible="{= !${device>/misMobile} }"
+						value="{RiskTrmID}"
+						maxLength="{path: '/#Risk/RiskID/@maxLength', type: 'sap.ui.model.type.String'}"
+						enabled="{= ${ChangeProperties/CanEdit} &amp;&amp; ${ChangeProperties/AuthEdit}}"
+						tooltip="{i18n>trmColumnTrimIdLabel}"/>
+
+				<!-- Title and Risk Category -->
+				<VBox>
+					<mis:PrefixedLink
+						createdDate="{path: 'CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+						createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+						changedTooltip="{i18n>textObjectNotificationRiskRiskIssueChangedTooltip}"
+						notificationProperties="{NotificationProperties}"
+						changeProperties="{ChangeProperties}"
+						prefix="{parts: [{path:'OrgID'}, {path:'OrgName'}], formatter:'._formatterSharedTextObjectIndicator'}"
+						class="sharedOrgUnitPrefixedLink"
+						prefixSeparator=""
+						linkText="{Subject}"
+						href="{path:'ID', formatter:'._formatterUrlForRisk'}"
+						tooltip="{i18n>generalTitle}"
+						wrapping="true"
+						enabled="false"/>
+				</VBox>
+
+				<!-- Risk Factors -->
+				<TextArea value="{RiskFactors}"
+						class="misNoMinWidth"
+						width="100%"
+						tooltip="{i18n>generalRiskFactors}"
+						rows="3"
+						enabled="{= ${ChangeProperties/CanEdit} &amp;&amp; ${ChangeProperties/AuthEdit}}"
+						visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+
+				<!-- Task Manager -->
+				<TextArea value="{ImpactDescription}"
+					class="misNoMinWidth"
+						width="100%"
+						tooltip="{i18n>generalImpactDescription}"
+						rows="3"
+						enabled="{= ${ChangeProperties/CanEdit} &amp;&amp; ${ChangeProperties/AuthEdit}}"
+						visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+
+				<Text text="{path: 'RiskManagers', formatter: '._formatterMultiplePeople'}"  tooltip="{i18n>trmRiskManager}"/>
+
+
+				<!-- Impact -->
+				<core:Fragment fragmentName="mis.features.a2a.trm.TaskImpactTableEdit" type="XML" />
+
+				<!-- Probability -->
+				<core:Fragment fragmentName="mis.features.a2a.trm.TaskRiskTableProbabilityEdit" type="XML" />
+
+
+
+
+
+
+				<VBox visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}">
+					<!-- No related actions in edit mode -->
+				</VBox>
+
+				<Input value="{Grouping}" tooltip="{i18n>generalTag}" enabled="{= ${ChangeProperties/CanEdit} &amp;&amp; ${ChangeProperties/AuthEdit}}"
+					visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+
+				<!-- Overview -->
+				<VBox direction="Column">
+					<Switch
+						class="misOverviewSwitch"
+						state="{= ${OverviewPosition} !== 9999 }"
+						customTextOn=" "
+						customTextOff=" "
+						enabled="false"
+						tooltip="{i18n>generalPositionOnOverviewPerspectives}" />
+					<Switch
+						class="misOverviewSwitch"
+						state="{= ${StrategicPillarsPosition} !== 9999 }"
+						customTextOn=" "
+						customTextOff=" "
+						enabled="false"
+						tooltip="{i18n>generalPositionOnOverviewStrategicPillars}" />
+				</VBox>	
+				
+				<!-- Perspective and Strategic Pillars -->
+				<VBox direction="Column">
+					<Text text="{PerspectiveShort}" tooltip="{Perspective}" class="sapUiSmallMarginBottom"/>
+					<Text text="{StrategicPillarShort}" tooltip="{StrategicPillar}" />
+				</VBox>
+				
+			</cells>
+		</ColumnListItem>
+	</mis:editTemplate>
+</mis:QuickEditTable >

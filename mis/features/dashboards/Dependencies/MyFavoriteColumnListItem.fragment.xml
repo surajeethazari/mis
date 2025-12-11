@@ -1,0 +1,18 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m" xmlns:c="mis.common.controls" xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<ColumnListItem vAlign="Middle"  >
+		<cells>
+			<!-- <Text text= "{parts: [{path: 'MISSolutionID'}, {path: 'OrgName'}], formatter: '.formatFavoriteTitle'}"/> -->
+			<c:PrefixedLink
+				class="sapUiTinyMarginBegin bookmarkTileLink" target="_blank"
+				linkText="{parts: [{path: 'MISSolutionID'}, {path: 'OrgName'}], formatter: '.formatFavoriteTitle'}"
+				href="{parts: [{path: 'MISSolutionID'}, {path: 'OrgID'}], formatter:'.urlForFavourite'}"
+				wrapping="true" 
+				press="onFavOrgUnitPressed" />
+			<core:Icon
+				visible="{viewModel>/bShowDeleteIndOnFavList}"
+				press="onDeleteFavorite"
+				src="sap-icon://sys-cancel">
+			</core:Icon>
+		</cells>
+	</ColumnListItem>
+</core:FragmentDefinition>

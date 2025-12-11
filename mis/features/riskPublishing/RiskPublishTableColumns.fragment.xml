@@ -1,0 +1,30 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:p="mis.features.riskPublishing" xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<Column width="1rem" vAlign="Top" hAlign="Center" styleClass="misRiskPR">
+	</Column>
+	<Column width="2rem" vAlign="Top" styleClass="misRiskPR">
+		<CheckBox select="onSelectAll" enabled="{= ${ChangeProperties/CanPublish}}" />
+	</Column>
+	<Column width="8rem" vAlign="Top" hAlign="Center" styleClass="misRiskPR">
+		<Text text="{i18n>generalId}" />
+	</Column>
+	<Column vAlign="Top" custom:sortKey="Subject" styleClass="misRiskPR">
+		<Text text="{i18n>generalRiskTitleAndActions}" />
+	</Column>
+	<Column width="5rem" vAlign="Top" hAlign="Center" custom:sortKey="Published" styleClass="misRiskPR">
+		<Text text="" />
+	</Column>
+	<Column width="8rem" vAlign="Top" custom:sortKey="SecurityClassification" styleClass="misRiskPR">
+		<Text text="{i18n>generalSecurityLevel}" />
+	</Column>
+	<Column width="7rem" vAlign="Top" custom:sortKey="ChangedAt" styleClass="misRiskPR">
+		<Text text="{i18n>generalLastChangedLabelText}" />
+	</Column>
+	<Column width="7rem" vAlign="Top" custom:sortKey="PublishDate" styleClass="misRiskPR">
+		<Text text="{i18n>generalLastPublished}" />
+	</Column>
+	<Column width="7rem" vAlign="Top" custom:sortKey="DelimitDate" styleClass="misRiskPR">
+		<Text text="{i18n>generalDelimitDate}" />
+	</Column>
+	<Column width="6rem" vAlign="Top" styleClass="misRiskPR">
+	</Column>
+</core:FragmentDefinition>

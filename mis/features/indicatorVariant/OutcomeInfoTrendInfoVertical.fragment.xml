@@ -1,0 +1,26 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:c="mis.common.controls">
+	<VBox>
+		<VBox justifyContent="SpaceAround" visible="{= ${OutcomeTrendSetting} !== '3' }">
+			<!-- Live -->
+			<core:Icon src="sap-icon://words/live" tooltip="{i18n>generalLive}"
+				class="misLiveIcon sapUiTinyMarginEnd"
+				visible="{= ${PublishingMode} === '1' || ${GeneratingMethod} === '3' }" />
+
+			<!-- Not Live and not published (should show only one icon) -->
+			<c:Info text="{Outcome}" icon="{OutcomeIcon}" color="{OutcomeColor}" tooltip="{PublishingStatus} {PublishingMessage}"
+				visible="{= ${PublishingMode} !== '1' &amp;&amp; ${GeneratingMethod} !== '3' &amp;&amp; ${PublishingStatusID} !== '1' }" />
+
+			<!-- Not Live but published -->
+			<c:Info text="{Outcome}" icon="{OutcomeIcon}" color="{OutcomeColor}" tooltip="{PublishingMessage} {i18n>generalOutcome}"
+				class="sapUiTinyMarginBottom"
+				visible="{= ${PublishingMode} !== '1' &amp;&amp; ${GeneratingMethod} !== '3' &amp;&amp; ${PublishingStatusID} === '1' }" />
+			<c:Info text="{Trend}" icon="{TrendIcon}" color="{TrendColor}" tooltip="{i18n>generalTrend}"
+				visible="{= ${PublishingMode} !== '1' &amp;&amp; ${GeneratingMethod} !== '3' &amp;&amp; ${PublishingStatusID} === '1' }" />
+		</VBox>
+
+		<!-- NO OUTCOME-AND-TREND Not Live and not published (should show only one icon) -->
+		<c:Info text="{Outcome}" icon="{OutcomeIcon}" color="{OutcomeColor}" tooltip="{PublishingStatus} {PublishingMessage}"
+			visible="{= ${OutcomeTrendSetting} === '3' &amp;&amp; ${PublishingMode} !== '1' &amp;&amp; ${GeneratingMethod} !== '3' &amp;&amp; ${PublishingStatusID} !== '1' }" />
+
+	</VBox>
+</core:FragmentDefinition>

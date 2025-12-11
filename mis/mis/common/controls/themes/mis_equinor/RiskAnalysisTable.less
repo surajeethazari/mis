@@ -1,0 +1,140 @@
+.misRiskAnalysisTable {
+	width: 100%;
+	font-size: 0.9rem;
+	border-collapse: collapse;
+	border-bottom: 1px solid #CCCCCC;
+	margin-bottom: 1rem;
+	margin-top: 1rem;
+
+	th.misExternalHeader {
+		text-align: left;
+		border-top: 0px solid transparent;
+
+		line-height: normal;
+		padding: 0;
+	}
+
+	.misRiskHelpText, .misRiskHelpLink {
+		margin-bottom: -11px;
+		margin-left: 0.5rem;
+	}
+
+	.misRiskHelpLink,
+	.misRiskHelpLink.sapMLnk:not(.misPrefixedLinkLink) {
+		color: #FF1243; // TODO: @energeticRed
+	}
+
+	th, td {
+		border-top: 1px solid #CCCCCC;
+		text-align: right;
+	}
+
+	td {
+		line-height: 2rem;
+		padding: 0 0.5rem;		
+	}
+	td .sapUiIcon {
+		line-height: 2rem;
+	}
+
+	td .sapUiIcon {
+		line-height: 2rem;
+	}
+
+	th {
+		line-height: 1.4rem;
+		padding: 0.3rem 0.5rem;
+		color: #666666;
+		font-size: 0.85rem;
+		font-weight: normal;
+
+		white-space: pre-wrap;
+
+		text-align: right;
+	}
+
+	tr.misHeader {
+		background-color: #F7F7F7;
+	}
+
+	tr.misFigures {
+		/* background-color: rgb(254, 245, 239); */
+		background-color: rgb(236, 246, 251);
+	}	
+
+	// &.misModeEdit {
+	// 	th.misImpact {
+	// 		width: 8rem;
+	// 	}
+
+	// 	th.misImpactFullShare {
+	// 		width: 11rem;
+	// 	}
+
+	// 	th.misProbability {
+	// 		width: 6rem;
+	// 	}
+
+	// 	input {
+	// 		text-align: right;
+	// 	}
+	// }
+
+	// &.misModeDisplay {
+	// 	th.misImpact {
+	// 		width: 8rem;
+	// 	}
+
+	&.misShareOnly.misMonetary {
+
+		.misImpact {
+			display: none;
+		}
+
+	}
+
+	.misTitles {
+		/* min-width: 11rem; */
+		text-align: left;
+
+		color: #666666;
+		text-transform: uppercase;
+		font-size: 0.85rem;
+		padding-top: 2px;
+
+		white-space: nowrap;
+	}
+
+	.misIconSpace {
+		display: inline-block;
+		width: 0.75rem;
+		text-align: left;
+		font-size: 0.5rem !important;
+		vertical-align: bottom;
+	}
+
+	td.misImpact {
+		padding: 0rem !important;
+	}
+
+	td.misProbability {
+		padding: 0rem !important;
+	}
+}
+
+.misRiskAnalysisTableWideScreen {
+	thead > tr.misHeader {
+		th.misTitles {
+			width: 0.75rem;
+		}
+
+		th.misImpactFullShare,
+		th.misImpact {
+			width: 6.5rem;
+		}
+
+		th.misProbability {
+			width: 4rem;
+		}
+	}
+}

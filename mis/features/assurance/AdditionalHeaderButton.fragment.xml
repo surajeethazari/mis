@@ -1,0 +1,7 @@
+<Button xmlns="sap.m"
+		icon="sap-icon://share-2"
+		tooltip="{i18n>generalExportAssuranceCompleteTabText}"
+		class="misMeetingExportButton"
+		press="onAssuranceExport"
+		visible="{= !${viewModel>/bEditable} &amp;&amp; (${Status/ID} === 'SUBMITTED' || ${Status/ID} === 'CLOSED')}"
+		/>

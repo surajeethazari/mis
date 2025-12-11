@@ -1,0 +1,348 @@
+<mvc:View
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core"
+	xmlns:l="sap.ui.layout"
+	xmlns:u="sap.ui.core.util"
+	xmlns:mis="mis.common.controls"
+	xmlns:t="sap.ui.table"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	controllerName="mis.features.explorer.main.Indicators"
+	displayBlock="true"
+	height="100%"
+	>
+	<l:FixFlex class="misTableSizingWorkaround">
+
+		<!-- Container for scroll area -->
+		<l:fixContent>
+			<mis:FilterBar id="filterBar" header="{i18n>indicatorIndFilterBarHeader}" reset="onReset" search="onSearch" filterBarExpanded="{filterModel>/bShowFilterBar}">
+				<mis:FilterItem type="Solution" mandatory="true" change="onSolutionChanged" label="{i18n>generalSolution}" tooltip="{i18n>generalSolution}" />
+				<mis:FilterItem type="OrgUnit" mandatory="true" valueHelp="onValueHelpOrgUnitInIndicator" visible="{filterModel>/bShowOrgUnitValueHelp}" label="{i18n>generalOrganizationalUnit}" tooltip="{i18n>actionOrgUnitInputTooltip}" />
+				<mis:FilterItem type="SubLevel" visible="{filterModel>/bShowSubLevelSelect}" label="{i18n>actionIncSubLevelFilterItemLabel}" tooltip="{i18n>actionIncSubLevelSwitchTooltip}" />
+				<mis:FilterItem type="PerspectiveA2A" label="{i18n>generalPerspective}" visible="{= ${filterModel>/sMisSolution} === 'A2A'}" tooltip="{i18n>actionPerspectiveSwitchTooltip}" />
+				<mis:FilterItem type="PerspectivePR" label="{i18n>generalPerspective}" visible="{= ${filterModel>/sMisSolution} === 'PR'}" tooltip="{i18n>actionPerspectiveSwitchTooltip}" />
+				<mis:FilterItem type="StrategicPillar" label="{i18n>generalStrategicPillars}" tooltip="{i18n>actionStrategicPillarTooltip}" visible="{= ${filterModel>/sMisSolution} !== 'PR' &amp;&amp; ${filterModel>/sMisSolution} !== 'WR'}" />							
+				<mis:FilterItem type="PublishingYear" mandatory="true" change="onYearSelected" label="{i18n>indicatorPublishingYearFilterItemLabel}" tooltip="{i18n>indicatorSelectYearMultiComboBoxTooltip}" />
+				<mis:FilterItem type="PublishingPeriod" label="{i18n>actionPublishingPeriodFilterItemLabel}" tooltip="{i18n>actionPeriodFilterItemLabel}" />
+				<mis:FilterItem type="Inactive" visible="{= ${userContext>/CanProcessDeletedItems} === true}" label="{i18n>reportShowDeletedFilterItemLabel}" tooltip="{i18n>actionShowDeletedFilterItemLabelTooltip}" />
+				<mis:FilterItem type="Sharing" label="{i18n>generalSharing}" tooltip="{i18n>generalSharing}" />
+				<mis:FilterItem type="NotificationsNewOnly" label="{i18n>generalNotifications}" tooltip="{i18n>generalNotifications}" />
+				<mis:FilterItem type="Title" filterProperty="SubjectConcatenated" label="{i18n>generalTitle}" tooltip="{i18n>actionTitleFilterItemLabelTooltip}" />
+				<mis:FilterItem type="DefinitionOwner" label="{i18n>generalDefOwner}" tooltip="{i18n>generalDefOwner}" />
+				<mis:FilterItem type="ReportDefinition" filterProperty="ReportDefinitionID" valueHelp="onValueHelpReportDefinitionID" change="onReportDefinitionFilterChange" visible="{filterModel>/bShowReportDefValueHelp}" label="{i18n>generalReportDefinition}" tooltip="{i18n>indicatorFilterItemLabelToolTip}" />
+				<mis:FilterItem type="ReportDefinitionPreselected" visible="{filterModel>/bShowReportDefSelect}" label="{i18n>generalReportDefinition}" tooltip="{i18n>reportSelectDefinitionSelectTooltip}" />
+				<mis:FilterItem type="ReportTemplate" visible="{filterModel>/bShowReportTemplValueHelp}" valueHelp="onValueHelpReportTemplateID" label="{i18n>reportTemplateGeneralLabel}" tooltip="{i18n>reportTemplateSelectFilterItemTooltip}" />
+				<mis:FilterItem type="ReportTemplatePreselected" visible="{filterModel>/bShowReportTemplSelect}" label="{i18n>reportTemplateGeneralLabel}" tooltip="{i18n>reportTemplateSelectFilterItemTooltip}" />
+				<mis:FilterItem type="GeneratingMethodMulti" label="{i18n>indicatorGenerateStep2LabelText}" tooltip="{i18n>indicatorSelectGeneratingMethodFilterItemTooltip}" />
+				<mis:FilterItem type="ReportTechnology" label="{i18n>reportTemplateReportTechLabelText}" tooltip="{i18n>reportTemplateSelectReportTechnologyFilterItemTooltip}" />
+				<mis:FilterItem type="PublishingGroupIndicators" label="{i18n>indicatorPublishGroupLabelText}" change="onMultiComboSelectAll" tooltip="{i18n>indicatorPublishGroupLabelText}" />
+				<mis:FilterItem type="OutcomeIndicator" label="{i18n>generalOutcome}" change="onMultiComboSelectAll" tooltip="{i18n>indicatorSelectOutcomesMulitComboBoxTooltip}" />
+				<mis:FilterItem type="Trend" label="{i18n>generalTrend}" tooltip="{i18n>indicatorTrendFilterItemLabelTooltip}" />
+				<mis:FilterItem type="Syntax" label="{i18n>reportTechnologyRadioLabel}" tooltip="{i18n>reportTechnologyRadioLabel}" />
+			</mis:FilterBar>
+		</l:fixContent>
+		<l:flexContent>
+			<mis:QuickEditGridTable
+				id="indicatorPeriodTable"
+				selectionMode="{filterModel>/sSelectionMode}"
+				visibleRowCountMode="Auto"
+				enableEdit="false"
+				allowEdit="false"
+				allowCreate="false"
+				allowPublish="{= ${filterModel>/bAllowPublish} === true &amp;&amp; ${userContext>/AuthPublishIndicators} === true}"
+				enablePublish="{= ${userContext>/AuthPublishIndicators} === true}"
+				allowDepublish="{= ${filterModel>/bAllowDepublish} === true &amp;&amp; ${userContext>/AuthPublishIndicators} === true}"
+				enableDepublish="{= ${userContext>/AuthPublishIndicators} === true}"
+				pressPublish="onPublishIndicators"
+				pressDepublish="onDepublishIndicators"
+				createButtonTooltip="{i18n>indicatorNewIndicatorTitle}"
+				pressNew="onCreateNewIndicator"
+				defaultSorter="SharedOrgNameShort,SubjectConcatenated,PeriodID"
+				enableColumnFreeze="true"
+				fixedColumnCount="2"
+				pressLink="onCreateLink"
+				linkBase="/Explorer/Indicators"
+				exportType="excel"
+				exportFilename="export_Indicators"
+				hasExport="true">
+				<mis:columns>
+					<t:Column
+						width="20rem"
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						sortProperty="SubjectConcatenated" >
+						<Label text="{i18n>generalTitle}" wrapping="false" tooltip="{i18n>generalTitle}"/>
+						<t:template>
+							<mis:QuickEditTableLink
+								changeProperties="{ChangeProperties}"
+								notificationProperties="{NotificationProperties}"
+								prefix="{parts:['SharedOrgName', 'OrgName'], formatter:'._formatterSharedOrg'}"
+								class="sharedOrgUnitPrefixedLink">
+								<mis:link>
+									<Link press="onShowIndicator" tooltip="{SubjectConcatenated}" text="{SubjectConcatenated}" href="{parts: [{path: 'ID'}, {path: 'MISSolutionID'}, {path:'PeriodID'}], formatter:'._formatterUrlForIndicators'}"/>
+								</mis:link>
+								<mis:text>
+									<Text wrapping="false" tooltip="{i18n>authorizationCheckText}" text="{SubjectConcatenated}"/>
+								</mis:text>
+							</mis:QuickEditTableLink>
+						</t:template>
+					</t:Column>
+
+					<t:Column
+						width="9rem"
+						autoResizable="true"
+						sortProperty="SharedOrgNameShort">
+						<Label text="{i18n>generalOrgNameShort}" wrapping="false"  />
+						<t:template>
+							<Text text="{SharedOrgNameShort}" wrapping="false" />
+						</t:template>
+					</t:Column>
+
+					<t:Column
+						width="10rem"
+						autoResizable="true"
+						sortProperty="SharedOrgName" >
+						<Label text="{i18n>generalOrganizationalUnit}" wrapping="false"  tooltip="{i18n>generalOrganizationalUnit}"/>
+						<t:template>
+							<Text text="{parts:['SharedOrgName', 'OrgName'], formatter:'._formatter.formatterOrgName'}" wrapping="false" tooltip="{parts:['SharedOrgID'], formatter:'._formatterFullPathForOrgID'}" />
+						</t:template>
+					</t:Column>
+
+
+					<t:Column
+						width="9rem"
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						sortProperty="Perspective" tooltip="{i18n>generalPerspective}" visible="{= ${filterModel>/sMisSolution} !== 'WR'}" >
+						<Label text="{i18n>generalPerspective}" wrapping="false" />
+						<t:template>
+							<Text text="{PerspectiveShort}" wrapping="false" tooltip="{i18n>generalPerspective}" />
+						</t:template>
+					</t:Column>
+
+					<t:Column
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						width='10rem'
+						sortProperty="StrategicPillar"
+						visible="{= ${filterModel>/sMisSolution} === 'A2A'}">
+						<Label text="{i18n>generalStrategicPillars}" tooltip="{i18n>generalStrategicPillars}" />
+						<t:template>
+							<Text text="{StrategicPillar}" wrapping="false" />
+						</t:template>						
+					</t:Column>	
+
+					<t:Column
+						width="12rem"
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						sortProperty="ReportDefinition" >
+						<Label text="{i18n>generalReportDefinition}" wrapping="false" tooltip="{i18n>generalReportDefinition}"/>
+						<t:template>
+						<mis:QuickEditTableLink changeProperties="{ChangeProperties}" class="sharedOrgUnitPrefixedLink">
+								<mis:link>
+									<Link href="{parts: ['ReportDefinitionID'], formatter: '._formatterUrlForReportDefinition'}" text="{ReportDefinition}" press="onShowReportDefinition" wrapping="false" tooltip="{ReportDefinition}" />
+								</mis:link>
+								<mis:text>
+									<Text wrapping="false" tooltip="{i18n>authorizationCheckText}" text="{ReportDefinition}"/>
+								</mis:text>
+							</mis:QuickEditTableLink>	
+						</t:template>					
+					</t:Column>
+
+					<t:Column
+						width="10rem"
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						sortProperty="DefinitionOwner" >
+						<Label text="{i18n>generalDefOwner}" wrapping="false" tooltip="{i18n>generalDefOwner}" />
+						<t:template>
+							<Text text="{DefinitionOwner}" wrapping="false" tooltip="{DefinitionOwner}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>
+					</t:Column>
+
+					<!-- REPORT TEMPLATE -->
+					<t:Column
+						width="9rem"
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						sortProperty="ReportTemplate" >
+						<Text text="{i18n>reportTemplateGeneralLabel}" wrapping="false" tooltip="{i18n>reportTemplateGeneralLabel}"/>
+							<t:template>						
+								<mis:QuickEditTableLink	changeProperties="{ChangeProperties}" class="sharedOrgUnitPrefixedLink">
+									<mis:link>
+										<Link href="{parts: ['ReportTemplateID'], formatter: '._formatterUrlForReportTemplate'}" text="{ReportTemplate}" press="onShowReportTemplate" wrapping="false"  tooltip="{ReportTemplate}"/>
+									</mis:link>
+									<mis:text>
+										<Text wrapping="false" tooltip="{i18n>authorizationCheckText}" text="{ReportTemplate}"/>
+									</mis:text>
+							</mis:QuickEditTableLink>	
+						</t:template>					
+					</t:Column>
+
+					<t:Column
+						width="10rem"
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						sortProperty="GeneratingMethodDescription" >
+						<Text text="{i18n>indicatorGenerateStep2LabelText}" wrapping="false" tooltip="{i18n>indicatorGenerateStep2LabelText}"/>
+						<t:template>
+								<Text text="{path: 'GeneratingMethod', formatter:'._formatter.formatterGeneratingMethod'}" wrapping="false" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>
+					</t:Column>
+
+					<!-- REPORT TEMPLATE TECHNOLOGY -->
+					<t:Column
+						width="10rem"
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						sortProperty="ReportTechIDMain" >
+						<Text text="{i18n>reportTemplateReportTechINDLabelText}" wrapping="false"  tooltip="{i18n>reportTemplateReportTechINDLabelText}"/>
+						<t:template>
+								<Text text="{ path: 'ReportTechIDMain', formatter: '.formatterTechnologyName' }" wrapping="false" tooltip="{ path: 'ReportTechIDMain', formatter: '.formatterTechnologyName' }" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>
+					</t:Column>
+					<t:Column
+						width="10rem"
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						sortProperty="SyntaxText" >
+						<Text text="{i18n>reportTemplateSyntaxINDLabelText}" wrapping="false"  tooltip="{i18n>reportTemplateSyntaxINDLabelText}"/>
+						<t:template>
+								<Text text="{SyntaxText}" wrapping="false" tooltip="{SyntaxText}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>
+					</t:Column>
+					<t:Column
+						width="10rem"
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						sortProperty="ReportTechIDDrilldown" >
+						<Text text="{i18n>reportTemplateReportTechDDLabelText}" wrapping="false"  tooltip="{i18n>reportTemplateReportTechDDLabelText}"/>
+						<t:template>
+								<Text text="{ path: 'ReportTechIDDrilldown', formatter: '.formatterTechnologyName' }" wrapping="false" tooltip="{ path: 'ReportTechIDDrilldown', formatter: '.formatterTechnologyName' }" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>
+					</t:Column>
+					<t:Column
+						width="10rem"
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						sortProperty="DrilldownSyntaxText" >
+						<Text text="{i18n>reportTemplateSyntaxDrillDownLabelText}" wrapping="false"  tooltip="{i18n>reportTemplateSyntaxDrillDownLabelText}"/>
+						<t:template>
+								<Text text="{DrilldownSyntaxText}" wrapping="false" tooltip="{DrilldownSyntaxText}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>
+					</t:Column>
+					<t:Column
+						width="10rem"
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						sortProperty="ReportTechIDTargetForecast" >
+						<Text text="{i18n>reportTemplateReportTechTFLabelText}" wrapping="false"  tooltip="{i18n>reportTemplateReportTechTFLabelText}"/>
+						<t:template>
+								<Text text="{ path: 'ReportTechIDTargetForecast', formatter: '.formatterTechnologyName' }" wrapping="false" tooltip="{ path: 'ReportTechIDTargetForecast', formatter: '.formatterTechnologyName' }" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>
+					</t:Column>
+					<t:Column
+						width="10rem"
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						sortProperty="TargetForecastSyntaxText" >
+						<Text text="{i18n>reportTemplateSyntaxTargetLabelText}" wrapping="false"  tooltip="{i18n>reportTemplateSyntaxTargetLabelText}"/>
+						<t:template>
+								<Text text="{TargetForecastSyntaxText}" wrapping="false" tooltip="{TargetForecastSyntaxText}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>
+					</t:Column>
+					<t:Column
+						width="9rem"
+						sortProperty="PeriodID"
+						autoResizable="true" >
+						<Text text="{i18n>actionPublishingPeriodFilterItemLabel}" wrapping="false" tooltip="{i18n>actionPublishingPeriodFilterItemLabel}"/>
+						<t:template>
+							<l:HorizontalLayout>
+								<Text text="{PeriodName}" wrapping="false" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+							</l:HorizontalLayout>
+						</t:template>
+					</t:Column>
+
+					<!-- PUBLISHING GROUP -->
+					<t:Column
+						width="10rem"
+						flexible="true"
+						resizable="true"
+						autoResizable="true"  >
+						<Text text="Publishing Group" wrapping="false"  tooltip="{i18n>indicatorPublishGroupLabelText}"/>
+						<t:template>
+							<Text text="{parts:['DefaultPublishingGroup', 'ExtraPublishingGroup', 'DisableDefaultPublishingGroup'], formatter:'._formatterPublishingGroup'}" wrapping="false"/>
+						</t:template>
+					</t:Column>
+
+					<t:Column
+						width="5rem"
+						hAlign="Center"
+						autoResizable="true" >
+						<Text text="{i18n>generalOutcome}" wrapping="false" />
+						<t:template>
+							<VBox visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}">
+								<!-- Live -->
+								<core:Icon src="sap-icon://words/live" color="{OutcomeColor}" tooltip="{i18n>generalOutcome}"
+									class="misLiveIcon"
+									visible="{= (${PublishingMode} === '1' &amp;&amp; ${OutcomeTrendSetting} !== '3') || ${GeneratingMethod} === '3' }"/>
+
+								<!-- Not Live -->
+								<core:Icon src="{OutcomeIcon}" color="{OutcomeColor}" tooltip="{PublishingMessage} {i18n>generalOutcome}: {Outcome}"
+									visible="{= ${PublishingMode} !== '1' &amp;&amp; ${OutcomeTrendSetting} !== '3' &amp;&amp; ${GeneratingMethod} !== '3' }"/>
+
+								<!-- NO OUTCOME-AND-TREND Not Live and not published (should show only one icon) -->
+								<core:Icon src="{OutcomeIcon}" color="{OutcomeColor}" tooltip="{PublishingMessage} {i18n>generalOutcome}: {Outcome}"
+									visible="{= ${OutcomeTrendSetting} === '3' &amp;&amp; ${PublishingMode} !== '1' &amp;&amp; ${GeneratingMethod} !== '3' &amp;&amp; ${PublishingStatusID} !== '1' }"/>
+							</VBox>
+						</t:template>
+					</t:Column>
+
+					<t:Column
+						width="5rem"
+						hAlign="Center"
+						autoResizable="true" >
+						<Text text="{i18n>generalTrend}" wrapping="true" />
+						<t:template>
+							<VBox visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}">
+								<!-- Live -->
+								<core:Icon src="sap-icon://words/live" color="{TrendColor}" tooltip="{i18n>generalTrend}"
+									class="misLiveIcon"
+									visible="{= (${PublishingMode} === '1' &amp;&amp; ${OutcomeTrendSetting} !== '3') || ${GeneratingMethod} === '3' }"/>
+
+								<!-- Not Live -->
+								<core:Icon src="{TrendIcon}" color="{TrendColor}" tooltip="{i18n>generalTrend}: {Trend}"
+									visible="{= ${PublishingMode} !== '1' &amp;&amp; ${OutcomeTrendSetting} !== '3' &amp;&amp; ${GeneratingMethod} !== '3' }"/>
+							</VBox>
+						</t:template>
+					</t:Column>
+					<t:Column
+						width="11rem"
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						sortProperty="SecurityClassification">
+						<Text text="{i18n>generalSecurityClassification}" wrapping="false"  tooltip="{i18n>generalSecurityClassification}"/>
+						<t:template>
+							<Text text="{SecurityClassification}" wrapping="false" tooltip="{ path:'SecurityClassificationID', formatter:'._formatterSecurityClassification'}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>
+					</t:Column>
+				</mis:columns>
+							</mis:QuickEditGridTable>
+		</l:flexContent>
+	</l:FixFlex>
+</mvc:View>

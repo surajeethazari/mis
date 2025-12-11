@@ -1,0 +1,56 @@
+
+.misLevelListItem {
+	height: 1.75rem;
+	display: flex;
+	align-items: center;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	overflow: hidden;
+	font-size: 0.875rem;
+	padding: 0 0.5rem;
+	box-sizing: border-box;
+
+	.sapMSLIDiv.sapMSLITitleDiv {
+		flex-direction: row-reverse;
+
+		.sapMSLIInfo {
+			padding-left: 0;
+			text-align: left;
+		}
+
+		.sapMSLIInfo {
+			width: 6rem;
+		}
+	}
+
+	&.misLevel0 .sapMSLIDiv.sapMSLITitleDiv .sapMSLIInfo {
+		padding-left: 1rem;
+	}
+
+	&.misLevel1 {
+		padding-left: 1.5rem;
+	}
+
+	&.misLevel2 {
+		padding-left: 3rem;
+	}
+
+	&.misLevel3 {
+		padding-left: 4.5rem;
+	}
+
+	&.misLevel4 {
+		padding-left: 6rem;
+	}
+
+	&.misLevel5 {
+		padding-left: 7.5rem;
+	}
+}
+
+//// iPad Specific Styles
+
+html.misMobile .misLevelListItem {
+	height: 3rem;
+	font-size: 1rem;
+}

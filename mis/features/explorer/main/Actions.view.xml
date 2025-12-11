@@ -1,0 +1,485 @@
+<mvc:View
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core"
+	xmlns:l="sap.ui.layout"
+	xmlns:t="sap.ui.table"
+	xmlns:u="sap.ui.core.util"
+	xmlns:mis="mis.common.controls"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	controllerName="mis.features.explorer.main.Actions"
+	displayBlock="true"
+	>
+	<l:FixFlex class="misTableSizingWorkaround">
+		<l:fixContent>
+			<mis:FilterBar id="filterBar" header="{i18n>generalActions}" reset="onReset" search="onSearch">
+				<mis:FilterItem type="SolutionA2APR" change="onSolutionChanged" label="{i18n>generalSolution}" tooltip="{i18n>generalSolution}" />
+				<mis:FilterItem type="PeriodPlusEmpty" change="onPeriodFilterChanged" label="{i18n>actionPeriodFilterItemLabel}" tooltip="{i18n>actionPeriodFilterItemLabel}" />
+				<mis:FilterItem type="OrgUnit" mandatory="true" valueHelp="onValueHelpOrgUnitInAction" label="{i18n>generalOrganizationalUnit}" tooltip="{i18n>actionOrgUnitInputTooltip}" />
+				<mis:FilterItem type="SubLevel" label="{i18n>actionIncSubLevelFilterItemLabel}" tooltip="{i18n>actionIncSubLevelSwitchTooltip}" />
+				<mis:FilterItem type="AssuranceActionsOnly" label="{i18n>actionAssuranceActionsOnlyItemLabel}" tooltip="{i18n>actionAssuranceActionsOnlyItemLabel}" />
+				<mis:FilterItem type="PerspectiveA2A" label="{i18n>generalPerspective}" tooltip="{i18n>actionPerspectiveSwitchTooltip}" />	
+				<mis:FilterItem type="PerspectivePR" label="{i18n>generalPerspective}" tooltip="{i18n>actionPerspectiveSwitchTooltip}" />			
+				<mis:FilterItem type="StrategicPillar" label="{i18n>generalStrategicPillars}" tooltip="{i18n>actionStrategicPillarTooltip}" />							
+				<mis:FilterItem type="Inactive" visible="{= ${userContext>/CanProcessDeletedItems} === true}" label="{i18n>reportShowDeletedFilterItemLabel}" tooltip="{i18n>actionShowDeletedFilterItemLabelTooltip}" />
+				<mis:FilterItem type="Sharing" label="{i18n>generalSharing}" tooltip="{i18n>generalSharing}" />
+				<mis:FilterItem type="NotificationsForActions" label="{i18n>generalNotifications}" tooltip="{i18n>generalNotifications}" change="onMultiComboSelectAll"/>
+				<mis:FilterItem type="Title" label="{i18n>generalTitle}" tooltip="{i18n>actionTitleFilterItemLabelTooltip}" /> <!-- for input control: tooltip="{i18n>reportTitleInputTooltip}" -->
+				<mis:FilterItem type="ExploreActionResponsible" valueHelp="onValueHelpPersonMulti" label="{i18n>generalActionResponsible}" tooltip="{i18n>actionResponsibleFilterItemTooltip}" />
+				<!-- <mis:FilterItem type="ResponsibleActionAndTask" filterProperty="TaskPersonRespFilter"  label="{i18n>generalResponsibeActionAndTaskItemLabel}" tooltip="{i18n>generalResponsibeActionAndTaskItemTooltip}" />> -->
+				<mis:FilterItem type="TaskResponsible" valueHelp="onValueHelpPersonMulti" label="{i18n>generalTaskResponsible}" tooltip="{i18n>generalTaskResponsible}" />
+				<mis:FilterItem type="Status" label="{i18n>generalStatus}" tooltip="{i18n>actionStatusFilterItemLabelTooltip}" change="onMultiComboSelectAll"/>
+				<mis:FilterItem type="Outcome" label="{i18n>generalOutcome}" tooltip="{i18n>actionOutcomeFilterItemLabelTooltip}" />				
+				<mis:FilterItem type="Priority" label="{i18n>generalPriority}" tooltip="{i18n>generalPriority}" />
+				<mis:FilterItem type="CompletionRate" label="{i18n>generalCompletionRate}" tooltip="{i18n>generalCompletionRate}" />
+				<mis:FilterItem type="Group" label="{i18n>generalTag}" tooltip="{i18n>generalTag}" />	
+				<mis:FilterItem id="idValRange" type="ValRange" change="onValRangeChange" mandatory="{viewModel>/bValDateMandatory}" label="{i18n>actionValidityRangeFilterItemLabel}" tooltip="{i18n>actionValidityDateRangeSelectionTooltip}" />
+				<mis:FilterItem id="idVStartRange" type="StartRange" change="onStartRangeChange" mandatory="{viewModel>/bStartDateMandatory}" visible="{= ${viewModel>/sSelectedPeriod} === ''? true:false}" label="{i18n>actionStartRangeFilterItemLabel}" tooltip="{i18n>actionStartDateRangeSelectionTooltip}" />
+				<mis:FilterItem type="DueDateRange" label="{i18n>generalDueDate}" tooltip="{i18n>generalDueDate}" />
+				<mis:FilterItem type="InitialDueDate" label="{i18n>generalInitialChangedDueDate}" tooltip="{i18n>generalInitialChangedDueDate}" />
+				<mis:FilterItem type="Description" label="{i18n>actionActionSummary}" tooltip="{i18n>actionActionSummary}" />			
+				<mis:FilterItem type="ChangedAt" label="{i18n>generalLastChangedLabelText}" tooltip="{i18n>generalLastChangedLabelText}" />
+			</mis:FilterBar>
+		</l:fixContent>
+		<l:flexContent>
+			<mis:QuickEditGridTable
+				id="actionsTable"
+				selectionMode="None"
+				visibleRowCountMode="Auto"
+				enableEdit="false"
+				displayEdit="false"
+				allowEdit="false"
+				allowCreate="{= ${userContext>/AuthEditActions} === true}"
+				createButtonTooltip="{i18n>actionNewActionQuickEditTableCreateButtonTooltip}"
+				pressNew="onCreateNewAction"
+				defaultSorter="SharedOrgNameShort,SharedOrgName,Perspective,Subject"
+				editModeChange="onTableEditModeChanged"
+				enableColumnFreeze="true"
+				fixedColumnCount="2"
+				pressLink="onCreateLink"
+				exportType="excel"
+				exportFilename="export_Actions"
+				hasExport="true">
+				<mis:columns>
+					<t:Column
+						width="10rem"
+						autoResizable="true"
+						sortProperty="SharedOrgNameShort" >
+						<Label text="{i18n>generalOrgNameShort}" wrapping="false"  />
+						<t:template>
+							<Text text="{SharedOrgNameShort}" wrapping="false" />
+						</t:template>
+					</t:Column>
+					
+					<t:Column
+						width="11rem"
+						autoResizable="true"
+						sortProperty="SharedOrgName" >
+						<Label text="{i18n>generalOrganizationalUnit}" wrapping="false"  />
+						<t:template>
+							<Text text="{parts:['SharedOrgName', 'OrgName'], formatter:'._formatter.formatterOrgName'}"
+								wrapping="false"
+								tooltip="{parts:['SharedOrgID'], formatter:'._formatterFullPathForOrgID'}"
+								/>
+						</t:template>
+					</t:Column>
+
+					<t:Column
+						width="12rem"
+						autoResizable="true"
+						sortProperty="Perspective"
+						visible="{= ${viewModel>/exploreEditable} === false}" >
+						<Label text="{i18n>generalPerspective}" wrapping="false" />
+						<t:template>
+							<Text text="{Perspective}"
+									wrapping="false"
+									tooltip="{i18n>generalPerspective}"
+									/>
+						</t:template>						
+					</t:Column>					
+					<t:Column
+						width="12rem"
+						autoResizable="true"
+						sortProperty="Perspective" 
+						visible= "{viewModel>/exploreEditable}">
+						<Label text="{i18n>generalPerspective}" wrapping="false" />
+						<t:template>							
+							<Select items="{PerspectivesVH}"
+									selectedKey="{PerspectiveID}"
+									enabled="{= ${ChangeProperties/CanEdit} &amp;&amp; ${ChangeProperties/AuthEdit}}"
+									 >
+								<core:Item key="{PerspectiveID}" text="{Perspective}"/>
+							</Select>
+						</t:template>
+					</t:Column>
+
+					<t:Column
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						width='10rem'
+						sortProperty="StrategicPillar"
+						visible="{viewModel>/bA2Aonly}">
+						<Label text="{i18n>generalStrategicPillars}" tooltip="{i18n>generalStrategicPillars}" />
+						<t:template>
+							<Text text="{StrategicPillar}" wrapping="false" />
+						</t:template>						
+					</t:Column>					
+
+				<t:Column
+						width="12rem"
+						autoResizable="true"
+						sortProperty="Subject" 
+						visible="{= ${viewModel>/exploreEditable} === false}">
+						<Label text="{i18n>generalTitle}" wrapping="false" tooltip="{i18n>generalTitle}"/>
+						<t:template>
+							<mis:QuickEditTableLink
+								changeProperties="{ChangeProperties}"
+								notificationProperties="{NotificationProperties}"
+								prefix="{
+									parts: ['SharedOrgName', 'OrgName'],
+									formatter:'._formatterSharedOrg'
+								}"
+								class="sharedOrgUnitPrefixedLink">
+								<mis:link>
+									<Link press="onOpenAction" tooltip="{Subject}" text="{Subject}" href="{parts: [{path: 'ID'}, {path: 'MISSolutionID'}, {path:'PeriodID'}], formatter:'._formatterUrlForAction'}"/>
+								</mis:link>
+								<mis:text>
+									<Text wrapping="false" tooltip="{i18n>authorizationCheckText}" text="{Subject}"/>
+								</mis:text>
+							</mis:QuickEditTableLink>
+						</t:template>						
+					</t:Column>
+					<t:Column
+						width="12rem"
+						autoResizable="true"
+						sortProperty="Subject" 
+						visible= "{viewModel>/exploreEditable}">
+						<Label text="{i18n>generalTitle}" wrapping="false" tooltip="{i18n>generalTitle}"/>
+						<t:template>							
+							<mis:PrefixedLink
+								changeProperties="{ChangeProperties}"
+								prefix="{
+									parts: ['SharedOrgName', 'OrgName'],
+									formatter:'._formatterSharedOrg'
+								}"
+								class="sharedOrgUnitPrefixedLink"
+								prefixSeparator=" "
+								linkText="{Subject}"
+								tooltip="{Subject}"
+								wrapping="false" />
+						</t:template>
+					</t:Column>
+					
+
+					<t:Column
+						autoResizable="true"
+						width="10rem"
+						visible="{= ${viewModel>/exploreEditable} === false}">
+						<Label text="{i18n>generalActionResponsible}" wrapping="false" />
+						<t:template>
+							<Text text="{ path: 'PersonResponsibles', formatter: '._formatterMultiplePeople'}"
+									wrapping="false"
+									tooltip="{ path: 'PersonResponsibles', formatter: '._formatterMultiplePeople' }"
+									visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>						
+					</t:Column>
+					<t:Column
+						autoResizable="true"
+						width="10rem"
+						visible= "{viewModel>/exploreEditable}">
+						<Label text="{i18n>generalActionResponsible}" wrapping="false" />
+						<t:template>							
+							<Input
+								tooltip="{path: 'PersonResp', formatter: '.formatterPersonRespID2Name'}"
+								value="{path: 'PersonResp', formatter: '.formatterPersonRespID2Name'}"
+								showValueHelp="true"
+								enabled="{= ${ChangeProperties/CanEdit} &amp;&amp; ${ChangeProperties/AuthEdit}}"
+								valueHelpRequest="onPersResponsibleValueHelp"
+								valueHelpOnly="true"
+								visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"
+							/>
+						</t:template>
+					</t:Column>
+
+					<t:Column
+						width="8rem"
+						autoResizable="true"
+						sortProperty="StartDate" 
+						visible="{= ${viewModel>/exploreEditable} === false}">
+						<Label text="{i18n>generalStartDate}" wrapping="false" />
+						<t:template>
+							<Text text="{path: 'StartDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+							wrapping="false"
+							tooltip="{i18n>generalStartDate}"
+							visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>						
+					</t:Column>
+					<t:Column
+						width="8rem"
+						autoResizable="true"
+						sortProperty="StartDate" 
+						visible= "{viewModel>/exploreEditable}">
+						<Label text="{i18n>generalStartDate}" wrapping="false" />
+						<t:template>							
+							<DatePicker value="{path: 'StartDate', type: 'sap.ui.model.type.Date', formatOptions: { UTC: true, style:'short'}}"
+										displayFormat="short"
+										enabled="{= ${ChangeProperties/CanEdit} &amp;&amp; ${ChangeProperties/AuthEdit} &amp;&amp; ${ChangeProperties/CanChangeStartDate}}"
+										minDate="{path: '/LowestStartdateAction', formatter: '._formatter.dateTimeToDate', model: 'textObjectRules'}"
+										visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>
+					</t:Column>
+					
+					<t:Column
+						width="8rem"
+						autoResizable="true"
+						sortProperty="EndDate"
+						visible="{= ${viewModel>/exploreEditable} === false}" >
+						<Label text="{i18n>generalEndDate}" wrapping="false" />
+						<t:template>
+							<Text text="{path: 'EndDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+									wrapping="false"
+									tooltip="{i18n>generalEndDate}"
+									visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>						
+					</t:Column>
+					<t:Column
+						width="8rem"
+						autoResizable="true"
+						sortProperty="EndDate" 
+						visible= "{viewModel>/exploreEditable}">
+						<Label text="{i18n>generalEndDate}" wrapping="false" />
+						<t:template>							
+							<Text text="{path: 'EndDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+									wrapping="false"
+									tooltip="{i18n>generalEndDate}"
+									visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>
+					</t:Column>
+
+					<t:Column
+						width="8rem"
+						autoResizable="true"
+						sortProperty="DueDate" 
+						visible="{= ${viewModel>/exploreEditable} === false}">
+						<Label text="{i18n>generalDueDate}" wrapping="false" />
+						<t:template>
+							<Text text="{path: 'DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+							wrapping="false"
+							tooltip="{i18n>generalDueDate}"
+							visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>						
+					</t:Column>
+					
+					<t:Column
+						width="8rem"
+						autoResizable="true"
+						sortProperty="DueDate"
+						visible= "{viewModel>/exploreEditable}" >
+						<Label text="{i18n>generalDueDate}" wrapping="false" />
+						<t:template>							
+							<DatePicker value="{path: 'DueDate', type: 'sap.ui.model.type.Date', formatOptions: { UTC: true, style:'short'}}"
+									displayFormat="short"
+									enabled="{= ${ChangeProperties/CanEdit} &amp;&amp; ${ChangeProperties/AuthEdit}}"
+									visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"
+									/>
+						</t:template>
+					</t:Column>
+
+					<t:Column
+						width="8rem"
+						autoResizable="true"
+						sortProperty="InitialDueDate" 
+						visible="{= ${viewModel>/exploreEditable} === false}">
+						<Label text="{i18n>generalInitialDueDate}" wrapping="false" />
+						<t:template>
+							<Text text="{path: 'InitialDueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+							wrapping="false"
+							tooltip="{i18n>generalInitialDueDate}"
+							visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>						
+					</t:Column>
+
+					<t:Column
+						width="6rem"
+						autoResizable="true"
+						sortProperty="Status"
+						visible="{= ${viewModel>/exploreEditable} === false}" >
+						<Label text="{i18n>generalStatus}" wrapping="false" />
+						<t:template>
+							<Text text="{Status}"
+								wrapping="false"
+								tooltip="{i18n>generalStatus}"
+								visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>						
+					</t:Column>
+					<t:Column
+						width="6rem"
+						autoResizable="true"
+						sortProperty="Status"
+						visible= "{viewModel>/exploreEditable}" >
+						<Label text="{i18n>generalStatus}" wrapping="false" />
+						<t:template>							
+							<Text text="{Status}"
+								wrapping="false"
+								tooltip="{i18n>generalStatus}"
+								visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+							</t:template>
+					</t:Column>
+
+					<t:Column
+						width="6rem"
+						autoResizable="true"
+						sortProperty="CompletionRate"
+						visible="{= ${viewModel>/exploreEditable} === false}" >
+						<Label text="{i18n>generalCompletion}" wrapping="false" />
+						<t:template>
+							<Text text="{path: 'CompletionRate', formatter: '._formatter.completionRate'}%"
+									wrapping="false"
+									tooltip="{i18n>generalCompletionRate}"
+									visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}" />
+						</t:template>						
+					</t:Column>
+					<t:Column
+						width="6rem"
+						autoResizable="true"
+						sortProperty="CompletionRate" 
+						visible= "{viewModel>/exploreEditable}">
+						<Label text="{i18n>generalCompletion}" wrapping="false" />
+						<t:template>							
+							<Select items="{path: 'vh>/CompletionRateVHSet', templateShareable: 'true'}"
+								selectedKey="{ path: 'CompletionRate', mode: 'TwoWay' }"
+								width="100%"
+								tooltip="{i18n>generalCompletion}"
+								enabled="{= ${ChangeProperties/CanEdit} &amp;&amp; ${ChangeProperties/AuthEdit}}"
+								visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}">
+								<core:Item key="{vh>CompletionRateID}" text="{vh>CompletionRate}%"/>
+							</Select>
+						</t:template>
+					</t:Column>
+
+					<t:Column
+						width="5rem"
+						autoResizable="true"
+						sortProperty="Outcome"
+						visible="{= ${viewModel>/exploreEditable} === false}">
+						<Label text="{i18n>generalOutcome}" wrapping="false" />
+						<t:template>
+							<FlexBox alignItems="Center" justifyContent="Center" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}">
+								<mis:Info icon="{OutcomeIcon}"
+										color="{OutcomeColor}"
+										tooltip="{Outcome}" />
+							</FlexBox>
+						</t:template>						
+					</t:Column>
+					<t:Column
+						width="5rem"
+						autoResizable="true"
+						sortProperty="Outcome"
+						visible= "{viewModel>/exploreEditable}">
+						<Label text="{i18n>generalOutcome}" wrapping="false" />
+						<t:template>							
+							<Select items="{path: 'vh>/OutcomeVHSet', templateShareable: 'true'}"
+								selectedKey="{ path: 'OutcomeID', mode: 'TwoWay' }"
+								width="100%"
+								tooltip="{i18n>generalOutcome}"
+								enabled="{= ${ChangeProperties/CanEdit} &amp;&amp; ${ChangeProperties/AuthEdit}}"
+								visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}">
+								<core:Item key="{vh>OutcomeID}" text="{vh>Outcome}"/>
+							</Select>
+						</t:template>
+					</t:Column>
+					
+					<t:Column
+						width="7rem"
+						autoResizable="true"
+						sortProperty="PriorityID"
+						visible="{= ${viewModel>/exploreEditable} === false}">
+						<Label text="{i18n>generalPriority}" wrapping="false" />
+						<t:template>
+							<Text text="{Priority}"	tooltip="{i18n>generalPriority}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}" />
+						</t:template>						
+					</t:Column>
+					<t:Column
+						width="7rem"
+						autoResizable="true"
+						sortProperty="PriorityID"
+						visible= "{viewModel>/exploreEditable}">
+						<Label text="{i18n>generalPriority}" wrapping="false" />
+						<t:template>							
+							<Select items="{path: 'vh>/PriorityVHSet', templateShareable: 'true',
+								parameters: {
+									additionalElement: {
+										PriorityID: ' ',
+										Priority: ' '
+									}
+								}}"
+								selectedKey="{ path: 'PriorityID', mode: 'TwoWay' }"
+								width="100%"
+								tooltip="{i18n>generalPriority}"
+								enabled="{= ${ChangeProperties/CanEdit} &amp;&amp; ${ChangeProperties/AuthEdit}}"
+								visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}">
+								<core:Item key="{vh>PriorityID}" text="{vh>Priority}"/>
+							</Select>
+						</t:template>
+					</t:Column>
+					
+					<t:Column
+						width="10rem"
+						autoResizable="true"
+						sortProperty="Grouping" 
+						visible="{= ${viewModel>/exploreEditable} === false}">
+						<Label text="{i18n>generalTag}" wrapping="false" />
+						<t:template>
+							<Text text="{Grouping}" tooltip="{Grouping}" wrapping="false" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>						
+					</t:Column>
+					<t:Column
+						width="10rem"
+						autoResizable="true"
+						sortProperty="Grouping"
+						visible= "{viewModel>/exploreEditable}" >
+						<Label text="{i18n>generalTag}" wrapping="false" />
+						<t:template>							
+							<Input
+								tooltip="{Grouping}"
+								enabled="{= ${ChangeProperties/CanEdit} &amp;&amp; ${ChangeProperties/AuthEdit}}"
+								value="{Grouping}"
+								visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"
+							/>
+						</t:template>
+					</t:Column>
+
+					<t:Column
+						width="10rem"
+						flexible="true"
+						resizable="true"
+						autoResizable="true">
+						<Label text="{i18n>generalLastChangedLabelText}" wrapping="false" />
+						<t:template>										
+							<Text text="{ parts: ['ChangedAtSubVersion', 'ChangedAt'], formatter: '._formatter.showFirstFilledDateTime' } by {ChangedByFirstName} {ChangedByLastName}"
+								wrapping="false"
+								tooltip="{ parts: ['ChangedAtSubVersion', 'ChangedAt'], formatter: '._formatter.showFirstFilledDateTime' } by {ChangedByFirstName} {ChangedByLastName}"
+								visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>
+					</t:Column>
+					
+					<t:Column
+						width="11rem"
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						sortProperty="SecurityClassification">
+						<Label text="{i18n>generalSecurityClassification}" wrapping="false" />
+						<t:template>
+							<Text text="{SecurityClassification}"
+								wrapping="false"
+								tooltip="{ path:'SecurityClassificationID', formatter:'._formatterSecurityClassification'}"
+								visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>
+					</t:Column>
+				</mis:columns>
+			</mis:QuickEditGridTable>
+		</l:flexContent>
+	</l:FixFlex>
+</mvc:View>

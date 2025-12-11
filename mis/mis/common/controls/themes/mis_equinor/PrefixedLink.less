@@ -1,0 +1,89 @@
+.misPrefixedLink {
+	max-width: 100%;
+	font-size: 0.875rem;
+	font-family: Equinor, 'Lucida Sans', Arial, Helvetica, sans-serif;
+	line-height: normal;
+	text-align: left;
+	display: inline-block;
+	box-sizing: border-box;
+	white-space: pre-line;
+	word-wrap: break-word;
+	cursor: text;
+	color: #333;
+	text-decoration: none;
+
+	.misPrefixedLinkPrePrefix{
+		cursor: pointer;
+	}
+
+	.sapMLnk {
+		display: inline;
+		white-space: pre-line;
+	}
+
+	&.misPrefixedLinkNoWrap {
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		word-wrap: normal;
+		overflow: hidden;
+
+		.sapMLnk {
+			white-space: nowrap;
+		}
+	}
+
+	a {
+		vertical-align: middle;
+	}
+
+	a > .misTextIcon {
+		cursor: pointer;
+		&:hover {
+			background-color: #666;
+		}
+	}
+
+	.misTextIcon {
+		vertical-align: top;
+		margin-bottom: 0.5em;
+	}
+
+	.misPrefixedLinkPrePrefix {
+		position: relative;
+		top: 0px;
+	}
+
+	.misPrefixedLinkPrefix {
+		position: relative;
+		top: 0px;
+	}
+
+	.misPrefixedLinkSeparator {
+		position: relative;
+		top: 0px;
+	}
+
+	.misPrefixedLinkLink {
+		position: relative;
+		top: 0px;
+		word-break: break-word;
+	}
+
+	.misPrefixedLinkPostfix {
+		position: relative;
+		top: 0px;
+		font-size: 0.8rem;
+		font-weight: lighter;
+	}
+
+	.misPrefixedLinkPostfixSeparator {
+		position: relative;
+		top: 0px;
+		font-size: 0.8rem;
+		font-weight: lighter;
+	}
+}
+
+.scorecard-entries .misPrefixedLink .misTextIcon {
+	vertical-align: top;
+}

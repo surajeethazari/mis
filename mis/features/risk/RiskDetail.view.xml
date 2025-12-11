@@ -1,0 +1,582 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc"
+	xmlns:l="sap.ui.layout"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns:core="sap.ui.core"
+	xmlns:c="mis.common.controls"
+	xmlns:mis="mis.common.controls"
+	xmlns:com="mis.common.controls.textobject" controllerName="mis.features.risk.RiskDetail" displayBlock="true"
+	xmlns="sap.m" height="100%">
+	<FlexBox direction="Column" fitContainer="true">
+
+		<!-- Container for header area not in scroll area -->
+		<core:Fragment fragmentName="mis.common.textObject.header.TextObjectHeader" type="XML" />
+
+		<!-- Container for scroll area -->
+		<FlexBox direction="Row" fitContainer="true" class="misScrollContainerWorkaround">
+			<layoutData>
+				<FlexItemData growFactor="1" />
+			</layoutData>
+
+			<ScrollContainer height="100%" width="100%" horizontal="false" vertical="true" focusable="false">
+				<layoutData>
+					<FlexItemData growFactor="1" />
+				</layoutData>
+
+				<FlexBox direction="Row" fitContainer="true">
+
+					<VBox class="misDetailsContent">
+						<layoutData>
+							<FlexItemData growFactor="1" />
+						</layoutData>
+						<f:SimpleForm visible="{= ${viewModel>/bEditable} === false}" editable="false" layout="ResponsiveGridLayout" labelSpanL="5" labelSpanM="4" adjustLabelSpan="false" emptySpanL="1" emptySpanM="0" columnsL="2" columnsM="2" class="tablet-simpleForm">
+							<f:content>
+								<core:Title text="{i18n>riskIdentifyTitleText}" />
+
+								<!-- Security Classification - uses two lines if "display only" is selected -->
+								<core:Fragment fragmentName="mis.common.textObject.SecurityClassification" type="XML" />
+
+								<Label text="{i18n>generalStatus}"/>
+								<Text text="{StatusText}"/>
+
+								<Label text="{i18n>generalId}" tooltip="{i18n>riskIDTooltip}"/>
+								<l:HorizontalLayout>
+									<Image src="{Icon}" width="16px" height="16px" class="sapUiTinyMarginEnd" />
+									<Text text="{RiskID}" />
+								</l:HorizontalLayout>
+
+								<Label text="{i18n>generalRiskCategory}" tooltip="{i18n>riskCategoryTooltip}"/>
+								<Text text="{RiskCategory}" />
+
+								<Label class="misRiskTypeTextDisplay" text="{i18n>generalRiskType}" tooltip="{i18n>generalRiskType}" />
+								<mis:ValueStateGrid vSpacing="0" hSpacing="0" width="100%" dummyStringPropForValueState="{= ${RiskType} }" visible="{viewModel>/bHasMarker}" class="gridRbgRiskType">
+									<RadioButtonGroup columns="2" width="100%" buttons="{vh>/RiskTypeVHSet}" class="rbgRiskType" visible="{viewModel>/bHasMarker}" enabled="false">
+										<buttons>
+											<RadioButton custom:key="{vh>RiskType}" text="{vh>RiskTypeText}" tooltip="{i18n>riskAssetTooltip}" selected="{= ${RiskType} === ${vh>RiskType}}" class="misCBRBFullOpacity misRiskTypeRB" />
+										</buttons>
+										<layoutData>
+											<l:GridData span="XL12 L12 M12 S12"/>
+										</layoutData>
+									</RadioButtonGroup>
+								</mis:ValueStateGrid>
+								<!--<Text text="{RiskTypeName}" visible="{viewModel>/bHasMarker}" />-->
+
+								<Label text="{i18n>riskDescriptionLabelText}" tooltip="{i18n>riskDescriptinTooltip}"/>
+								<Text text="{Description}" />
+
+								<Label text="{i18n>riskMainContLabelText}" tooltip="{i18n>riskContributorTooltip}"/>
+								<Text text="{MainContributors}" />
+
+								<Label text="{i18n>generalRiskFactors}" visible="{= ${viewModel>/sMISSolution} === 'A2A' }" tooltip="{i18n>riskFactorTooltip}"/>
+								<Text text="{path: 'RiskFactorTypes', formatter: '._formatRiskFactorTypes'}" visible="{= ${viewModel>/sMISSolution} === 'A2A' }" />
+
+								<Label text="{i18n>generalRiskFactorsDescription}" tooltip="{i18n>riskFactorDescriptionTooltip}"/>
+								<Text text="{RiskFactors}"/>
+
+								<Label text="{i18n>generalRiskOwner}" visible="{= ${viewModel>/sMISSolution} === 'A2A' }" tooltip="{i18n>riskOwnerTooltip}"/>
+								<Text text="{RiskOwner/FullName}" visible="{= ${viewModel>/sMISSolution} === 'A2A' }" />
+
+								<Label text="{i18n>generalRiskManager}" visible="{= ${viewModel>/sMISSolution} === 'A2A' }" tooltip="{i18n>riskManagerTooltip}"/>
+								<Text text="{path: 'RiskManagers', formatter: '._formatRiskManagers'}" visible="{= ${viewModel>/sMISSolution} === 'A2A' }" />
+
+								<Label text="{i18n>actionStartEndDateLabelText}" tooltip="{i18n>riskDateTooltip}"/>
+								<Text text="{path: 'StartDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}} - {path: 'EndDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" />
+
+								<Label text="{i18n>generalPerspective}" visible="{= ${viewModel>/sMISSolution} === 'A2A' }" tooltip="{i18n>riskPerspectiveTooltip}"/>
+								<Text text="{Perspective}" visible="{= ${viewModel>/sMISSolution} === 'A2A' }" />
+
+								<Label text="{i18n>generalStrategicPillars}" visible="{= ${viewModel>/sMISSolution} === 'A2A' }" tooltip="{i18n>riskPillarTooltip}"/>
+								<Text text="{StrategicPillar}" visible="{= ${viewModel>/sMISSolution} === 'A2A' }" />
+
+								<Label text="{i18n>generalTag}" tooltip="{i18n>riskTagTooltip}"/>
+								<Text text="{Grouping}" tooltip="{i18n>generalTag}" />
+
+								<core:Title text="{i18n>riskAnalyseEvaluationText}" />
+
+								<Label text="{i18n>generalReferenceValueDescription}" tooltip="{i18n>riskReferenceTooltip}"/>
+								<Text text="{ReferenceValue}" />
+
+								<Label text="{i18n>generalImpactDescription}" tooltip="{i18n>riskImpactDesTooltip}"/>
+								<Text class="tablet-description" text="{ImpactDescription}" />
+
+								<Label text="{i18n>riskProbDescrLabelText}" tooltip="{i18n>riskProbabilityDesTooltip}"/>
+								<Text class="tablet-description" text="{ProbabilityDescription}" />
+
+								<mis:RiskAnalysisTable riskContext="{}" monetary="{RiskCategoryMonetary}" editMode="false" showOnlyTotalShare="{= ${viewModel>/sMISSolution} !== 'A2A' }">
+									<mis:header>
+										<HBox justifyContent="SpaceBetween">
+											<Label text="{= ${RiskCategoryMonetary} ? ${i18n>riskMonetaryLabelText} : ${i18n>riskNonMonetaryLabelText} }" />
+											<HBox>
+												<Text text="{i18n>generalGuidelines}:" class="misRiskHelpText" tooltip="{i18n>riskGuidelineTooltip} {i18n>riskAnalysisTableHelp}" />
+												<Link id="riskHelpLink" class="misRiskHelpLink"
+													press = "showGuildelineRisk" text="{i18n>generalClickHere}" tooltip="{i18n>riskAnalysisTableHelp}">
+													<customData>
+														<core:CustomData key="{RiskCategoryMonetary}"/>
+													</customData>
+												</Link>
+											</HBox>
+										</HBox>
+									</mis:header>
+									<mis:layoutData>
+										<l:GridData span="L12 M12 S12" />
+									</mis:layoutData>
+								</mis:RiskAnalysisTable>
+
+								<Label text="{i18n>riskSafetyMarkerLabelText}" visible="{= ${RiskCategoryMarker} &amp;&amp; ${viewModel>/bHasMarker}}" tooltip="{i18n>riskToleranceTooltip}"/>
+								<HBox>
+									<core:Icon visible="{= ${RiskType} === 'A'}" src="sap-icon://circle-task-2" class="misRiskToleranceMarker sapUiTinyMarginEnd" color="{path: 'MarkerName', formatter: '.setToleranceMarkerIconColor'}"/>
+									<Text visible="{= ${RiskCategoryMarker} &amp;&amp; ${viewModel>/bHasMarker}}" class="sapUiTinyMarginEnd" text="{MarkerName}" wrapping="false"/>
+									<Text visible="{= ${RiskType} === 'A'}" class="sapUiTinyMarginEnd" text="{parts: [{path: 'RiskCategoryID'}, {path: 'MarkerName'}], formatter: '.setDividerBetweenMarkerAndAdditionalText'}"/>
+									<HBox visible="{= ${RiskType} === 'A'}">
+										<Text class="sapUiTinyMarginEnd" text="{parts: [{path: 'RiskCategoryID'}, {path: 'MarkerName'}], formatter: '.setToleranceMarkerAdditionalText'}" tooltip="{parts: [{path: 'RiskCategoryID'}, {path: 'MarkerName'}], formatter: '.setToleranceMarkerAdditionalText'}" />
+									</HBox>
+								</HBox>
+
+								<Label text="{i18n>generalTrend}" tooltip="{i18n>riskTrendTooltip}"/>
+								<mis:Info class="misRiskTrendInfo" text="{Trend}" icon="{path: 'TrendID', formatter: '._formatters.riskTrendIDToIcon'}" iconColor="{path: 'TrendID', formatter: '._formatters.riskTrendIDToIconColor'}" />
+
+								<Label text="{i18n>riskBackgroundKnowledgeLabelTooltip}" tooltip="{i18n>riskKnowledgeTooltip}"/>
+								<Text text="{BackgroundKnowledge}" />
+
+								<Label text="{i18n>generalReputationImpact}" tooltip="{i18n>riskReputationalTooltip}"/>
+								<Text text="{path: 'ReputationalEffect', formatter: '._booleanToText'}" />
+
+								<Label text="{i18n>generalComments}" tooltip="{i18n>riskCommentsTooltip}"/>
+								<Text text="{Comments}" />
+
+								<Label visible="{viewModel>/bSupportsAtAOnly}" text="{i18n>generalInternalInformation}" tooltip="{i18n>riskInternalInfoTooltip}" />
+								<Text visible="{viewModel>/bSupportsAtAOnly}" text="{InternalInformation}" tooltip="{i18n>riskInternalInfoTooltip}" />
+
+								<!-- In A2A show two fields: "Last Change" and "Last Published", in PR only show Last PublishDate as "Last Change" -->
+								<Label text="{i18n>generalLastChange}" visible="{viewModel>/bShowLastChanged}" />
+								<HBox visible="{viewModel>/bShowLastChanged}">
+									<Text text="{path: 'ChangedAt', type: 'sap.ui.model.type.DateTime', formatOptions: {style:'short'}} · {ChangedByFirstName} {ChangedByLastName}" />
+									<Link text="{i18n>generalAll}" class="sapUiSmallMarginBegin allVersionsLink" press="onShowVersions" id="testingIDVersionLink" visible="{= ${viewModel>/bVersionVisible}}" />
+								</HBox>
+								<Label text="{i18n>generalLastChange}" visible="{viewModel>/bShowLastPublishedAsChanged}" />
+								<HBox visible="{viewModel>/bShowLastPublishedAsChanged}">
+									<Text text="{path: 'PublishDate', type: 'sap.ui.model.type.DateTime', formatOptions: {style:'short'}}" />
+									<Link text="{i18n>generalAll}" class="sapUiSmallMarginBegin allVersionsLink" press="onShowVersions" id="testingIDPublishedLink" visible="{= ${viewModel>/bVersionVisible}}" />
+								</HBox>
+
+								<Label text="{i18n>riskEffectivenessOfRiskAdjustingActionsLabel}" visible="{= ${MISSolutionID} === 'A2A'}" tooltip="{i18n>riskEffActionTooltip}"/>
+								<HBox visible="{= ${MISSolutionID} === 'A2A'}">
+									<core:Icon class="misRiskEffectivenessMarker sapUiTinyMarginEnd" src="{Effectiveness/EffectivenessRaaIcon}" color="{path: 'Effectiveness/EffectivenessRaaID', formatter: '.setEffectivenessIconColor'}"/>
+									<Text text="{Effectiveness/EffectivenessRaa}" />
+								</HBox>
+								<Label text="{i18n>riskEffectivenessOfAssuranceActivitiesLabel}" visible="{= ${MISSolutionID} === 'A2A'}" tooltip="{i18n>riskEffAssuranceTooltip}"/>
+								<HBox visible="{= ${MISSolutionID} === 'A2A'}">
+									<core:Icon class="misRiskEffectivenessMarker sapUiTinyMarginEnd" src="{Effectiveness/EffectivenessAaIcon}" color="{path: 'Effectiveness/EffectivenessAaID', formatter: '.setEffectivenessIconColor'}"/>
+									<Text text="{Effectiveness/EffectivenessAa}" />
+								</HBox>
+
+							</f:content>
+						</f:SimpleForm>
+
+						<f:SimpleForm visible="{= ${viewModel>/bEditable} === true}" editable="true" layout="ResponsiveGridLayout" labelSpanL="5" labelSpanM="4" adjustLabelSpan="false" emptySpanL="1" emptySpanM="0" columnsL="2" columnsM="2" class="tablet-simpleFormEdit">
+							<f:content>
+								<core:Title text="{i18n>riskIdentifyTitleText}" />
+
+								<!-- Security Classification - uses two lines if "display only" is selected -->
+								<core:Fragment fragmentName="mis.common.textObject.SecurityClassification" type="XML" />
+
+								<Label text="{i18n>generalStatus}" required="true"/>
+								<Select id="idRiskStatus" items="{vh>/StatusVHSet}" selectedKey="{StatusID}" change="onRiskStatusChanged">
+									<core:Item key="{vh>StatusID}" text="{vh>Status}" />
+								</Select>
+
+								<Label text="{i18n>generalId}" required="true" tooltip="{i18n>riskIDTooltip}"/>
+								<Input value="{RiskID}" maxLength="{path: '/#Risk/RiskID/@maxLength', type: 'sap.ui.model.type.String'}" />
+
+								<Label text="{i18n>generalRiskCategory}" required="true" tooltip="{i18n>riskCategoryTooltip}"/>
+								<Select id="selectRiskCategory" items="{
+									path: 'vh>/RiskCategoryVHSet',
+									filters: [{
+										path: 'Level',
+										operator: 'EQ',
+										value1: '0'
+									},
+									{
+										path: 'CrtMode',
+										operator: 'EQ',
+										value1: 'C'
+									}],
+									parameters: {
+										additionalElement: {
+											RiskCategory: '',
+											RiskCategoryMarker: false
+										}
+									}
+								}" selectedKey="{RiskCategoryID}" change="onRiskCategoryChange" forceSelection="false">
+									<core:Item key="{vh>RiskCategoryID}" text="{vh>RiskCategory}" />
+								</Select>
+
+								<Label class="misRiskTypeTextEdit" text="{i18n>generalRiskType}" tooltip="{i18n>generalRiskType}"  />
+								<mis:ValueStateGrid vSpacing="0" hSpacing="0" width="100%" dummyStringPropForValueState="{= ${RiskType} }" visible="{viewModel>/bHasMarker}" class="gridRbgRiskType">
+									<RadioButtonGroup columns="2" id="rbGroupRiskType" width="100%" select="onSelectRiskType" buttons="{vh>/RiskTypeVHSet}" class="rbgRiskType">
+										<buttons>
+											<RadioButton custom:key="{vh>RiskType}" text="{vh>RiskTypeText}" tooltip="{i18n>riskAssetTooltip}" class="misRiskTypeRB" selected="{= ${RiskType} === ${vh>RiskType}}" />
+										</buttons>
+										<layoutData>
+											<l:GridData span="XL12 L12 M12 S12"/>
+										</layoutData>
+									</RadioButtonGroup>
+									<mis:layoutData>
+										<FlexItemData growFactor="1" />
+									</mis:layoutData>
+								</mis:ValueStateGrid>
+
+								<Label text="{i18n>riskDescriptionLabelText}" tooltip="{i18n>riskDescriptinTooltip}"/>
+								<TextArea value="{Description}" rows="3" />
+
+								<Label text="{i18n>riskMainContLabelText}" tooltip="{i18n>riskContributorTooltip}"/>
+								<TextArea value="{MainContributors}" rows="2" />
+
+								<Label text="{i18n>generalRiskFactors}" visible="{= ${viewModel>/sMISSolution} === 'A2A' }" required="true" tooltip="{i18n>riskFactorTooltip}"/>
+								<com:RiskFactorMulti id="riskFactors" visible="{= ${viewModel>/sMISSolution} === 'A2A' }" mandatory="true" editMode="true" title="{i18n>generalRiskFactors}" value="{RiskFactorTypes}" />
+
+								<Label text="{i18n>generalRiskFactorsDescription}" tooltip="{i18n>riskFactorDescriptionTooltip}"/>
+								<TextArea value="{RiskFactors}" rows="3"/>
+
+								<Label text="{i18n>generalRiskOwner}" visible="{= ${viewModel>/sMISSolution} === 'A2A' }" required="true" tooltip="{i18n>riskOwnerTooltip}"/>
+								<com:Person id="riskOwner" editMode="true" value="{Owner}" initialValue="{RiskOwner}" visible="{= ${viewModel>/sMISSolution} === 'A2A' }" mandatory="true"/>
+
+								<Label text="{i18n>generalRiskManager}" visible="{= ${viewModel>/sMISSolution} === 'A2A' }" required="true" tooltip="{i18n>riskManagerTooltip}"/>
+								<com:PersonMulti id="riskManager" editMode="true" mandatory="true" value="{RiskManagers}" visible="{= ${viewModel>/sMISSolution} === 'A2A' }"/>
+
+								<Label text="{i18n>actionStartEndDateLabelText}" required="true" tooltip="{i18n>riskDateTooltip}"/>
+								<HBox class="editTable-startEndDateGrid">
+									<c:DatePicker value="{path: 'StartDate', type: 'sap.ui.model.type.Date', formatOptions: { UTC: true, style:'medium'}}" enabled="{ChangeProperties/CanChangeStartDate}" minDate="{path: '/LowestStartdate', formatter: '._formatterDateTimeToDate', model: 'textObjectRules'}">
+									</c:DatePicker>
+									<Text text="-" textAlign="Center">
+									</Text>
+									<c:DatePicker value="{path: 'EndDate', type: 'sap.ui.model.type.Date', formatOptions: { UTC: true, style:'medium'}}" minDate="{path: '/LowestEnddate', formatter: '._formatterDateTimeToDate', model: 'textObjectRules'}" enabled="{viewModel>/bEndDateEditable}">
+									</c:DatePicker>
+								</HBox>
+
+								<!--Binding is done in controller because the filters are dynamic-->
+								<Label text="{i18n>generalPerspective}" required="true" visible="{= ${viewModel>/sMISSolution} === 'A2A' }" tooltip="{i18n>riskPerspectiveTooltip}"/>
+								<Select id="perspectiveSelect" forceSelection="false" selectedKey="{PerspectiveID}" visible="{= ${viewModel>/sMISSolution} === 'A2A' }" />
+
+								<Label text="{i18n>generalStrategicPillars}" required="true" visible="{= ${viewModel>/sMISSolution} === 'A2A' }" tooltip="{i18n>riskPillarTooltip}"/>
+								<Select id="strategicPillarSelect" forceSelection="false" selectedKey="{StrategicPillarID}" visible="{= ${viewModel>/sMISSolution} === 'A2A' }" />
+
+								<Label text="{i18n>generalTag}" tooltip="{i18n>riskTagTooltip}"/>
+								<Input value="{Grouping}" tooltip="{i18n>generalTag}" />
+
+								<core:Title text="{i18n>riskAnalyseEvaluationText}" />
+
+								<Label text="{i18n>generalReferenceValueDescription}" tooltip="{i18n>riskReferenceTooltip}">
+									<layoutData>
+										<l:GridData span="XL4 L4 M12 S12" />
+									</layoutData>
+								</Label>
+								<FlexBox>
+									<Input value="{ReferenceValue}" width="100%">
+										<layoutData>
+											<FlexItemData growFactor="1" />
+										</layoutData>
+									</Input>
+								</FlexBox>
+
+								<Label text="{i18n>generalImpactDescription}" tooltip="{i18n>riskImpactDesTooltip}">
+									<layoutData>
+										<l:GridData span="XL4 L4 M12 S12" />
+									</layoutData>
+								</Label>
+								<FlexBox>
+									<TextArea value="{ImpactDescription}" rows="2" width="100%" visible="{= !${device>/misMobile}}">
+										<layoutData>
+											<FlexItemData growFactor="1" />
+										</layoutData>
+									</TextArea>
+									<Text class="tablet-description" text="{ImpactDescription}" width="100%" visible="{= ${device>/misMobile}}">
+										<layoutData>
+											<FlexItemData growFactor="1" />
+										</layoutData>
+									</Text>
+								</FlexBox>
+
+								<Label text="{i18n>riskProbDescrLabelText}" tooltip="{i18n>riskProbabilityDesTooltip}">
+									<layoutData>
+										<l:GridData span="XL4 L4 M12 S12" />
+									</layoutData>
+								</Label>
+								<FlexBox>
+									<TextArea value="{ProbabilityDescription}" rows="2" width="100%" visible="{= !${device>/misMobile}}">
+										<layoutData>
+											<FlexItemData growFactor="1" />
+										</layoutData>
+									</TextArea>
+									<Text class="tablet-description" text="{ProbabilityDescription}" width="100%" visible="{= ${device>/misMobile}}">
+										<layoutData>
+											<FlexItemData growFactor="1" />
+										</layoutData>
+									</Text>
+								</FlexBox>
+								<mis:RiskAnalysisTable id="riskAnalysisTableEdit" riskContext="{}" editMode="true" monetary="{viewModel>/bIsMonetary}" showOnlyTotalShare="{= ${viewModel>/sMISSolution} !== 'A2A' }" changeDownsideImpact="onCalculateToleranceMarker" changeDownsideProbability="onCalculateToleranceMarker">
+									<mis:header>
+										<HBox justifyContent="SpaceBetween">
+											<Label text="{i18n>riskMonetaryLabelText}" class="sapUiTinyMarginTop" visible="{= ${viewModel>/bIsMonetary} === true }" />
+											<Label class="sapUiTinyMarginTop" text="{i18n>riskNonMonetaryLabelText}" visible="{= ${viewModel>/bIsMonetary} === false }"/>
+											<Label text="" class="sapUiTinyMarginTop" visible="{= ${viewModel>/bIsMonetary} !== true &amp;&amp; ${viewModel>/bIsMonetary} !== false}" />
+											<HBox >
+												<Text text="{i18n>generalGuidelines}:" tooltip="{i18n>riskGuidelineTooltip} {i18n>riskAnalysisTableHelp}" />
+												<Link text = "{i18n>generalClickHere}" press="showGuildelineRisk" class=" misRiskHelpLink sapUiTinyMarginTop" tooltip="{i18n>riskAnalysisTableHelp}">
+													<customData>
+														<core:CustomData key="{RiskCategoryMonetary}"/>
+													</customData>
+												</Link>
+											</HBox>
+										</HBox>
+										<!-- <HBox visible="{= ${viewModel>/bIsMonetary} === false }" justifyContent="SpaceBetween">
+											<Label class="sapUiTinyMarginTop" text="{i18n>riskNonMonetaryLabelText}" />
+											<HBox>
+											<Text text="{i18n>generalGuidelines}:" tooltip="{i18n>riskAnalysisTableHelp}" />
+											<Link text="{i18n>generalClickHere}" press="showGuildelineRisk" class=" misRiskHelpLink sapUiTinyMarginTop" tooltip="{i18n>riskAnalysisTableHelp}">
+												 <customData>
+														<core:CustomData key="{RiskCategoryMonetary}"/>
+													</customData>
+												</Link>
+												</HBox>
+										</HBox> -->
+									</mis:header>
+									<mis:layoutData>
+										<l:GridData span="L12 M12 S12" />
+									</mis:layoutData>
+								</mis:RiskAnalysisTable>
+
+								<Label text="{i18n>riskSafetyMarkerLabelText}" visible="{= ${viewModel>/bHasMarker} &amp;&amp; ${viewModel>/bToleranceMarkerEditable} }" tooltip="{i18n>riskToleranceTooltip}"/>
+								<Select change="onChangeToleranceMarker" id="selectMarker" visible="{= ${viewModel>/bHasMarker} &amp;&amp; ${viewModel>/bToleranceMarkerEditable} }" selectedKey="{MarkerID}" items="{
+										path: 'vh>/MarkerVHSet',
+										parameters: {
+											additionalElement: {
+												MarkerID: '',
+												MarkerName: ''
+											}
+										}
+									}">
+									<core:Item key="{vh>MarkerID}" text="{vh>MarkerName}" />
+								</Select>
+								<Label text="{i18n>riskSafetyMarkerLabelText}" visible="{= ${viewModel>/bHasMarker} &amp;&amp; !${viewModel>/bToleranceMarkerEditable} }" tooltip="{i18n>riskToleranceTooltip}"/>
+								<HBox visible="{= ${viewModel>/bHasMarker} &amp;&amp; !${viewModel>/bToleranceMarkerEditable} }">
+									<core:Icon visible="{path: 'MarkerName', formatter: '.setToleranceMarkerIconVisibility'}" src="sap-icon://circle-task-2" class="misRiskToleranceMarkerEditMode sapUiTinyMarginEnd" color="{path: 'MarkerName', formatter: '.setToleranceMarkerIconColor'}"/>
+									<Text class="sapUiTinyMarginEnd" id="selectMarkerText" text="{MarkerName}" />
+								</HBox>
+
+								<Label text="{i18n>generalTrend}" required="false" tooltip="{i18n>riskTrendTooltip}"/>
+								<Select items="{
+										path: 'vh>/RiskTrendVHSet',
+										parameters: {
+											additionalElement: {
+												TrendID: ' ',
+												Trend: ' '
+											}
+										}}" selectedKey="{TrendID}">
+									<core:Item key="{vh>TrendID}" text="{vh>Trend}" />
+								</Select>
+
+								<Label text="{i18n>riskBackgroundKnowledgeLabelTooltip}" required="true" tooltip="{i18n>riskKnowledgeTooltip}"/>
+								<Select items="{
+										path: 'vh>/RiskBackKnowVHSet',
+										parameters: {
+											additionalElement: {
+												BackgroundKnowledgeID: ' ',
+												BackgroundKnowledge: ' '
+											}
+										}
+									}" selectedKey="{BackgroundKnowledgeID}">
+									<core:Item key="{vh>BackgroundKnowledgeID}" text="{vh>BackgroundKnowledge}" />
+								</Select>
+
+								<Label text="{i18n>generalReputationImpact}" required="true" tooltip="{i18n>riskReputationalTooltip}"/>
+								<Select selectedKey="{path: 'ReputationalEffect', type: 'sap.ui.model.type.Boolean'}" forceSelection="false">
+									<core:Item key="true" text="{i18n>generalYes}" />
+									<core:Item key="false" text="{i18n>generalNo}" />
+								</Select>
+
+								<Label text="{i18n>generalComments}" tooltip="{i18n>riskCommentsTooltip}"/>
+								<TextArea value="{Comments}" rows="3" />
+
+								<Label visible="{viewModel>/bSupportsAtAOnly}" text="{i18n>generalInternalInformation}" tooltip="{i18n>riskInternalInfoTooltip}" />
+								<TextArea visible="{viewModel>/bSupportsAtAOnly}" value="{InternalInformation}" tooltip="{i18n>riskInternalInfoTooltip}" rows="3" maxLength="300" />
+
+
+								<Label text="{i18n>riskEffectivenessOfRiskAdjustingActionsLabel}" visible="{= ${MISSolutionID} === 'A2A'}" tooltip="{i18n>riskEffActionTooltip}"></Label>
+								<Select items="{
+											path: 'vh>/EffectivenessVHSet',
+											parameters: {
+												additionalElement: {
+													EffectivenesID: ' ',
+													Effectiveness: ' '
+												}
+											}}" selectedKey="{EffectivenessRaaID}" forceSelection="true" visible="{= ${MISSolutionID} === 'A2A'}">
+									<core:ListItem key="{vh>EffectivenesID}" text="{vh>Effectiveness}" icon="{vh>Icon}">
+										<core:customData>
+											<core:CustomData key="iconcolor" value="{vh>Color}" writeToDom="true"/>
+										</core:customData>
+									</core:ListItem>
+
+									<customData>
+										<core:CustomData key="iconcolor" value="{path: 'EffectivenessRaaID', formatter: '.setEffectivenessIconColor'}" writeToDom="true"/>
+									</customData>
+
+								</Select>
+
+								<Label text="{i18n>riskEffectivenessOfAssuranceActivitiesLabel}" visible="{= ${MISSolutionID} === 'A2A'}" tooltip="{i18n>riskEffAssuranceTooltip}"/>
+								<Select items="{
+											path: 'vh>/EffectivenessVHSet',
+											parameters: {
+												additionalElement: {
+													EffectivenesID: ' ',
+													Effectiveness: ' '
+												}
+											}}" selectedKey="{EffectivenessAaID}" visible="{= ${MISSolutionID} === 'A2A'}">
+									<core:ListItem key="{vh>EffectivenesID}" text="{vh>Effectiveness}" icon="{vh>Icon}">
+										<core:customData>
+											<core:CustomData key="iconcolor" value="{vh>Color}" writeToDom="true"/>
+										</core:customData>
+									</core:ListItem>
+									<customData>
+										<core:CustomData key="iconcolor" value="{path: 'EffectivenessAaID', formatter: '.setEffectivenessIconColor'}" writeToDom="true"/>
+									</customData>
+
+								</Select>
+
+							</f:content>
+						</f:SimpleForm>
+
+						<VBox visible="{= ${MISSolutionID} === 'A2A'}">
+							<HBox class="sapUiLargeMarginBegin sapUiSmallMarginTop">
+								<Switch class="misOverviewSwitch" state="{viewModel>/bRiskEvaluationSwitch}" customTextOn=" " customTextOff=" " tooltip="{i18n>riskEvaluationRiskResponseLabel}" change="onRiskEvaluationSwitchChange" />
+								<Label class="sapUiTinyMarginTop" text="{i18n>riskEvaluationRiskResponseLabel}" tooltip="{i18n>riskEvalTooltip}" />
+							</HBox>
+							<f:SimpleForm visible="{= ${viewModel>/bRiskEvaluationFormEditable}  &amp;&amp; ${viewModel>/bEditable}}" editable="true" layout="ResponsiveGridLayout" labelSpanL="5" labelSpanM="12" adjustLabelSpan="false" emptySpanL="1" emptySpanM="0" columnsXL="2" columnsL="2" columnsM="2" class="tablet-simpleFormEdit misSimpleForm">
+								<f:content>
+									<core:Title />
+
+									<Label text="{i18n>riskTriggersLabel}" tooltip="{i18n>riskTriggerTooltip}"/>
+									<TextArea value="{Triggers}" rows="3" />
+
+									<Label text="{i18n>riskCommentsLabel}" tooltip="{i18n>riskEvalCommentTooltip}"/>
+									<TextArea value="{CommentsEvaluation}" rows="4" />
+
+									<core:Title />
+
+
+									<Label text="{i18n>riskTwoLineViewLabel}" tooltip="{i18n>riskLineViewTooltip}"/>
+									<TextArea value="{LineView}" rows="4" />
+
+								</f:content>
+							</f:SimpleForm>
+
+							<f:SimpleForm visible="{= ${viewModel>/bRiskEvaluationFormEditable} &amp;&amp; !${viewModel>/bEditable}}" editable="true" layout="ResponsiveGridLayout" labelSpanL="5" labelSpanM="4" adjustLabelSpan="false" emptySpanL="1" emptySpanM="0" columnsXL="2" columnsL="2" columnsM="2" class="tablet-simpleFormEdit">
+								<f:content>
+									<core:Title />
+									<Label text="{i18n>riskTriggersLabel}" tooltip="{i18n>riskTriggerTooltip}"/>
+									<Text text="{Triggers}" />
+									<Label text="{i18n>riskCommentsLabel}" tooltip="{i18n>riskEvalCommentTooltip}"/>
+									<Text text="{CommentsEvaluation}" />
+									<core:Title />
+									<Label text="{i18n>riskTwoLineViewLabel}" tooltip="{i18n>riskLineViewTooltip}"/>
+									<Text text="{LineView}" />
+								</f:content>
+							</f:SimpleForm>
+						</VBox>
+
+						<Panel expandable="true" expanded="true" id="idRelatedActionsPanel" class="sapUiNoContentPadding misActionDetailRelatedActionsPanel">
+							<headerToolbar>
+								<Toolbar class="misRelatedActionToolbar">
+									<Text id="idRelatedActionsTitle" class="misRelatedActionTitle" text="Related Actions" />
+									<ToolbarSpacer/>
+									<ToggleButton id="starredFilterButton" class="misToggleButton" text="{i18n>generalRelatedActionsStarredButtonText}" pressed="false" visible="{= ${MISSolutionID} === 'A2A'}" press="onToggleStarredOnly"/>
+									<ToggleButton id="pastActionButton" class="misToggleButton" text="{i18n>generalRelatedActionsToggleButtonText}" pressed="{viewModel>/bActionsFilterActive}" press="onToggleActiveOnly"/>
+									<Button text="{i18n>generalNewButtonText}" press="onNewRelatedAction" enabled="{= ${viewModel>/bEditable} === false &amp;&amp; ${ChangeProperties/CanEdit}}" visible="{ChangeProperties/AuthEdit}" tooltip="{i18n>actionNewActionQuickEditTableCreateButtonTooltip}"/>
+									<Button icon="sap-icon://add" press="onAddRelatedAction" enabled="{= ${viewModel>/bEditable} === false &amp;&amp; ${ChangeProperties/CanEdit}}" visible="{ChangeProperties/AuthEdit}" tooltip="{i18n>relateObjectDialogTitleAction}" />
+								</Toolbar>
+							</headerToolbar>
+							<Table id="relatedActionsTable" class="misActionDetailRelatedActionsTable">
+								<columns>
+									<Column vAlign="Middle" width="2rem" visible="{= ${MISSolutionID} === 'A2A'}">
+										<Text text="" />
+									</Column>
+									<Column vAlign="Middle">
+										<Text text="{i18n>generalAction}" wrapping="false" />
+									</Column>
+									<Column vAlign="Middle" width="8rem">
+										<Text text="{i18n>generalResponsible}" wrapping="false" />
+									</Column>
+									<Column vAlign="Middle" hAlign="Begin" width="6.5rem">
+										<Text text="{i18n>generalDueDate}" wrapping="false" />
+									</Column>
+									<Column vAlign="Middle" width="10rem">
+										<Text text="{i18n>generalOrgUnit}" wrapping="false" />
+									</Column>
+									<Column vAlign="Middle" width="5rem">
+										<Text text="{i18n>generalStatus}" wrapping="false" />
+									</Column>
+									<Column vAlign="Middle" width="5rem">
+										<Text text="{i18n>generalOutcome}" wrapping="false" />
+									</Column>
+									<Column vAlign="Middle" width="7rem">
+										<Text text="{i18n>generalCompletion}" wrapping="false" />
+									</Column>
+									<Column vAlign="Middle" width="5rem">
+										<Text text="{i18n>generalPriority}" wrapping="false" />
+									</Column>
+									<Column vAlign="Middle" width="5rem">
+										<Text text="" wrapping="false" />
+									</Column>
+								</columns>
+								<items>
+									<ColumnListItem type="Inactive">
+										<cells>
+											<HBox justifyContent="SpaceAround">
+												<core:Icon id="starToggleButton" press="onChangeStarredStatusIcon" src="{path:'RelatedActionStarred', formatter:'.formatterFavIcon'}" noTabStop="true" blocked="{= ${viewModel>/bEditable} || !${viewModel>/bIsAuthEdit} || ${viewModel>/bActionsFilterActive}}" tooltip="{i18n>generalStarred}" class="favoriteRelatedAction">
+													<core:customData>
+														<core:CustomData key="is-favorite" value="{path:'RelatedActionStarred', formatter:'.formatterFavToCustomData'}" writeToDom="true" />
+													</core:customData>
+												</core:Icon>
+											</HBox>
+											<HBox>
+												<c:PrefixedLink createdDate="{path: 'CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" dueDate="{path: 'DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}" dueDateTooltip="{i18n>textObjectNotificationDueTooltip}" notificationProperties="{ObjLinkToAction/NotificationProperties}" changeProperties="{ObjLinkToAction/ChangeProperties}" prefix="{parts: ['ObjLinkToAction/OrgID', 'ObjLinkToAction/SharedOrgID', 'ObjLinkToAction/OrgName'], formatter:'._formatters.sharedText'}" prefixSeparator="" class="sharedOrgUnitPrefixedLink" linkText="{ObjLinkToAction/Subject}" tooltip="{i18n>generalTitle}" wrapping="true" href="{parts: ['ObjLinkToAction/ID', 'ObjLinkToAction/MISSolutionID', 'ObjLinkToAction/PeriodID'], formatter:'._formatterUrlForAction'}" press="onPressrelatedAction" visible="{= ${ObjLinkToAction/Published} !== true || ${viewModel>/sMISSolution} === 'A2A' }" />
+												<c:PrefixedLink createdDate="{path: 'CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" dueDate="{path: 'DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}" dueDateTooltip="{i18n>textObjectNotificationDueTooltip}" notificationProperties="{ObjLinkToAction/NotificationProperties}" changeProperties="{ObjLinkToAction/ChangeProperties}" prefix="{parts: ['ObjLinkToAction/OrgID', 'ObjLinkToAction/SharedOrgID', 'ObjLinkToAction/OrgName'], formatter:'._formatters.sharedText'}" prefixSeparator="" class="sharedOrgUnitPrefixedLink" linkText="{ObjLinkToAction/Subject}" tooltip="{i18n>generalTitle}" wrapping="true" href="{parts: ['ObjLinkToAction/ID', 'ObjLinkToAction/MISSolutionID', 'ObjLinkToAction/PeriodID'], formatter:'._formatterUrlForAction'}" visible="{= ${ObjLinkToAction/Published} === true &amp;&amp; ${viewModel>/sMISSolution} !== 'A2A' }" />
+											</HBox>
+
+											<Text text="{ path: 'ObjLinkToAction/PersonResponsibles', formatter: '._formatterMultiplePeople' }" tooltip="{i18n>generalResponsible}" visible="{= ${ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+
+											<Text text="{path: 'ObjLinkToAction/DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" tooltip="{i18n>generalDueDate}" visible="{= ${ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+
+											<Text text="{ObjLinkToAction/SharedOrgName}" tooltip="{i18n>generalOrgUnit}" visible="{= ${ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+
+											<Text text="{ObjLinkToAction/Status}" tooltip="{i18n>generalStatus}" visible="{= ${ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+
+											<HBox fitContainer="true" alignItems="Center" justifyContent="Center" visible="{= ${ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }">
+												<c:Info tooltip="{ObjLinkToAction/Outcome}" icon="{ObjLinkToAction/OutcomeIcon}" color="{ObjLinkToAction/OutcomeColor}" />
+											</HBox>
+
+											<ProgressIndicator height="20px" percentValue="{path: 'ObjLinkToAction/CompletionRate', formatter: '._formatters.completionRate'}" displayValue="{path: 'ObjLinkToAction/CompletionRate', formatter: '._formatters.completionRate'}%" tooltip="{i18n>generalCompletion}" showValue="true" state="{ path: 'ObjLinkToAction/CompletionRate', formatter: '._formatters._formatterPercent2ValueState' }" visible="{= ${ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false &amp;&amp; (${ObjLinkToAction/Published} !== true || ${viewModel>/sMISSolution} === 'A2A') }" />
+											<Text text="{ObjLinkToAction/Priority}" tooltip="{i18n>generalPriority}" visible="{= ${ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false &amp;&amp; (${ObjLinkToAction/Published} !== true || ${viewModel>/sMISSolution} === 'A2A') }"/>
+											<c:RemoveConfirmationButton delete="onDeleteRelatedActionPressed" message="{i18n>generalRemoveRelatedConfirmation}" visible="{= !${viewModel>/bEditable} &amp;&amp; !${ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} &amp;&amp; ${ObjLinkToAction/ChangeProperties/AuthEdit}}"/>
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+						</Panel>
+
+
+					</VBox>
+				</FlexBox>
+
+				<c:Footer additionalText="{i18n>generalCopyrightText}  - {i18n>misVersion}">
+					<core:Item text="{SecurityClassification}" enabled="{= ${viewModel>/bShowSecurityClassification} &amp;&amp; !${viewModel>/bNewMode}}" />
+					<core:Item key="{i18n>generalObjectCounter}: " text="{AccessCount/AccessCounter}" />
+					<core:Item enabled="{= !${viewModel>/bPRRiskAndPublished}}" key="{i18n>generalLastChange}: " text="{path: 'ChangedAt', type: 'sap.ui.model.type.DateTime', formatOptions: {style:'short'}} · {ChangedByFirstName} {ChangedByLastName}" />
+				</c:Footer>
+
+			</ScrollContainer>
+
+		</FlexBox>
+	</FlexBox>
+
+</mvc:View>

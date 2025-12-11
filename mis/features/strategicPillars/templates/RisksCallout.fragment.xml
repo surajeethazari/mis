@@ -1,0 +1,130 @@
+<core:FragmentDefinition xmlns="sap.m"
+	xmlns:mis="mis.common.controls"
+	xmlns:l="sap.ui.layout"
+	xmlns:core="sap.ui.core"
+	xmlns:c="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<mis:Callout class="misCallout misRiskRiskIssueCallout" openDelay="1000" beforeOpen="onBeforeCalloutOpen" visible="{display>/bShowCallouts}">
+		<mis:content>
+			<l:VerticalLayout>
+				<l:VerticalLayout class="sapUiSmallMargin" visible="{= ${strategicPillarsOverview>RiskType} === 'RI'}">
+					<Text text="{i18n>riskIssueCalloutTitle}" class="sapUiTinyMarginBottom" />
+					<Text text="Status: {strategicPillarsOverview>Status}" class="sapUiTinyMarginBottom"/>
+					<core:HTML content="&lt;div class=&quot;misRiskIssueChartPopupDesc&quot;&gt;{strategicPillarsOverview>Description}&lt;/div&gt;" />
+					<HBox class="misRelatedActionsHeading" alignItems="Center">
+						<core:Icon src="sap-icon://warning"
+								class="misNoAttachedActionNotificationIcon sapUiTinyMarginEnd"
+								visible="{= ${strategicPillarsOverview>RelatedActions}.length === 0}"
+								/>
+						<Text text="{i18n>textObjectNotificationRiskNoRelatedActionShortTooltip}" visible="{= ${strategicPillarsOverview>RelatedActions}.length === 0}" />
+						<Text text="{i18n>generalRelatedActions}" visible="{= ${strategicPillarsOverview>RelatedActions}.length > 0}" />
+						<Text text="({= ${strategicPillarsOverview>RelatedActions}.length })" visible="{= ${strategicPillarsOverview>RelatedActions}.length &lt;= 5 &amp;&amp; ${strategicPillarsOverview>RelatedActions}.length > 0 }" class="misCount" />
+						<Text text="({= ${strategicPillarsOverview>RelatedActions}.length > 5 ? '5' : ${strategicPillarsOverview>RelatedActions}.length }/{= ${strategicPillarsOverview>RelatedActions}.length })" visible="{= ${strategicPillarsOverview>RelatedActions}.length > 5}" class="misCount" />
+					</HBox>
+					<VBox items="{ path: 'strategicPillarsOverview>RelatedActions', length: 5 }" class="misRelatedActionsList">
+
+						<mis:PrefixedLink
+							createdDate="{path: 'strategicPillarsOverview>ObjLinkToAction/CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+							dueDate="{path: 'strategicPillarsOverview>ObjLinkToAction/DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+							createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+							dueDateTooltip="{i18n>textObjectNotificationDueTooltip}"
+							notificationProperties="{strategicPillarsOverview>ObjLinkToAction/NotificationProperties}"
+							changeProperties="{strategicPillarsOverview>ObjLinkToAction/ChangeProperties}"
+							class="sharedOrgUnitPrefixedLink"
+							linkText="{strategicPillarsOverview>ObjLinkToAction/Subject}"
+							href="{path: 'strategicPillarsOverview>ObjLinkToAction/ID', formatter:'._formatterUrlForAction'}"
+							target="_blank"
+							wrapping="true" />
+					</VBox>
+				</l:VerticalLayout>
+
+
+
+
+				<l:VerticalLayout class="sapUiSmallMargin" visible="{= ${strategicPillarsOverview>RiskType} === 'R'}">
+					<Text text="{i18n>riskCalloutTitle}" />
+					
+					<Text text="Status: {strategicPillarsOverview>Status}" class="sapUiTinyMarginBottom"/>
+					<mis:RiskImpactTable risk="{strategicPillarsOverview>}" />
+
+					<HBox class="misRelatedActionsHeading">
+						<HBox visible="{= ${strategicPillarsOverview>RelatedActions}.length === 0}" alignItems="Center">
+							<core:Icon src="sap-icon://warning"
+								class="misNoAttachedActionNotificationIcon sapUiTinyMarginEnd"
+								/>
+							<Text text="{i18n>textObjectNotificationRiskNoRelatedActionShortTooltip}"/>
+						</HBox>
+						<Text text="{i18n>generalRelatedActions}" visible="{= ${strategicPillarsOverview>RelatedActions}.length > 0}" />
+						<Text text="({= ${strategicPillarsOverview>RelatedActions}.length })" visible="{= ${strategicPillarsOverview>RelatedActions}.length &lt;= 5 &amp;&amp; ${strategicPillarsOverview>RelatedActions}.length > 0 }" class="misCount" />
+						<Text text="({= ${strategicPillarsOverview>RelatedActions}.length > 5 ? '5' : ${strategicPillarsOverview>RelatedActions}.length }/{= ${strategicPillarsOverview>RelatedActions}.length })" visible="{= ${strategicPillarsOverview>RelatedActions}.length > 5}" class="misCount" />
+					</HBox>
+					<VBox items="{ path: 'strategicPillarsOverview>RelatedActions', length: 5 }" class="misRelatedActionsList">
+
+						<!-- <Link href="{path: 'strategicPillarsOverview>ObjLinkToAction/ID', formatter:'._formatterUrlForAction'}"
+							text="{strategicPillarsOverview>ObjLinkToAction/Subject}"
+							target="_blank"
+							textAlign="Begin"
+							wrapping="true" /> -->
+
+						<mis:PrefixedLink
+							createdDate="{path: 'strategicPillarsOverview>ObjLinkToAction/CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+							dueDate="{path: 'strategicPillarsOverview>ObjLinkToAction/DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+							createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+							dueDateTooltip="{i18n>textObjectNotificationDueTooltip}"
+							notificationProperties="{strategicPillarsOverview>ObjLinkToAction/NotificationProperties}"
+							changeProperties="{strategicPillarsOverview>ObjLinkToAction/ChangeProperties}"
+							class="sharedOrgUnitPrefixedLink"
+							linkText="{strategicPillarsOverview>ObjLinkToAction/Subject}"
+							href="{path: 'strategicPillarsOverview>ObjLinkToAction/ID', formatter:'._formatterUrlForAction'}"
+							target="_blank"
+							wrapping="true" />
+
+						<!-- href target -->
+					</VBox>
+
+				</l:VerticalLayout>
+
+				<l:VerticalLayout class="sapUiSmallMargin" visible="{= ${strategicPillarsOverview>RiskType} === 'TR'}">
+					<Text text="{i18n>riskTRMCalloutTitle}" />
+					<Text text="Status: {strategicPillarsOverview>Status}" class="sapUiTinyMarginBottom"/>
+					<mis:TrmImpactTable risk="{strategicPillarsOverview>}" />
+
+					<HBox class="misRelatedActionsHeading">
+						<HBox visible="{= ${strategicPillarsOverview>RelatedActions}.length === 0}" alignItems="Center">
+							<core:Icon src="sap-icon://warning"
+								class="misNoAttachedActionNotificationIcon sapUiTinyMarginEnd"
+								/>
+							<Text text="{i18n>textObjectNotificationRiskNoRelatedActionShortTooltip}"/>
+						</HBox>
+						<Text text="{i18n>generalRelatedActions}" visible="{= ${strategicPillarsOverview>RelatedActions}.length > 0}" />
+						<Text text="({= ${strategicPillarsOverview>RelatedActions}.length })" visible="{= ${strategicPillarsOverview>RelatedActions}.length &lt;= 5 &amp;&amp; ${strategicPillarsOverview>RelatedActions}.length > 0 }" class="misCount" />
+						<Text text="({= ${strategicPillarsOverview>RelatedActions}.length > 5 ? '5' : ${strategicPillarsOverview>RelatedActions}.length }/{= ${strategicPillarsOverview>RelatedActions}.length })" visible="{= ${strategicPillarsOverview>RelatedActions}.length > 5}" class="misCount" />
+					</HBox>
+					<VBox items="{ path: 'strategicPillarsOverview>RelatedActions', length: 5 }" class="misRelatedActionsList">
+
+						<!-- <Link href="{path: 'strategicPillarsOverview>ObjLinkToAction/ID', formatter:'._formatterUrlForAction'}"
+							text="{strategicPillarsOverview>ObjLinkToAction/Subject}"
+							target="_blank"
+							textAlign="Begin"
+							wrapping="true" /> -->
+
+						<mis:PrefixedLink
+							createdDate="{path: 'strategicPillarsOverview>ObjLinkToAction/CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+							dueDate="{path: 'strategicPillarsOverview>ObjLinkToAction/DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+							createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+							dueDateTooltip="{i18n>textObjectNotificationDueTooltip}"
+							notificationProperties="{strategicPillarsOverview>ObjLinkToAction/NotificationProperties}"
+							changeProperties="{strategicPillarsOverview>ObjLinkToAction/ChangeProperties}"
+							class="sharedOrgUnitPrefixedLink"
+							linkText="{strategicPillarsOverview>ObjLinkToAction/Subject}"
+							href="{path: 'strategicPillarsOverview>ObjLinkToAction/ID', formatter:'._formatterUrlForAction'}"
+							target="_blank"
+							wrapping="true" />
+
+						<!-- href target -->
+					</VBox>
+
+				</l:VerticalLayout>
+			</l:VerticalLayout>
+		</mis:content>
+	</mis:Callout>
+</core:FragmentDefinition>

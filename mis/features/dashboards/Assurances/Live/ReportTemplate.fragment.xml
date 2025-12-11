@@ -1,0 +1,452 @@
+
+<VBox xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:viz="sap.viz.ui5.controls" 
+	xmlns:viz.data="sap.viz.ui5.data" xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds">
+    <!-- Toolbar -->
+	<Toolbar  class="misChartviewToolbar sapUiSmallMarginBottom" >
+		<content>
+			<ToolbarSpacer/>
+			<Button 
+				visible="{assuranceLiveReportModel>/bRefreshable}"
+				icon="sap-icon://synchronize"
+				tooltip="{i18n>generalReloadData}"
+				press="onPressRefresh"
+				class="misRefreshButton"/>
+			<mis:ActionButton icon="sap-icon://chain-link"
+				press="onPressGlobalGetLink"
+				text="{i18n>generalGetLink}"
+				class="misLiveReportsGetLinkButton"
+				tooltip="{i18n>generalGetLink}"/>
+			<Button
+				id="idGlobalFilter"
+				icon="sap-icon://filter"
+				text="{i18n>globalFilters}" 
+				class="misLiveReportsFilterButtons"
+				tooltip="{i18n>globalFilters}" 
+				press="onPressFilters"/>
+			<ToggleButton
+				text="{i18n>actionExcludeSharingLabel}" 
+				class="misChartviewToggleButton"
+				pressed="{assuranceLiveReportModel>/bExcludeSharingBtnPressed}" 
+				tooltip="{i18n>actionExcludeSharingSwitchTooltip}" 
+				press="onPressExcludeSharing"/>
+			<ToggleButton
+				text="{i18n>actionIncSubLevelFilterItemLabel}" 
+				class="misChartviewToggleButton"
+				pressed="{assuranceLiveReportModel>/bSubLevelBtnPressed}" 
+				tooltip="{i18n>actionIncSubLevelSwitchTooltip}" 
+				enabled="false"/>	
+		</content>
+	</Toolbar>
+	
+	<HBox class="liveReportsChartWrapper">
+    <!-- Report tiles will be listed here-->
+		<!-- 1. Assurance Activity Total Count -->
+		<GenericTile class="misGenericTile misGenericTileHighlight sapUiTinyMargin" id="idAssuranceActivityTotalCountTile"
+			busyIndicatorDelay="0" visible="{= ${assuranceLiveReportModel>/bAssuranceActivityTotalCountTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>assuranceActivityTotalCountTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idAssuranceActivityTotalCountFilter" class="misAssuranceActivityStatusFilterBtn sapUiTinyMarginBegin"  icon="{= ${assuranceLiveReportModel>/bAssuranceActivityTotalCountFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters" >
+								<customData>
+									<core:CustomData key="is-changed" value="{assuranceLiveReportModel>/bAssuranceActivityTotalCountFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${assuranceLiveReportModel>/bAssuranceActivityTotalCountTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{assuranceLiveReportModel>/bAssuranceActivityTotalCountTileHasData}">
+							<viz:VizFrame id="idAssuranceActivityTotalCountChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onAssuranceActivityTotalCountDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>
+				</VBox>
+			</TileContent>
+		</GenericTile>
+
+		<!-- 2. Assurance Activities (Status)  -->
+		<GenericTile class="misGenericTile sapUiTinyMargin" id="idAssuranceActivityTile"
+			busyIndicatorDelay="0" visible="{= ${assuranceLiveReportModel>/bAssuranceActivityTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>assuranceActivityStatusTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idAssuranceActivityFilter" class="misAssuranceActivityStatusFilterBtn sapUiTinyMarginBegin"  icon="{= ${assuranceLiveReportModel>/bAssuranceActivityFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters" >
+								<customData>
+									<core:CustomData key="is-changed" value="{assuranceLiveReportModel>/bAssuranceActivityFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${assuranceLiveReportModel>/bAssuranceActivityTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{assuranceLiveReportModel>/bAssuranceActivityTileHasData}">
+							<viz:VizFrame id="idAssuranceActivityChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onAssuranceActivityDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>
+				</VBox>
+			</TileContent>
+		</GenericTile>
+
+		<!-- 3. Assurance Finding Total Count -->
+		<GenericTile class="misGenericTile misGenericTileHighlight sapUiTinyMargin" id="idAssuranceFindingTotalCountTile"
+			busyIndicatorDelay="0" visible="{= ${assuranceLiveReportModel>/bAssuranceFindingTotalCountTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>assuranceFindingTotalCountTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idAssuranceFindingTotalCountFilter" class="misAssuranceActivityStatusFilterBtn sapUiTinyMarginBegin"  icon="{= ${assuranceLiveReportModel>/bAssuranceFindingTotalCountFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters" >
+								<customData>
+									<core:CustomData key="is-changed" value="{assuranceLiveReportModel>/bAssuranceFindingTotalCountFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${assuranceLiveReportModel>/bAssuranceFindingTotalCountTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{assuranceLiveReportModel>/bAssuranceFindingTotalCountTileHasData}">
+							<viz:VizFrame id="idAssuranceFindingTotalCountChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onAssuranceFindingTotalCountDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>
+				</VBox>
+			</TileContent>
+		</GenericTile>
+
+		<!-- 4. Open Finding  -->
+		<GenericTile class="misGenericTile sapUiTinyMargin" id="idOpenFindingTile"
+			busyIndicatorDelay="0" visible="{= ${assuranceLiveReportModel>/bOpenFindingTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>assuranceOpenFindingTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idOpenFindingFilter" class="misAssuranceActivityStatusFilterBtn sapUiTinyMarginBegin"  icon="{= ${assuranceLiveReportModel>/bOpenFindingFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters" >
+								<customData>
+									<core:CustomData key="is-changed" value="{assuranceLiveReportModel>/bOpenFindingFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${assuranceLiveReportModel>/bOpenFindingTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{assuranceLiveReportModel>/bOpenFindingTileHasData}">
+							<viz:VizFrame id="idOpenFindingChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onOpenFindingDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>
+				</VBox>
+			</TileContent>
+		</GenericTile>
+
+		<!-- 5. Findings (Red, Yellow, Green) without actions - Internal activities  -->
+		<GenericTile class="misGenericTile sapUiTinyMargin" id="idFindingWithoutActionInternalTile"
+			busyIndicatorDelay="0" visible="{= ${assuranceLiveReportModel>/bFindingWithoutActionInternalTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>findingWAInternalActivitiesTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idFindingWithoutActionInternalFilter" class="misAssuranceActivityStatusFilterBtn sapUiTinyMarginBegin"  icon="{= ${assuranceLiveReportModel>/bFindingWithoutActionInternalFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters" >
+								<customData>
+									<core:CustomData key="is-changed" value="{assuranceLiveReportModel>/bFindingWithoutActionInternalFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${assuranceLiveReportModel>/bFindingWithoutActionInternalTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{assuranceLiveReportModel>/bFindingWithoutActionInternalTileHasData}">
+							<viz:VizFrame id="idFindingWithoutActionInternalChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onFindingWithoutActionInternalDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>
+				</VBox>
+			</TileContent>
+		</GenericTile>
+
+		<!-- 6. Findings (Red, Yellow, Green) without actions - External activities  -->
+		<GenericTile class="misGenericTile sapUiTinyMargin" id="idFindingWithoutActionExternalTile"
+			busyIndicatorDelay="0" visible="{= ${assuranceLiveReportModel>/bFindingWithoutActionExternalTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>findingWAExternalActivitiesTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idFindingWithoutActionExternalFilter" class="misAssuranceActivityStatusFilterBtn sapUiTinyMarginBegin"  icon="{= ${assuranceLiveReportModel>/bFindingWithoutActionExternalFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters" >
+								<customData>
+									<core:CustomData key="is-changed" value="{assuranceLiveReportModel>/bFindingWithoutActionExternalFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${assuranceLiveReportModel>/bFindingWithoutActionExternalTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{assuranceLiveReportModel>/bFindingWithoutActionExternalTileHasData}">
+							<viz:VizFrame id="idFindingWithoutActionExternalChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onFindingWithoutActionExternalDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>
+				</VBox>
+			</TileContent>
+		</GenericTile>
+
+		<!-- 7. New Findings (Red, Yellow, Green) Graph -->
+		<GenericTile class="misGenericTile sapUiTinyMargin" id="idNewFindingTile"
+			busyIndicatorDelay="0" visible="{= ${assuranceLiveReportModel>/bNewFindingTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>newFindingsTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idNewFindingFilter" class="misAssuranceActivityStatusFilterBtn sapUiTinyMarginBegin"  icon="{= ${assuranceLiveReportModel>/bNewFindingFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters" >
+								<customData>
+									<core:CustomData key="is-changed" value="{assuranceLiveReportModel>/bNewFindingFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${assuranceLiveReportModel>/bNewFindingTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{assuranceLiveReportModel>/bNewFindingTileHasData}">
+							<viz:VizFrame id="idNewFindingChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onNewFindingDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>
+				</VBox>
+			</TileContent>
+		</GenericTile>
+
+		<!-- 8. Closed Findings (Red, Yellow, Green) Graph -->
+		<GenericTile class="misGenericTile sapUiTinyMargin" id="idClosedFindingTile"
+			busyIndicatorDelay="0" visible="{= ${assuranceLiveReportModel>/bClosedFindingTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>closedFindingsTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idClosedFindingFilter" class="misAssuranceActivityStatusFilterBtn sapUiTinyMarginBegin"  icon="{= ${assuranceLiveReportModel>/bClosedFindingFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters" >
+								<customData>
+									<core:CustomData key="is-changed" value="{assuranceLiveReportModel>/bClosedFindingFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${assuranceLiveReportModel>/bClosedFindingTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{assuranceLiveReportModel>/bClosedFindingTileHasData}">
+							<viz:VizFrame id="idClosedFindingChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onClosedFindingDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>
+				</VBox>
+			</TileContent>
+		</GenericTile>
+
+		<!-- 9. Assurance Actions Total Count -->
+		<GenericTile class="misGenericTile misGenericTileHighlight sapUiTinyMargin" id="idAssuranceActionTotalCountTile"
+			busyIndicatorDelay="0" visible="{= ${assuranceLiveReportModel>/bAssuranceActionTotalCountTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>assuranceActionTotalCountTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idAssuranceActionTotalCountFilter" class="misAssuranceActivityStatusFilterBtn sapUiTinyMarginBegin"  icon="{= ${assuranceLiveReportModel>/bAssuranceActionTotalCountFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters" >
+								<customData>
+									<core:CustomData key="is-changed" value="{assuranceLiveReportModel>/bAssuranceActionTotalCountFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${assuranceLiveReportModel>/bAssuranceActionTotalCountTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{assuranceLiveReportModel>/bAssuranceActionTotalCountTileHasData}">
+							<viz:VizFrame id="idAssuranceActionTotalCountChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onAssuranceActionTotalCountDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>
+				</VBox>
+			</TileContent>
+		</GenericTile>
+
+		<!-- 10.Overdue Actions from Findings (Red, Yellow, Green)- Internal Activities -->
+		<GenericTile class="misGenericTile sapUiTinyMargin" id="idFindingOverdueActionInternalTile"
+			busyIndicatorDelay="0" visible="{= ${assuranceLiveReportModel>/bFindingOverdueActionInternalTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>overdueActionFindingsInternalTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idFindingOverdueActionInternalFilter" class="misAssuranceActivityStatusFilterBtn sapUiTinyMarginBegin"  icon="{= ${assuranceLiveReportModel>/bFindingOverdueActionInternalFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters" >
+								<customData>
+									<core:CustomData key="is-changed" value="{assuranceLiveReportModel>/bFindingOverdueActionInternalFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${assuranceLiveReportModel>/bFindingOverdueActionInternalTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{assuranceLiveReportModel>/bFindingOverdueActionInternalTileHasData}">
+							<viz:VizFrame id="idFindingOverdueActionInternalChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onFindingOverdueActionInternalDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>
+				</VBox>
+			</TileContent>
+		</GenericTile>
+
+		<!-- 11. Overdue Actions from Findings (Red, Yellow, Green)- External Activities -->
+		<GenericTile class="misGenericTile sapUiTinyMargin" id="idFindingOverdueActionExternalTile"
+			busyIndicatorDelay="0" visible="{= ${assuranceLiveReportModel>/bFindingOverdueActionExternalTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>overdueActionFindingsExternalTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idFindingOverdueActionExternalFilter" class="misAssuranceActivityStatusFilterBtn sapUiTinyMarginBegin"  icon="{= ${assuranceLiveReportModel>/bFindingOverdueActionExternalFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters" >
+								<customData>
+									<core:CustomData key="is-changed" value="{assuranceLiveReportModel>/bFindingOverdueActionExternalFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${assuranceLiveReportModel>/bFindingOverdueActionExternalTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{assuranceLiveReportModel>/bFindingOverdueActionExternalTileHasData}">
+							<viz:VizFrame id="idFindingOverdueActionExternalChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onFindingOverdueActionExternalDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>
+				</VBox>
+			</TileContent>
+		</GenericTile>
+
+		<!-- 12. Open Actions from Findings (Red, Yellow, Green) Graph -->
+		<GenericTile class="misGenericTile sapUiTinyMargin" id="idFindingOpenActionTile"
+			busyIndicatorDelay="0" visible="{= ${assuranceLiveReportModel>/bFindingOpenActionTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>openActionsFromFindingsTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idFindingOpenActionFilter" class="misAssuranceActivityStatusFilterBtn sapUiTinyMarginBegin"  icon="{= ${assuranceLiveReportModel>/bFindingOpenActionFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters" >
+								<customData>
+									<core:CustomData key="is-changed" value="{assuranceLiveReportModel>/bFindingOpenActionFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${assuranceLiveReportModel>/bFindingOpenActionTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{assuranceLiveReportModel>/bFindingOpenActionTileHasData}">
+							<viz:VizFrame id="idFindingOpenActionChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onFindingOpenActionDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>
+				</VBox>
+			</TileContent>
+		</GenericTile>
+
+		<!-- 13. Closed Actions from Findings (Red, Yellow, Green) Graph -->
+		<GenericTile class="misGenericTile sapUiTinyMargin" id="idFindingClosedActionTile"
+			busyIndicatorDelay="0" visible="{= ${assuranceLiveReportModel>/bFindingClosedActionTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>closedActionsFromFindingsTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idFindingClosedActionFilter" class="misAssuranceActivityStatusFilterBtn sapUiTinyMarginBegin"  icon="{= ${assuranceLiveReportModel>/bFindingClosedActionFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters" >
+								<customData>
+									<core:CustomData key="is-changed" value="{assuranceLiveReportModel>/bFindingClosedActionFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${assuranceLiveReportModel>/bFindingClosedActionTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{assuranceLiveReportModel>/bFindingClosedActionTileHasData}">
+							<viz:VizFrame id="idFindingClosedActionChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onFindingClosedActionDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>
+				</VBox>
+			</TileContent>
+		</GenericTile>
+
+		<!-- 14. Assurance Activity and Findings ready for closure -->
+		<GenericTile class="misGenericTile sapUiTinyMargin" id="idAssuranceFindingClosureTile"
+			busyIndicatorDelay="0" visible="{= ${assuranceLiveReportModel>/bAssuranceFindingClosureTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>AssuranceActivityAndFindingsClosureTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idAssuranceFindingClosureFilter" class="misAssuranceActivityStatusFilterBtn sapUiTinyMarginBegin"  icon="{= ${assuranceLiveReportModel>/bAssuranceFindingClosureFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters" >
+								<customData>
+									<core:CustomData key="is-changed" value="{assuranceLiveReportModel>/bAssuranceFindingClosureFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${assuranceLiveReportModel>/bAssuranceFindingClosureTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{assuranceLiveReportModel>/bAssuranceFindingClosureTileHasData}">
+							<viz:VizFrame id="idAssuranceFindingClosureChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onAssuranceFindingClosureDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>
+				</VBox>
+			</TileContent>
+		</GenericTile>
+	</HBox>
+</VBox>

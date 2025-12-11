@@ -1,0 +1,11 @@
+<!-- 
+Additional buttons for the report template screen e.g. approval buttons 
+the hbox is only used as a container to be able to iterate over the controls
+-->
+<HBox xmlns="sap.m">
+	<Button text="{i18n>reportTemplateRestoreButtonText}" 
+			tooltip="{i18n>reportTemplateRestoreButtonText}"
+			press="onRestorePIVPressed"
+			visible="{= ${Inactive} === true}"
+			/>
+</HBox>

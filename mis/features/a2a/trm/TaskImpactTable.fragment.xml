@@ -1,0 +1,20 @@
+<VBox visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}" xmlns="sap.m" xmlns:core="sap.ui.core">
+	<VBox>
+		<HBox class="misNumeric">
+			<Text text=" "/> <!-- Dummy Text to keep layout if other controls are not visible -->
+			<Text visible="{= ${UpsideImpact} !== '' }"
+				text="{path: 'UpsideImpact', formatter: '._formatterTRMImpact'}"
+				class="sapUiTinyMarginEnd" wrapping="false" tooltip="{i18n>generalImpact}"/>
+			<core:Icon visible="{= (${UpsideImpact} !== '0' &amp;&amp; ${UpsideImpact} !== '') }" src="sap-icon://arrow-top" color="#808080" size="0.5rem" class="misRiskArrowIcons"/>
+		</HBox>
+		<HBox class="misNumeric">
+			<Text text=" "/> <!-- Dummy Text to keep layout if other controls are not visible -->
+			<Text visible="{= ${DownsideImpact} !== ''}"
+				text="{path : 'DownsideImpact', formatter: '._formatterTRMDownImpact'}"
+				class="sapUiTinyMarginEnd" wrapping="false" tooltip="{i18n>generalImpact}"/>
+
+			<core:Icon visible="{= (${DownsideImpact} !== '0' &amp;&amp; ${DownsideImpact} !== '') }" src="sap-icon://arrow-bottom" color="#808080" size="0.5rem" class="misRiskArrowIcons"/>
+		</HBox>
+	</VBox>
+
+</VBox>

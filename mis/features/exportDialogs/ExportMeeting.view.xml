@@ -1,0 +1,58 @@
+<mvc:View
+	controllerName="mis.features.exportDialogs.ExportMeeting"
+	xmlns:l="sap.ui.layout"
+	xmlns:core="sap.ui.core"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:c="mis.common.controls"
+	xmlns:table="sap.ui.table"
+	xmlns="sap.m"
+	width="100%"
+	height="100%">
+
+
+	<VBox class="sapUiSmallMargin">
+		<HBox alignItems="Center" class="sapUiTinyMarginBottom">
+			<Switch state="{viewModel>/bIncludeDescription4Action}"/>
+			<Text class="sapUiMediumMarginBegin" text="{= ${viewModel>/sMISSolutionID} === 'A2A'? ${i18n>exportMeetingbIncludeActionSummary} : ${i18n>exportMeetingbIncludeDescription4Action}}"/>
+		</HBox>
+		<HBox alignItems="Center" class="sapUiTinyMarginBottom">
+			<Switch state="{viewModel>/bIncludeTasks4Action}"/>
+			<Text class="sapUiMediumMarginBegin" text="{i18n>exportMeetingbIncludeTasks4Action}"/>
+		</HBox>
+		<HBox alignItems="Center" class="sapUiTinyMarginBottom">
+			<Switch state="{viewModel>/bIncludeCommentDescription4AgendaTopics}"/>
+			<Text class="sapUiMediumMarginBegin" text="{i18n>exportMeetingbIncludeCommentDescription4AgendaTopics}"/>
+		</HBox>
+		<HBox alignItems="Center" class="sapUiTinyMarginBottom">
+			<Switch state="{viewModel>/bIncludeComment4Indicators}"/>
+			<Text class="sapUiMediumMarginBegin" text="{i18n>exportMeetingbIncludeComment4Indicators}"/>
+		</HBox>
+		<HBox alignItems="Center" class="sapUiTinyMarginBottom">
+			<Switch state="{viewModel>/bIncludeDescription4IndicatorComment}"/>
+			<Text class="sapUiMediumMarginBegin" text="{i18n>exportMeetingbIncludeDescription4IndicatorComment}"/>
+		</HBox>
+		<HBox alignItems="Center" class="sapUiTinyMarginBottom">
+			<Switch state="{viewModel>/bIncludeCharts4AgendaTopics}"/>
+			<Text class="sapUiMediumMarginBegin" text="{= ${viewModel>/sMISSolutionID} === 'A2A'? ${i18n>exportMeetingbIncludeCharts4AgendaTopicsA2A}:${i18n>exportMeetingbIncludeCharts4AgendaTopicsPR}}"/>
+		</HBox>
+		<HBox alignItems="Center" class="sapUiTinyMarginBottom" visible="{= ${viewModel>/sMISSolutionID} === 'A2A'}">
+			<Switch state="{viewModel>/bFindingListOrgUnitOnly}"/>
+			<Text class="sapUiMediumMarginBegin" text="{i18n>exportMeetingbFindingListOrgUnitOnly}"/>
+		</HBox>
+		<HBox alignItems="Center" class="sapUiTinyMarginBottom" visible="{= ${viewModel>/sMISSolutionID} === 'A2A'}">
+			<Switch state="{viewModel>/bActionFromFindingOrgUnitOnly}"/>
+			<Text class="sapUiMediumMarginBegin" text="{i18n>exportMeetingbActionFromFindingOrgUnitOnly}"/>
+		</HBox>
+
+		<HBox>
+			<Button
+				class="sapUiSmallMarginTop misAdditionalButton"
+				text="{i18n>exportMeetingDownloadButtonTitle}"
+				visible="{viewModel>/bShowDownloadAttachmentsButton}"
+				press="_onDownloadAttachments"
+			/>
+		</HBox>
+	</VBox>
+
+
+</mvc:View>

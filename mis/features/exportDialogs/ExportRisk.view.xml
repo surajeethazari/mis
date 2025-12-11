@@ -1,0 +1,41 @@
+<mvc:View
+	controllerName="mis.features.exportDialogs.ExportRisk"
+	xmlns:l="sap.ui.layout"
+	xmlns:core="sap.ui.core"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:c="mis.common.controls"
+	xmlns:table="sap.ui.table"
+	xmlns="sap.m"
+	width="100%"
+	height="100%">
+
+
+	<VBox class="sapUiSmallMargin">
+		<HBox alignItems="Center" class="sapUiTinyMarginBottom" visible="{ parts: ['viewModel>/sSelectedSubTab', 'viewModel>/sVeiwTabKey'], formatter: '._formatRiskMapVisibility'}">
+			<Switch state="{viewModel>/bIncludeRiskMap}"/>
+			<Text class="sapUiMediumMarginBegin" text="{i18n>exportHtmlbIncludeRiskMap}"/>
+		</HBox>
+		<HBox alignItems="Center" class="sapUiTinyMarginBottom" visible="{ parts: ['viewModel>/sSelectedSubTab', 'viewModel>/sVeiwTabKey'], formatter: '._formatRiskMapVisibility'}">
+			<Switch state="{viewModel>/bIncludeRiskSSU}"/>
+			<Text class="sapUiMediumMarginBegin" text="{i18n>exportHtmlbIncludeSSUMatrix}"/>
+		</HBox>
+		<HBox alignItems="Center" class="sapUiTinyMarginBottom" visible="{ parts: ['viewModel>/sSelectedSubTab', 'viewModel>/sVeiwTabKey'], formatter: '._formatRiskMapVisibility'}">
+			<Switch state="{viewModel>/bIncludeRiskBI}"/>
+			<Text class="sapUiMediumMarginBegin" text="{i18n>exportHtmlbIncludeBIMap}"/>
+		</HBox>
+		<HBox alignItems="Center" class="sapUiTinyMarginBottom" visible="{ parts: ['viewModel>/sSelectedSubTab', 'viewModel>/sVeiwTabKey'], formatter: '._formatRiskIssueMapVisibility'}">
+			<Switch state="{viewModel>/bIncludeRiskIssueRadar}"/>
+			<Text class="sapUiMediumMarginBegin" text="{i18n>exportHtmlbIncludeRadar}"/>
+		</HBox>	
+		<HBox alignItems="Center" class="sapUiTinyMarginBottom" visible="{ parts: ['viewModel>/sSelectedSubTab', 'viewModel>/sVeiwTabKey'], formatter: '._formatRiskResponseMatrixMapVisibility'}">
+			<Switch state="{viewModel>/bIncludeRiskResponseMatrix}"/>
+			<Text class="sapUiMediumMarginBegin" text="{i18n>exportHtmlbIncludeRiskResponseMatrix}"/>
+		</HBox>	
+		<HBox alignItems="Center" class="sapUiTinyMarginBottom" visible="{ parts: ['viewModel>/sSelectedSubTab', 'viewModel>/sVeiwTabKey'], formatter: '._formatTRMRiskMatrixVisibility'}">
+			<Switch state="{viewModel>/bIncludeTRMRiskMatrix}"/>
+			<Text class="sapUiMediumMarginBegin" text="{i18n>exportHtmlbIncludeTRMRiskMatrix}"/>
+		</HBox>		
+	</VBox>
+
+
+</mvc:View>

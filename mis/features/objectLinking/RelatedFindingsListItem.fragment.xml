@@ -1,0 +1,55 @@
+<CustomListItem xmlns= "sap.m" xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns:c="mis.common.controls">
+	<FlexBox alignItems="Center" justifyContent="Start">
+		<items>
+			<VBox width="270px" class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom sapUiSmallMarginEnd">
+				<layoutData>
+					<FlexItemData growFactor="1" />
+				</layoutData>
+
+				<!-- Show a Link (including notifications), but do not react on clicking for published actions -->
+				<c:PrefixedLink
+					createdDate="{path: 'ObjLinkToFinding/CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+					dueDate="{path: 'ObjLinkToFinding/DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+					createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+					dueDateTooltip="{i18n>textObjectNotificationDueTooltip}"
+					notificationProperties="{ObjLinkToFinding/NotificationProperties}"
+					changeProperties="{ObjLinkToFinding/ChangeProperties}"
+					class="sharedOrgUnitPrefixedLink sapUiTinyMarginBottom"
+					linkText="{ObjLinkToFinding/Subject}"
+					tooltip="{i18n>generalTitle}"
+					wrapping="true"
+					press="onTitlePressed"
+					href="{parts: ['ObjLinkToFinding/ID', 'ObjLinkToFinding/MISSolutionID', 'ObjLinkToFinding/PeriodID'], formatter:'._formatterUrlForFinding'}"
+					/>
+
+				<HBox visible="{= ${ObjLinkToFinding/ChangeProperties/AuthOnlyTitleDisplay} === false}" class="sapUiTinyMarginBottom">
+					<Text text="{ObjLinkToFinding/Status/Text}" tooltip="{i18n>assuranceStatus}" />
+					<Text text="/" class="sapUiTinyMarginBegin sapUiTinyMarginEnd" />
+					<c:Info 
+						text="{ObjLinkToFinding/AssuranceClassification/Classification}" 
+						icon="{ObjLinkToFinding/AssuranceClassification/Icon}" 
+						color="{ObjLinkToFinding/AssuranceClassification/Color}"
+						tooltip="{i18n>assuranceClassification}" />
+				</HBox>
+
+				<HBox visible="{= ${ObjLinkToFinding/ChangeProperties/AuthOnlyTitleDisplay} === false}">
+					<Text text="{ path: 'ObjLinkToFinding/PersonResponsibles', formatter: '._formatterMultiplePeople' }" tooltip="{i18n>generalResponsible} "/>
+					<Text text="/" class="sapUiTinyMarginBegin sapUiTinyMarginEnd" />
+					<Text text="{ObjLinkToFinding/OrgName}" tooltip="{i18n>generalOrganizationalUnit}" />
+				</HBox>
+			</VBox>
+			<c:RemoveConfirmationButton 
+				delete="onDeletePressed"
+				message="{i18n>generalRemoveRelatedConfirmation}"
+				enabled="{
+					parts: [
+						{path:'viewModel>/sOrigin'}, 
+						{path:'viewModel>/bCanRemoveRelated'}, 
+						{path:'ObjLinkToFinding'}
+					],
+					formatter:'._formatters.showRemoveRelatedFinding'
+				}"
+				visible="{viewModel>/bShowRemoveRelated}"/>
+		</items>
+	</FlexBox>
+</CustomListItem>

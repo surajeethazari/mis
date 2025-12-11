@@ -1,0 +1,230 @@
+<List
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:l="sap.ui.layout"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	showSeparators="None"
+	class="scorecard-principleObjectives"
+	backgroundDesign="Transparent">
+	<headerToolbar>
+	</headerToolbar>
+	<items>
+	<CustomListItem>
+		<mis:Panel
+			headerText=""
+			expanded="true"
+			class="scorecard-principleObjective misIndicatorDashbordPanel">
+			<mis:prefixContent>
+				<Toolbar class="misOverviewMainToolbar" visible="{= !${display>/bExportMode} }">
+					<content>
+						<Button
+							id="refreshButtonDashboard"
+							visible="{displaySetting>/bRefreshable}"
+							icon="sap-icon://synchronize"
+							tooltip="{i18n>generalReloadData}"
+							press="onPressRefresh"
+							class="misRefreshButton" />
+						<ToggleButton
+							class="misOverviewToggleButton"
+							pressed="{displaySetting>/bShowReorderButtons}"
+							enabled="{a2a>ChangeProperties/CanEditIndicators}"
+							icon="sap-icon://heatmap-chart"
+							visible="{
+								path: 'a2a>ChangeProperties',
+								formatter: '._formatterAdminButtonVisibility'
+							}"  
+							tooltip="{i18n>overviewSorting}" />
+					</content>
+				</Toolbar>
+			</mis:prefixContent>
+			<mis:content>
+				<HBox
+					width="100%" justifyContent="SpaceAround" class="scorecard-columnHeaders">
+					<VBox class="scorecard-generalIndicators">
+						<Label text="{i18n>indicatorDashboardTitleSaftey}" wrapping="true"/>
+					</VBox>
+					<VBox class="scorecard-generalIndicators">
+						<Label text="{i18n>indicatorDashboardTitlePeople}"/>
+					</VBox>
+					<VBox class="scorecard-generalIndicators">
+						<Label text="{i18n>indicatorDashboardTitleOperation}"/>
+					</VBox>
+					<VBox class="scorecard-generalIndicators">
+						<Label text="{i18n>indicatorDashboardTitleMarket}"/>
+					</VBox>
+					<VBox class="scorecard-generalIndicators">
+						<Label text="{i18n>indicatorDashboardTitleFinance}"/>
+					</VBox>
+				</HBox>
+				<HBox>
+				<!--List for Safety, Security and Sustainability-->
+					<VBox class="scorecard-generalIndicators">
+						<List
+							id="safteyList"
+							class="scorecard-entries"
+							showSeparators="None"
+							showNoData="false"
+							backgroundDesign="Transparent">
+							<headerToolbar>
+								<Toolbar
+									class="misOverviewInvisibleToolbar"
+									visible="{displaySetting>/bShowReorderButtons}">
+									<content>
+										<ToolbarSpacer/>
+										<Button
+											icon="sap-icon://sort"
+											class="misOverviewReorderButton"
+											press=".openReorderDialog('1', $event)"
+											visible="{=${a2a>ChangeProperties/AuthEditIndicators} &amp;&amp; ${a2a>ChangeProperties/CanEditIndicators}}"/>
+									</content>
+								</Toolbar>
+							</headerToolbar>
+							<items>
+								<Fragment
+									xmlns="sap.ui.core"
+									fragmentName="mis.features.dashboards.Indicators.templates.IndDshBrdTemplate"
+									type="XML"
+								/>
+							</items>
+						</List>
+					</VBox>
+					<!--List for People and organization-->
+					<VBox class="scorecard-generalIndicators">
+						<List
+							id="peopleList"
+							class="scorecard-entries"
+							showSeparators="None"
+							showNoData="false"
+							backgroundDesign="Transparent">
+							<headerToolbar>
+								<Toolbar
+									class="misOverviewInvisibleToolbar"
+									visible="{displaySetting>/bShowReorderButtons}">
+									<content>
+										<ToolbarSpacer/>
+										<Button
+											icon="sap-icon://sort"
+											class="misOverviewReorderButton"
+											press=".openReorderDialog('3', $event)"
+											visible="{=${a2a>ChangeProperties/AuthEditIndicators} &amp;&amp; ${a2a>ChangeProperties/CanEditIndicators}}"/>
+									</content>
+								</Toolbar>
+							</headerToolbar>
+							<items>
+								<Fragment
+									xmlns="sap.ui.core"
+									fragmentName="mis.features.dashboards.Indicators.templates.IndDshBrdTemplate"
+									type="XML"
+								/>
+							</items>
+						</List>
+					</VBox>
+					<!--List for Operations-->
+					<VBox class="scorecard-generalIndicators">
+						<List
+							id="operationList"
+							class="scorecard-entries"
+							showSeparators="None"
+							showNoData="false"
+							backgroundDesign="Transparent"
+						>
+							<headerToolbar>
+								<Toolbar
+									class="misOverviewInvisibleToolbar"
+									visible="{displaySetting>/bShowReorderButtons}"
+								>
+									<content>
+										<ToolbarSpacer/>
+										<Button
+											icon="sap-icon://sort"
+											class="misOverviewReorderButton"
+											press=".openReorderDialog('4', $event)"
+											visible="{=${a2a>ChangeProperties/AuthEditIndicators} &amp;&amp; ${a2a>ChangeProperties/CanEditIndicators}}"
+										/>
+									</content>
+								</Toolbar>
+							</headerToolbar>
+							<items>
+								<Fragment
+									xmlns="sap.ui.core"
+									fragmentName="mis.features.dashboards.Indicators.templates.IndDshBrdTemplate"
+									type="XML"
+								/>
+							</items>
+						</List>
+					</VBox>
+					<!--List for Market-->
+					<VBox class="scorecard-generalIndicators">
+						<List
+							id="marketList"
+							class="scorecard-entries"
+							showSeparators="None"
+							showNoData="false"
+							backgroundDesign="Transparent"
+						>
+							<headerToolbar>
+								<Toolbar
+									class="misOverviewInvisibleToolbar"
+									visible="{displaySetting>/bShowReorderButtons}"
+								>
+									<content>
+										<ToolbarSpacer/>
+										<Button
+											icon="sap-icon://sort"
+											class="misOverviewReorderButton"
+											press=".openReorderDialog('5', $event)"
+											visible="{=${a2a>ChangeProperties/AuthEditIndicators} &amp;&amp; ${a2a>ChangeProperties/CanEditIndicators}}"
+										/>
+									</content>
+								</Toolbar>
+							</headerToolbar>
+							<items>
+								<Fragment
+									xmlns="sap.ui.core"
+									fragmentName="mis.features.dashboards.Indicators.templates.IndDshBrdTemplate"
+									type="XML"
+								/>
+							</items>
+						</List>
+					</VBox>
+					<!--List for Finance-->
+					<VBox class="scorecard-generalIndicators">
+						<List
+							id="financeList"
+							class="scorecard-entries"
+							showSeparators="None"
+							showNoData="false"
+							backgroundDesign="Transparent"
+						>
+							<headerToolbar>
+								<Toolbar
+									class="misOverviewInvisibleToolbar"
+									visible="{displaySetting>/bShowReorderButtons}"
+								>
+									<content>
+										<ToolbarSpacer/>
+										<Button
+											icon="sap-icon://sort"
+											class="misOverviewReorderButton"
+											press=".openReorderDialog('6', $event)"
+											visible="{=${a2a>ChangeProperties/AuthEditIndicators} &amp;&amp; ${a2a>ChangeProperties/CanEditIndicators}}"
+										/>
+									</content>
+								</Toolbar>
+							</headerToolbar>
+							<items>
+								<Fragment
+									xmlns="sap.ui.core"
+									fragmentName="mis.features.dashboards.Indicators.templates.IndDshBrdTemplate"
+									type="XML"
+								/>
+							</items>
+						</List>
+					</VBox>
+				</HBox> 
+			</mis:content>
+		</mis:Panel>
+</CustomListItem>
+</items>
+</List>

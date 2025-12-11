@@ -1,0 +1,63 @@
+<CustomListItem xmlns= "sap.m" xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns:c="mis.common.controls">
+	<FlexBox alignItems="Center" justifyContent="Start">
+		<items>
+			<VBox width="270px" class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom sapUiSmallMarginEnd">
+				<layoutData>
+					<FlexItemData growFactor="1" />
+				</layoutData>
+
+				<!-- Show a Link (including notifications), but do not react on clicking for published actions -->
+				<c:PrefixedLink
+					createdDate="{path: 'ObjLinkToAction/CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+					dueDate="{path: 'ObjLinkToAction/DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+					createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+					dueDateTooltip="{i18n>textObjectNotificationDueTooltip}"
+					notificationProperties="{ObjLinkToAction/NotificationProperties}"
+					changeProperties="{ObjLinkToAction/ChangeProperties}"
+					class="sharedOrgUnitPrefixedLink sapUiTinyMarginBottom"
+					linkText="{ObjLinkToAction/Subject}"
+					tooltip="{i18n>generalTitle}"
+					wrapping="true"
+					href="{parts: ['ObjLinkToAction/ID', 'ObjLinkToAction/MISSolutionID', 'ObjLinkToAction/PeriodID'], formatter:'._formatterUrlForAction'}"
+					visible="{= ${ObjLinkToAction/Published} !== true || ${viewModel>/sMISSolution} !== 'PR' }"
+					press="onTitlePressed"
+					/>
+				<c:PrefixedLink
+					createdDate="{path: 'ObjLinkToAction/CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+					dueDate="{path: 'ObjLinkToAction/DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+					createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+					dueDateTooltip="{i18n>textObjectNotificationDueTooltip}"
+					notificationProperties="{ObjLinkToAction/NotificationProperties}"
+					changeProperties="{ObjLinkToAction/ChangeProperties}"
+					class="sharedOrgUnitPrefixedLink sapUiTinyMarginBottom"
+					linkText="{ObjLinkToAction/Subject}"
+					tooltip="{i18n>generalTitle}"
+					wrapping="true"
+					href="{parts: ['ObjLinkToAction/ID', 'ObjLinkToAction/MISSolutionID', 'ObjLinkToAction/PeriodID'], formatter:'._formatterUrlForAction'}"
+					visible="{= ${ObjLinkToAction/Published} === true &amp;&amp; ${viewModel>/sMISSolution} === 'PR' }"
+					/>
+
+				<HBox visible="{= ${ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false &amp;&amp; (${ObjLinkToAction/Published} !== true || ${viewModel>/sMISSolution} !== 'PR') }">
+					<Text text="{ObjLinkToAction/Status}" tooltip="{i18n>generalStatus}" />
+					<Text text="/" class="sapUiTinyMarginBegin sapUiTinyMarginEnd" />
+					<c:Info text="{ObjLinkToAction/Outcome}" icon="{ObjLinkToAction/OutcomeIcon}" color="{ObjLinkToAction/OutcomeColor}" tooltip="{i18n>generalOutcome}" />
+				</HBox>
+
+				<Text text="{path: 'ObjLinkToAction/DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true}}" tooltip="{i18n>generalDueDate}"
+						visible="{= ${ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false &amp;&amp; (${ObjLinkToAction/Published} !== true || ${viewModel>/sMISSolution} !== 'PR') }"/>
+
+				<HBox visible="{= ${ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false &amp;&amp; (${ObjLinkToAction/Published} !== true || ${viewModel>/sMISSolution} !== 'PR') }">
+					<Text text="{ path: 'ObjLinkToAction/PersonResponsibles', formatter: '._formatterMultiplePeople' }" tooltip="{i18n>generalResponsible}" />
+					<Text text="/" class="sapUiTinyMarginBegin sapUiTinyMarginEnd" />
+					<Text text="{ObjLinkToAction/OrgName}" tooltip="{i18n>generalOrganizationalUnit}" />
+				</HBox>
+				<Text text="{i18n>generalLastChange}: {path: 'ObjLinkToAction/ChangedAt', type: 'sap.ui.model.type.DateTime', formatOptions: {style:'short'}} · {ObjLinkToAction/ChangedByFirstName} {ObjLinkToAction/ChangedByLastName}" />
+			</VBox>
+			<c:RemoveConfirmationButton 
+				delete="onDeletePressed"
+				message="{i18n>generalRemoveRelatedConfirmation}"
+				enabled="{viewModel>/bCanRemoveRelated}"
+				visible="{viewModel>/bAuthEdit}"/>
+		</items>
+	</FlexBox>
+</CustomListItem>

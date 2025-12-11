@@ -1,0 +1,29 @@
+<core:FragmentDefinition xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:viz="sap.viz.ui5.controls"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<HBox justifyContent="Center" height="100%" class="sapUiSmallMarginTop" visible="{= !${viewModel>/bIndOutcomeChartVisible}}">
+		<MessageStrip text="{i18n>indicatorOutcomeTileText}" type="Information" showIcon="true" customIcon="sap-icon://locked" class="sapUiSmallMarginBottom misIndicatorOutcomeMessage">
+		</MessageStrip>
+	</HBox>
+	<HBox justifyContent="Center" height="156px" class="sapUiSmallMarginTop" visible="{viewModel>/bIndOutcomeChartVisible}">
+		<VBox>
+			<HBox alignItems="Center" class="misIndicatorOutcomeChartHeader">
+				<Label text="{i18n>indicatorOutcomeChartTitle}" class="misChartLabel sapUiTinyMarginBottom"/>
+			</HBox>
+			<GenericTile id="idIndOutcomeTile" frameType="TwoByOne" class="misIndicatorDashboardTile" press="onIndicatorDasbordChartTilePress" busyIndicatorDelay="0">
+				<TileContent>
+					<VBox>
+						<VBox visible="{= !${viewModel>/bIndicatorOutcomeTileHasData}}" height="9rem" width="12rem" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{viewModel>/bIndicatorOutcomeTileHasData}">
+							<viz:VizFrame id="idIndChart" uiConfig="{applicationSet:'fiori'}" vizType="bar" height="9rem" width="12rem" selectData="onIndicatorOutcomeDataSelect"/>
+						</VBox>
+					</VBox>
+				</TileContent>
+			</GenericTile>
+		</VBox>
+	</HBox>
+</core:FragmentDefinition>

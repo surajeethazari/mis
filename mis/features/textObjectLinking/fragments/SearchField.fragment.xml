@@ -1,0 +1,1 @@
+<SearchField liveChange="onSearchChange" class="misSearchField" xmlns="sap.m" visible="{= ${viewModel>/sObjectType} !== 'CH'}" />

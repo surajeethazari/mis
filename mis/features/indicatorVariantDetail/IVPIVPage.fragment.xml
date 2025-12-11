@@ -1,0 +1,46 @@
+<core:FragmentDefinition xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:c="mis.common.controls">
+	<FlexBox direction="Column" fitContainer="true" class="misDetailsContent">
+		<layoutData>
+			<FlexItemData growFactor="1"/>
+		</layoutData>
+
+		<Text text="{i18n>indicatorTargetTextText}: {IVTarget}" class="sapUiTinyMarginTop" visible="{ path:'IVTarget', formatter: '._formatterString2Visibility'}"/>
+
+		<IconTabBar stretchContentHeight="true" class="misIndicatorDetailsTabBar sapUiNoContentPadding" expandable="false" selectedKey="{viewModel>/sSelectedReportTabKey}" select="onIndicatorTabSelect">
+			<layoutData>
+				<FlexItemData growFactor="1"/>
+			</layoutData>
+			<items>
+				<!-- KEY PERFORMANCE INDICATOR -->
+				<IconTabFilter key="kpi" text="{i18n>generalIndicator}" >
+					<c:IFrame id="idIFrameKPI" usePOST="{= ${ReportTechIDMain} === 'SAC'? false: ${PublishingMode} === '1'  &amp;&amp; ${GeneratingMethod} !== '3'}" src="{parts: ['GeneratingMethod', 'ReportResultURL', 'ReportResultFSURL', 'viewModel>/ExpandFullScreen', 'MainExternalReferenceURL'], formatter: '.urlSelectorFormatter'}">
+					</c:IFrame>
+				</IconTabFilter>
+
+
+				<!-- DRILLDOWN -->
+				<IconTabFilter key="drilldown" text="{i18n>generalDrilldown}" visible="{DisplayDrilldown}" >
+					<c:IFrame id="idIFrameDrilldown" usePOST="{= ${ReportTechIDDrilldown} === 'SAC'? false: ${DrilldownGeneratingMethod} === '2' }" src="{parts: ['DrilldownGeneratingMethod', 'DrillDownResultURL', 'DrillDownResultFSURL','viewModel>/ExpandFullScreen', 'DrilldownExternalReferenceURL'], formatter: '.urlSelectorFormatter'}"/>
+				</IconTabFilter>
+
+				<!-- TARGET AND FORECAST -->
+				<IconTabFilter key="targetAndForecast" text="{i18n>generalTargetAndForecast}" visible="{DisplayTargetForecast}">
+					<c:IFrame id="idIFrameTargetForecast" usePOST="{= ${ReportTechIDTargetForecast} === 'SAC'? false: ${TargetForecastGeneratingMethod} === '2' }" src="{parts: ['TargetForecastGeneratingMethod', 'TargetForecastResultURL', 'TargetForecastResultFSURL', 'viewModel>/ExpandFullScreen' , 'TargetForecastExternalReferenceURL'], formatter: '.urlSelectorFormatter'}"/>
+				</IconTabFilter>
+			</items>
+		</IconTabBar>
+	</FlexBox>
+
+	<c:Footer additionalText="{i18n>generalCopyrightText}  - {i18n>misVersion}" id="indicatorFooter" minimizable="true" minimized="true" hoverLeave="onHideFooter">
+		<core:Item text="{SecurityClassification}" />
+		<core:Item key="{i18n>generalObjectCounter}: " text="{AccessCount/AccessCounter}" />
+		<core:Item key="{i18n>generalLastPublished}: " text="{parts: ['PublishingStatusID', 'LastPublishedAt', 'LastPublishedFirstName', 'LastPublishedLastName'], formatter: '.lastPublishedFormatter'}" />
+	</c:Footer>
+
+	<Button icon="sap-icon://full-screen" tooltip="{i18n>indicatorOpenInNewTab}" press="onOpenReportInNewTab" type="Transparent" class="misReportOpenerButton relatedObjectButton" />
+
+	<Button id="indicatorFooterTrigger" icon="sap-icon://drill-up" type="Transparent" class="misFooterButtonIVPIVDetail" />
+
+</core:FragmentDefinition>

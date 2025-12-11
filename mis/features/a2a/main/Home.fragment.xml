@@ -1,0 +1,364 @@
+<core:FragmentDefinition xmlns:c="mis.common.controls"
+	xmlns="sap.m"
+	xmlns:f="sap.f"
+	xmlns:card="sap.f.cards"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:layout="sap.ui.layout"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<ScrollContainer height="100%" width="100%" vertical="true" horizontal="false" focusable="false" class="myAreaContentColor">
+		<VBox class="sapUiSmallMarginTop misLandingPage" width="100%">
+			<VBox width="100%" class="misLandingContainer">
+				<Label class="misLandingPageSectionHeader sapUiSmallMarginBottom sapUiSmallMarginBegin" design="Bold" text="{i18n>landingA2ASection}"/>
+				<layout:Grid containerQuery="true">
+					<VBox>
+						<f:Card>
+							<f:header>
+								<card:Header title="{i18n>generalOverview}" subtitle=""/>
+							</f:header>
+							<f:content>
+								<VBox>
+									<HBox class="misLandingPageAllSectionListItem">
+										<core:Icon src="sap-icon://opportunity" size="1.3rem" color="#ff033c"/>
+										<Link href="{parts: ['i18n>landingPerspectives', 'viewModel>/sOrgID'], formatter: '.formatA2APageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>landingPerspectives}" press="onA2AListItemPress"/>
+									</HBox>
+									<HBox class="misLandingPageAllSectionListItem">
+										<core:Icon src="sap-icon://opportunity" size="1.3rem" color="#ff033c"/>
+										<Link href="{parts: ['i18n>generalStrategicPillars', 'viewModel>/sOrgID'], formatter: '.formatA2APageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>generalStrategicPillars}" press="onA2AListItemPress"/>
+									</HBox>
+								</VBox>
+							</f:content>
+						</f:Card>
+
+						<f:Card class="sapUiSmallMarginTop">
+							<f:header>
+								<card:Header class="misLandingPageCardHeader" title="{i18n>landingRiskManagement}" subtitle="" />
+							</f:header>
+							<f:content>
+								<VBox>
+									<HBox class="misLandingPageAllSectionListItem">
+										<core:Icon src="sap-icon://screen-split-two" size="1.3rem" color="#ff033c"/>
+										<Link href="{parts: ['i18n>riskTabSubTitle', 'viewModel>/sOrgID'], formatter: '.formatA2APageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>riskTabSubTitle}" press="onA2AListItemPress"/>
+									</HBox>
+									<HBox class="misLandingPageAllSectionListItem">
+										<core:Icon src="sap-icon://master-task-triangle" size="1.3rem" color="#ff033c"/>
+										<Link href="{parts: ['i18n>riskIssueTabSubTitle', 'viewModel>/sOrgID'], formatter: '.formatA2APageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>riskIssueTabSubTitle}" press="onA2AListItemPress"/>
+									</HBox>
+									<HBox class="misLandingPageAllSectionListItem">
+										<core:Icon src="sap-icon://inspection" size="1.3rem" color="#ff033c"/>
+										<Link href="{parts: ['i18n>riskResponseChartColumnLabel', 'viewModel>/sOrgID'], formatter: '.formatA2APageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>riskResponseChartColumnLabel}" press="onA2AListItemPress"/>
+									</HBox>
+									<HBox class="misLandingPageAllSectionListItem">
+										<core:Icon src="sap-icon://table-view" size="1.3rem" color="#ff033c"/>
+										<Link href="{parts: ['i18n>trmTabSubTitle', 'viewModel>/sOrgID'], formatter: '.formatA2APageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>trmTabSubTitle}" press="onA2AListItemPress"/>
+									</HBox>
+								</VBox>
+							</f:content>
+						</f:Card>
+					</VBox>
+					<VBox >
+						<f:Card>
+							<f:header>
+								<card:Header class="misLandingPageCardHeader" title="{i18n>generalActions}" subtitle="" />
+							</f:header>
+							<f:content>
+								<VBox>
+									<HBox class="misLandingPageAllSectionListItem">
+										<core:Icon src="sap-icon://complete" size="1.3rem" color="#ff033c"/>
+										<Link href="{parts: ['i18n>generalActions', 'viewModel>/sOrgID'], formatter: '.formatA2APageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>generalActions}" press="onA2AListItemPress"/>
+									</HBox>
+								</VBox>
+							</f:content>
+						</f:Card>
+
+						<f:Card class="sapUiSmallMarginTop">
+							<f:header>
+								<card:Header title="{i18n>dashboards}" subtitle=""/>
+							</f:header>
+							<f:content>
+								<layout:Grid containerQuery="true">
+									<HBox class="sapUiSmallMarginTop" justifyContent="SpaceBetween">
+										<VBox width="23%" class="misLandingA2ADashboadSection" justifyContent="SpaceBetween">
+											<core:Icon custom:flag="{i18n>navigationMyAreaAdvancedNavListItemText}" src="sap-icon://business-by-design" size="1.3rem" color="#ff033c" press="onA2ADashboardListItemPress"/>
+											<Link href="{parts: ['i18n>navigationMyAreaAdvancedNavListItemText', 'viewModel>/sOrgID'], formatter: '.formatA2ADashboardPageLinks'}" custom:flag="{i18n>navigationMyAreaAdvancedNavListItemText}" class="sapUiSmallMarginBottom sapUiSmallMarginTop misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>navigationMyAreaAdvancedNavListItemText}" press="onA2ADashboardListItemPress"/>
+										</VBox>
+										<VBox width="23%" class="misLandingA2ADashboadSection" justifyContent="SpaceBetween">
+											<core:Icon custom:flag="{i18n>landingA2AFull}" src="sap-icon://business-by-design" size="1.3rem" color="#ff033c" press="onA2ADashboardListItemPress"/>
+											<Link href="{parts: ['i18n>landingA2AFull', 'viewModel>/sOrgID'], formatter: '.formatA2ADashboardPageLinks'}"  custom:flag="{i18n>landingA2AFull}" class="sapUiSmallMarginBottom sapUiSmallMarginTop misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>landingA2AFull}" press="onA2ADashboardListItemPress" />
+										</VBox>
+										<VBox width="23%" class="misLandingA2ADashboadSection" justifyContent="SpaceBetween">
+											<core:Icon custom:flag="{i18n>landingA2AAttention}" src="sap-icon://business-by-design" size="1.3rem" color="#ff033c" press="onA2ADashboardListItemPress"/>
+											<Link href="{parts: ['i18n>landingA2AAttention', 'viewModel>/sOrgID'], formatter: '.formatA2ADashboardPageLinks'}"  custom:flag="{i18n>landingA2AAttention}" class="sapUiSmallMarginBottom sapUiSmallMarginTop misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>landingA2AAttention}" press="onA2ADashboardListItemPress" />
+										</VBox>
+										<VBox width="23%" class="misLandingA2ADashboadSection" justifyContent="SpaceBetween">
+											<core:Icon custom:flag="{i18n>generalIndicator}" src="sap-icon://business-by-design" size="1.3rem" color="#ff033c" press="onA2ADashboardListItemPress"/>
+											<Link href="{parts: ['i18n>generalIndicator', 'viewModel>/sOrgID'], formatter: '.formatA2ADashboardPageLinks'}"  custom:flag="{i18n>generalIndicator}" class="sapUiSmallMarginBottom sapUiSmallMarginTop misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>generalIndicator}" press="onA2ADashboardListItemPress"/>
+										</VBox>
+									</HBox>
+									<HBox class="sapUiTinyMarginTop" justifyContent="SpaceBetween">
+										<VBox width="23%" class="misLandingA2ADashboadSection" justifyContent="SpaceBetween">
+											<core:Icon custom:flag="{i18n>riskLive}" src="sap-icon://business-by-design" size="1.3rem" color="#ff033c" press="onA2ADashboardListItemPress"/>
+											<Link href="{parts: ['i18n>riskLive', 'viewModel>/sOrgID'], formatter: '.formatA2ADashboardPageLinks'}"  custom:flag="{i18n>riskLive}" class="sapUiSmallMarginBottom sapUiSmallMarginTop misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>riskLive}" press="onA2ADashboardListItemPress" />
+										</VBox>
+										<VBox width="23%" class="misLandingA2ADashboadSection" justifyContent="SpaceBetween">
+											<core:Icon custom:flag="{i18n>assurancehistorical}" src="sap-icon://business-by-design" size="1.3rem" color="#ff033c" press="onA2ADashboardListItemPress"/>
+											<Link href="{parts: ['i18n>assurancehistorical', 'viewModel>/sOrgID'], formatter: '.formatA2ADashboardPageLinks'}"  custom:flag="{i18n>assurancehistorical}" class="sapUiSmallMarginBottom sapUiSmallMarginTop misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>assurancehistorical}" press="onA2ADashboardListItemPress"/>
+										</VBox>
+										<VBox width="23%" class="misLandingA2ADashboadSection" justifyContent="SpaceBetween">
+											<core:Icon custom:flag="{i18n>assuranceLive}" src="sap-icon://business-by-design" size="1.3rem" color="#ff033c" press="onA2ADashboardListItemPress"/>
+											<Link href="{parts: ['i18n>assuranceLive', 'viewModel>/sOrgID'], formatter: '.formatA2ADashboardPageLinks'}"  custom:flag="{i18n>assuranceLive}" class="sapUiSmallMarginBottom sapUiSmallMarginTop misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>assuranceLive}" press="onA2ADashboardListItemPress"/>
+										</VBox>
+										<VBox width="23%" class="misLandingA2ADashboadSection" justifyContent="SpaceBetween">
+											<core:Icon custom:flag="{i18n>landingActionLiveDashboard}" src="sap-icon://business-by-design" size="1.3rem" color="#ff033c" press="onA2ADashboardListItemPress"/>
+											<Link href="{parts: ['i18n>landingActionLiveDashboard', 'viewModel>/sOrgID'], formatter: '.formatA2ADashboardPageLinks'}"  custom:flag="{i18n>landingActionLiveDashboard}" class="sapUiSmallMarginBottom sapUiSmallMarginTop misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>landingActionLiveDashboard}" press="onA2ADashboardListItemPress"/>
+										</VBox>
+									</HBox>
+								</layout:Grid>
+							</f:content>
+						</f:Card>
+					</VBox>
+					<VBox >
+						<f:Card>
+							<f:header>
+								<card:Header title="{i18n>riskAssuranceLinkLabel}" subtitle=""/>
+							</f:header>
+							<f:content>
+								<VBox>
+									<HBox class="misLandingPageAllSectionListItem">
+										<core:Icon src="sap-icon://shield" size="1.3rem" color="#ff033c"/>
+										<Link href="{parts: ['i18n>riskAssuranceTabSubTitle', 'viewModel>/sOrgID'], formatter: '.formatA2APageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>riskAssuranceTabSubTitle}" press="onA2AListItemPress"/>
+									</HBox>
+									<HBox class="misLandingPageAllSectionListItem">
+										<core:Icon src="sap-icon://approvals" size="1.3rem" color="#ff033c"/>
+										<Link href="{parts: ['i18n>generalExportFindingTabText', 'viewModel>/sOrgID'], formatter: '.formatA2APageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>generalExportFindingTabText}" press="onA2AListItemPress"/>
+									</HBox>
+									<HBox class="misLandingPageAllSectionListItem">
+										<core:Icon src="sap-icon://complete" size="1.3rem" color="#ff033c"/>
+										<Link href="{parts: ['i18n>generalAssuranceActions', 'viewModel>/sOrgID'], formatter: '.formatA2APageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>generalAssuranceActions}" press="onA2AListItemPress"/>
+									</HBox>
+									<HBox class="misLandingPageAllSectionListItem">
+										<core:Icon src="sap-icon://disconnected" size="1.3rem" color="#ff033c"/>
+										<Link href="{parts: ['i18n>assuranceRelations', 'viewModel>/sOrgID'], formatter: '.formatA2APageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>assuranceRelations}" press="onA2AListItemPress"/>
+									</HBox>
+								</VBox>
+							</f:content>
+						</f:Card>
+
+						<f:Card class="sapUiSmallMarginTop">
+							<f:header>
+								<card:Header class="misLandingPageCardHeader" title="{i18n>meetingTabTitle}"/>
+							</f:header>
+							<f:content>
+								<VBox>
+									<HBox class="misLandingPageAllSectionListItem">
+										<core:Icon src="sap-icon://SAP-icons-TNT/start-timer-event" size="1.3rem" color="#ff033c"/>
+										<Link href="{parts: ['i18n>meetingTabTitle', 'viewModel>/sOrgID'], formatter: '.formatA2APageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>meetingTabTitle}" press="onA2AListItemPress"/>
+									</HBox>
+								</VBox>
+							</f:content>
+						</f:Card>
+					</VBox>
+					<VBox>
+						<f:Card >
+							<f:header>
+								<card:Header class="misLandingPageCardHeader" title="{i18n>landingPageIndicatorSection}"/>
+							</f:header>
+							<f:content>
+								<VBox>
+									<HBox class="misLandingPageAllSectionListItem">
+										<core:Icon src="sap-icon://vertical-bar-chart-2" size="1.3rem" color="#ff033c"/>
+										<Link href="{parts: ['i18n>generalTagFilterAndText', 'viewModel>/sOrgID'], formatter: '.formatA2APageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>generalTagFilterAndText}" press="onA2AListItemPress"/>
+									</HBox>
+									<HBox class="misLandingPageAllSectionListItem">
+										<core:Icon src="sap-icon://vertical-bar-chart-2" size="1.3rem" color="#ff033c"/>
+										<Link href="{parts: ['i18n>indicatorManualRadioButtonText', 'viewModel>/sOrgID'], formatter: '.formatA2APageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>indicatorManualRadioButtonText}" press="onA2AListItemPress"/>
+									</HBox>
+									<HBox class="misLandingPageAllSectionListItem">
+										<core:Icon src="sap-icon://vertical-bar-chart-2" size="1.3rem" color="#ff033c"/>
+										<Link href="{parts: ['i18n>generalLive', 'viewModel>/sOrgID'], formatter: '.formatA2APageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>generalLive}" press="onA2AListItemPress"/>
+									</HBox>
+									<HBox class="misLandingPageAllSectionListItem">
+										<core:Icon src="sap-icon://vertical-bar-chart-2" size="1.3rem" color="#ff033c"/>
+										<Link href="{parts: ['i18n>generalPublished', 'viewModel>/sOrgID'], formatter: '.formatA2APageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>generalPublished}" press="onA2AListItemPress"/>
+									</HBox>
+									<HBox class="misLandingPageAllSectionListItem">
+										<core:Icon src="sap-icon://vertical-bar-chart-2" size="1.3rem" color="#ff033c"/>
+										<Link href="{parts: ['i18n>generalNotPublished', 'viewModel>/sOrgID'], formatter: '.formatA2APageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>generalNotPublished}" press="onA2AListItemPress"/>
+									</HBox>
+									<HBox class="misLandingPageAllSectionListItem">
+										<core:Icon src="sap-icon://vertical-bar-chart-2" size="1.3rem" color="#ff033c"/>
+										<Link href="{parts: ['i18n>indicatorPerformanceToggle', 'viewModel>/sOrgID'], formatter: '.formatA2APageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>indicatorPerformanceToggle}" press="onA2AListItemPress"/>
+									</HBox>
+								</VBox>
+							</f:content>
+						</f:Card>
+					</VBox>
+				</layout:Grid>
+			</VBox>
+			<VBox width="100%" class="misLandingContainer sapUiMediumMarginTop">
+				<Label class="misLandingPageSectionHeader sapUiSmallMarginBottom sapUiSmallMarginBegin" design="Bold" text="{i18n>landingExploreSection}"/>
+				<layout:Grid containerQuery="true">
+					<HBox width="100%" justifyContent="SpaceBetween">
+						<layoutData>
+							<layout:GridData spanXL="5" spanL="5" spanM="6" spanS="12"/>
+						</layoutData>
+						<VBox class="misLandingPageExploreFirstSectionCards">
+							<f:Card>
+								<f:content>
+									<VBox>
+										<HBox class="misLandingPageAllSectionListItem">
+											<core:Icon src="sap-icon://checklist-item-2" size="1.3rem" color="#ff033c"/>
+											<Link href="{parts: ['i18n>generalAmbitionStatements', 'viewModel>/sOrgID'], formatter: '.formatExplorePageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>generalAmbitionStatements}" press="onExploreListItemPress"/>
+										</HBox>
+										<HBox class="misLandingPageAllSectionListItem">
+											<core:Icon src="sap-icon://goal" size="1.3rem" color="#ff033c"/>
+											<Link href="{parts: ['i18n>generalStrategicObjectives', 'viewModel>/sOrgID'], formatter: '.formatExplorePageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>generalStrategicObjectives}" press="onExploreListItemPress"/>
+										</HBox>
+									</VBox>
+								</f:content>
+							</f:Card>
+						</VBox>
+						<VBox class="misLandingPageExploreFirstSectionCards">
+							<f:Card>
+								<f:content>
+									<VBox>
+										<HBox class="misLandingPageAllSectionListItem">
+											<core:Icon src="sap-icon://screen-split-two" size="1.3rem" color="#ff033c"/>
+											<Link href="{parts: ['i18n>riskTabTitle', 'viewModel>/sOrgID'], formatter: '.formatExplorePageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>riskTabTitle}" press="onExploreListItemPress"/>
+										</HBox>
+										<HBox class="misLandingPageAllSectionListItem">
+											<core:Icon src="sap-icon://master-task-triangle" size="1.3rem" color="#ff033c"/>
+											<Link href="{parts: ['i18n>generalExportRiskIssuesTabText', 'viewModel>/sOrgID'], formatter: '.formatExplorePageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>generalExportRiskIssuesTabText}" press="onExploreListItemPress"/>
+										</HBox>
+										<HBox class="misLandingPageAllSectionListItem">
+											<core:Icon src="sap-icon://table-view" size="1.3rem" color="#ff033c"/>
+											<Link href="{parts: ['i18n>generalExportTaskRisksTabText', 'viewModel>/sOrgID'], formatter: '.formatExplorePageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>generalExportTaskRisksTabText}" press="onExploreListItemPress"/>
+										</HBox>
+									</VBox>
+								</f:content>
+							</f:Card>
+						</VBox>
+						<VBox class="misLandingPageExploreFirstSectionCards">
+							<f:Card>
+								<f:content>
+									<VBox>
+										<HBox class="misLandingPageAllSectionListItem">
+											<core:Icon src="sap-icon://complete" size="1.3rem" color="#ff033c"/>
+											<Link href="{parts: ['i18n>generalActions', 'viewModel>/sOrgID'], formatter: '.formatExplorePageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>generalActions}" press="onExploreListItemPress"/>
+										</HBox>
+										<HBox class="misLandingPageAllSectionListItem">
+											<core:Icon src="sap-icon://task" size="1.3rem" color="#ff033c"/>
+											<Link href="{parts: ['i18n>landingTaskWithinActions', 'viewModel>/sOrgID'], formatter: '.formatExplorePageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>landingTaskWithinActions}" press="onExploreListItemPress"/>
+										</HBox>
+									</VBox>
+								</f:content>
+							</f:Card>
+						</VBox>
+					</HBox>
+					<HBox width="100%" justifyContent="SpaceBetween">
+						<layoutData>
+							<layout:GridData spanXL="3" spanL="3" spanM="6" spanS="12"/>
+						</layoutData>
+						<VBox class="misLandingPageExploreSecondSectionCards">
+							<f:Card>
+								<f:content>
+									<VBox>
+										<HBox class="misLandingPageAllSectionListItem">
+											<core:Icon src="sap-icon://vertical-bar-chart-2" size="1.3rem" color="#ff033c"/>
+											<Link href="{parts: ['i18n>generalIndicators', 'viewModel>/sOrgID'], formatter: '.formatExplorePageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>generalIndicators}" press="onExploreListItemPress"/>
+										</HBox>
+										<HBox class="misLandingPageAllSectionListItem">
+											<core:Icon src="sap-icon://vertical-bar-chart-2" size="1.3rem" color="#ff033c"/>
+											<Link href="{parts: ['i18n>landingAdminofIndicators', 'viewModel>/sOrgID'], formatter: '.formatExplorePageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>landingAdminofIndicators}" press="onExploreListItemPress"/>
+										</HBox>
+										<HBox class="misLandingPageAllSectionListItem">
+											<core:Icon src="sap-icon://vertical-bar-chart-2" size="1.3rem" color="#ff033c"/>
+											<Link href="{parts: ['i18n>reportTemplatesLinkText', 'viewModel>/sOrgID'], formatter: '.formatExplorePageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>reportTemplatesLinkText}" press="onExploreListItemPress"/>
+										</HBox>
+									</VBox>
+								</f:content>
+							</f:Card>
+						</VBox>
+						<VBox class="misLandingPageExploreSecondSectionCards">
+							<f:Card>
+								<f:content>
+									<VBox>
+										<HBox class="misLandingPageAllSectionListItem">
+											<core:Icon src="sap-icon://vertical-bar-chart-2" size="1.3rem" color="#ff033c"/>
+											<Link href="{parts: ['i18n>reportDefinitionFilterBarHeader', 'viewModel>/sOrgID'], formatter: '.formatExplorePageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>reportDefinitionFilterBarHeader}" press="onExploreListItemPress"/>
+										</HBox>
+										<HBox class="misLandingPageAllSectionListItem">
+											<core:Icon src="sap-icon://vertical-bar-chart-2" size="1.3rem" color="#ff033c"/>
+											<Link href="{parts: ['i18n>landingIndicatorMassUpdate', 'viewModel>/sOrgID'], formatter: '.formatExplorePageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>landingIndicatorMassUpdate}" press="onExploreListItemPress"/>
+										</HBox>
+									</VBox>
+								</f:content>
+							</f:Card>
+						</VBox>
+					</HBox>
+					<HBox width="100%" justifyContent="SpaceBetween">
+						<layoutData>
+							<layout:GridData spanXL="4" spanL="4" spanM="6" spanS="12"/>
+						</layoutData>
+						<VBox class="misLandingPageExploreThirdSectionCards">
+							<f:Card>
+								<f:content>
+									<VBox>
+										<HBox class="misLandingPageAllSectionListItem">
+											<core:Icon src="sap-icon://shield" size="1.3rem" color="#ff033c"/>
+											<Link href="{parts: ['i18n>riskAssuranceTabSubTitle', 'viewModel>/sOrgID'], formatter: '.formatExplorePageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>riskAssuranceTabSubTitle}" press="onExploreListItemPress"/>
+										</HBox>
+										<HBox class="misLandingPageAllSectionListItem">
+											<core:Icon src="sap-icon://approvals" size="1.3rem" color="#ff033c"/>
+											<Link href="{parts: ['i18n>generalExportFindingTabText', 'viewModel>/sOrgID'], formatter: '.formatExplorePageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>generalExportFindingTabText}" press="onExploreListItemPress"/>
+										</HBox>
+										<HBox class="misLandingPageAllSectionListItem">
+											<core:Icon src="sap-icon://complete" size="1.3rem" color="#ff033c"/>
+											<Link href="{parts: ['i18n>generalAssuranceActions', 'viewModel>/sOrgID'], formatter: '.formatExplorePageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>generalAssuranceActions}" press="onExploreListItemPress"/>
+										</HBox>
+									</VBox>
+								</f:content>
+							</f:Card>
+						</VBox>
+						<VBox class="misLandingPageExploreThirdSectionCards">
+							<f:Card>
+								<f:content>
+									<VBox>
+										<HBox class="misLandingPageAllSectionListItem">
+											<core:Icon src="sap-icon://SAP-icons-TNT/start-timer-event" size="1.3rem" color="#ff033c"/>
+											<Link href="{parts: ['i18n>meetingTabTitle', 'viewModel>/sOrgID'], formatter: '.formatExplorePageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>meetingTabTitle}" press="onExploreListItemPress"/>
+										</HBox>
+										<HBox class="misLandingPageAllSectionListItem">
+											<core:Icon src="sap-icon://action-settings" size="1.3rem" color="#ff033c"/>
+											<Link href="{parts: ['i18n>landingAccessRightforObjects', 'viewModel>/sOrgID'], formatter: '.formatExplorePageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>landingAccessRightforObjects}" press="onExploreListItemPress"/>
+										</HBox>
+										<HBox class="misLandingPageAllSectionListItem">
+											<core:Icon src="sap-icon://action-settings" size="1.3rem" color="#ff033c"/>
+											<Link href="{parts: ['i18n>landingAccessRightsRoles', 'viewModel>/sOrgID'], formatter: '.formatExplorePageLinks'}" class="misLandingPageA2ASectionDashboardHeaderLink" wrapping="true" text="{i18n>landingAccessRightsRoles}" press="onExploreListItemPress"/>
+										</HBox>
+									</VBox>
+								</f:content>
+							</f:Card>
+						</VBox>
+					</HBox>
+				</layout:Grid>
+			</VBox>
+			<VBox width="100%" class="misLandingContainer sapUiMediumMarginTop">
+				<Toolbar class="misChartviewToolbar sapUiSmallMarginBottom">
+					<content>
+						<Label class="misLandingPageSectionHeader sapUiSmallMarginBegin" design="Bold" text="{i18n>landingMyAreaSection}"/>
+						<Button icon="sap-icon://person-placeholder" text="Go To MyArea" class="misMyAreaFilterButton sapUiSmallMarginBegin sapUiTinyMarginTop sapUiTinyMarginBottom" tooltip="Go To MyArea" press="onPressMyArea"/>
+						<ToolbarSpacer/>
+						<!-- <Button icon="sap-icon://multi-select" text="Select Favourite Tile" class="misMyAreaFilterButton" tooltip="Select Favourite Tile" press="onPressSelectFavouriteTile"/>	 -->
+					</content>
+				</Toolbar>
+				<HBox justifyContent="SpaceBetween" width="{= ${device>/misMobile} ? '100%':'60%'}" direction="{= ${device>/misMobile} ? 'Column':'Row'}">
+					<core:Fragment fragmentName="mis.features.dashboards.Dependencies.MyBookmarksTile" type="XML" />
+					<core:Fragment fragmentName="mis.features.dashboards.Dependencies.MyFocusTile" type="XML" />
+					<core:Fragment fragmentName="mis.features.dashboards.Dependencies.MyRolesTile" type="XML" />
+					<core:Fragment fragmentName="mis.features.dashboards.Dependencies.MyFavoritesTile" type="XML" />
+				</HBox>
+			</VBox>
+		</VBox>
+	</ScrollContainer>
+</core:FragmentDefinition>

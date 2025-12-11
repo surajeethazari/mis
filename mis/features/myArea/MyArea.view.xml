@@ -1,0 +1,61 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns:c="mis.common.controls" xmlns:core="sap.ui.core" xmlns:table="sap.ui.table" xmlns:l="sap.ui.layout" 
+xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" controllerName="mis.features.myArea.MyArea" displayBlock="true" xmlns="sap.m"
+xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<ScrollContainer height="100%" width="100%" vertical="true" horizontal="false" focusable="false" class="myAreaContentColor">
+		<VBox class="myAreaTitleColor">
+			<FlexBox  width="100%" justifyContent="Center" >				
+				<Title text="Welcome to MIS (Management Information System)" class="myArea-title" id="pageIDTitle"/>
+			</FlexBox>
+		</VBox>
+		
+		<VBox class="myAreaChartView">			
+			<HBox class="overview-header">
+				<l:HorizontalLayout>
+					<HBox>
+						<core:Icon press="onPressNavigateToA2A"
+							src="sap-icon://home"
+							decorative="false"
+							size="25px"
+							color="#ff033c"
+							class="misSecurityClassificationAccessUserIcon"
+							tooltip="{i18n>navigationHomeAdvancedNavListItem}" />
+						<Title text="My Area - {userContext>/FirstName} {userContext>/LastName}" class="sapUiTinyMarginTop myArea-content sapUiSmallMarginBegin" id="testingIDTitle" />
+					</HBox>
+					<l:layoutData>
+						<FlexItemData growFactor="1" />
+					</l:layoutData>
+				</l:HorizontalLayout>	
+				<c:MenuButton class="misButtonExport sapUiTinyMarginEnd" text="{i18n>dashboards}" enabled="{overviewRoot>ChangeProperties/CanEditA2A}"
+>
+							<Menu class="misOverViewQuickAddMenu" itemSelected="onDashboardClick">
+								<MenuItem text="{i18n>myAreaDashboard}" app:type="MAD" />
+								<MenuItem text="{i18n>a2aFullDashboard}" app:type="AFD"/>
+								<MenuItem text="{i18n>a2aAttentionDashboard}" app:type="AAD"/>
+								<MenuItem text="{i18n>indicatorDashboard}" app:type="ID" />
+								<MenuItem text="{i18n>riskLive}" app:type="RL" />
+								<MenuItem text="{i18n>assurancehistorical}" app:type="AH" />
+								<MenuItem text="{i18n>assuranceLive}" app:type="AL" />
+								<MenuItem text="{i18n>actionLive}" app:type="A" />
+							</Menu>
+				</c:MenuButton>	
+				<Button press="onShowInformationLink"
+					text="{i18n>a2aHelpText}"
+					tooltip="{i18n>meetingInformationItemText}"
+					id="idInformation"
+					class="misButtonInfo"/>			
+			</HBox>
+			
+			<IconTabBar id="testingID2ndLevelIconTabBar" class="sapUiResponsiveContentPadding" expandable="false" select="onTabSelect" selectedKey="{viewModel>/sSelectedTabKey}">
+				<items>
+					<IconTabFilter key="Dashboard" text="{i18n>myAreaChartView}">
+						<core:Fragment fragmentName="mis.features.dashboards.MyArea.ChartView" type="XML" />
+					</IconTabFilter>
+					
+					<IconTabFilter key="Actions" text="{i18n>myAreaListView}">
+						<core:Fragment fragmentName="mis.features.myArea.ListView" type="XML" />
+					</IconTabFilter>
+				</items>
+			</IconTabBar>
+		</VBox>
+	</ScrollContainer>
+</mvc:View>

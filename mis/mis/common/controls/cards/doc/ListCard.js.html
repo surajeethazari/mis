@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: ListCard.js</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: ListCard.js</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>sap.ui.define([
+	"./library",
+	"./StandardCard",
+	"./utils/Utils",
+	"sap/m/List",
+	"sap/ui/model/Filter",
+	"sap/ui/model/FilterOperator"
+], function(
+	library, StandardCard, Utils, List, Filter, FilterOperator
+) {
+	"use strict";
+
+	/////////////////////////////////////////////// Hidden Functions ///////////////////////////////////////////////
+
+
+
+	/////////////////////////////////////////////// Class Definition ///////////////////////////////////////////////
+
+
+	var ListCard = StandardCard.extend("mis.common.controls.cards.ListCard", {
+		metadata: {
+			aggregations: {
+				_list: {
+					type: "sap.m.List",
+					multiple: false
+				}
+			}
+		},
+		renderer: "mis.common.controls.cards.CardRenderer"
+	});
+
+
+	/////////////////////////////////////////////// Control Lifecycle //////////////////////////////////////////////
+
+	ListCard.prototype.init = function() {
+		StandardCard.prototype.init.apply(this, arguments);
+
+		this.addCardOption("width/height", {
+			title: "Size",
+			values: ["2/2"]
+		});
+
+		this._oList = new List();
+		this.setAggregation("_list", this._oList);
+		this.addContent(this._oList);
+
+		this.addStyleClass("misListCard");
+		this._oList.addStyleClass("misListCardList");
+	};
+
+
+	////////////////////////////////////////// Property Getter and Setter //////////////////////////////////////////
+
+	///////////////////////////////////////// Aggregation Getter and Setter ////////////////////////////////////////
+
+	//////////////////////////////////////////////// Public Methods ////////////////////////////////////////////////
+
+	/**
+	 * @public
+	 * @function
+	 * @name mis.common.controls.cards.Card#getListItem
+	 */
+	ListCard.prototype.getListItem = function() {
+		throw new Error("[ListCard] getListItem not implemented in child class");
+	};
+
+	/**
+	 * @public
+	 * @function
+	 * @name mis.common.controls.cards.Card#getBindingPath
+	 */
+	ListCard.prototype.getBindingPath = function(mConfiguration) {
+		throw new Error("[ListCard] getBindingPath not implemented in child class");
+	};
+
+	/**
+	 * @public
+	 * @function
+	 * @name mis.common.controls.cards.Card#getFilters
+	 */
+	ListCard.prototype.getFilters = function() {
+		return [];
+	};
+
+	/**
+	 * @public
+	 * @function
+	 * @name mis.common.controls.cards.Card#getSorters
+	 */
+	ListCard.prototype.getSorters = function() {
+		return [];
+	};
+
+	///////////////////////////////////////////////// Event Handler ////////////////////////////////////////////////
+
+	ListCard.prototype.onConfigurationChange = function() {
+		var mConfiguration = this.getConfiguration();
+		if (!this._oList || !mConfiguration) {
+			return;
+		}
+		this.setBusy(true);
+
+
+		this._oList.bindAggregation("items", {
+			path: this.getBindingPath(mConfiguration),
+			length: 4,
+			filters: [
+				new Filter("MISSolutionID", FilterOperator.EQ, mConfiguration.MISSolutionID),
+				new Filter("PeriodID", FilterOperator.EQ, mConfiguration.PeriodID),
+				new Filter("OrgID", FilterOperator.EQ, mConfiguration.OrgID)
+			].concat(this.getFilters()),
+			template: this.getListItem()
+		});
+
+		Utils.bindingGotData(this._oList, "items").then(
+			this.setBusy.bind(this, false, undefined)
+		);
+	};
+
+	/////////////////////////////////////////////// Private Functions //////////////////////////////////////////////
+
+
+	return ListCard;
+
+});</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="mis.common.controls.cards.BoundItem.html">BoundItem</a></li><li><a href="mis.common.controls.cards.Card.html">Card</a></li><li><a href="mis.common.controls.cards.CardGroup.html">CardGroup</a></li><li><a href="mis.common.controls.cards.CardLayout.html">CardLayout</a></li><li><a href="mis.common.controls.cards.chart.ActionRingChart.html">ActionRingChart</a></li><li><a href="mis.common.controls.cards.chart.NumberChartItem.html">NumberChartItem</a></li><li><a href="mis.common.controls.cards.dialogs.CardConfigurationDialog.html">CardConfigurationDialog</a></li><li><a href="mis.common.controls.cards.dialogs.GroupConfigurationDialog.html">GroupConfigurationDialog</a></li><li><a href="mis.common.controls.cards.DomBasedCard.html">DomBasedCard</a></li><li><a href="mis.common.controls.cards.lib.ActionRingChartCard.html">ActionRingChartCard</a></li><li><a href="mis.common.controls.cards.OrgUnitCards.html">OrgUnitCards</a></li><li><a href="mis.common.controls.cards.RiskChartCard.html">RiskChartCard</a></li><li><a href="mis.common.controls.cards.SimpleCard.html">SimpleCard</a></li><li><a href="mis.common.controls.cards.StandardCard.html">StandardCard</a></li><li><a href="mis.common.controls.cards.utils.ConfigurationStore.html">ConfigurationStore</a></li><li><a href="mis.common.controls.cards.utils.MisUtils.html">MisUtils</a></li><li><a href="mis.common.controls.cards.utils.Utils.html">Utils</a></li></ul><h3>Namespaces</h3><ul><li><a href="mis.common.controls.cards.html">cards</a></li><li><a href="mis.common.controls.cards.charts.html">charts</a></li><li><a href="mis.common.controls.cards.constants.html">constants</a></li><li><a href="mis.common.controls.cards.dialogs.html">dialogs</a></li><li><a href="mis.common.controls.cards.lib.html">lib</a></li><li><a href="mis.common.controls.cards.utils.html">utils</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 3.5.5</a> on Mon Sep 24 2018 11:07:09 GMT+0200 (W. Europe Daylight Time)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

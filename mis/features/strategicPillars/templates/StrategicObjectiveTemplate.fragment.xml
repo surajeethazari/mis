@@ -1,0 +1,14 @@
+<!-- Strategic Objective Template -->
+<CustomListItem xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:c="mis.common.controls">
+	<c:PrefixedLink
+		createdDate="{path: 'strategicPillarsOverview>CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+		createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+		notificationProperties="{strategicPillarsOverview>NotificationProperties}"
+		changeProperties="{strategicPillarsOverview>ChangeProperties}"
+		prefix="{parts: [{path:'strategicPillarsOverview>OrgID'}, {path:'strategicPillarsOverview>OrgName'}, {path:'strategicPillarsOverview>SharedOrgID'}], formatter:'._formatterSharedTextObjectIndicator'}"
+		class="sharedOrgUnitPrefixedLink"
+		prefixSeparator=""
+		linkText="{strategicPillarsOverview>Subject}"
+		href="{parts: ['strategicPillarsOverview>ID', 'strategicPillarsOverview>PeriodID'], formatter:'._formatterUrlForStrategicObjective'}"
+		wrapping="true" />
+</CustomListItem>

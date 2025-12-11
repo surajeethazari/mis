@@ -1,0 +1,70 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<ViewSettingsDialog
+		confirm="handleConfirm">
+		<sortItems>			
+			<ViewSettingsItem text="{i18n>generalRiskTitle}" key="Subject" />
+			<ViewSettingsItem text="{i18n>generalRiskCategory}" key="RiskCategory" />
+
+		</sortItems>
+		<filterItems>
+
+<!-- TODO: use special filter? or one combined field? but do we need separated fields somewhere? -->						
+			<ViewSettingsCustomItem
+				text="{i18n>generalRiskTitle}"
+				key="Subject">
+				<customControl>
+					<Input />
+				</customControl>
+			</ViewSettingsCustomItem>
+			<ViewSettingsFilterItem
+				text="{i18n>generalRiskCategory}"
+				key="RiskCategoryID"
+				items="{
+					path: 'vh>/RiskCategoryVHSet',
+					filters: [{
+						path: 'Level',
+						operator: 'EQ',
+						value1: '0'
+					}]
+				}"
+				multiSelect="true"
+				custom:mobileVisibleCheck="true">
+				<items>
+					<ViewSettingsItem text="{vh>RiskCategory}" key="RiskCategoryID|{vh>RiskCategoryID}" />
+				</items>
+			</ViewSettingsFilterItem>	
+			
+			<ViewSettingsFilterItem
+				text="{i18n>generalTrend}"
+				key="TrendID"
+				items="{
+					path: 'vh>/RiskTrendVHSet',
+					parameters: {
+						additionalElement: {
+							'TrendID': ' ',
+							'Trend': 'Missing'
+						}
+					}
+				}"
+				multiSelect="true"
+				custom:mobileVisibleCheck="true">
+				<items>
+					<ViewSettingsItem text="{vh>Trend}" key="TrendID|{vh>TrendID}" />
+				</items>
+			</ViewSettingsFilterItem>
+			
+			<ViewSettingsFilterItem
+				text="{i18n>generalStatus}"
+				key="StatusID"
+				items="{vh>/StatusVHSet}"
+				multiSelect="true">
+				<items>
+					<ViewSettingsItem text="{vh>Status}" key="StatusID|{vh>StatusID}" />
+				</items>
+			</ViewSettingsFilterItem>		
+		</filterItems>
+	</ViewSettingsDialog>
+</core:FragmentDefinition>

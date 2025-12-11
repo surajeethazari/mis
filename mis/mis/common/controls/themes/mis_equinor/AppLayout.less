@@ -1,0 +1,29 @@
+.misAppLayout {
+	display: grid;
+	grid-template-areas: "n c";
+	grid-template-columns: 2.5rem 1fr;
+	box-sizing: border-box;
+	height: 100%;
+	width: 100%;
+	background: aliceblue;
+	
+	.misAppLayoutNavigation {
+		grid-area: n;
+
+	}
+
+	.misAppLayoutContent {
+		grid-area: c;
+		overflow: hidden;
+
+		> .sapUiView {
+			height: 100%;
+			box-sizing: border-box;
+		}
+
+		> .misSolutionView,
+		> .misMyAreaView {
+			padding-left: 0.5rem;
+		}
+	}
+}

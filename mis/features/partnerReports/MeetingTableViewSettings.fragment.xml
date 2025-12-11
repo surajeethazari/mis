@@ -1,0 +1,80 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<ViewSettingsDialog
+		confirm="handleConfirm">
+		<sortItems>
+			<ViewSettingsItem text="{i18n>generalTitle}" key="Subject" />
+			<ViewSettingsItem text="{i18n>meetingStartDateAndTimeViewSettingsItemLabel}" key="StartDate" />
+		</sortItems>
+<!--
+		<groupItems>
+			<ViewSettingsItem text="Perspective" key="Perspective" />
+			<ViewSettingsItem text="Responsible Person" key="PersonResp" />
+			<ViewSettingsItem text="Status" key="Status" />
+			<ViewSettingsItem text="Outcome" key="Outcome" />
+			<ViewSettingsItem text="Completion Rate" key="CompletionRate" />
+		</groupItems>
+-->
+		<filterItems>
+			<ViewSettingsCustomItem
+				text="{i18n>generalTitle}"
+				key="Subject">
+				<customControl>
+					<Input  />
+				</customControl>
+			</ViewSettingsCustomItem>
+			<!-- <ViewSettingsCustomItem
+				text="{i18n>meetingStartDateAndTimeViewSettingsItemLabel}"
+				key="StartDate">
+				<customControl>
+					<DatePicker />
+				</customControl>
+			</ViewSettingsCustomItem> -->
+			<ViewSettingsCustomItem
+				text="{i18n>meetingFilterDateLabel}"
+				key="StartDate">
+				<customControl>
+					<DateRangeSelection displayFormat="short"/>
+				</customControl>
+			</ViewSettingsCustomItem>
+			<ViewSettingsCustomItem
+				id="idTableSettingsOwner"
+				text="{i18n>generalOwner}"
+				key="OwnerFilter">
+				<customControl>
+					<MultiInput
+						showValueHelp="true"
+						valueHelpOnly="true"
+						valueHelpRequest="onOwnerValueHelp"
+						enableMultiLineMode="true"
+						 />
+				</customControl>
+			</ViewSettingsCustomItem>
+			<ViewSettingsCustomItem
+				id="idTableSettingsOrganizer"
+				text="{i18n>generalParticipants}"
+				key="OrganizerFilter">
+				<customControl>
+					<MultiInput
+						showValueHelp="true"
+						valueHelpOnly="true"
+						valueHelpRequest="onOrganizerValueHelp"
+						enableMultiLineMode="true"
+						 />
+				</customControl>
+			</ViewSettingsCustomItem>
+			<ViewSettingsFilterItem
+				text="{i18n>generalNotifications}"
+				multiSelect="true"
+				key="NotificationProperties/IsNew@NotificationProperties/IsSoon"
+				>
+				<items>
+					<ViewSettingsItem custom:OrGroup="1" text="{i18n>accessRestrictionNotificationNew}" key="NotificationProperties/IsNew|true" />
+					<ViewSettingsItem custom:OrGroup="1" text="{i18n>accessRestrictionNotificationSoon}" key="NotificationProperties/IsSoon|true" />
+				</items>
+			</ViewSettingsFilterItem>
+		</filterItems>
+	</ViewSettingsDialog>
+</core:FragmentDefinition>

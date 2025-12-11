@@ -1,0 +1,19 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m" xmlns:c="mis.common.controls" xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<ColumnListItem vAlign="Middle"  >
+		<cells>
+			<!-- <Link text="{parts: ['Description', 'Link'], formatter:'._formatterLink'}" enabled="{viewModel>/bMyBookmarkItemLink}"
+				tooltip="{i18n>generalDescription}" href="{Link}" target="_blank" press="handleLinkPress"/> -->
+			<c:PrefixedLink
+				enabled="{viewModel>/bMyBookmarkItemLink}"
+				href="{Link}"
+				class="sapUiTinyMarginBegin bookmarkTileLink" target="_blank"
+				linkText="{parts: [{path: 'Description'}, {path: 'Link'}], formatter: '._formatterBookmarkLink'}"
+				wrapping="true" tooltip="{i18n>generalDescription}" />
+			<core:Icon
+				visible="{viewModel>/bShowDeleteIndOnBookmarkList}"
+				press="onDeleteLink"
+				src="sap-icon://sys-cancel">
+			</core:Icon>
+		</cells>
+	</ColumnListItem>
+</core:FragmentDefinition>

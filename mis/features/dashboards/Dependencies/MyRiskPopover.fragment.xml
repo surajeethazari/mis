@@ -1,0 +1,84 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core"
+	xmlns:viz="sap.viz.ui5.controls" xmlns:ui="sap.ui.table"
+	xmlns:c="mis.common.controls">
+	<VBox>
+		<Toolbar design="Transparent" class="sapMListHdrTBar">
+			<Title text="{i18n>myAreaRiskTileTitle}" />
+		</Toolbar>
+		<ScrollContainer>
+			<List
+				growing="false"
+				busyIndicatorDelay="0"
+				noDataText=" "
+				mode="None" items="{path: '/'}">
+				<CustomListItem>
+					<FlexBox alignItems="Center" justifyContent="Start">
+						<items>
+							<VBox width="270px"
+								class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom sapUiSmallMarginEnd">
+								<layoutData>
+									<FlexItemData growFactor="1" />
+								</layoutData>
+
+								<!-- Show a Link (including notifications), but
+								do not react on clicking for published actions -->
+								<c:PopoverTitleLink
+									createdDate="{path: 'CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+									createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+									changedTooltip="{i18n>textObjectNotificationRiskRiskIssueChangedTooltip}"
+									notificationProperties="{NotificationProperties}"
+									changeProperties="{ChangeProperties}"
+									class="sharedOrgUnitPrefixedLink sapUiTinyMarginBottom"
+									prefixSeparator=" "
+									linkText="{Subject}"
+									press="onRiskTitlePopoverItemPressed"
+									wrapping="true"
+									href="{parts: ['ID', 'MISSolutionID', 'PeriodID'], formatter:'._formatterUrlForRisk'}"
+									tooltip="{i18n>generalTitle}" />
+								<Text text="{RiskCategory}"
+									tooltip="{i18n>generalRiskCategory}"
+									visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}" />
+
+								<c:RiskImpactTable
+									visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"
+									risk="{}" />
+
+								<HBox >
+									<Text text="{i18n>generalTrend}: " class="misRiskStatusTrendCallout"/>
+									<c:Info text="{path: 'TrendID', formatter: '._formatters.riskTrendIDToText'}"
+										class="misRiskTrendInfoRelatedObjects sapUiTinyMarginBegin"
+										icon="{path: 'TrendID', formatter: '._formatters.riskTrendIDToIcon'}"
+										iconColor="{path: 'TrendID', formatter: '._formatters.riskTrendIDToIconColor'}"
+										visible="{= ${TrendID} !== ''}"/>
+									<Text text="{i18n>riskTrendMissing}" visible="{= ${TrendID} === ''}" class="misRiskTrendMissingText sapUiTinyMarginBegin"/>
+									<Text text="/" class="misRiskStatusTrendCallout sapUiTinyMarginBegin sapUiTinyMarginEnd"/>
+									<Text text="{i18n>generalStatus}: "
+										visible="{= ${StatusText} !== ''}" class="misRiskStatusTrendCallout"/>
+									<Text text="{StatusText}" class="misRiskStatusTrendCallout sapUiTinyMarginBegin"/>
+								</HBox>
+
+								<HBox
+									visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}">
+									<HBox
+										visible="{=${RiskOwner} !== undefined &amp;&amp; ${RiskOwner/FullName} !== '' ? true : false}">
+										<Text text="{RiskOwner/FullName}"
+											tooltip="{i18n>generalResponsible}" />
+										<Text text="/"
+											class="sapUiTinyMarginBegin sapUiTinyMarginEnd" />
+									</HBox>
+									<Text text="{OrgName}"
+										tooltip="{i18n>generalOrganizationalUnit}">
+										<layoutData>
+											<FlexItemData growFactor="1"
+												minWidth="0" />
+										</layoutData>
+									</Text>
+								</HBox>
+							</VBox>
+						</items>
+					</FlexBox>
+				</CustomListItem>
+			</List>
+		</ScrollContainer>
+	</VBox>
+</core:FragmentDefinition>

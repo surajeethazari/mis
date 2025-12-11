@@ -1,0 +1,34 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:l="sap.ui.layout" xmlns:c="mis.common.controls">
+	<CustomListItem>
+		<HBox>
+			<l:VerticalLayout visible="{ path: 'strategicPillarsOverview>', formatter: '._formatterPIVOutComeTrendVisible' }" class="misOverviewStateIconIndicator">
+				<core:Fragment fragmentName="mis.features.strategicPillars.templates.OutcomeTrend" type="XML" />
+			</l:VerticalLayout>
+
+			<c:PrefixedLink
+				createdDate="{path: 'strategicPillarsOverview>CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+				createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+				notificationProperties="{strategicPillarsOverview>NotificationProperties}"
+				changeProperties="{strategicPillarsOverview>ChangeProperties}"
+				prefix="{parts: ['strategicPillarsOverview>OrgID', 'strategicPillarsOverview>OrgName', 'strategicPillarsOverview>SharedOrgID'], formatter:'._formatterSharedTextObjectIndicator'}"
+				class="sharedOrgUnitPrefixedLink"
+				prefixSeparator=""
+				linkText="{strategicPillarsOverview>SubjectConcatenated}"
+				href="{parts: ['strategicPillarsOverview>ID', 'strategicPillarsOverview>PeriodID'], formatter:'._formatterUrlForIndicator'}"
+				wrapping="true"
+				postfixNewline="true"
+				postfixTooltip="false"
+				postfixSeparator="{i18n>indicatorTargetPostfixSeparator}"
+				postfixMaxLength="240"
+				postfix="{strategicPillarsOverview>IVTarget}">
+				<c:tooltip>
+					<core:Fragment fragmentName="mis.features.strategicPillars.templates.IndicatorCallout" type="XML" />
+				</c:tooltip>
+				<c:icons>
+					<c:TextIcon text="{strategicPillarsOverview>LastPublishedIndicator/PeriodName}" class="misNotPublishedIcon" tooltip="{i18n>indicatorLastPublishedIconTooltip} {strategicPillarsOverview>LastPublishedIndicator/PeriodName}" visible="{= ${strategicPillarsOverview>LastPublishedIndicator/PeriodID} !== ${strategicPillarsOverview>PeriodID} &amp;&amp; ${strategicPillarsOverview>PeriodID} !== 'FUTURE' }" href="{parts: ['strategicPillarsOverview>LastPublishedIndicator/ID', 'strategicPillarsOverview>LastPublishedIndicator/PeriodID'], formatter:'._formatterUrlForIndicatorLastPublishedPeriod'}" />
+				</c:icons>
+			</c:PrefixedLink>
+
+		</HBox>
+	</CustomListItem>
+</core:FragmentDefinition>

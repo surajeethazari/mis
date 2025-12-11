@@ -1,0 +1,91 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<ViewSettingsDialog
+		confirm="handleConfirm">
+		<sortItems>
+			<ViewSettingsItem text="{i18n>generalPerspective}" key="Perspective" />
+			<ViewSettingsItem text="{i18n>generalTitle}" key="SubjectConcatenated" />
+			<ViewSettingsItem text="{i18n>generalOutcome}" key="OutcomeID" />
+			<ViewSettingsItem text="{i18n>generalTrend}" key="TrendID" />
+		</sortItems>
+		<groupItems>
+			<ViewSettingsItem text="{i18n>generalPerspective}" key="Perspective" />
+		</groupItems>
+		<filterItems>
+			<ViewSettingsFilterItem
+				text="{i18n>generalPerspective}"
+				key="PerspectiveID"
+				items="{
+					path: 'vh>/PerspectiveVHSet',
+					parameters: {
+						additionalElement: {
+							'Perspective': 'All',
+							'PerspectiveID': ' '
+						}
+					},
+					filters: [{
+						path: 'MISSolution',
+						operator: 'EQ',
+						value1: 'PR'
+					},
+					{path: 'PeriodID',
+						operator: 'EQ',
+						value1: 'CURRENT'}]
+				}"
+				multiSelect="false"
+				custom:mobileVisibleCheck="true">
+				<items>
+					<ViewSettingsItem text="{vh>Perspective}" key="PerspectiveID|{vh>PerspectiveID}" />
+				</items>
+			</ViewSettingsFilterItem>
+			<ViewSettingsCustomItem
+				text="{i18n>generalTitle}"
+				key="SubjectConcatenated">
+				<customControl>
+					<Input  />
+				</customControl>
+			</ViewSettingsCustomItem>
+
+			<ViewSettingsFilterItem
+				text="{i18n>generalOutcome}"
+				key="OutcomeID"
+				items="{
+						path: 'vh>/OutcomeIndicatorVHAllSet'
+					}"
+				multiSelect="true">
+				<items>
+					<ViewSettingsItem text="{vh>Outcome}" key="OutcomeID|{vh>OutcomeID}" />
+				</items>
+			</ViewSettingsFilterItem>
+			
+			<ViewSettingsFilterItem
+				text="{i18n>generalTrend}"
+				key="TrendID"
+				items="{
+						path: 'vh>/TrendVHSet',
+						parameters: {
+							additionalElement: {
+								TrendID: ' ',
+								Trend: '&lt;None&gt;'
+							}
+						}
+					}"
+				multiSelect="true">
+				<items>
+					<ViewSettingsItem text="{vh>Trend}" key="TrendID|{vh>TrendID}" />
+				</items>
+			</ViewSettingsFilterItem>
+			<ViewSettingsFilterItem
+				text="{i18n>generalNotifications}"
+				multiSelect="true"
+				key="NotificationProperties/IsNew"
+				>
+				<items>
+					<ViewSettingsItem text="{i18n>accessRestrictionNotificationNew}" key="NotificationProperties/IsNew|true" />
+				</items>
+			</ViewSettingsFilterItem>
+		</filterItems>
+	</ViewSettingsDialog>
+</core:FragmentDefinition>

@@ -1,0 +1,226 @@
+<mis:QuickEditTable xmlns="sap.m"
+	xmlns:c="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:l="sap.ui.layout"
+	xmlns:u="sap.ui.core.util"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" id="taskRiskActionsTable" class="misRiskTable" allowCreate="false" enableCreate="false" allowEdit="false" enableEdit="false" fixedLayout="true" showSortingIndicator="true" defaultSorter="RiskTrmID" hiddenSorter="Subject" growing="true" growingScrollToLoad="true" dataUpdate="onTrmActionDataUpdate" growingThreshold="30" busyIndicatorDelay="0" optimizations="1" pressLink="onCreateLink" exportType="excel" exportFilename="export_TRM_Risks_Actions" hasExport="true" pressHideChart="onHideChart">
+	<mis:viewSettingsDialog>
+		<c:Fragment fragmentName="mis.features.a2a.trm.TaskRiskActionsTableViewSettings" type="XML" />
+	</mis:viewSettingsDialog>
+
+	<mis:additionalItems2>
+		<mis:MenuButton enabled="{= !${viewModel>/bEditMode} &amp;&amp; ${ChangeProperties/AuthEditTrmRisks} }" class="misQuickEditTblHTMLExportButton" text="{i18n>a2aReportText}" menuPosition="EndBottom">
+			<Menu class="misQuickEditAddMenu" itemSelected="onExportItemSelected" items="{viewModel>/aTaskRiskHTMLExportItems}">
+				<items>
+					<MenuItem text="{viewModel>text}" key="{viewModel>key}" />
+				</items>
+			</Menu>
+		</mis:MenuButton>
+	</mis:additionalItems2>
+
+	<mis:columns>
+		<Column width="6%" custom:sortKey="RiskID">
+			<Text text="{i18n>generalId}" tooltip="{i18n>generalId}" class="misColumnRequired sapUiMediumMarginBegin" />
+		</Column>
+		<Column width="5%" custom:sortKey="ShowOnMatrixChartFlag">
+			<Text text="{i18n>trmChartColumnLabel}" tooltip="{i18n>trmChartColumnLabel}" />
+		</Column>
+		<Column width="6rem" custom:sortKey="Subject">
+			<Text text="{i18n>trmTitleText}" tooltip="{i18n>trmTitleText}" visible="{= !${device>/misMobile}}"/>
+		</Column>
+		<Column width="6%" custom:sortKey="RiskTrmID">
+			<Text text="{i18n>trmColumnTrimIdLabel}" tooltip="{i18n>trmColumnTrimIdLabel}" class="misColumnRequired" />
+		</Column>
+		<Column hAlign="Left" width="8rem" visible="{= !${device>/misMobile} }">
+			<Text text="{i18n>generalActionTitle}" tooltip="{i18n>generalActionTitle}" wrapping="false" />
+		</Column>
+		<Column hAlign="Left" width="6rem" visible="{= !${device>/misMobile} }">
+			<Text text="{i18n>assuranceOrgUnit}" tooltip="{i18n>assuranceOrgUnit}" wrapping="false" />
+		</Column>
+		<Column hAlign="Left" width="6rem" visible="{= !${device>/misMobile} }">
+			<Text text="{i18n>assurancePersonResponsible}" tooltip = "{i18n>assurancePersonResponsible}" wrapping="false" />
+		</Column>
+		<Column hAlign="Left" width="4rem" visible="{= !${device>/misMobile} }">
+			<Text text="{i18n>generalDueDate}" tooltip = "{i18n>generalDueDate}" wrapping="false" />
+		</Column>
+		<Column hAlign="Left" width="3rem" visible="{= !${device>/misMobile} }">
+			<Text text="{i18n>generalStatus}" tooltip = "{i18n>generalStatus}" wrapping="false" />
+		</Column>
+		<Column hAlign="Center" width="3rem" visible="{= !${device>/misMobile} }">
+			<Text text="{i18n>actionOutcome}" tooltip = "{i18n>actionOutcome}" wrapping="false" />
+		</Column>
+		<Column hAlign="Left" width="5rem" visible="{= !${device>/misMobile} }">
+			<Text text="{i18n>generalCompletion}" tooltip = "{i18n>generalCompletion}" wrapping="false" />
+		</Column>
+		<Column hAlign="Left" width="4rem" visible="{= !${device>/misMobile} }">
+			<Text text="{i18n>generalPriority}" tooltip = "{i18n>generalPriority}" wrapping="false" />
+		</Column>
+		<Column hAlign="Left" width="3rem" visible="{= !${device>/misMobile} }">
+			<Text text="{i18n>generalTag}" tooltip = "{i18n>generalTag}" wrapping="false" />
+		</Column>
+	</mis:columns>
+	<mis:displayTemplate>
+		<ColumnListItem class="sapUiSizeCompact">
+			<cells>
+				<!-- ID -->
+				<VBox alignItems="Start" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<Text text="{RiskID}" tooltip="{RiskID}" textAlign="Center" wrapping="false" width="5rem"/>
+				</VBox>
+				<!-- TRM Chart -->
+				<HBox alignItems="Center" class="sapUiSizeCompact" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<ToggleButton icon="sap-icon://screen-split-two" class="misChartAlignment misChartToggleButton sapUiTinyMarginEnd" tooltip="{i18n>trmChartICheckBoxTooltip}" enabled="false" pressed="{path: 'ShowOnMatrixChartFlag', mode:'sap.ui.model.BindingMode.OneWay'}" />
+				</HBox>
+
+				<!-- Title -->
+				<VBox class="sapUiTinyMarginTop sapUiTinyMarginBottom">
+					<mis:PrefixedLink createdDate="{path: 'CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}" changedTooltip="{i18n>textObjectNotificationRiskRiskIssueChangedTooltip}" notificationProperties="{NotificationProperties}" changeProperties="{ChangeProperties}" prefix="{parts: [{path:'OrgID'}, {path:'OrgName'}], formatter:'._formatterSharedTextObjectIndicator'}" class="sharedOrgUnitPrefixedLink" prefixSeparator="" linkText="{Subject}" href="{path:'ID', formatter:'._formatterUrlForRiskTrm'}" tooltip="{i18n>generalTitle}" wrapping="true"/>
+				</VBox>
+
+				<!-- TRM ID -->
+				<VBox alignItems="Start" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<Text text="{RiskTrmID}" tooltip="{RiskTrmID}" wrapping="false" width="15rem"/>
+				</VBox>
+
+				<!-- Related actions -->
+				<VBox items="{path: 'RelatedActions', templateShareable: false}" class="misRiskActivityRisk">
+
+					<FlexBox direction="Row" alignItems="Start" justifyContent="Start" class="">
+
+						<FlexBox direction="Column" class="sapUiTinyMarginEnd textObject-riskActionsLayout">
+							<layoutData>
+								<FlexItemData growFactor="1" minWidth="0"/>
+							</layoutData>
+
+							<mis:PrefixedLink createdDate="{path: 'ObjLinkToAction/CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}" dueDate="{path: 'ObjLinkToAction/DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" dueDateTooltip="{i18n>textObjectNotificationDueTooltip}" changedTooltip="{i18n>textObjectNotificationRiskRiskIssueChangedTooltip}" notificationProperties="{ObjLinkToAction/NotificationProperties}" changeProperties="{ObjLinkToAction/ChangeProperties}" width="100%" class="sharedOrgUnitPrefixedLink" prefixSeparator=" " linkText="{ObjLinkToAction/Subject}" href="{path:'ObjLinkToAction/ID', formatter:'._formatterUrlForAction'}" tooltip="{ObjLinkToAction/Subject}" wrapping="true">
+							</mis:PrefixedLink>
+
+						</FlexBox>
+					</FlexBox>
+				</VBox>
+
+				<!-- ORGANIZATIONAL UNIT -->
+				<VBox items="{path: 'RelatedActions', templateShareable: false}" class="misRiskActivityRisk">
+
+					<FlexBox direction="Row" alignItems="Start" justifyContent="Start" class="">
+
+						<FlexBox direction="Column" class="sapUiTinyMarginEnd textObject-riskActionsLayout">
+							<layoutData>
+								<FlexItemData growFactor="1" minWidth="0"/>
+							</layoutData>
+							<Text text="{ObjLinkToAction/OrgName}" tooltip="{ObjLinkToAction/OrgName}" />
+						</FlexBox>
+					</FlexBox>
+				</VBox>
+
+				<!-- action responsibles -->
+
+				<VBox items="{path: 'RelatedActions', templateShareable: false}" class="misRiskActivityRisk">
+
+					<FlexBox direction="Row" alignItems="Start" justifyContent="Start" class="">
+
+						<FlexBox direction="Column" class="sapUiTinyMarginEnd textObject-riskActionsLayout">
+							<layoutData>
+								<FlexItemData growFactor="1" minWidth="0"/>
+							</layoutData>
+							<Text text="{ path: 'ObjLinkToAction/PersonResponsibles', formatter: '._formatterMultiplePeople' }" tooltip="{path: 'ObjLinkToAction/PersonResponsibles', formatter: '._formatterMultiplePeople' }"/>
+						</FlexBox>
+					</FlexBox>
+				</VBox>
+
+				<!-- action due date -->
+
+				<VBox items="{path: 'RelatedActions', templateShareable: false}" class="misRiskActivityRisk">
+
+					<FlexBox direction="Row" alignItems="Start" justifyContent="Start" class="">
+
+						<FlexBox direction="Column" class="sapUiTinyMarginEnd textObject-riskActionsLayout">
+							<layoutData>
+								<FlexItemData growFactor="1" minWidth="0"/>
+							</layoutData>
+							<Text text="{path: 'ObjLinkToAction/DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" tooltip="{i18n>generalDueDate}"/>
+						</FlexBox>
+					</FlexBox>
+				</VBox>
+
+				<!-- action status -->
+
+				<VBox items="{path: 'RelatedActions', templateShareable: false}" class="misRiskActivityRisk">
+
+					<FlexBox direction="Row" alignItems="Start" justifyContent="Start" class="">
+
+						<FlexBox direction="Column" class="sapUiTinyMarginEnd textObject-riskActionsLayout">
+							<layoutData>
+								<FlexItemData growFactor="1" minWidth="0"/>
+							</layoutData>
+							<Text text="{ObjLinkToAction/Status}" tooltip="{i18n>generalStatus}" />
+						</FlexBox>
+					</FlexBox>
+				</VBox>
+
+				<!-- action outvome -->
+
+				<VBox items="{path: 'RelatedActions', templateShareable: false}" class="misRiskActivityRisk">
+
+					<FlexBox direction="Row" class="">
+
+						<FlexBox direction="Column" alignItems="Center" justifyContent="Start" class="textObject-riskActionsLayout">
+							<layoutData>
+								<FlexItemData growFactor="1" minWidth="0"/>
+							</layoutData>
+							<HBox class="misOutomeIconNegativeMargin">
+								<c:Icon src="{ObjLinkToAction/OutcomeIcon}" color="{ObjLinkToAction/OutcomeColor}"/>
+							</HBox>
+						</FlexBox>
+					</FlexBox>
+				</VBox>
+
+				<!-- action completion -->
+
+				<VBox items="{path: 'RelatedActions', templateShareable: false}" class="misRiskActivityRisk">
+
+					<FlexBox direction="Row" alignItems="Start" justifyContent="Start" class="">
+
+						<FlexBox direction="Column" class="sapUiTinyMarginEnd textObject-riskActionsLayout">
+							<layoutData>
+								<FlexItemData growFactor="1" minWidth="0"/>
+							</layoutData>
+							<ProgressIndicator class="sapUiNoMargin" height="20px" percentValue="{path: 'ObjLinkToAction/CompletionRate', formatter: '._formatters.completionRate'}" displayValue="{path: 'ObjLinkToAction/CompletionRate', formatter: '._formatters.completionRate'}%" tooltip="{i18n>generalCompletion}" showValue="true" state="{ path: 'ObjLinkToAction/CompletionRate', formatter: '._formatters._formatterPercent2ValueState' }" />
+						</FlexBox>
+					</FlexBox>
+				</VBox>
+
+				<!-- action priority -->
+
+				<VBox items="{path: 'RelatedActions', templateShareable: false}" class="misRiskActivityRisk">
+
+					<FlexBox direction="Row" alignItems="Start" justifyContent="Start" class="">
+
+						<FlexBox direction="Column" class="sapUiTinyMarginEnd textObject-riskActionsLayout">
+							<layoutData>
+								<FlexItemData growFactor="1" minWidth="0"/>
+							</layoutData>
+							<Text text="{ObjLinkToAction/Priority}" tooltip="{i18n>generalPriority}"/>
+						</FlexBox>
+					</FlexBox>
+				</VBox>
+
+				<!-- action tag -->
+
+				<VBox items="{path: 'RelatedActions', templateShareable: false}" class="misRiskActivityRisk">
+
+					<FlexBox direction="Row" alignItems="Start" justifyContent="Start" class="">
+
+						<FlexBox direction="Column" class="sapUiTinyMarginEnd textObject-riskActionsLayout">
+							<layoutData>
+								<FlexItemData growFactor="1" minWidth="0"/>
+							</layoutData>
+							<Text text="{ObjLinkToAction/Grouping}" tooltip="{i18n>generalTag}"/>
+						</FlexBox>
+					</FlexBox>
+				</VBox>
+
+			</cells>
+		</ColumnListItem>
+	</mis:displayTemplate>
+
+</mis:QuickEditTable >

@@ -1,0 +1,22 @@
+<Toolbar xmlns="sap.m" class="misTextObjectLinkingToolbar">
+	<SegmentedButton selectedKey="{viewModel>/sObjectType}" width="100%" visible="{viewModel>/bShowRiskTypeSelector}" selectionChange="onChangeTab">
+		<items>
+			<SegmentedButtonItem key="R"
+				text="{i18n>riskSelectSegmentedButtonItemText}"
+				press="onShowRisksSelected"
+				visible="{= ${viewModel>/bShowRiskSelectorButton} === true }"  />
+			<SegmentedButtonItem key="RI"
+				text="{i18n>riskIssueSelectSegmentedButtonItemText}"
+				press="onShowRiskIssuesSelected"
+				visible="{= ${viewModel>/bShowIssuesSelectorButton} === true }" />
+			<SegmentedButtonItem key="TR"
+				text="{i18n>taskRisksSelectSegmentedButtonItemText}"
+				press="onShowTaskRisksSelected"
+				visible="{= ${viewModel>/bShowTRMSelectionButton} === true }" />
+			<SegmentedButtonItem key="CH"
+				text="{i18n>chartsSelectSegmentedButtonItemText}"
+				press="onShowChartsSelected"
+				visible="{= ${viewModel>/bShowChartsSelectorButton} === true }" />
+		</items>
+	</SegmentedButton>
+</Toolbar>

@@ -1,0 +1,19 @@
+<mvc:View
+	controllerName="mis.features.version.Version"
+	xmlns:l="sap.ui.layout"
+	xmlns:core="sap.ui.core"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m">
+	
+	<OverflowToolbar design="Transparent" class="sapMListHdrTBar">
+		<Title text="{i18n>generalVersionsTitleText}" />
+		<ToolbarSpacer />
+	</OverflowToolbar>
+	<List id="VersionList" 
+		growing="true" 
+		growingThreshold="7" 
+		growingScrollToLoad="true" 
+		noDataText="{i18n>generalNoVersionListNoDataText}">
+	</List>
+
+</mvc:View>

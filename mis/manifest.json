@@ -1,0 +1,579 @@
+{
+	"_version": "1.2.0",
+	"sap.app": {
+		"_version": "1.2.0",
+		"id": "mis",
+		"type": "application",
+		"i18n": "i18n/i18n.properties",
+		"title": "{{appTitle}}",
+		"description": "{{appDescription}}",
+		"applicationVersion": {
+			"version": "1.0.0"
+		},
+		"dataSources": {
+			"mainService": {
+				"uri": "https://vheqad84ci.sap.equinor.com:44300/sap/opu/odata/NEWMIS/MAIN_SRV",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "2.0"
+				}
+			}
+		}
+	},
+	"sap.ui5": {
+		"_version": "1.2.0",
+		"handleValidation": true,
+		"rootView": {
+			"viewName": "mis.features.app.App",
+			"type": "XML",
+			"id": "app"
+		},
+		"dependencies": {
+			"minUI5Version": "1.52.16",
+			"libs": {
+				"sap.ui.core": {
+					"minVersion": "1.52.16"
+				},
+				"sap.m": {
+					"minVersion": "1.52.16"
+				},
+				"mis.common.controls": {
+					"minVersion": "1.52"
+				}
+			}
+		},
+		"contentDensities": {
+			"compact": true,
+			"cozy": false
+		},
+		"models": {
+			"i18n": {
+				"type": "sap.ui.model.resource.ResourceModel",
+				"settings": {
+					"bundleName": "mis.i18n.i18n"
+				}
+			},
+			"": {
+				"preload": true,
+				"dataSource": "mainService",
+				"settings": {
+					"metadataUrlParams": {
+						"sap-documentation": "heading"
+					},
+					"defaultBindingMode": "TwoWay"
+				}
+			},
+			"nomessages": {
+				"preload": true,
+				"dataSource": "mainService",
+				"settings": {
+					"metadataUrlParams": {
+						"sap-documentation": "heading"
+					},
+					"defaultBindingMode": "TwoWay"
+				}
+			}
+		},
+		"routing": {
+			"config": {
+				"routerClass": "mis.common.routing.MISRouter",
+				"viewType": "XML",
+				"viewPath": "mis.features",
+				"controlId": "app",
+				"controlAggregation": "content",
+				"transition": "show",
+				"bypassed": {
+					"target": [
+						"notFound"
+					]
+				},
+				"async": true
+			},
+			"routes": [{
+					"pattern": "",
+					"name": "emptyStart",
+					"target": []
+				}, {
+					"pattern": "{solutionId}/risk/{riskId}/:periodId::?query:",
+					"name": "risk",
+					"target": [
+						"riskDetail"
+					]
+				}, {
+					"pattern": "{solutionId}/newrisk/{orgUnitId}/{periodId}/:?query:",
+					"name": "newRisk",
+					"target": [
+						"riskDetail"
+					]
+				}, {
+					"pattern": "{solutionId}/trmrisk/{riskId}/:periodId::?query:",
+					"name": "trmRisk",
+					"target": [
+						"taskRiskDetail"
+					]
+				}, {
+					"pattern": "{solutionId}/newtrmrisk/{orgUnitId}/{periodId}/:?query:",
+					"name": "newTrmRisk",
+					"target": [
+						"taskRiskDetail"
+					]
+				}, {
+					"pattern": "WR/newweeklyreport/{orgUnitId}/{periodId}/:?query:",
+					"name": "wrNewWeeklyReport",
+					"target": [
+						"weeklyReportDetail"
+					]
+				}, {
+					"pattern": "WR/weeklyreport/{weeklyReportId}/:periodId:",
+					"name": "wrWeeklyReport",
+					"target": [
+						"weeklyReportDetail"
+					]
+				}, {
+					"pattern": "{solutionId}/newriskissue/{orgUnitId}/{periodId}/:?query:",
+					"name": "newRiskIssue",
+					"target": [
+						"riskIssueDetail"
+					]
+				}, {
+					"pattern": "{solutionId}/riskissue/{riskIssueId}/:periodId::?query:",
+					"name": "riskIssue",
+					"target": [
+						"riskIssueDetail"
+					]
+				}, {
+					"pattern": "{solutionId}/newstrategicObjective/{orgUnitId}/{periodId}/:?query:",
+					"name": "newStrategicObjective",
+					"target": [
+						"strategicObjectiveDetail"
+					]
+				}, {
+					"pattern": "{solutionId}/strategicObjective/{strategicObjectiveId}/:periodId::?query:",
+					"name": "strategicObjective",
+					"target": [
+						"strategicObjectiveDetail"
+					]
+				}, {
+					"pattern": "{solutionId}/newIndicatorVariantSetup/{orgUnitId}/{periodId}/:?query:",
+					"name": "newIndicatorVariantSetup",
+					"target": [
+						"indicatorVariantSetup"
+					]
+				}, {
+					"pattern": "{solutionId}/indicatorVariantSetup/{indicatorVariantID}/:periodId::?query:",
+					"name": "indicatorVariantSetup",
+					"target": [
+						"indicatorVariantSetup"
+					]
+				}, {
+					"pattern": "{solutionId}/periodIndicatorVariantSetup/{periodIndicatorVariantID}/:periodId:",
+					"name": "periodIndicatorVariantSetup",
+					"target": [
+						"periodIndicatorVariantSetup"
+					]
+				}, {
+					"pattern": "{solutionId}/indicatorVariantDetail/{indicatorVariantID}/:periodId::?query:",
+					"name": "indicatorVariantDetail",
+					"target": [
+						"indicatorVariantDetail"
+					]
+				}, {
+					"pattern": "{solutionId}/periodIndicatorVariantDetail/{periodIndicatorVariantID}/:periodId:",
+					"name": "periodIndicatorVariantDetail",
+					"target": [
+						"periodIndicatorVariantDetail"
+					]
+				}, {
+					"pattern": "A2A/:orgUnitId:/:periodId:/:?query:",
+					"name": "a2aMain",
+					"target": [
+						"a2aMain"
+					]
+				}, {
+					"pattern": "WR/:orgUnitId:/:periodId:/:?query:",
+					"name": "wrMain",
+					"target": [
+						"wrMain"
+					]
+				}, {
+					"pattern": "{solutionId}/newmeeting/{orgUnitId}/{periodId}/:?query:",
+					"name": "newMeeting",
+					"target": [
+						"meetingDetail"
+					]
+				}, {
+					"pattern": "{solutionId}/meeting/{meetingId}/:periodId::?query:",
+					"name": "meeting",
+					"target": [
+						"meetingDetail"
+					]
+				}, {
+					"pattern": "{solutionId}/newaction/{orgUnitId}/{periodId}/:?query:",
+					"name": "newAction",
+					"target": [
+						"actionDetail"
+					]
+				}, {
+					"pattern": "{solutionId}/action/{actionId}/:periodId::?query:",
+					"name": "action",
+					"target": [
+						"actionDetail"
+					]
+				}, {
+					"pattern": "PR/:orgUnitId:/:periodId:/:?query:",
+					"name": "prMain",
+					"target": [
+						"prMain"
+					]
+				}, {
+					"pattern": "Definitions/:?query:",
+					"name": "definitionsMain",
+					"target": [
+						"definitionsMain"
+					]
+				}, {
+					"pattern": "ReportDefinition/{reportDefinitionId}/:?query:",
+					"name": "reportDefinition",
+					"target": [
+						"reportDefinition"
+					]
+				}, {
+					"pattern": "ReportTemplate/{reportTemplateId}/:?query:",
+					"name": "reportTemplate",
+					"target": [
+						"reportTemplate"
+					]
+				}, {
+					"pattern": "Setup/ReportTemplates/:?query:",
+					"name": "setupReportTemplates",
+					"target": [
+						"setupReportTemplates"
+					]
+				}, {
+					"pattern": "Setup/Indicators/:?query:",
+					"name": "setupIndicators",
+					"target": [
+						"setupIndicators"
+					]
+				}, {
+					"pattern": "Setup/AccessObjects/:?query:",
+					"name": "setupAccessObjects",
+					"target": [
+						"setupAccessObjects"
+					]
+				}, {
+					"pattern": "Setup/AccessRoles/:?query:",
+					"name": "setupAccessRoles",
+					"target": [
+						"setupAccessRoles"
+					]
+				}, {
+					"pattern": "Setup/ReportVariables/:?query:",
+					"name": "setupVariables",
+					"target": [
+						"setupVariables"
+					]
+				}, {
+					"pattern": "Explorer/AmbitionStatement/:?query:",
+					"name": "explorerAmbitionStatement",
+					"target": [
+						"explorerAmbitionStatement"
+					]
+				}, {
+					"pattern": "Explorer/StrategicObjectives/:?query:",
+					"name": "explorerStrategicObjectives",
+					"target": [
+						"explorerStrategicObjectives"
+					]
+				}, {
+					"pattern": "Explorer/Actions/:?query:",
+					"name": "explorerActions",
+					"target": [
+						"explorerActions"
+					]
+				}, {
+					"pattern": "Explorer/Meetings/:?query:",
+					"name": "explorerMeetings",
+					"target": [
+						"explorerMeetings"
+					]
+				}, {
+					"pattern": "Explorer/Tasks/:?query:",
+					"name": "explorerTasks",
+					"target": [
+						"explorerTasks"
+					]
+				}, {
+					"pattern": "Explorer/Risks/:?query:",
+					"name": "explorerRisks",
+					"target": [
+						"explorerRisks"
+					]
+				}, {
+					"pattern": "Explorer/RiskIssues/:?query:",
+					"name": "explorerRiskIssues",
+					"target": [
+						"explorerRiskIssues"
+					]
+				}, {
+					"pattern": "Explorer/TaskRisks/:?query:",
+					"name": "explorerTaskRisks",
+					"target": [
+						"explorerTaskRisks"
+					]
+				}, {
+					"pattern": "Explorer/Indicators/:?query:",
+					"name": "explorerIndicators",
+					"target": [
+						"explorerIndicators"
+					]
+				}, {
+					"pattern": "Explorer/AssuranceActions/:?query:",
+					"name": "explorerAssuranceActions",
+					"target": [
+						"explorerAssuranceActions"
+					]
+				}, {
+					"pattern": "MyArea/:?query:",
+					"name": "myArea",
+					"target": [
+						"myArea"
+					]
+				},
+				{
+					"pattern": "{solutionId}/activity/{activityId}/:periodId::?query:",
+					"name": "activity",
+					"target": [
+						"activityDetail"
+					]
+				},
+				{
+					"pattern": "{solutionId}/newactivity/{orgUnitId}/{periodId}/:?query:",
+					"name": "newActivity",
+					"target": [
+						"activityDetail"
+					]
+				},
+				{
+					"pattern": "Explorer/Activity/:?query:",
+					"name": "explorerActivities",
+					"target": [
+						"explorerActivities"
+					]
+				},
+				{
+					"pattern": "{solutionId}/finding/{findingId}/:periodId::?query:",
+					"name": "finding",
+					"target": [
+						"findingDetail"
+					]
+				},
+				{
+					"pattern": "{solutionId}/newfinding/{orgUnitId}/{periodId}/:?query:",
+					"name": "newFinding",
+					"target": [
+						"findingDetail"
+					]
+				},
+				{
+					"pattern": "Explorer/Finding/:?query:",
+					"name": "explorerFindings",
+					"target": [
+						"explorerFindings"
+					]
+				},
+				{
+					"pattern": "Products/{objectId}",
+					"name": "object",
+					"target": [
+						"object"
+					]
+				},
+				{
+					"pattern": "errorNotAuthorized",
+					"name": "errorNotAuthorized",
+					"target": [
+						"notAuthorized"
+					]
+				},
+				{
+					"pattern": "errorNotFound",
+					"name": "errorNotFound",
+					"target": [
+						"notFound"
+					]
+				}
+			],
+			"targets": {
+				"weeklyReportDetail": {
+					"viewName": "weeklyReports.WeeklyReportDetail",
+					"viewLevel": 5
+				},
+				"riskDetail": {
+					"viewName": "risk.RiskDetail",
+					"viewLevel": 5
+				},
+				"taskRiskDetail": {
+					"viewName": "trm.TaskRiskManagementDetail",
+					"viewLevel": 5
+				},
+				"riskIssueDetail": {
+					"viewName": "riskIssue.RiskIssueDetail",
+					"viewLevel": 5
+				},
+				"actionDetail": {
+					"viewName": "action.ActionDetail",
+					"viewLevel": 5
+				},
+				"meetingDetail": {
+					"viewName": "meeting.MeetingDetail",
+					"viewLevel": 5
+				},
+				"activityDetail": {
+					"viewName": "assurance.ActivityDetail",
+					"viewLevel": 5
+				},
+				"findingDetail": {
+					"viewName": "assurance.FindingDetail",
+					"viewLevel": 5
+				},
+				"strategicObjectiveDetail": {
+					"viewName": "strategicObjective.StrategicObjectiveDetail",
+					"viewLevel": 5
+				},
+				"indicatorVariantSetup": {
+					"viewName": "indicatorVariant.IndicatorVariantSetup",
+					"viewLevel": 5
+				},
+				"periodIndicatorVariantSetup": {
+					"viewName": "indicatorVariant.PeriodIndicatorVariantSetup",
+					"viewLevel": 5
+				},
+				"indicatorVariantDetail": {
+					"viewName": "indicatorVariantDetail.IndicatorVariantDetail",
+					"viewLevel": 5
+				},
+				"periodIndicatorVariantDetail": {
+					"viewName": "indicatorVariantDetail.PeriodIndicatorVariantDetail",
+					"viewLevel": 5
+				},
+				"a2aMain": {
+					"viewName": "a2a.main.A2AMain",
+					"viewLevel": 1
+				},
+				"wrMain": {
+					"viewName": "weeklyReports.WeeklyReportsMain",
+					"viewLevel": 1
+				},
+				"prMain": {
+					"viewName": "partnerReports.PartnerReportsMain",
+					"viewLevel": 1
+				},
+				"definitionsMain": {
+					"viewName": "definitions.DefinitionsMain",
+					"viewLevel": 1
+				},
+				"reportDefinition": {
+					"viewName": "reportDefinition.ReportDefinitionDetail",
+					"viewLevel": 5
+				},
+				"reportTemplate": {
+					"viewName": "reportTemplate.ReportTemplateDetail",
+					"viewLevel": 5
+				},
+				"setupReportTemplates": {
+					"viewName": "setup.main.ReportTemplates",
+					"viewLevel": 1
+				},
+				"setupIndicators": {
+					"viewName": "setup.main.Indicators",
+					"viewLevel": 1
+				},
+				"setupAccessRoles": {
+					"viewName": "setup.main.AccessRoles",
+					"viewLevel": 1
+				},
+				"setupAccessObjects": {
+					"viewName": "setup.main.AccessObjects",
+					"viewLevel": 1
+				},
+				"setupVariables": {
+					"viewName": "setup.main.Variables",
+					"viewLevel": 1
+				},
+				"explorerAmbitionStatement": {
+					"viewName": "explorer.main.AmbitionStatement",
+					"viewLevel": 1
+				},
+				"explorerStrategicObjectives": {
+					"viewName": "explorer.main.StrategicObjectives",
+					"viewLevel": 1
+				},
+				"explorerActions": {
+					"viewName": "explorer.main.Actions",
+					"viewLevel": 1
+				},
+				"explorerMeetings": {
+					"viewName": "explorer.main.Meetings",
+					"viewLevel": 1
+				},
+				"explorerTasks": {
+					"viewName": "explorer.main.Tasks",
+					"viewLevel": 1
+				},
+				"explorerRisks": {
+					"viewName": "explorer.main.Risks",
+					"viewLevel": 1
+				},
+				"explorerRiskIssues": {
+					"viewName": "explorer.main.RiskIssues",
+					"viewLevel": 1
+				},
+				"explorerTaskRisks": {
+					"viewName": "explorer.main.TaskRisks",
+					"viewLevel": 1
+				},
+				"explorerIndicators": {
+					"viewName": "explorer.main.Indicators",
+					"viewLevel": 1
+				},
+				"explorerActivities": {
+					"viewName": "explorer.main.Activities",
+					"viewLevel": 1
+				},
+				"explorerFindings": {
+					"viewName": "explorer.main.Findings",
+					"viewLevel": 1
+				},
+				"explorerAssuranceActions": {
+					"viewName": "explorer.main.AssuranceActions",
+					"viewLevel": 1
+				},
+				"myArea": {
+					"viewName": "myArea.MyArea",
+					"viewLevel": 1
+				},
+				"worklist": {
+					"viewName": "Worklist",
+					"viewId": "worklist"
+				},
+				"object": {
+					"viewName": "Object",
+					"viewId": "object"
+				},
+				"objectNotFound": {
+					"viewName": "ObjectNotFound",
+					"viewId": "objectNotFound"
+				},
+				"notFound": {
+					"viewName": "errorPages.NotFound",
+					"viewId": "notFound"
+				},
+				"notAuthorized": {
+					"viewName": "errorPages.NotAuthorized",
+					"viewId": "notAuthorized"
+				}
+			}
+		}
+	}
+}

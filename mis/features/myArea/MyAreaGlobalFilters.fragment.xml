@@ -1,0 +1,24 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<mis:QuickEditViewSettingsDialog class="sapUiSizeCompact" confirm="globalLastChangeHandler" resetFilters="handleResetForFilters">
+		<mis:filterItems>
+			<ViewSettingsCustomItem
+				text="{i18n>generalLastChangedPriorToSetDateLabelText}"
+				key="ChangedAt">
+				<customControl>
+					<DatePicker displayFormat="short">
+						<customData>
+							<core:CustomData key="ChangedAt" writeToDom="true" />
+						</customData>
+					</DatePicker>
+				</customControl>
+				<customData>
+					<core:CustomData key="ChangedAt" writeToDom="true" />
+				</customData>
+			</ViewSettingsCustomItem>				
+	    </mis:filterItems>
+	</mis:QuickEditViewSettingsDialog>
+</core:FragmentDefinition>

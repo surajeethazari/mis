@@ -1,0 +1,104 @@
+<mis:QuickEditTable
+	xmlns="sap.m"
+	xmlns:c="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:u="sap.ui.core.util"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	id="riskIssuesTable"
+	createButtonTooltip="{i18n>actionNewActionQuickEditTableCreateButtonTooltip}"
+	allowCreate="{= ${userContext>/AuthEditRiskIssues} === true}"
+	pressNew="onCreateNewRiskIssue"
+	fixedLayout="false"
+	growing="true"
+	growingScrollToLoad="true"
+	growingThreshold="15"
+	defaultSorter="RiskIssueCategory1"
+	hiddenSorter="Subject"
+	showSortingIndicator="true"
+	class="misRiskTable"
+	>
+	<mis:viewSettingsDialog>
+		<c:Fragment fragmentName="mis.features.myArea.RiskIssueTableViewSettings" type="XML" />
+	</mis:viewSettingsDialog>
+	<mis:columns>
+		<Column hAlign="Begin" vAlign="Middle" width="15rem" custom:sortKey="OrgName">
+			<Text text="{i18n>generalOrganizationalUnit}" wrapping="false" />
+		</Column>
+		<Column hAlign="Begin" vAlign="Middle" width="20rem" custom:sortKey="Subject">
+			<Text text="{i18n>generalRiskIssueTitle}" wrapping="false" />
+		</Column>
+		<Column hAlign="Begin" vAlign="Middle" width="15rem" custom:sortKey="RiskOwner">
+			<Text text="{i18n>generalRiskOwner}" wrapping="false" />
+		</Column>
+		<Column hAlign="Begin" vAlign="Middle" width="15rem" custom:sortKey="RiskManagers">
+			<Text text="{i18n>generalRiskManager}" wrapping="true" />
+		</Column>		
+		<Column hAlign="Begin" vAlign="Middle" width="10rem" custom:sortKey="RiskIssueCategory1">
+			<Text text="{i18n>generalRiskCategory1}" wrapping="false" />
+		</Column>
+		<Column hAlign="Begin" vAlign="Middle" width="10rem" custom:sortKey="RiskIssueCategory2">
+			<Text text="{i18n>generalRiskCategory2}" wrapping="false" />
+		</Column>
+		<Column hAlign="Begin" vAlign="Middle" width="5rem" custom:sortKey="TrendID">
+			<Text text="{i18n>generalTrend}" tooltip="{i18n>generalTrend}" wrapping="true"/>
+		</Column>
+		<Column hAlign="Begin" vAlign="Middle" width="10rem" custom:sortKey="StatusID">
+			<Text text="{i18n>generalStatus}" tooltip="{i18n>generalStatus}" wrapping="true"/>
+		</Column>		
+		<Column vAlign="Middle" width="8rem" custom:sortKey="">
+			<Text text="{i18n>generalActions}" wrapping="false" />
+		</Column>
+	</mis:columns>
+	<mis:displayTemplate>
+		<ColumnListItem type="{= ${ChangeProperties/AuthOnlyTitleDisplay} === true ? 'Inactive' : 'Navigation'}" press="onRiskIssueItemPress">
+			<cells>
+				<Text text="{OrgName}" tooltip="{i18n>generalOwningOrganizationalUnit}" />
+
+				<mis:PrefixedLink
+						createdDate="{path: 'CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+						createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+						changedTooltip="{i18n>textObjectNotificationRiskRiskIssueChangedTooltip}"
+						notificationProperties="{NotificationProperties}"
+						changeProperties="{ChangeProperties}"						
+						class="sharedOrgUnitPrefixedLink"
+						prefixSeparator=""
+						linkText="{Subject}"						
+						tooltip="{i18n>generalRiskIssueTitle}"
+						wrapping="true"
+						href="{parts: ['ID', 'MISSolutionID', 'PeriodID'], formatter:'._formatterUrlForRiskIssue'}"
+						/>
+						
+				<Text text="{RiskOwner/FullName}" tooltip="{{RiskOwner/FullName}}" />
+				<Text text="{path: 'RiskManagers', formatter: '._formatterMultiplePeople'}" tooltip="{path: 'RiskManagers', formatter: '._formatterMultiplePeople'}"/>
+				
+				<Text text="{RiskIssueCategory1}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }" />
+				<Text text="{RiskIssueCategory2}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }" />
+				
+				<c:Icon width="2rem"
+								src="{path: 'TrendID', formatter: '._formatter.riskTrendIDToIcon'}"
+								color="{path: 'TrendID', formatter: '._formatter.riskTrendIDToIconColor'}"
+								class="misRiskTrendIcon sapUiSizeCompact sapUiTinyMarginBottom"
+								visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false &amp;&amp; ${TrendID} > 0 }"
+								alignItems="Center" justifyContent="Start" 
+								tooltip="{i18n>generalTrend}" 
+								/>
+				<Text text="{Status}" tooltip="{i18n>generalStatus}"/>
+				<!-- BLANK -->
+				<HBox width="4rem" alignItems="Center" justifyContent="Start" class="sapUiSizeCompact"
+					visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}">
+					<c:Icon src="sap-icon://warning"
+							size="14px"
+							class="misNoAttachedActionNotificationIcon"
+							visible="{= ${NotificationProperties/IsWithoutAction} === true}"
+							tooltip="{i18n>textObjectNotificationRiskNoRelatedActionShortTooltip}"/>
+					<Button icon="sap-icon://complete"
+							tooltip="{i18n>generalRelatedActions}"
+							text="{= ${RelatedActions}.length === 0 ? '&#160;' : ${RelatedActions}.length }"
+							type="Transparent"
+							class="relatedObjectButton sapUiTinyMarginRight"
+							press="onShowRelatedActionsPopoverForRiskIssue"/>
+				</HBox>							
+			</cells>
+		</ColumnListItem>
+	</mis:displayTemplate>
+</mis:QuickEditTable >

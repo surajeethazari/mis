@@ -1,0 +1,98 @@
+<mis:QuickEditGridTable
+	id="accessObjectsTable"
+	selectionMode="None"
+	visibleRowCountMode="Interactive"
+	visibleRowCount="14"
+	enableEdit="false"
+	allowEdit="false"
+	allowCreate="false"
+	defaultSorter="MISSolutionID,OrgNameShort,OrgName,ObjectType,ObjectTitle"
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core"
+	xmlns:l="sap.ui.layout"
+	xmlns:u="sap.ui.core.util"
+	xmlns:mis="mis.common.controls"
+	xmlns:table="sap.ui.table"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	>
+	<mis:columns>
+
+		<table:Column
+			width="10%"
+			autoResizable="true"
+			sortProperty="MISSolutionID" >
+			<Label text="{i18n>generalSolution}" wrapping="false"  />
+			<table:template>
+				<Text text="{ path: 'MISSolutionID', formatter: '._formatter.formatterMISSolutionAlias' }" wrapping="false" />
+			</table:template>
+		</table:Column>
+
+		<table:Column
+			width="10%"
+			autoResizable="true"
+			sortProperty="OrgNameShort">
+			<Label text="{i18n>generalOrgNameShort}" wrapping="false"  />
+			<table:template>
+				<Text text="{OrgNameShort}" wrapping="false" />
+			</table:template>
+		</table:Column>
+
+		<table:Column
+			width="15%"
+			autoResizable="true"
+			sortProperty="OrgName" >
+			<Label text="{i18n>generalOrganizationalUnit}" wrapping="false" />
+			<table:template>
+				<Text text="{OrgName}" wrapping="false" tooltip="{i18n>generalOrganizationalUnit}" />
+			</table:template>
+		</table:Column>
+
+
+		<table:Column
+			width="15%"
+			autoResizable="true"
+			sortProperty="ObjectType" >
+			<Label text="{i18n>accessObjectType}" wrapping="false" />
+			<table:template>
+				<Text text="{path:'ObjectType', formatter:'._formatterObjectType2FullName'}"
+						wrapping="false"
+						tooltip="{i18n>accessObjectType}" />
+			</table:template>
+		</table:Column>
+		<table:Column
+			width="15%"
+			autoResizable="true"
+			sortProperty="ObjectTitle" >
+			<Label text="{i18n>accessObjectTitle}" wrapping="false" />
+			<table:template>
+				<HBox>
+					<Link text="{ObjectTitle}" press="onAccessObjectTitlePressed" wrapping="false" tooltip="{i18n>accessObjectTitle}" visible="{= ${RestrictionOnlyTitleDisplay} === false }" />
+					<Text text="{ObjectTitle}" wrapping="false" tooltip="{i18n>accessObjectTitle}" visible="{= ${RestrictionOnlyTitleDisplay} === true }" />
+				</HBox>
+			</table:template>
+		</table:Column>
+
+
+		<table:Column
+			width="15%"
+			autoResizable="true"
+			sortProperty="SecurityClassification" >
+			<Label text="{i18n>generalSecurityClassification}" wrapping="false" />
+			<table:template>
+				<Text text="{SecurityClassification}" wrapping="false" tooltip="{ path:'SecurityClassificationID', formatter:'._formatterSecurityClassification'}" />
+			</table:template>
+		</table:Column>
+
+		<table:Column
+			width="15%"
+			autoResizable="true"
+			sortProperty="WriteAccess" >
+			<Label text="{i18n>accessAccessRights}" wrapping="false" />
+			<table:template>
+				<Text text="{= ${WriteAccess} ? ${i18n>accessReadAndWrite} : ${i18n>accessReadOnly}}" wrapping="false" tooltip="{i18n>accessAccessRights}" />
+			</table:template>
+		</table:Column>
+
+	</mis:columns>
+</mis:QuickEditGridTable>

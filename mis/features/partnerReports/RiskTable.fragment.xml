@@ -1,0 +1,518 @@
+<mis:QuickEditTable
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:l="sap.ui.layout"
+	xmlns:u="sap.ui.core.util"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	id="risksTable"
+	class="misRiskTable"
+	allowCreate="{= ${ChangeProperties/AuthEditRisks} === true}"
+	enableCreate="{= ${ChangeProperties/CanEditRisks} === true}"
+	createButtonTooltip="{i18n>riskCreateQuickEditGridTableButtonTooltip}"
+	allowEdit="false"
+	enableEdit="false"
+	fixedLayout="true"
+	showSortingIndicator="true"
+	defaultSorter="RiskCategory,Subject"
+	hiddenSorter="Subject"
+	growing="true"
+	growingScrollToLoad="true"
+	growingThreshold="30"
+	pressNew="onCreateNewRisk"
+	dataUpdate="onRiskDataUpdate"
+	busyIndicatorDelay="0"
+	optimizations="1"
+	pressSave="_removeErrorMessagesForQuickEditTable"
+	pressCancel="_removeErrorMessagesForQuickEditTable"
+	pressLink="onCreateLink"
+	exportType="excel"
+	exportFilename="export_Risks"
+	hasExport="true"
+
+	>
+	<mis:viewSettingsDialog>
+		<core:Fragment fragmentName="mis.features.partnerReports.RiskTableViewSettings" type="XML" />
+	</mis:viewSettingsDialog>
+	<mis:columns>
+		<Column hAlign="Center" width="5rem">
+			<Text text="{i18n>generalId}" wrapping="false" class="misColumnRequired" />
+		</Column>
+		<Column hAlign="Left" width="5rem">
+			<Text text="{i18n>riskChartPRColumnLabel}" tooltip="{i18n>riskChartPRColumnLabel}" />
+			<customData>
+				<core:CustomData key="riskChartPRColumnLabel-tablet" value="true" writeToDom="true"/>
+			</customData>
+		</Column>
+		<Column hAlign="Left" width="15%" custom:sortKey="RiskCategory,Subject" >
+			<HBox class="mis-riskTableRiskTitle">
+				<Text text="{i18n>riskTitleCategoryTextText}" tooltip="{i18n>riskTitleCategoryTextText}" visible="{= !${device>/misMobile}}"/>
+				<Text text="{i18n>generalTitle}" tooltip="{i18n>generalTitle}" visible="{= ${device>/misMobile}}"/>
+			</HBox>
+			<customData>
+				<core:CustomData key="tablettableautowidth" value="true" writeToDom="true"/>
+			</customData>
+		</Column>
+		<Column width="15%" visible="{= !${device>/misMobile} }">
+			<Text text="{i18n>generalRiskFactorsDescription}" tooltip="{i18n>generalRiskFactorsDescription}" wrapping="true" />
+		</Column>
+		<Column width="17%" visible="{= !${device>/misMobile} }">
+			<Text text="{i18n>generalImpactDescription}" tooltip="{i18n>generalImpactDescription}" wrapping="true" />
+		</Column>
+		<Column  width="7%" custom:sortKey="TrendID">
+			<Text text="{i18n>generalTrendAndStatus}" tooltip="{i18n>generalTrendAndStatus}" wrapping="true"/>
+		</Column>
+		<Column width="4.8rem" hAlign="End">
+			<Text text="{i18n>generalCurrency}" tooltip="{i18n>generalCurrency}" />
+		</Column>
+		<Column width="4rem" hAlign="End" custom:sortKey="UpsideImpact,DownsideImpact">
+			<Text text="{i18n>generalImpact}" tooltip="{i18n>generalImpact}" />
+		</Column>
+		<Column width="5.2rem" hAlign="End" custom:sortKey="UpsideProbability,DownsideProbability">
+			<Text text="{i18n>generalProbability}" tooltip="{i18n>generalProbability}" />
+		</Column>
+		<Column width="4rem" hAlign="Begin" visible="{= !${device>/misMobile} }" custom:sortKey="UpsideFigure,DownsideFigure">
+			<Text text="{i18n>generalRiskFigure}" tooltip="{i18n>generalRiskFigure}" />
+		</Column>
+		<Column hAlign="Begin" width="4.0rem">
+			<Text text="{i18n>generalActions}" tooltip="{i18n>riskRelatedActions}"/>
+		</Column>
+		<Column width="10%" hAlign="Begin" visible="{= !${device>/misMobile} }" custom:sortKey="Grouping">
+			<Text text="{i18n>generalTag}" wrapping="false" />
+		</Column>
+
+	</mis:columns>
+
+	<mis:displayTemplate>
+		<ColumnListItem type="{= ${ChangeProperties/AuthOnlyTitleDisplay} === true ? 'Inactive' : 'Navigation'}" press="onRiskItemPress">
+			<cells>
+				<!-- ID -->
+				<l:VerticalLayout visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<Image src="{Icon}" width="1rem" height="1rem" class="sapUiTinyMarginTop" />
+					<Text text="{RiskID}" tooltip="{RiskID}" textAlign="Center" wrapping="false" width="5rem"/>
+				</l:VerticalLayout>
+
+				<!-- Chart 1&2 -->
+				<HBox alignItems="Center" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }" class="sapUiSizeCompact">
+					<ToggleButton icon="sap-icon://screen-split-two"  
+						enabled="{= ${ChangeProperties/CanEditShowOnChart} &amp;&amp; ${ChangeProperties/AuthEdit}}"
+						class="misChartToggleButton misChartAlignment sapUiTinyMarginEnd"
+						tooltip="{i18n>riskChartICheckBoxTooltip}" pressed="{path: 'ShowOnPlotChartFlag' , mode: 'sap.ui.model.BindingMode.OneWay'}"
+						press="onRiskMapToggled"/>
+					
+					<ToggleButton icon="sap-icon://table-view" 
+						 enabled="{= ${RiskCategorySSU} &amp;&amp; ${RiskType} !== 'P' &amp;&amp; ${ChangeProperties/CanEditShowOnChart} &amp;&amp; ${ChangeProperties/AuthEdit}}"
+					 	 class="misChartToggleButton misChartAlignment"
+						 tooltip="{i18n>riskChartIICheckBoxTooltip}" pressed="{path: 'ShowOnMatrixChartFlag', mode: 'sap.ui.model.BindingMode.OneWay'}"
+						 press="onRiskSSUToggled"/>
+				</HBox>
+
+				<!-- Title and Risk Category -->
+				<VBox class="sapUiTinyMarginTop sapUiTinyMarginBottom">
+					<mis:PrefixedLink
+						createdDate="{path: 'CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+						createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+						changedTooltip="{i18n>textObjectNotificationRiskRiskIssueChangedTooltip}"
+						notificationProperties="{NotificationProperties}"
+						changeProperties="{ChangeProperties}"
+						prefix="{parts: [{path:'OrgID'}, {path:'OrgName'}], formatter:'._formatterSharedTextObjectIndicator'}"
+						class="sharedOrgUnitPrefixedLink"
+						prefixSeparator=""
+						linkText="{Subject}"
+						href="{parts: ['ID', 'MISSolutionID', 'PeriodID'], formatter:'._formatterUrlForRisk'}"
+						tooltip="{i18n>generalTitle}"
+						wrapping="true">
+						<mis:icons>
+							<core:Icon src="sap-icon://words/Published" visible="{Published}" class="misTextIcon" />
+						</mis:icons>
+					</mis:PrefixedLink>
+					<Text text="{RiskCategory}" tooltip="{i18n>generalRiskCategory}" width = "15rem" visible="{= !${device>/misMobile}}"/>
+				</VBox>
+
+				<!-- Risk Factors -->
+				<Text text="{RiskFactors}" maxLines="3" tooltip="{RiskFactors}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+
+				<!-- Impact Description -->
+				<Text text="{ImpactDescription}" maxLines="3" tooltip="{ImpactDescription}"
+					class="sapUiTinyMarginTop sapUiTinyMarginBottom" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+					
+				<!-- Trend and Status-->
+				<VBox direction="Column">
+					<core:Icon width="2rem"
+								src="{path: 'TrendID', formatter: '._formatter.riskTrendIDToIcon'}"
+								color="{path: 'TrendID', formatter: '._formatter.riskTrendIDToIconColor'}"
+								class="misRiskTrendIcon sapUiSizeCompact sapUiTinyMarginBottom"
+								visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false &amp;&amp; ${TrendID} > 0 }"
+								alignItems="Center" justifyContent="Start" 
+								tooltip="{i18n>generalTrend}" 
+								/>
+					<Text text="{StatusText}" tooltip="{i18n>generalStatus}"/>
+				</VBox>
+
+				<Text text="{Currency}" tooltip="{i18n>generalCurrency}" />
+
+				<!-- Impact -->
+				<VBox visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<HBox class="misNumeric" visible="{RiskCategoryMonetary}">
+						<Text text=" "/> <!-- Dummy Text to keep layout if other controls are not visible -->
+						<Text visible="{= ${UpsideImpactTotal} >= 0 }"
+							text="{
+								path: 'UpsideImpactTotal',
+								type: 'sap.ui.model.odata.type.Double',
+								formatOptions: {
+									minIntegerDigits: 1,
+									minFractionDigits: 0,
+									maxFractionDigits: 2
+								}
+							}"
+							class="sapUiTinyMarginEnd" wrapping="false" tooltip="{i18n>generalImpact}"/>
+						<core:Icon visible="{= ${UpsideImpactTotal} >= 0 }" src="sap-icon://arrow-top" color="#808080" size="0.5rem" class="misRiskArrowIcons"/>
+					</HBox>
+					<HBox class="misNumeric">
+						<Text text=" "/> <!-- Dummy Text to keep layout if other controls are not visible -->
+						<Text visible="{= ${DownsideImpactTotal} >= 0 &amp;&amp; ${RiskCategoryMonetary} === true }"
+							text="{
+								path: 'DownsideImpactTotal',
+								type: 'sap.ui.model.odata.type.Double',
+								formatOptions: {
+									minIntegerDigits: 1,
+									minFractionDigits: 0,
+									maxFractionDigits: 2
+								}
+							}"
+							class="sapUiTinyMarginEnd" wrapping="false" tooltip="{= ${RiskCategoryMonetary} ? ${i18n>generalImpact} : 'Predefined Category'}"/>
+						<Text visible="{= ${DownsideImpactTotal} >= 0 &amp;&amp; ${RiskCategoryMonetary} === false }"
+							text="{
+								path: 'DownsideImpactTotal',
+								type: 'sap.ui.model.odata.type.Double',
+								formatOptions: {
+									minIntegerDigits: 1,
+									minFractionDigits: 0,
+									maxFractionDigits: 1
+								}
+							}"
+							class="sapUiTinyMarginEnd" wrapping="false" tooltip="{= ${RiskCategoryMonetary} ? ${i18n>generalImpact} : 'Predefined Category'}"/>
+						<core:Icon visible="{= ${DownsideImpactTotal} >= 0 }" src="sap-icon://arrow-bottom" color="#808080" size="0.5rem" class="misRiskArrowIcons"/>
+					</HBox>
+				</VBox>
+
+				<!-- Probability -->
+				<VBox visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<HBox class="misNumeric" visible="{RiskCategoryMonetary}">
+						<Text text=" "/> <!-- Dummy Text to keep layout if other controls are not visible -->
+						<Text visible="{= ${UpsideProbability} >= 0 }"
+							text="{path: 'UpsideProbability',
+								type:'sap.ui.model.odata.type.Double',
+								formatOptions: {
+									minIntegerDigits: 1,
+									minFractionDigits: 0,
+									maxFractionDigits: 4
+								}}%"
+							class="sapUiTinyMarginEnd" wrapping="false" tooltip="{i18n>generalProbability}" />
+						<core:Icon visible="{= ${UpsideProbability} >= 0 }" src="sap-icon://arrow-top" color="#808080" size="0.5rem" class="misRiskArrowIcons"/>
+					</HBox>
+					<HBox class="misNumeric">
+						<Text text=" "/> <!-- Dummy Text to keep layout if other controls are not visible -->
+						<Text visible="{= ${DownsideProbability} >= 0 }"
+							text="{path:'DownsideProbability',
+								type:'sap.ui.model.odata.type.Double',
+								formatOptions: {
+									minIntegerDigits: 1,
+									minFractionDigits: 0,
+									maxFractionDigits: 4
+								}}%"
+						  class="sapUiTinyMarginEnd" wrapping="false" tooltip="{i18n>generalProbability}" />
+						<core:Icon visible="{= ${DownsideProbability} >= 0 }" src="sap-icon://arrow-bottom" color="#808080" size="0.5rem" class="misRiskArrowIcons"/>
+					</HBox>
+				</VBox>
+
+				<!-- Risk Figure -->
+				<VBox visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<HBox class="misNumeric" visible="{RiskCategoryMonetary}">
+						<Text text=" "/> <!-- Dummy Text to keep layout if other controls are not visible -->
+						<Text visible="{= ${UpsideFigureTotal} >= 0 }"
+							text="{path: 'UpsideFigureTotal',
+									type:'sap.ui.model.odata.type.Double',
+									formatOptions: {
+										minIntegerDigits: 1,
+										minFractionDigits: 0,
+										maxFractionDigits: 0
+									}}"
+							class="sapUiTinyMarginEnd" wrapping="false" tooltip="{i18n>riskImpactProbabilityTextTooltip}"/>
+						<core:Icon visible="{= ${UpsideFigureTotal} >= 0 }" src="sap-icon://arrow-top" color="#808080" size="0.5rem" class="misRiskArrowIcons"/>
+					</HBox>
+					<HBox class="misNumeric" visible="{RiskCategoryMonetary}">
+						<Text text=" "/> <!-- Dummy Text to keep layout if other controls are not visible -->
+						<Text visible="{= ${DownsideFigureTotal} >= 0 }"
+							text="{path: 'DownsideFigureTotal',
+									type:'sap.ui.model.odata.type.Double',
+									formatOptions: {
+										minIntegerDigits: 1,
+										minFractionDigits: 0,
+										maxFractionDigits: 0
+									}}"
+							class="sapUiTinyMarginEnd" wrapping="false" tooltip="{i18n>riskImpactProbabilityTextTooltip}"/>
+						<core:Icon visible="{= ${DownsideFigureTotal} >= 0 }" src="sap-icon://arrow-bottom" color="#808080" size="0.5rem" class="misRiskArrowIcons"/>
+					</HBox>
+				</VBox>
+
+				<!-- BLANK -->
+				<HBox width="4rem" alignItems="Center" justifyContent="Start" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<core:Icon src="sap-icon://warning"
+							size="14px"
+							class="misNoAttachedActionNotificationIcon"
+							visible="{= ${NotificationProperties/IsWithoutAction} === true}"
+							tooltip="{i18n>textObjectNotificationRiskNoRelatedActionShortTooltip}"/>
+					<Button icon="sap-icon://complete"
+							tooltip="{i18n>generalRelatedActions}"
+							text="{= ${RelatedActions}.length === 0 ? '&#160;' : ${RelatedActions}.length }"
+							type="Transparent"
+							class="relatedObjectButton"
+							press="onShowRelatedActionsPopoverForRisk"/>
+				</HBox>
+
+				<Text text="{Grouping}" tooltip="{i18n>generalTag}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+
+			</cells>
+		</ColumnListItem>
+	</mis:displayTemplate>
+	<mis:editTemplate>
+		<ColumnListItem type="Inactive">
+			<cells>
+				<!-- ID -->
+				<HBox>
+					<Input value="{RiskID}"
+							maxLength="{path: '/#Risk/RiskID/@maxLength', type: 'sap.ui.model.type.String'}"
+							enabled="{= ${ChangeProperties/CanEdit} &amp;&amp; ${ChangeProperties/AuthEdit} &amp;&amp; ${Published} === false}"
+							tooltip="{i18n>generalRiskId}"
+							visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false &amp;&amp; !${device>/misMobile}}"/>
+					<l:VerticalLayout visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false &amp;&amp; ${device>/misMobile}}">
+						<Image src="{Icon}" width="1rem" height="1rem" class="sapUiTinyMarginTop" />
+						<Text text="{RiskID}" tooltip="{i18n>generalRiskId}" textAlign="Center" wrapping="false" width="5rem"/>
+					</l:VerticalLayout>
+				</HBox>
+
+				<!-- Chart 1&2 -->
+				<HBox alignItems="Center" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<ToggleButton icon="sap-icon://screen-split-two" enabled="false" pressed="{path: 'ShowOnPlotChartFlag' , mode: 'sap.ui.model.BindingMode.OneWay'}"
+						tooltip="{i18n>riskChartICheckBoxTooltip}" class="misChartToggleButton misChartAlignment sapUiTinyMarginEnd"/>					
+										
+					<ToggleButton icon="sap-icon://table-view" pressed="{path: 'ShowOnPlotMatrixFlag' , mode: 'sap.ui.model.BindingMode.OneWay'}"
+						tooltip="{i18n>riskChartIICheckBoxTooltip}" enabled="false" class="misChartToggleButton misChartAlignment"/>
+				</HBox>
+
+				<!-- Title and Risk Category -->
+				<VBox>
+					<mis:PrefixedLink
+						createdDate="{path: 'CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+						createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+						changedTooltip="{i18n>textObjectNotificationRiskRiskIssueChangedTooltip}"
+						notificationProperties="{NotificationProperties}"
+						changeProperties="{ChangeProperties}"
+						prefix="{parts: [{path:'OrgID'}, {path:'OrgName'}], formatter:'._formatterSharedTextObjectIndicator'}"
+						class="sharedOrgUnitPrefixedLink"
+						prefixSeparator=""
+						linkText="{Subject}"
+						href="{parts: ['ID', 'MISSolutionID', 'PeriodID'], formatter:'._formatterUrlForRisk'}"
+						tooltip="{i18n>generalTitle}"
+						wrapping="true"
+						enabled="false"/>
+					<Text text="{RiskCategory}" tooltip="{i18n>generalRiskCategory}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+				</VBox>
+
+				<!-- Risk Factors -->
+				<TextArea value="{RiskFactors}"
+						tooltip="{i18n>generalRiskFactors}"
+						rows="3"
+						enabled="{= ${ChangeProperties/CanEdit} &amp;&amp; ${ChangeProperties/AuthEdit} &amp;&amp; ${Published} === false}"
+						visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+
+				<!-- Impact Description -->
+				<TextArea value="{ImpactDescription}"
+						tooltip="{i18n>generalImpactDescription}"
+						rows="3"
+						enabled="{= ${ChangeProperties/CanEdit} &amp;&amp; ${ChangeProperties/AuthEdit} &amp;&amp; ${Published} === false}"
+						visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+
+				<Text text="{Currency}" tooltip="{i18n>generalCurrency}" />
+
+				<!-- Impact -->
+				<VBox class="misNumeric" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}">
+					<HBox alignItems="Center" visible="{= ${RiskCategoryMonetary} &amp;&amp; !${device>/misMobile} }">
+						<Input value="{path: 'UpsideImpactTotal',
+										type: 'mis.common.types.RiskNumber',
+										formatOptions: {
+											minIntegerDigits: 1,
+											minFractionDigits: 0,
+											maxFractionDigits: 2
+										}}" class="sapUiTinyMarginEnd" tooltip="{i18n>generalImpact}"
+								enabled="{= ${ChangeProperties/CanEdit} &amp;&amp; ${ChangeProperties/AuthEdit} &amp;&amp; ${Published} === false}"/>
+						<core:Icon src="sap-icon://arrow-top" color="#808080" size="0.5rem" class="sapUiTinyMarginBegin"/>
+					</HBox>
+					<HBox visible="{= ${RiskCategoryMonetary} &amp;&amp; ${device>/misMobile} }" class="misNumeric">
+						<Text text=" "/> <!-- Dummy Text to keep layout if other controls are not visible -->
+						<Text visible="{= ${UpsideImpactTotal} >= 0 }"
+							text="{
+								path: 'UpsideImpactTotal',
+								type: 'sap.ui.model.odata.type.Double',
+								formatOptions: {
+									minIntegerDigits: 1,
+									minFractionDigits: 0,
+									maxFractionDigits: 2
+								}
+							}"
+							class="sapUiTinyMarginEnd" wrapping="false" tooltip="{i18n>generalImpact}"/>
+						<core:Icon visible="{= ${UpsideImpactTotal} >= 0 }" src="sap-icon://arrow-top" color="#808080" size="0.5rem"/>
+					</HBox>
+
+					<HBox alignItems="Center" visible="{= !${device>/misMobile}}">
+						<Input value="{path: 'DownsideImpactTotal',
+										type: 'mis.common.types.RiskNumber',
+										formatOptions: {
+											minIntegerDigits: 1,
+											minFractionDigits: 0,
+											maxFractionDigits: 2
+										}}"
+								class="sapUiTinyMarginEnd"
+								visible="{= ${RiskCategoryMonetary} === true}"
+								tooltip="{= ${RiskCategoryMonetary} ? ${i18n>generalImpact} : 'Predefined Category'}"
+								enabled="{= ${ChangeProperties/CanEdit} &amp;&amp; ${ChangeProperties/AuthEdit} &amp;&amp; ${Published} === false}"/>
+						<Input value="{path: 'DownsideImpact',
+										type: 'mis.common.types.RiskNumber',
+										formatOptions: {
+											minIntegerDigits: 1,
+											minFractionDigits: 0,
+											maxFractionDigits: 1
+										}}"
+								class="sapUiTinyMarginEnd"
+								visible="{= ${RiskCategoryMonetary} === false}"
+								tooltip="{= ${RiskCategoryMonetary} ? ${i18n>generalImpact} : 'Predefined Category'}"
+								enabled="{= ${ChangeProperties/CanEdit} &amp;&amp; ${ChangeProperties/AuthEdit}}"/>
+						<core:Icon src="sap-icon://arrow-bottom" color="#808080" size="0.5rem" class="sapUiTinyMarginBegin"/>
+					</HBox>
+					<HBox class="misNumeric" visible="{= ${device>/misMobile}}">
+						<Text text=" "/> <!-- Dummy Text to keep layout if other controls are not visible -->
+						<Text visible="{= ${DownsideImpactTotal} >= 0 &amp;&amp; ${RiskCategoryMonetary} === true }"
+							text="{
+								path: 'DownsideImpactTotal',
+								type: 'sap.ui.model.odata.type.Double',
+								formatOptions: {
+									minIntegerDigits: 1,
+									minFractionDigits: 0,
+									maxFractionDigits: 2
+								}
+							}"
+							class="sapUiTinyMarginEnd" wrapping="false" tooltip="{= ${RiskCategoryMonetary} ? ${i18n>generalImpact} : 'Predefined Category'}"/>
+						<Text visible="{= ${DownsideImpactTotal} >= 0 &amp;&amp; ${RiskCategoryMonetary} === false }"
+							text="{
+								path: 'DownsideImpact',
+								type: 'sap.ui.model.odata.type.Double',
+								formatOptions: {
+									minIntegerDigits: 1,
+									minFractionDigits: 0,
+									maxFractionDigits: 1
+								}
+							}"
+							class="sapUiTinyMarginEnd" wrapping="false" tooltip="{= ${RiskCategoryMonetary} ? ${i18n>generalImpact} : 'Predefined Category'}"/>
+						<core:Icon visible="{= ${DownsideImpactTotal} >= 0 }" src="sap-icon://arrow-bottom" color="#808080" size="0.5rem" class="misRiskArrowIcons"/>
+					</HBox>
+				</VBox>
+
+				<!-- Probability -->
+				<VBox class="misNumeric" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}">
+					<HBox alignItems="Center" visible="{= ${RiskCategoryMonetary} &amp;&amp; !${device>/misMobile}}">
+						<Input value="{path: 'UpsideProbability',
+										type: 'mis.common.types.RiskNumber',
+										formatOptions: {
+											minIntegerDigits: 1,
+											minFractionDigits: 0,
+											maxFractionDigits: 4
+										}}"
+								tooltip="{i18n>generalProbability}"
+								enabled="{= ${ChangeProperties/CanEdit} &amp;&amp; ${ChangeProperties/AuthEdit} &amp;&amp; ${Published} === false}"/>
+						<Text text="%"/>
+						<core:Icon src="sap-icon://arrow-top" color="#808080" size="0.5rem" class="sapUiTinyMarginBegin"/>
+					</HBox>
+					<HBox class="misNumeric" visible="{= ${RiskCategoryMonetary} &amp;&amp; ${device>/misMobile}}">
+						<Text text=" "/> <!-- Dummy Text to keep layout if other controls are not visible -->
+						<Text visible="{= ${UpsideProbability} >= 0 }"
+							text="{path: 'UpsideProbability',
+								type:'sap.ui.model.odata.type.Double',
+								formatOptions: {
+									minIntegerDigits: 1,
+									minFractionDigits: 0,
+									maxFractionDigits: 4
+								}}%"
+							tooltip="{i18n>generalProbability}"
+							class="sapUiTinyMarginEnd" wrapping="false" />
+						<core:Icon visible="{= ${UpsideProbability} >= 0 }" src="sap-icon://arrow-top" color="#808080" size="0.5rem" class="misRiskArrowIcons"/>
+					</HBox>
+					<HBox alignItems="Center"  visible="{= !${device>/misMobile}}">
+						<Input value="{path:'DownsideProbability',
+										type:'mis.common.types.RiskNumber',
+										formatOptions: {
+											minIntegerDigits: 1,
+											minFractionDigits: 0,
+											maxFractionDigits: 4
+										}}"
+								tooltip="{i18n>generalProbability}"
+								enabled="{= ${ChangeProperties/CanEdit} &amp;&amp; ${ChangeProperties/AuthEdit} &amp;&amp; ${Published} === false}"/>
+						<Text text="%"/>
+						<core:Icon src="sap-icon://arrow-bottom" color="#808080" size="0.5rem" class="sapUiTinyMarginBegin"/>
+					</HBox>
+					<HBox class="misNumeric" visible="{= ${device>/misMobile}}">
+						<Text text=" "/> <!-- Dummy Text to keep layout if other controls are not visible -->
+						<Text visible="{= ${DownsideProbability} >= 0 }"
+							text="{path:'DownsideProbability',
+								type:'sap.ui.model.odata.type.Double',
+								formatOptions: {
+									minIntegerDigits: 1,
+									minFractionDigits: 0,
+									maxFractionDigits: 4
+								}}%"
+						  tooltip="{i18n>generalProbability}"
+						  class="sapUiTinyMarginEnd" wrapping="false" />
+						<core:Icon visible="{= ${DownsideProbability} >= 0 }" src="sap-icon://arrow-bottom" color="#808080" size="0.5rem" class="misRiskArrowIcons"/>
+					</HBox>
+				</VBox>
+
+				<!-- Risk Figure -->
+				<VBox visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}">
+					<HBox class="misNumeric misMarginBottom12" visible="{RiskCategoryMonetary}">
+						<Text text=" "/> <!-- Dummy Text to keep layout if other controls are not visible -->
+						<Text
+							visible="{= ${UpsideFigureTotal} >= 0 }"
+							text="{path: 'UpsideFigureTotal',
+									type:'mis.common.types.RiskNumber',
+									formatOptions: {
+										minIntegerDigits: 1,
+										minFractionDigits: 0,
+										maxFractionDigits: 4
+									}}" class="sapUiTinyMarginEnd" wrapping="false" tooltip="{i18n>riskImpactProbabilityTextTooltip}"/>
+						<core:Icon visible="{= ${UpsideFigureTotal} >= 0 }" src="sap-icon://arrow-top" color="#808080" size="0.5rem"/>
+					</HBox>
+					<HBox class="misNumeric" visible="{RiskCategoryMonetary}">
+						<Text text=" "/> <!-- Dummy Text to keep layout if other controls are not visible -->
+						<Text
+							visible="{= ${DownsideFigureTotal} >= 0 }"
+							text="{path: 'DownsideFigureTotal',
+									type:'mis.common.types.RiskNumber',
+									formatOptions: {
+										minIntegerDigits: 1,
+										minFractionDigits: 0,
+										maxFractionDigits: 4
+									}}" class="sapUiTinyMarginEnd" wrapping="false" tooltip="{i18n>riskImpactProbabilityTextTooltip}"/>
+						<core:Icon visible="{= ${DownsideFigureTotal} >= 0 }" src="sap-icon://arrow-bottom" color="#808080" size="0.5rem"/>
+					</HBox>
+				</VBox>
+
+				<HBox width="3rem" alignItems="Center" justifyContent="Start" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<!--  no related action in edit mode -->
+				</HBox>
+
+				<Input value="{Grouping}" tooltip="{i18n>generalTag}" enabled="{= ${ChangeProperties/CanEdit} &amp;&amp; ${ChangeProperties/AuthEdit} &amp;&amp; ${Published} === false}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+
+			</cells>
+		</ColumnListItem>
+	</mis:editTemplate>
+</mis:QuickEditTable >

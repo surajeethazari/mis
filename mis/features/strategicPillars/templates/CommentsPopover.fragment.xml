@@ -1,0 +1,16 @@
+<core:FragmentDefinition xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<Popover id="commentsPopover" xmlns:c="mis.common.controls" placement="Left" class="commentPopover" horizontalScrolling="false"  >
+		<customHeader>
+			<Toolbar design="Transparent" class="sapMListHdrTBar">
+				<Title text="Comments" />
+				<ToolbarSpacer />
+				<Button icon="sap-icon://add" press="onAddPress" type="Transparent" tooltip="{i18n>commentsAddButtonTooltip}" enabled="{viewModel>/bEditAllowed}" visible="{viewModel>/bAuthComment}" />
+			</Toolbar>
+		</customHeader>
+		<content>
+			<List id="commentsList" growing="true" growingThreshold="7" >				
+			</List>
+		</content>
+	</Popover>
+</core:FragmentDefinition>

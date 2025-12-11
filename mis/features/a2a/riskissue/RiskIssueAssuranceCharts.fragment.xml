@@ -1,0 +1,49 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:c="mis.common.controls">
+	<HBox>
+		<VBox>
+			<HBox alignItems="Center" justifyContent="Center" class="misRiskIssueRadarChartHeader misRiskChartHeader">
+				<Label text="{i18n>riskIssueRadarChartLabel}"  class="misChartLabel"/>
+				<!-- <Button icon="sap-icon://share-2" tooltip="Export" type="Transparent" press="onExportRiskIssues" class="misContentButton misChartButton"/>			 -->
+			</HBox>
+			<c:RiskRadarChart
+				busyIndicatorDelay="0"
+				width="165px"
+				height="110px"
+				id="riskAssuRadarChart"
+				class="misZoomableChart"
+				categories="{/RiskIssueCategoryVHSet}"
+				scaleID="{ScaleID}"
+				press="onShowRiskAssuRadarChartInDialog">
+				<c:bubbles>
+					<c:RiskRadarChartItem
+						Perspective="{Perspective}"
+						Subject="{Subject}"
+						RiskID="{RiskID}"
+						RiskColor1="{RiskIssueCategoryColor1}"
+						RiskColor2="{RiskIssueCategoryColor2}"
+						RiskIssueCategory1ID="{RiskIssueCategory1ID}"
+						RiskIssueCategory2ID="{RiskIssueCategory2ID}"
+						RiskIssueCategory1="{RiskIssueCategory1}"
+						RiskIssueCategory2="{RiskIssueCategory2}"
+						xy="{RiskMapOffset/VerticalPlacement}"
+						xx="{RiskMapOffset/HorizontalPlacement}"
+						ImportanceID="{ImportanceID}"
+						Importance="{Importance}"
+						ShowOnChart="{ShowOnRadarChartFlag}"
+						Description="{Description}"
+						RelatedActions="{= ${RelatedActions}.length === 0 ? '&#160;' : ${RelatedActions}.length }"
+						CanMove="{= ${ChangeProperties/CanEdit} &amp;&amp; ${ChangeProperties/AuthEdit}}" />
+				</c:bubbles>
+				<c:categories>
+					<c:RiskRadarChartCategories
+						RiskIssueCategory="{RiskIssueCategory}"
+						Color="{Color}"
+					/>
+				</c:categories>
+			</c:RiskRadarChart>
+		</VBox>
+	</HBox>
+</core:FragmentDefinition>

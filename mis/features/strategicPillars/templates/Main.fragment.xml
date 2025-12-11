@@ -1,0 +1,463 @@
+<List
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:l="sap.ui.layout"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	id="pricipalObjectivesList"
+	showSeparators="None"
+	class="scorecard-principleObjectives"
+	backgroundDesign="Transparent">
+	<headerToolbar>
+	</headerToolbar>
+	<CustomListItem>
+		<mis:Panel
+			headerText="{ 
+				parts: [
+						{path: 'strategicPillarsOverview>PrincipleObj'},
+						{path: 'strategicPillarsOverview>AmbitionStatement'}
+						],
+				formatter: '._headerTextOverviewFormat'}"
+			expanded="true"
+			class="scorecard-principleObjective">
+			<mis:prefixContent>
+				<Toolbar class="misOverviewMainToolbar" visible="{= !${display>/bExportMode} }">
+					<content>
+						<Button
+							id="refreshButton"
+							visible="{display>/bRefreshable}"
+							icon="sap-icon://synchronize"
+							tooltip="{i18n>generalReloadData}"
+							press="onPressRefresh"
+							class="misRefreshButton" />
+						<Button	
+							text="{i18n>a2aOverViewReportText}"						
+							tooltip="{i18n>a2aOverViewReportText}"
+							press="onPressHtmlExport"
+							class="misButtonExport" />
+						<Button icon="sap-icon://comment"
+								tooltip="{i18n>generalComments}"
+								text="{= ${viewModel>/sSPCommentsCount} > 0 ? ${viewModel>/sSPCommentsCount} : '' }"
+								press="onShowCommentPress"
+								id="testingIDComments"
+								type="Transparent"
+								class="sapUiTinyMarginTop relatedObjectButton misPRCommentButton" />
+						<ToggleButton
+							class="misOverviewToggleButton"
+							pressed="{display>/bShowReorderButtons}"
+							enabled="{overviewRoot>ChangeProperties/CanEditA2A}"
+							icon="sap-icon://heatmap-chart"
+							visible="{
+								path: 'overviewRoot>ChangeProperties',
+								formatter: '._formatterAdminButtonVisibility'
+							}"  
+							tooltip="{i18n>overviewSorting}" />
+						<mis:MenuButton class="misOverViewQuickAddMenuButton" icon="sap-icon://add" enabled="{overviewRoot>ChangeProperties/CanEditA2A}"
+							visible="{
+								path: 'overviewRoot>ChangeProperties',
+								formatter: '._formatterAdminButtonVisibility'
+							}" >
+							<Menu id="quickAddMenu" class="misOverViewQuickAddMenu" itemSelected="onQuickAdd">
+								<MenuItem text="{i18n>generalStrategicObjective}" icon="sap-icon://goal" custom:type="SO" enabled="{overviewRoot>ChangeProperties/AuthEditStratObj}"/>
+								<MenuItem text="{i18n>generalRisk} / {i18n>generalRiskIssue} / {i18n>riskTRMRelatedObject}" icon="sap-icon://compare-2" custom:type="R" enabled="{= (!!${overviewRoot>ChangeProperties/AuthEditRisks} || !!${overviewRoot>ChangeProperties/AuthEditRiskIssues} || !!${overviewRoot>ChangeProperties/AuthEditTrmRisks}) &amp;&amp; !!${overviewRoot>ChangeProperties/CanEditStrategicPillarOveriview}}"/>
+								<MenuItem text="{i18n>generalAction}" icon="sap-icon://complete" custom:type="A" enabled="{= ${overviewRoot>ChangeProperties/AuthEditActions} &amp;&amp; ${overviewRoot>ChangeProperties/CanEditStrategicPillarOveriview}}" />
+								<MenuItem text="{i18n>generalIndicator}" icon="sap-icon://vertical-bar-chart-2" custom:type="IV" enabled="{= ${overviewRoot>ChangeProperties/AuthEditIndicators} &amp;&amp; ${overviewRoot>ChangeProperties/CanEditIndicators}}" />
+								<MenuItem text="{i18n>generalAssuranceActivity}" icon="sap-icon://complete" custom:type="AC" enabled="{= ${overviewRoot>ChangeProperties/AuthEditActivities} &amp;&amp; ${overviewRoot>ChangeProperties/CanEditStrategicPillarOveriview}}" />
+							</Menu>
+						</mis:MenuButton>
+					</content>
+				</Toolbar>
+			</mis:prefixContent>
+			<mis:content>
+				<HBox width="100%" justifyContent="SpaceAround" class="scorecard-columnHeaders">					
+                    <VBox class="scorecard-generalStrategicObjects"><Label text="{i18n>generalStrategicPillar1AlwaysSafe}" /></VBox>
+					<VBox class="scorecard-generalRisks"><Label text="{i18n>generalStrategicPillar2HighValue}" /></VBox>
+					<VBox class="scorecard-generalActions"><Label text="{i18n>generalStrategicPillar3LowCarbon}" /></VBox>
+					<VBox class="scorecard-generalIndicators"><Label text="{i18n>generalStrategicPillar4Core}" /></VBox>
+				</HBox>
+				<List id="strategicPillarsList"
+					showSeparators="None"
+					class="scorecard-perspectives"
+					backgroundDesign="Transparent">
+					<CustomListItem>
+						<Text text=" " class="emphasized" visible="{strategicPillarsOverview>IsEmphasized}" />
+						<Panel headerText="{strategicPillarsOverview>StrategicPillarObject}" expandable="true" expanded="true" backgroundDesign="Transparent">                          
+							<content>
+								<HBox width="100%" justifyContent="SpaceAround">
+									<VBox class="scorecard-generalStrategicObjects">
+										<List id="strategicPillarsASSOList"
+                                            visible="{= ${strategicPillarsOverview>StrategicPillarObjectType} === 'SO'}"
+											class="scorecard-entries"
+											showSeparators="None"
+											showNoData="false"
+											backgroundDesign="Transparent">	
+											<headerToolbar>
+												<Toolbar class="misOverviewInvisibleToolbar" visible="{= ${display>/bShowReorderButtons} &amp;&amp; ${strategicPillarsOverview>StrategicPillarObjectType} === 'SO'}">
+													<content>
+														<ToolbarSpacer />
+														<Button icon="sap-icon://sort" class="misOverviewReorderButton" press=".openReorderDialog('StrategicObjective', '1', $event)" visible="{= !!${overviewRoot>ChangeProperties/AuthEditStratObj} }" />
+													</content>
+												</Toolbar>
+											</headerToolbar>
+                                            <items>
+												<Fragment xmlns="sap.ui.core" fragmentName="mis.features.strategicPillars.templates.StrategicObjectiveTemplate" type="XML" />                                                
+											</items>																					
+										</List>
+                                        <List id="strategicPillarsASRiskList"
+                                            visible="{= ${strategicPillarsOverview>StrategicPillarObjectType} === 'R'}"
+											class="scorecard-entries"
+											showSeparators="None"
+											showNoData="false"
+											backgroundDesign="Transparent">	
+											<headerToolbar>
+												<Toolbar class="misOverviewInvisibleToolbar" visible="{= ${display>/bShowReorderButtons} &amp;&amp; ${strategicPillarsOverview>StrategicPillarObjectType} === 'R'}">
+													<content>
+														<ToolbarSpacer />
+														<Button icon="sap-icon://sort" class="misOverviewReorderButton" press=".openReorderDialog('RiskRiskIssue', '1', $event)" visible="{= (!!${overviewRoot>ChangeProperties/AuthEditRisks} || !!${overviewRoot>ChangeProperties/AuthEditRiskIssues}) &amp;&amp; !!${overviewRoot>ChangeProperties/CanEditStrategicPillarOveriview}}" />
+													</content>
+												</Toolbar>
+											</headerToolbar>
+                                            <items>
+												<Fragment xmlns="sap.ui.core" fragmentName="mis.features.strategicPillars.templates.RisksTemplate" type="XML" />                                                
+											</items>																					
+										</List>
+                                        <List id="strategicPillarsASActionsList"
+                                            visible="{= ${strategicPillarsOverview>StrategicPillarObjectType} === 'A'}"
+											class="scorecard-entries"
+											showSeparators="None"
+											showNoData="false"
+											backgroundDesign="Transparent">	
+											<headerToolbar>
+												<Toolbar class="misOverviewInvisibleToolbar" visible="{= ${display>/bShowReorderButtons} &amp;&amp; ${strategicPillarsOverview>StrategicPillarObjectType} === 'A'}">
+													<content>
+														<ToolbarSpacer />
+														<Button icon="sap-icon://sort" class="misOverviewReorderButton" press=".openReorderDialog('Action', '1', $event)" visible="{= ${overviewRoot>ChangeProperties/AuthEditActions} &amp;&amp; ${overviewRoot>ChangeProperties/CanEditStrategicPillarOveriview}}" />
+													</content>
+												</Toolbar>
+											</headerToolbar>
+                                            <items>
+												<Fragment xmlns="sap.ui.core" fragmentName="mis.features.strategicPillars.templates.ActionsTemplate" type="XML" />                                                
+											</items>																					
+										</List>
+                                        <List id="strategicPillarsASAssuranceList"
+                                            visible="{= ${strategicPillarsOverview>StrategicPillarObjectType} === 'AC'}"
+											class="scorecard-entries"
+											showSeparators="None"
+											showNoData="false"
+											backgroundDesign="Transparent">	
+											<headerToolbar>
+												<Toolbar class="misOverviewInvisibleToolbar" visible="{= ${display>/bShowReorderButtons} &amp;&amp; ${strategicPillarsOverview>StrategicPillarObjectType} === 'AC'}">
+													<content>
+														<ToolbarSpacer />
+														<Button icon="sap-icon://sort" class="misOverviewReorderButton" press=".openReorderDialog('Activity', '1', $event)" visible="{= ${overviewRoot>ChangeProperties/AuthEditActivities} &amp;&amp; ${overviewRoot>ChangeProperties/CanEditStrategicPillarOveriview}}" />
+													</content>
+												</Toolbar>
+											</headerToolbar>
+                                            <items>
+												<Fragment xmlns="sap.ui.core" fragmentName="mis.features.strategicPillars.templates.AssuranceActivitiesTemplate" type="XML" />                                                
+											</items>																					
+										</List>
+                                          <List id="strategicPillarsASIndicatorsList"
+                                            visible="{= ${strategicPillarsOverview>StrategicPillarObjectType} === 'PV' || ${strategicPillarsOverview>StrategicPillarObjectType} === 'IV'}"
+											class="scorecard-entries"
+											showSeparators="None"
+											showNoData="false"
+											backgroundDesign="Transparent">	
+											<headerToolbar>
+												<Toolbar class="misOverviewInvisibleToolbar" visible="{= ${display>/bShowReorderButtons} &amp;&amp; ${strategicPillarsOverview>StrategicPillarObjectType} === 'PV'}">
+													<content>
+														<ToolbarSpacer />
+														<Button icon="sap-icon://sort" class="misOverviewReorderButton" press=".openReorderDialog('Indicator', '1', $event)" visible="{= ${overviewRoot>ChangeProperties/AuthEditIndicators} &amp;&amp; ${overviewRoot>ChangeProperties/CanEditIndicators}}" />
+													</content>
+												</Toolbar>
+											</headerToolbar>
+                                            <items>
+												<Fragment xmlns="sap.ui.core" fragmentName="mis.features.strategicPillars.templates.IndicatorsTemplate" type="XML" />                                                
+											</items>																					
+										</List>
+									</VBox>		
+                                    <VBox class="scorecard-generalStrategicObjects">
+										<List id="strategicPillarsHVSOList"
+                                            visible="{= ${strategicPillarsOverview>StrategicPillarObjectType} === 'SO'}"
+											class="scorecard-entries"
+											showSeparators="None"
+											showNoData="false"
+											backgroundDesign="Transparent">	
+											<headerToolbar>
+												<Toolbar class="misOverviewInvisibleToolbar" visible="{= ${display>/bShowReorderButtons} &amp;&amp; ${strategicPillarsOverview>StrategicPillarObjectType} === 'SO'}">
+													<content>
+														<ToolbarSpacer />
+														<Button icon="sap-icon://sort" class="misOverviewReorderButton" press=".openReorderDialog('StrategicObjective', '2', $event)" visible="{= !!${overviewRoot>ChangeProperties/AuthEditStratObj} }" />
+													</content>
+												</Toolbar>
+											</headerToolbar>
+                                            <items>
+												<Fragment xmlns="sap.ui.core" fragmentName="mis.features.strategicPillars.templates.StrategicObjectiveTemplate" type="XML" />                                                
+											</items>																					
+										</List>
+                                        <List id="strategicPillarsHVRiskList"
+                                            visible="{= ${strategicPillarsOverview>StrategicPillarObjectType} === 'R'}"
+											class="scorecard-entries"
+											showSeparators="None"
+											showNoData="false"
+											backgroundDesign="Transparent">	
+											<headerToolbar>
+												<Toolbar class="misOverviewInvisibleToolbar" visible="{= ${display>/bShowReorderButtons} &amp;&amp; ${strategicPillarsOverview>StrategicPillarObjectType} === 'R'}">
+													<content>
+														<ToolbarSpacer />
+														<Button icon="sap-icon://sort" class="misOverviewReorderButton" press=".openReorderDialog('RiskRiskIssue', '2', $event)" visible="{= (!!${overviewRoot>ChangeProperties/AuthEditRisks} || !!${overviewRoot>ChangeProperties/AuthEditRiskIssues}) &amp;&amp; !!${overviewRoot>ChangeProperties/CanEditStrategicPillarOveriview}}" />
+													</content>
+												</Toolbar>
+											</headerToolbar>
+                                            <items>
+												<Fragment xmlns="sap.ui.core" fragmentName="mis.features.strategicPillars.templates.RisksTemplate" type="XML" />                                                
+											</items>																					
+										</List>
+                                        <List id="strategicPillarsHVActionsList"
+                                            visible="{= ${strategicPillarsOverview>StrategicPillarObjectType} === 'A'}"
+											class="scorecard-entries"
+											showSeparators="None"
+											showNoData="false"
+											backgroundDesign="Transparent">	
+											<headerToolbar>
+												<Toolbar class="misOverviewInvisibleToolbar" visible="{= ${display>/bShowReorderButtons} &amp;&amp; ${strategicPillarsOverview>StrategicPillarObjectType} === 'A'}">
+													<content>
+														<ToolbarSpacer />
+														<Button icon="sap-icon://sort" class="misOverviewReorderButton" press=".openReorderDialog('Action', '2', $event)" visible="{= ${overviewRoot>ChangeProperties/AuthEditActions} &amp;&amp; ${overviewRoot>ChangeProperties/CanEditStrategicPillarOveriview}}" />
+													</content>
+												</Toolbar>
+											</headerToolbar>
+                                            <items>
+												<Fragment xmlns="sap.ui.core" fragmentName="mis.features.strategicPillars.templates.ActionsTemplate" type="XML" />                                                
+											</items>																					
+										</List>
+                                        <List id="strategicPillarsHVAssuranceList"
+                                            visible="{= ${strategicPillarsOverview>StrategicPillarObjectType} === 'AC'}"
+											class="scorecard-entries"
+											showSeparators="None"
+											showNoData="false"
+											backgroundDesign="Transparent">	
+											<headerToolbar>
+												<Toolbar class="misOverviewInvisibleToolbar" visible="{= ${display>/bShowReorderButtons} &amp;&amp; ${strategicPillarsOverview>StrategicPillarObjectType} === 'AC'}">
+													<content>
+														<ToolbarSpacer />
+														<Button icon="sap-icon://sort" class="misOverviewReorderButton" press=".openReorderDialog('Activity', '2', $event)" visible="{= ${overviewRoot>ChangeProperties/AuthEditActivities} &amp;&amp; ${overviewRoot>ChangeProperties/CanEditStrategicPillarOveriview}}" />
+													</content>
+												</Toolbar>
+											</headerToolbar>
+                                            <items>
+												<Fragment xmlns="sap.ui.core" fragmentName="mis.features.strategicPillars.templates.AssuranceActivitiesTemplate" type="XML" />                                                
+											</items>																					
+										</List>
+                                          <List id="strategicPillarsHVIndicatorsList"
+                                            visible="{= ${strategicPillarsOverview>StrategicPillarObjectType} === 'PV' || ${strategicPillarsOverview>StrategicPillarObjectType} === 'IV'}"
+											class="scorecard-entries"
+											showSeparators="None"
+											showNoData="false"
+											backgroundDesign="Transparent">	
+											<headerToolbar>
+												<Toolbar class="misOverviewInvisibleToolbar" visible="{= ${display>/bShowReorderButtons} &amp;&amp; ${strategicPillarsOverview>StrategicPillarObjectType} === 'PV'}">
+													<content>
+														<ToolbarSpacer />
+														<Button icon="sap-icon://sort" class="misOverviewReorderButton" press=".openReorderDialog('Indicator', '2', $event)" visible="{= ${overviewRoot>ChangeProperties/AuthEditIndicators} &amp;&amp; ${overviewRoot>ChangeProperties/CanEditIndicators}}" />
+													</content>
+												</Toolbar>
+											</headerToolbar>
+                                            <items>
+												<Fragment xmlns="sap.ui.core" fragmentName="mis.features.strategicPillars.templates.IndicatorsTemplate" type="XML" />                                                
+											</items>																					
+										</List>
+									</VBox>	
+                                    <VBox class="scorecard-generalStrategicObjects" >
+										<List id="strategicPillarsLCSOList"
+                                            visible="{= ${strategicPillarsOverview>StrategicPillarObjectType} === 'SO'}"
+											class="scorecard-entries"
+											showSeparators="None"
+											showNoData="false"
+											backgroundDesign="Transparent">	
+											<headerToolbar>
+												<Toolbar class="misOverviewInvisibleToolbar" visible="{= ${display>/bShowReorderButtons} &amp;&amp; ${strategicPillarsOverview>StrategicPillarObjectType} === 'SO'}">
+													<content>
+														<ToolbarSpacer />
+														<Button icon="sap-icon://sort" class="misOverviewReorderButton" press=".openReorderDialog('StrategicObjective', '3', $event)" visible="{= !!${overviewRoot>ChangeProperties/AuthEditStratObj} }" />
+													</content>
+												</Toolbar>
+											</headerToolbar>
+                                            <items>
+												<Fragment xmlns="sap.ui.core" fragmentName="mis.features.strategicPillars.templates.StrategicObjectiveTemplate" type="XML" />                                                
+											</items>																					
+										</List>
+                                        <List id="strategicPillarsLCRiskList"
+                                            visible="{= ${strategicPillarsOverview>StrategicPillarObjectType} === 'R'}"
+											class="scorecard-entries"
+											showSeparators="None"
+											showNoData="false"
+											backgroundDesign="Transparent">	
+											<headerToolbar>
+												<Toolbar class="misOverviewInvisibleToolbar" visible="{= ${display>/bShowReorderButtons} &amp;&amp; ${strategicPillarsOverview>StrategicPillarObjectType} === 'R'}">
+													<content>
+														<ToolbarSpacer />
+														<Button icon="sap-icon://sort" class="misOverviewReorderButton" press=".openReorderDialog('RiskRiskIssue', '3', $event)" visible="{= (!!${overviewRoot>ChangeProperties/AuthEditRisks} || !!${overviewRoot>ChangeProperties/AuthEditRiskIssues}) &amp;&amp; !!${overviewRoot>ChangeProperties/CanEditStrategicPillarOveriview}}" />
+													</content>
+												</Toolbar>
+											</headerToolbar>
+                                            <items>
+												<Fragment xmlns="sap.ui.core" fragmentName="mis.features.strategicPillars.templates.RisksTemplate" type="XML" />                                                
+											</items>																					
+										</List>
+                                        <List id="strategicPillarsLCActionsList"
+                                            visible="{= ${strategicPillarsOverview>StrategicPillarObjectType} === 'A'}"
+											class="scorecard-entries"
+											showSeparators="None"
+											showNoData="false"
+											backgroundDesign="Transparent">	
+											<headerToolbar>
+												<Toolbar class="misOverviewInvisibleToolbar" visible="{= ${display>/bShowReorderButtons} &amp;&amp; ${strategicPillarsOverview>StrategicPillarObjectType} === 'A'}">
+													<content>
+														<ToolbarSpacer />
+														<Button icon="sap-icon://sort" class="misOverviewReorderButton" press=".openReorderDialog('Action', '3', $event)" visible="{= ${overviewRoot>ChangeProperties/AuthEditActions} &amp;&amp; ${overviewRoot>ChangeProperties/CanEditStrategicPillarOveriview}}" />
+													</content>
+												</Toolbar>
+											</headerToolbar>
+                                            <items>
+												<Fragment xmlns="sap.ui.core" fragmentName="mis.features.strategicPillars.templates.ActionsTemplate" type="XML" />                                                
+											</items>																					
+										</List>
+                                        <List id="strategicPillarsLCAssuranceList"
+                                            visible="{= ${strategicPillarsOverview>StrategicPillarObjectType} === 'AC'}"
+											class="scorecard-entries"
+											showSeparators="None"
+											showNoData="false"
+											backgroundDesign="Transparent">	
+											<headerToolbar>
+												<Toolbar class="misOverviewInvisibleToolbar" visible="{= ${display>/bShowReorderButtons} &amp;&amp; ${strategicPillarsOverview>StrategicPillarObjectType} === 'AC'}">
+													<content>
+														<ToolbarSpacer />
+														<Button icon="sap-icon://sort" class="misOverviewReorderButton" press=".openReorderDialog('Activity', '3', $event)" visible="{= ${overviewRoot>ChangeProperties/AuthEditActivities} &amp;&amp; ${overviewRoot>ChangeProperties/CanEditStrategicPillarOveriview}}" />
+													</content>
+												</Toolbar>
+											</headerToolbar>
+                                            <items>
+												<Fragment xmlns="sap.ui.core" fragmentName="mis.features.strategicPillars.templates.AssuranceActivitiesTemplate" type="XML" />                                                
+											</items>																					
+										</List>
+                                          <List id="strategicPillarsLCIndicatorsList"
+                                            visible="{= ${strategicPillarsOverview>StrategicPillarObjectType} === 'PV' || ${strategicPillarsOverview>StrategicPillarObjectType} === 'IV'}"
+											class="scorecard-entries"
+											showSeparators="None"
+											showNoData="false"
+											backgroundDesign="Transparent">
+											<headerToolbar>
+												<Toolbar class="misOverviewInvisibleToolbar" visible="{= ${display>/bShowReorderButtons} &amp;&amp; ${strategicPillarsOverview>StrategicPillarObjectType} === 'PV'}">
+													<content>
+														<ToolbarSpacer />
+														<Button icon="sap-icon://sort" class="misOverviewReorderButton" press=".openReorderDialog('Indicator', '3', $event)" visible="{= ${overviewRoot>ChangeProperties/AuthEditIndicators} &amp;&amp; ${overviewRoot>ChangeProperties/CanEditIndicators}}" />
+													</content>
+												</Toolbar>
+											</headerToolbar>	
+                                            <items>
+												<Fragment xmlns="sap.ui.core" fragmentName="mis.features.strategicPillars.templates.IndicatorsTemplate" type="XML" />                                                
+											</items>																					
+										</List>
+									</VBox>	
+                                    <VBox class="scorecard-generalStrategicObjects" >
+										<List id="strategicPillarsFCSOList"
+                                            visible="{= ${strategicPillarsOverview>StrategicPillarObjectType} === 'SO'}"
+											class="scorecard-entries"
+											showSeparators="None"
+											showNoData="false"
+											backgroundDesign="Transparent">	
+											<headerToolbar>
+												<Toolbar class="misOverviewInvisibleToolbar" visible="{= ${display>/bShowReorderButtons} &amp;&amp; ${strategicPillarsOverview>StrategicPillarObjectType} === 'SO'}">
+													<content>
+														<ToolbarSpacer />
+														<Button icon="sap-icon://sort" class="misOverviewReorderButton" press=".openReorderDialog('StrategicObjective', '4', $event)" visible="{= !!${overviewRoot>ChangeProperties/AuthEditStratObj} }" />
+													</content>
+												</Toolbar>
+											</headerToolbar>
+                                            <items>
+												<Fragment xmlns="sap.ui.core" fragmentName="mis.features.strategicPillars.templates.StrategicObjectiveTemplate" type="XML" />                                                
+											</items>																					
+										</List>
+                                        <List id="strategicPillarsFCRiskList"
+                                            visible="{= ${strategicPillarsOverview>StrategicPillarObjectType} === 'R'}"
+											class="scorecard-entries"
+											showSeparators="None"
+											showNoData="false"
+											backgroundDesign="Transparent">	
+											<headerToolbar>
+												<Toolbar class="misOverviewInvisibleToolbar" visible="{= ${display>/bShowReorderButtons} &amp;&amp; ${strategicPillarsOverview>StrategicPillarObjectType} === 'R'}">
+													<content>
+														<ToolbarSpacer />
+														<Button icon="sap-icon://sort" class="misOverviewReorderButton" press=".openReorderDialog('RiskRiskIssue', '4', $event)" visible="{= (!!${overviewRoot>ChangeProperties/AuthEditRisks} || !!${overviewRoot>ChangeProperties/AuthEditRiskIssues}) &amp;&amp; !!${overviewRoot>ChangeProperties/CanEditStrategicPillarOveriview}}" />
+													</content>
+												</Toolbar>
+											</headerToolbar>
+                                            <items>
+												<Fragment xmlns="sap.ui.core" fragmentName="mis.features.strategicPillars.templates.RisksTemplate" type="XML" />                                                
+											</items>																					
+										</List>
+                                        <List id="strategicPillarsFCActionsList"
+                                            visible="{= ${strategicPillarsOverview>StrategicPillarObjectType} === 'A'}"
+											class="scorecard-entries"
+											showSeparators="None"
+											showNoData="false"
+											backgroundDesign="Transparent">
+											<headerToolbar>
+												<Toolbar class="misOverviewInvisibleToolbar" visible="{= ${display>/bShowReorderButtons} &amp;&amp; ${strategicPillarsOverview>StrategicPillarObjectType} === 'A'}">
+													<content>
+														<ToolbarSpacer />
+														<Button icon="sap-icon://sort" class="misOverviewReorderButton" press=".openReorderDialog('Action', '4', $event)" visible="{= ${overviewRoot>ChangeProperties/AuthEditActions} &amp;&amp; ${overviewRoot>ChangeProperties/CanEditStrategicPillarOveriview}}" />
+													</content>
+												</Toolbar>
+											</headerToolbar>	
+                                            <items>
+												<Fragment xmlns="sap.ui.core" fragmentName="mis.features.strategicPillars.templates.ActionsTemplate" type="XML" />                                                
+											</items>																					
+										</List>
+                                        <List id="strategicPillarsFCAssuranceList"
+                                            visible="{= ${strategicPillarsOverview>StrategicPillarObjectType} === 'AC'}"
+											class="scorecard-entries"
+											showSeparators="None"
+											showNoData="false"
+											backgroundDesign="Transparent">	
+											<headerToolbar>
+												<Toolbar class="misOverviewInvisibleToolbar" visible="{= ${display>/bShowReorderButtons} &amp;&amp; ${strategicPillarsOverview>StrategicPillarObjectType} === 'AC'}">
+													<content>
+														<ToolbarSpacer />
+														<Button icon="sap-icon://sort" class="misOverviewReorderButton" press=".openReorderDialog('Activity', '4', $event)" visible="{= ${overviewRoot>ChangeProperties/AuthEditActivities} &amp;&amp; ${overviewRoot>ChangeProperties/CanEditStrategicPillarOveriview}}" />
+													</content>
+												</Toolbar>
+											</headerToolbar>
+                                            <items>
+												<Fragment xmlns="sap.ui.core" fragmentName="mis.features.strategicPillars.templates.AssuranceActivitiesTemplate" type="XML" />                                                
+											</items>																					
+										</List>
+                                          <List id="strategicPillarsFCIndicatorsList"
+                                            visible="{= ${strategicPillarsOverview>StrategicPillarObjectType} === 'PV' || ${strategicPillarsOverview>StrategicPillarObjectType} === 'IV'}"
+											class="scorecard-entries"
+											showSeparators="None"
+											showNoData="false"
+											backgroundDesign="Transparent">	
+											<headerToolbar>
+												<Toolbar class="misOverviewInvisibleToolbar" visible="{= ${display>/bShowReorderButtons} &amp;&amp; ${strategicPillarsOverview>StrategicPillarObjectType} === 'PV'}">
+													<content>
+														<ToolbarSpacer />
+														<Button icon="sap-icon://sort" class="misOverviewReorderButton" press=".openReorderDialog('Indicator', '4', $event)" visible="{= ${overviewRoot>ChangeProperties/AuthEditIndicators} &amp;&amp; ${overviewRoot>ChangeProperties/CanEditIndicators}}" />
+													</content>
+												</Toolbar>
+											</headerToolbar>
+                                            <items>
+												<Fragment xmlns="sap.ui.core" fragmentName="mis.features.strategicPillars.templates.IndicatorsTemplate" type="XML" />                                                
+											</items>																					
+										</List>
+									</VBox>	                                   					
+								</HBox>
+							</content>
+						</Panel>
+					</CustomListItem>
+				</List>
+			</mis:content>
+		</mis:Panel>
+	</CustomListItem>
+</List>

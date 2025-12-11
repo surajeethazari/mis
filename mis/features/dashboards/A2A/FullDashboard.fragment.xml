@@ -1,0 +1,745 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:viz="sap.viz.ui5.controls"
+	xmlns:viz.data="sap.viz.ui5.data"
+	xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds"
+	xmlns:mis="mis.common.controls"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+
+	<!-- Risk Tile -->
+	<GenericTile id="idRiskTile" class="misGenericTile sapUiTinyMargin" busyIndicatorDelay="0"  visible="{= ${viewModel>/bRiskTileVisible} === '0' ? false:true}">
+		<TileContent >
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="{i18n>A2ARiskTileTitle}" class="sapUiTinyMarginTop"/>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button id="idRiskFilterButton" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="{= ${viewModel>/bRiskFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters" >
+							<customData>
+								<core:CustomData key="is-changed" value="{viewModel>/bRiskFilterApplied}" writeToDom="true" />
+							</customData>
+						</Button>
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+					</HBox>
+				</HBox>
+				<VBox>
+					<VBox visible="{= !${viewModel>/bRiskTileHasData}}" class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+						<Title text="No Data"/>
+					</VBox>
+					<VBox visible="{viewModel>/bRiskTileHasData}">
+						<viz:VizFrame id="idRiskChart" uiConfig="{applicationSet:'fiori'}" vizType="column" height="17rem" width="18rem" selectData="onRiskDataSelect" ></viz:VizFrame>
+					</VBox>
+				</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+
+	<!-- Risk Issue Tile -->
+	<GenericTile id="idRiskIssueTile" class="misGenericTile sapUiTinyMargin" busyIndicatorDelay="0" visible="{= ${viewModel>/bRiskIssueTileVisible} === '0' ? false:true}">
+		<TileContent >
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="{i18n>A2ARiskIssueTileTitle}" class="sapUiTinyMarginTop"/>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button id="idRiskIssueFilterButton" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="{= ${viewModel>/bRiskIssueFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+							<customData>
+								<core:CustomData key="is-changed" value="{viewModel>/bRiskIssueFilterApplied}" writeToDom="true" />
+							</customData>
+						</Button>
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+					</HBox>
+				</HBox>
+				<VBox>
+					<VBox visible="{= !${viewModel>/bRiskIssueTileHasData}}" class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+						<Title text="No Data"/>
+					</VBox>
+					<VBox visible="{viewModel>/bRiskIssueTileHasData}">
+						<viz:VizFrame id="idRiskIssueChart" uiConfig="{applicationSet:'fiori'}" vizType="column" height="17rem" width="18rem" selectData="onRiskIssueDataSelect" ></viz:VizFrame>
+					</VBox>
+				</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+
+	<!-- Task Risk Tile -->
+	<GenericTile id="idTaskRiskTile" class="misGenericTile sapUiTinyMargin" busyIndicatorDelay="0" visible="{= ${viewModel>/bTaskRiskTileVisible} === '0' ? false:true}">
+		<TileContent >
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="{i18n>A2ATaskRiskTileTitle}" class="sapUiTinyMarginTop"/>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button id="idTaskRiskFilterButton" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="{= ${viewModel>/bTaskRiskFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters" >
+							<customData>
+								<core:CustomData key="is-changed" value="{viewModel>/bTaskRiskFilterApplied}" writeToDom="true" />
+							</customData>
+						</Button>
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen"  press="onGraphTilePress"/>
+					</HBox>
+				</HBox>
+				<VBox>
+					<VBox visible="{= !${viewModel>/bTaskRiskTileHasData}}" class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+						<Title text="No Data"/>
+					</VBox>
+					<VBox visible="{viewModel>/bTaskRiskTileHasData}">
+						<viz:VizFrame id="idTaskRiskChart" uiConfig="{applicationSet:'fiori'}" vizType="column" height="17rem" width="18rem" selectData="onTaskRiskDataSelect" ></viz:VizFrame>
+					</VBox>
+				</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+
+	<!-- Assurance Activities Tile -->
+	<GenericTile id="idAssuranceActivityTile" class="misGenericTile sapUiTinyMargin" busyIndicatorDelay="0" visible="{= ${viewModel>/bAssuranceActivityTileVisible} === '0' ? false:true}">
+		<TileContent >
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="{i18n>a2aActivityTitle}"
+						class="sapUiTinyMarginEnd" />
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button id="idAssuranceActivityFilterButton" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="{= ${viewModel>/bAssuranceActivityFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+							<customData>
+								<core:CustomData key="is-changed" value="{viewModel>/bAssuranceActivityFilterApplied}" writeToDom="true" />
+							</customData>
+						</Button>
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+					</HBox>
+				</HBox>
+				<VBox >
+					<VBox visible="{= !${viewModel>/bAssuranceActivityTileHasData}}" class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+						<Title text="No Data"/>
+					</VBox>
+					<VBox visible="{viewModel>/bAssuranceActivityTileHasData}">
+						<viz:VizFrame id="idAssuranceActivityChart" uiConfig="{applicationSet:'fiori'}" vizType="donut" height="17rem" width="18rem" selectData="onAssuranceActivityDataSelect" ></viz:VizFrame>
+					</VBox>
+				</VBox>	
+			</VBox>
+		</TileContent>
+	</GenericTile>
+
+	<!-- Finding Tile -->
+	<GenericTile id="idAssuranceFindingTile" class="misGenericTile sapUiTinyMargin" busyIndicatorDelay="0" visible="{= ${viewModel>/bAssuranceFindingTileVisible} === '0' ? false:true}">
+		<TileContent >
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" wrapping="true" text="{i18n>a2aFindingTitle}"
+						class="sapUiTinyMarginEnd" />
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button id="idAssuranceFindingFilterButton" class="misChartViewExpandButton sapUiTinyMarginBegin"  icon="{= ${viewModel>/bAssuranceFindingFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+							<customData>
+								<core:CustomData key="is-changed" value="{viewModel>/bAssuranceFindingFilterApplied}" writeToDom="true" />
+							</customData>
+						</Button>
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+					</HBox>
+				</HBox>
+				<VBox >
+					<VBox visible="{= !${viewModel>/bAssuranceFindingTileHasData}}" class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+						<Title text="No Data"/>
+					</VBox>
+					<VBox visible="{viewModel>/bAssuranceFindingTileHasData}">
+						<viz:VizFrame id="idAssuranceFindingChart" uiConfig="{applicationSet:'fiori'}" vizType="pie" height="17rem" width="18rem" selectData="onAssuranceFindingDataSelect" ></viz:VizFrame>
+					</VBox>
+				</VBox>	
+			</VBox>
+		</TileContent>
+	</GenericTile>
+
+	<!-- Assurance for closure Tile -->
+	<GenericTile id="idAssuranceClosureTile" class="misGenericTile sapUiTinyMargin" busyIndicatorDelay="0" visible="{= ${viewModel>/bAssuranceClosureTileVisible} === '0' ? false:true}">
+		<TileContent >
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="{i18n>a2aAssuranceTitle}"
+						class="sapUiTinyMarginEnd" wrapping="true"/>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button id="idAssuranceClosureFilterButton" class="misChartViewExpandButton sapUiTinyMarginBegin"  icon="{= ${viewModel>/bAssuranceClosureFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+							<customData>
+								<core:CustomData key="is-changed" value="{viewModel>/bAssuranceClosureFilterApplied}" writeToDom="true" />
+							</customData>
+						</Button>
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+					</HBox>
+				</HBox>
+				<VBox >
+					<VBox visible="{= !${viewModel>/bAssuranceClosureTileHasData}}" class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+						<Title text="No Data"/>
+					</VBox>
+					<VBox visible="{viewModel>/bAssuranceClosureTileHasData}">
+						<viz:VizFrame id="idAssuranceClosureChart" uiConfig="{applicationSet:'fiori'}" vizType="column" height="17rem" width="18rem" selectData="onAssuranceClosureDataSelect" ></viz:VizFrame>
+					</VBox>
+				</VBox>	
+			</VBox>
+		</TileContent>
+	</GenericTile>
+
+	<!-- Assurance Action Tile -->
+	<GenericTile id="idAssuranceActionTile" class="misGenericTile sapUiTinyMargin" busyIndicatorDelay="0" visible="{= ${viewModel>/bAssuranceActionTileVisible} === '0' ? false:true}">
+		<TileContent>
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="{i18n>a2aAssuranceActionTitle}"
+						class="sapUiTinyMarginEnd" />
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button id="idAssuranceActionFilterButton" class="misChartViewExpandButton sapUiTinyMarginBegin"  icon="{= ${viewModel>/bAssuranceActionFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+							<customData>
+								<core:CustomData key="is-changed" value="{viewModel>/bAssuranceActionFilterApplied}" writeToDom="true" />
+							</customData>
+						</Button>
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+					</HBox>
+				</HBox>
+				<VBox >
+					<VBox visible="{= !${viewModel>/bAssuranceActionTileHasData}}" class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+						<Title text="No Data"/>
+					</VBox>
+					<VBox visible="{viewModel>/bAssuranceActionTileHasData}">
+						<viz:VizFrame id="idAssuranceActionChart" uiConfig="{applicationSet:'fiori'}" vizType="pie" height="17rem" width="18rem" selectData="onAssuranceActionDataSelect" ></viz:VizFrame>
+					</VBox>
+				</VBox>	
+			</VBox>
+		</TileContent>
+	</GenericTile>
+	
+	<!-- Action Tile -->
+	<GenericTile id="idActionTile" class="misGenericTile sapUiTinyMargin" busyIndicatorDelay="0" visible="{= ${viewModel>/bActionTileVisible} === '0' ? false:true}">
+		<TileContent>
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="{i18n>a2aActionTileTitle}"
+						class="sapUiTinyMarginEnd" />
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button id="idActionFilterButton" class="misChartViewExpandButton sapUiTinyMarginBegin"  icon="{= ${viewModel>/bActionFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+							<customData>
+								<core:CustomData key="is-changed" value="{viewModel>/bActionFilterApplied}" writeToDom="true" />
+							</customData>
+						</Button>
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+					</HBox>
+				</HBox>
+				<VBox >
+					<VBox visible="{= !${viewModel>/bActionTileHasData}}" class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+						<Title text="No Data"/>
+					</VBox>
+					<VBox visible="{viewModel>/bActionTileHasData}">
+						<viz:VizFrame id="idActionChart" uiConfig="{applicationSet:'fiori'}" vizType="pie" height="17rem" width="18rem" selectData="onActionDataSelect" ></viz:VizFrame>
+					</VBox>
+				</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+
+	<!-- Task title -->
+	<GenericTile id="idTaskFromActionTile" class="misGenericTile sapUiTinyMargin" busyIndicatorDelay="0" visible="{= ${viewModel>/bTaskFromActionTileVisible} === '0' ? false:true}">
+		<TileContent >
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="{i18n>a2aTaskTileTitle}"
+						class="sapUiTinyMarginEnd" />
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button id="idTaskFromActionFilterButton" class="misChartViewExpandButton sapUiTinyMarginBegin"  icon="{= ${viewModel>/bTaskFromActionFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+							<customData>
+								<core:CustomData key="is-changed" value="{viewModel>/bTaskFromActionFilterApplied}" writeToDom="true" />
+							</customData>
+						</Button>
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+					</HBox>
+				</HBox>
+				<VBox >
+					<VBox visible="{= !${viewModel>/bTaskFromActionTileHasData}}" class="misA2AChartNoDataSection"  justifyContent="Center" alignItems="Center">
+						<Title text="No Data"/>
+					</VBox>
+					<VBox visible="{viewModel>/bTaskFromActionTileHasData}">
+						<viz:VizFrame id="idTaskFromActionChart" uiConfig="{applicationSet:'fiori'}" vizType="bar" height="17rem" width="18rem" selectData="onTaskFromActionDataSelect" ></viz:VizFrame>
+					</VBox>
+				</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>	
+	
+	<!-- Indicator Tile - For current period only-->
+	<GenericTile id="idIndicatorTile" busyIndicatorDelay="0"
+		class="misGenericTile sapUiTinyMargin" visible="{=${viewModel>/bIndicatorTileVisible} === true ? true : false}">
+		<TileContent>
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="{i18n>indicatorTile}" class=' sapUiTinyMarginEnd' />
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress" />
+					</HBox>
+				</HBox>
+				<VBox >
+					<VBox visible="{= !${viewModel>/bIndicatorTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+						<Title text="No Data"/>
+					</VBox>
+					<VBox visible="{viewModel>/bIndicatorTileHasData}">
+						<viz:VizFrame id="idIndicatorChart" uiConfig="{applicationSet:'fiori'}" vizType="stacked_bar" height="17rem" width="18rem" selectData="onIndicatorDataSelect" ></viz:VizFrame>
+					</VBox>
+				</VBox>	
+			</VBox>
+		</TileContent>
+	</GenericTile>
+
+	<!-- Indicator Focus List Tile -->
+	<GenericTile id="indicatorsFocusTile" class="misGenericTile misMyFocusTile sapUiTinyMargin" visible="{viewModel>/bIndicatorListVisible}" busyIndicatorDelay="0">
+		<TileContent>
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="{i18n>a2aFocusIndicators}"
+						class=' sapUiTinyMarginEnd sapUiTinyMarginBegin' />
+					<Button icon="sap-icon://add" type="Transparent" press="onCreateNewIndicatorFavItem" class="IndicatorFavTile"
+						enabled="{= ${viewModel>/bAddNewIndicatorButton} &amp;&amp; ${ChangeProperties/AuthEditIndicators}}"/>
+				</HBox>
+				<Toolbar class="sapUiTinyMarginTop misMyFocusTableHeader" design="Solid">
+					<Text class="sapUiTinyMarginBegin" text="Org Unit Id - Title" wrapping="false"/>
+					<ToolbarSpacer/>
+					<Button
+						type="Transparent"
+						class="myFocusListDisplayButton"
+						press="onTogglePressEditIndicatorListTable"
+						icon="{viewModel>/sMyIndicatorListTableActionIcon}"
+						visible="{= ${viewModel>/bEditIndicatorFavBtn} &amp;&amp; ${ChangeProperties/CanEditIndicators}}">
+						<customData>
+							<core:CustomData key="{viewModel>/sMyIndicatorListTableActionKey}" value="true" writeToDom="true" />
+						</customData>
+					</Button>
+				</Toolbar>
+				<ScrollContainer height="13rem" width="100%" horizontal="false" 
+					vertical="true" focusable="true">					 
+
+					 <Table id="idIndicatorListTable" items="{path: 'textObjectListData>/'}" inset="false"
+						growing="true" growingScrollToLoad="true" class="misIndicatorFavTable" noDataText="{i18n>myA2AIndTableNoDataText}">
+						<columns>
+							<Column>
+								<Text text="" wrapping="false" />
+							</Column>
+							<Column width="1.2rem">
+								<Text text="" wrapping="false" />
+							</Column>
+						</columns>
+						<items>
+							<ColumnListItem >
+								<cells>
+									<mis:PrefixedLink
+										enabled="{viewModel>/bMyIndicatorListItemLink}"
+										href="{parts: [{path: 'textObjectListData>MISSolutionID'}, {path: 'textObjectListData>ObjID'}], formatter: '._formatterLink'}"
+										class="sapUiTinyMarginBegin IndicatorFavTileLink" target="_blank"
+										linkText="{textObjectListData>OrgName} - {textObjectListData>Subject}"
+										wrapping="true" />
+									<core:Icon
+										visible="{viewModel>/bShowDeleteIndOnIndicatorkList}"
+										press="onRemoveIndicatorItemFromFav"
+										src="sap-icon://sys-cancel">
+									</core:Icon>
+								</cells>
+							</ColumnListItem>
+						</items> 
+					</Table> 
+				</ScrollContainer>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+
+	<!-- Non Monetary Chart  -->
+	<GenericTile id="idRiskMapNonMonetaryTile" busyIndicatorDelay="0" 
+		class="misGenericTile sapUiTinyMargin" visible="{= ${orgDefaults>RiskMapSetting} === '2' &amp;&amp; ${viewModel>/bRiskMapChartVisible}}">
+		<TileContent>
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="{i18n>exportNonMonRiskChartTitle}" class=' sapUiTinyMarginEnd' />
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress" />
+					</HBox>
+				</HBox>
+				<VBox >
+					<mis:RiskMapChart
+                		id="idRiskMapNonMonetaryChart"
+                		class="misZoomableChart misRiskMapChartThumb sapUiMediumMarginTop misRiskMapAlignMargin"				
+                		bubbleSize="2"
+                		showYAxis="false"
+                		showYAxis2="false"
+                		showUpsideDownsideLink="false"
+                		disableAnimations="true"
+                		riskShareTotal="{= ${viewModel>/sSelectedRiskShare} === 'Total' }"
+                		visible="{= ${orgDefaults>RiskMapSetting} === '2'}"
+						press="onPressRiskCharts">
+                		<mis:items>
+                			<mis:RiskMapChartItem
+                				RiskID="{RiskID}"
+                				UpsideProbability="{UpsideProbability}"
+                				RiskCategoryMarker="{RiskCategoryMarker}"
+                			 	DownsideProbability="{DownsideProbability}"
+                				BackgroundKnowledge="{BackgroundKnowledge}"
+                				BackgroundKnowledgeID="{BackgroundKnowledgeID}"
+                				UpsideImpact="{UpsideImpact}"
+                				DownsideImpact="{DownsideImpact}"
+                				UpsideFigure="{UpsideFigure}"
+                				DownsideFigure="{DownsideFigure}"
+                				Currency="{Currency}"
+                				UpsideImpactTotal="{UpsideImpactTotal}"
+                				DownsideImpactTotal="{DownsideImpactTotal}"
+                				UpsideFigureTotal="{UpsideFigureTotal}"
+                				DownsideFigureTotal="{DownsideFigureTotal}"
+                				RiskCategoryMonetary="{RiskCategoryMonetary}"
+                				RiskCategoryIntegrity="{RiskCategoryIntegrity}"
+                				RiskCategorySSU="{RiskCategorySSU}"
+                				ReputationalEffect="{ReputationalEffect}"
+                				ShowOnPlotChart="{ShowOnPlotChartFlag}"
+                				ShowOnSSUChart="{ShowOnMatrixChartFlag}"
+                				MarkerColor="{MarkerColor}"
+                				Subject="{Subject}"
+                				RelatedActions="{= ${RelatedActions} === undefined ? 0 : ${RelatedActions}.length }"
+                				OffsetDownX="{RiskMapOffset/DownsideX}"
+                				OffsetDownY="{RiskMapOffset/DownsideY}"
+                				OffsetUpX="{RiskMapOffset/UpsideX}"
+                				OffsetUpY="{RiskMapOffset/UpsideY}"/>
+                		</mis:items>
+                	</mis:RiskMapChart>
+				</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+
+	<!-- Monetary Chart -->
+	<GenericTile id="idRiskMapMonetaryTile"  busyIndicatorDelay="0"
+		class="misGenericTile sapUiTinyMargin"  visible="{= ${orgDefaults>RiskMapSetting} === '2' &amp;&amp; ${viewModel>/bRiskMapChartVisible}}">
+		<TileContent>
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="{i18n>exportMonRiskChartTitle}" class=' sapUiTinyMarginEnd' />
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress" />
+					</HBox>
+				</HBox>
+				<VBox >
+					<mis:RiskMapChart
+                		id="idRiskMapMonetaryChart"
+                		class="misZoomableChart misRiskMapChartThumb sapUiMediumMarginTop sapUiTinyMarginEnd misRiskMapAlignMargin"			
+                		bubbleSize="2"
+                		showYAxis="false"
+                		showYAxis2="false"
+                		showUpsideDownsideLink="true"
+                		disableAnimations="false"
+                		riskShareTotal="{= ${viewModel>/sSelectedRiskShare} === 'Total' }"
+                		visible="{= ${orgDefaults>RiskMapSetting} === '2'}"
+						press="onPressRiskCharts">
+                		<mis:items>
+                			<mis:RiskMapChartItem
+                				RiskID="{RiskID}"
+                				UpsideProbability="{UpsideProbability}"
+                				RiskCategoryMarker="{RiskCategoryMarker}"
+                				DownsideProbability="{DownsideProbability}"
+                				BackgroundKnowledge="{BackgroundKnowledge}"
+                				BackgroundKnowledgeID="{BackgroundKnowledgeID}"
+                				UpsideImpact="{UpsideImpact}"
+                				DownsideImpact="{DownsideImpact}"
+                				UpsideFigure="{UpsideFigure}"
+                				DownsideFigure="{DownsideFigure}"
+                				Currency="{Currency}"
+                				UpsideImpactTotal="{UpsideImpactTotal}"
+                				DownsideImpactTotal="{DownsideImpactTotal}"
+                				UpsideFigureTotal="{UpsideFigureTotal}"
+                				DownsideFigureTotal="{DownsideFigureTotal}"
+                				RiskCategoryMonetary="{RiskCategoryMonetary}"
+                				RiskCategoryIntegrity="{RiskCategoryIntegrity}"
+                				RiskCategorySSU="{RiskCategorySSU}"
+                				ReputationalEffect="{ReputationalEffect}"
+                				ShowOnPlotChart="{ShowOnPlotChartFlag}"
+                				ShowOnSSUChart="{ShowOnMatrixChartFlag}"
+                				MarkerColor="{MarkerColor}"
+                				Subject="{Subject}"
+                				RelatedActions="{= ${RelatedActions} === undefined ? 0 : ${RelatedActions}.length }"
+                				OffsetDownX="{RiskMapOffset/DownsideX}"
+                				OffsetDownY="{RiskMapOffset/DownsideY}"
+                				OffsetUpX="{RiskMapOffset/UpsideX}"
+                				OffsetUpY="{RiskMapOffset/UpsideY}"/>
+                		</mis:items>
+                	</mis:RiskMapChart>
+				</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+
+	<!-- Combined Chart (Monetary & Non Monetary) -->
+	<GenericTile id="idRiskMapCombinedTile"  busyIndicatorDelay="0"
+		class="misGenericTile sapUiTinyMargin" visible="{= ${orgDefaults>RiskMapSetting} === '1' &amp;&amp; ${viewModel>/bRiskMapChartVisible}}">
+		<TileContent>
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="{i18n>exportRiskChartTitle}" class=' sapUiTinyMarginEnd' />
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress" />
+					</HBox>
+				</HBox>
+				<VBox >
+					<mis:RiskMapChart
+                		id="idRiskMapCombinedChart"
+                		class="misZoomableChart misRiskMapChartThumb sapUiMediumMarginTop misRiskMapAlignMargin"					
+                		bubbleSize="2"
+                		showYAxis="false"
+                		showYAxis2="false"
+                		showUpsideDownsideLink="false"
+                		disableAnimations="true"
+                		riskShareTotal="{= ${viewModel>/sSelectedRiskShare} === 'Total' }"
+                		visible="{= ${orgDefaults>RiskMapSetting} === '1'}"
+						press="onPressRiskCharts">
+                		<mis:items>
+                			<mis:RiskMapChartItem
+                				RiskID="{RiskID}"
+                				UpsideProbability="{UpsideProbability}"
+                				RiskCategoryMarker="{RiskCategoryMarker}"
+                				DownsideProbability="{DownsideProbability}"
+                				BackgroundKnowledge="{BackgroundKnowledge}"
+                				BackgroundKnowledgeID="{BackgroundKnowledgeID}"
+                				UpsideImpact="{UpsideImpact}"
+                				DownsideImpact="{DownsideImpact}"
+                				UpsideFigure="{UpsideFigure}"
+                				DownsideFigure="{DownsideFigure}"
+                				Currency="{Currency}"
+                				UpsideImpactTotal="{UpsideImpactTotal}"
+                				DownsideImpactTotal="{DownsideImpactTotal}"
+                				UpsideFigureTotal="{UpsideFigureTotal}"
+                				DownsideFigureTotal="{DownsideFigureTotal}"
+                				RiskCategoryMonetary="{RiskCategoryMonetary}"
+                				RiskCategoryIntegrity="{RiskCategoryIntegrity}"
+                				RiskCategorySSU="{RiskCategorySSU}"
+                				ReputationalEffect="{ReputationalEffect}"
+                				ShowOnPlotChart="{ShowOnPlotChartFlag}"
+                				ShowOnSSUChart="{ShowOnMatrixChartFlag}"
+                				MarkerColor="{MarkerColor}"
+                				Subject="{Subject}"
+                				RelatedActions="{= ${RelatedActions} === undefined ? 0 : ${RelatedActions}.length }"
+                				OffsetDownX="{RiskMapOffset/DownsideX}"
+                				OffsetDownY="{RiskMapOffset/DownsideY}"
+                				OffsetUpX="{RiskMapOffset/UpsideX}"
+                				OffsetUpY="{RiskMapOffset/UpsideY}"/>
+                		</mis:items>
+                	</mis:RiskMapChart>
+				</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+
+	<!-- Risk SSU Chart -->
+	<GenericTile id="idRiskSSUTile"  visible="{viewModel>/bSSURiskChartVisible}"
+		class="misGenericTile sapUiTinyMargin" busyIndicatorDelay="0" >
+		<TileContent>
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="{i18n>generalChartSelectLabelSSU}" class=' sapUiTinyMarginEnd' />
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress" />
+					</HBox>
+				</HBox>
+				<VBox class="sapUiSmallMarginTop">
+					<mis:RiskSSUChart
+		                id="idRiskSSUChart"
+		                class="misZoomableChart sapUiMediumMarginTop"
+						press="onPressRiskCharts">
+						<mis:SSUMode>
+							<mis:RiskSSUMode FullDisplay="true" />
+						</mis:SSUMode>
+						<mis:SSUitems>
+							<mis:RiskMapChartItem
+                				RiskID="{RiskID}"
+                				RiskCategoryMarker="{RiskCategoryMarker}"
+                				UpsideProbability="{UpsideProbability}"
+                				DownsideProbability="{DownsideProbability}"
+                				BackgroundKnowledgeID="{BackgroundKnowledgeID}"
+                				BackgroundKnowledge="{BackgroundKnowledge}"
+                				UpsideImpact="{UpsideImpact}"
+                				DownsideImpact="{DownsideImpact}"
+                				UpsideFigure="{UpsideFigure}"
+                				DownsideFigure="{DownsideFigure}"
+                				RiskCategoryMonetary="{RiskCategoryMonetary}"
+                				RiskCategoryIntegrity="{RiskCategoryIntegrity}"
+                				RiskCategorySSU="{RiskCategorySSU}"
+                				ReputationalEffect="{ReputationalEffect}"
+                				ShowOnPlotChart="{ShowOnPlotChartFlag}"
+                				ShowOnSSUChart="{ShowOnMatrixChartFlag}"
+                			/>
+						</mis:SSUitems>
+					</mis:RiskSSUChart >
+				</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>	
+
+	<!-- Risk BI Chart -->
+	<GenericTile id="idRiskBITile"  visible="{viewModel>/bBIRiskChartVisible}"
+		class="misGenericTile sapUiTinyMargin" busyIndicatorDelay="0" >
+		<TileContent>
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="{i18n>generalChartSelectLabelBI}" class=' sapUiTinyMarginEnd' />
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress" />
+					</HBox>
+				</HBox>
+				<VBox class="sapUiSmallMarginTop">
+					<mis:RiskBIChart
+		                id="idRiskBIChart"
+		                class="misZoomableChart sapUiMediumMarginTop"
+						press="onPressRiskCharts">
+						<mis:SSUMode>
+							<mis:RiskSSUMode FullDisplay="true" />
+						</mis:SSUMode>
+						<mis:SSUitems>
+							<mis:RiskMapChartItem
+                				RiskID="{RiskID}"
+                				RiskCategoryMarker="{RiskCategoryMarker}"
+                				UpsideProbability="{UpsideProbability}"
+                				DownsideProbability="{DownsideProbability}"
+                				BackgroundKnowledgeID="{BackgroundKnowledgeID}"
+                				BackgroundKnowledge="{BackgroundKnowledge}"
+                				UpsideImpact="{UpsideImpact}"
+                				DownsideImpact="{DownsideImpact}"
+                				UpsideFigure="{UpsideFigure}"
+                				DownsideFigure="{DownsideFigure}"
+                				RiskCategoryMonetary="{RiskCategoryMonetary}"
+                				RiskCategoryIntegrity="{RiskCategoryIntegrity}"
+                				RiskCategorySSU="{RiskCategoryBI}"
+                				ReputationalEffect="{ReputationalEffect}"
+                				ShowOnPlotChart="{ShowOnPlotChartFlag}"
+                				ShowOnSSUChart="{ShowOnBIMatrixChartFlag}"
+                			/>
+						</mis:SSUitems>
+					</mis:RiskBIChart >
+				</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>	
+
+	<!-- Risk issue Radar tile-->
+	<GenericTile id="idRiskIssueRadarTile" 
+	class="misGenericTile sapUiTinyMargin"  visible="{viewModel>/bRadarChartVisible}" busyIndicatorDelay="0">
+		<TileContent>
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="{i18n>riskIssueRadarChartLabel}" class=' sapUiTinyMarginEnd' />
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress" />
+					</HBox>
+				</HBox>
+				<VBox class="sapUiSmallMarginTop">
+					<mis:RiskRadarChart
+				id="idRiskIssueRadarChart"
+				class="misZoomableChart"
+				categories="{/RiskIssueCategoryVHSet}"
+				scaleID="{ScaleID}"
+				press="onPressRiskCharts">
+				<mis:bubbles>
+					<mis:RiskRadarChartItem
+						Perspective="{Perspective}"
+						Subject="{Subject}"
+						RiskID="{RiskID}"
+						RiskColor1="{RiskIssueCategoryColor1}"
+						RiskColor2="{RiskIssueCategoryColor2}"
+						RiskIssueCategory1ID="{RiskIssueCategory1ID}"
+						RiskIssueCategory2ID="{RiskIssueCategory2ID}"
+						RiskIssueCategory1="{RiskIssueCategory1}"
+						RiskIssueCategory2="{RiskIssueCategory2}"
+						xy="{RiskMapOffset/VerticalPlacement}"
+						xx="{RiskMapOffset/HorizontalPlacement}"
+						ImportanceID="{ImportanceID}"
+						Importance="{Importance}"
+						ShowOnChart="{ShowOnRadarChartFlag}"
+						Description="{Description}"
+						RelatedActions="{= ${RelatedActions}.length === 0 ? '&#160;' : ${RelatedActions}.length }"
+						CanMove="{= ${ChangeProperties/CanEdit} &amp;&amp; ${ChangeProperties/AuthEdit}}" />
+				</mis:bubbles>
+				<mis:categories>
+					<mis:RiskRadarChartCategories
+						RiskIssueCategory="{RiskIssueCategory}"
+						Color="{Color}"
+					/>
+				</mis:categories>
+			</mis:RiskRadarChart>
+			</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+
+	<!-- Risk Response Chart -->
+	<GenericTile id="idRiskResponseMatrixTile" 
+	class="misGenericTile sapUiTinyMargin"  visible="{viewModel>/bRRMChartVisible}" busyIndicatorDelay="0">
+		<TileContent>
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="{i18n>riskResponseMatrixChartLabel}" class=' sapUiTinyMarginEnd' />
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress" />
+					</HBox>
+				</HBox>
+				<HBox height="25px"/>
+				<VBox class="sapUiSmallMarginTop">
+					<mis:RiskResponseMatrixChart
+						busyIndicatorDelay="0"
+						bubbleSize="2"
+						bubbleColor="{= ${ShowColor} === '' ? '1':${ShowColor}}"
+						id="idRiskResponseMatrixChart"
+						class="misZoomableChart"
+						press="onShowRiskResponseMatrixChartInDialog"
+						showAxis="false">
+						<mis:items>
+							<mis:RiskMapChartItem
+								RiskID="{RiskID}"
+								EffectivenessOfAction="{EffRaaID}"
+								EffectivenessOfActivity="{EffAaID}"
+								ShowOnPlotChart="{ShowOnRiskResponseMatrixChartFlag}"
+								Subject="{Subject}"
+								PlottingTrendID="{TrendSortID}"
+								TrendID="{TrendID}"
+								TextObjectType="{TextObjectType}"
+								RelatedActions="{= ${RelatedActions} === undefined ? 0 : ${RelatedActions}.length }"
+								OffsetUpX="{path: 'ShowOnRiskResponseMatrixChart', formatter:'._formatters.formatterUpsideX'}"
+								OffsetUpY="{path: 'ShowOnRiskResponseMatrixChart', formatter:'._formatters.formatterUpsideY'}"
+							/>
+						</mis:items>
+					</mis:RiskResponseMatrixChart >
+				</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+
+	<!-- TRM Chart -->
+	<GenericTile id="idTaskRiskMatrixTile" 
+	class="misGenericTile sapUiTinyMargin"  visible="{viewModel>/bTrmChartVisible}" busyIndicatorDelay="0">
+		<TileContent>
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="{i18n>riskLabelTRMChart}" class=' sapUiTinyMarginEnd' />
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress" />
+					</HBox>
+				</HBox>
+				<HBox height="25px"/>
+				<VBox class="sapUiSmallMarginTop">
+					<mis:TRMChart
+						id="idTaskRiskMatrixChart"
+						class="misZoomableChart"
+						showUpsideDownsideLink="false">
+						<mis:TRMitems>
+							<mis:RiskMapChartItem
+								RiskID="{RiskID}"
+								UpsideProbability="{UpsideProbability}"
+								DownsideProbability="{DownsideProbability}"
+								BackgroundKnowledge="{BackgroundKnowledge}"
+								BackgroundKnowledgeID="{BackgroundKnowledgeID}"
+								UpsideImpact="{UpsideImpact}"
+								DownsideImpact="{DownsideImpact}"
+								ShowOnPlotChart="{ShowOnMatrixChartFlag}"
+								Subject="{Subject}"
+								TrendID="{TrendID}"
+								RelatedActions="{= ${RelatedActions} === undefined ? 0 : ${RelatedActions}.length }"
+								OffsetDownX="{RiskMapOffset/DownsideX}"
+								OffsetDownY="{RiskMapOffset/DownsideY}"
+								OffsetUpX="{RiskMapOffset/UpsideX}"
+								OffsetUpY="{RiskMapOffset/UpsideY}"
+							/>
+						</mis:TRMitems>
+					</mis:TRMChart >
+				</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+</core:FragmentDefinition>

@@ -1,0 +1,161 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<mis:QuickEditViewSettingsDialog
+		confirm="handleConfirm">
+		<mis:sortItems>
+			<ViewSettingsItem text="{i18n>generalId}" key="RiskID" />
+			<ViewSettingsItem text="{i18n>trmTitleViewSettingsItemText}" key="Subject" />
+			<ViewSettingsItem text="{i18n>trmColumnTrimIdLabel}" key="RiskTrmID" />			
+			<ViewSettingsItem text="{i18n>trmChartICheckBoxTooltip}" key="ShowOnMatrixChartFlag" />
+		</mis:sortItems>
+		<mis:filterItems>
+			<ViewSettingsCustomItem
+				text="{i18n>generalTrimID}"
+				key="RiskTrmID"
+				custom:mobileVisibleCheck="true">
+				<customControl>
+					<mis:TrmSearch />
+				</customControl>
+			</ViewSettingsCustomItem>
+			<ViewSettingsCustomItem
+				text="{i18n>trmTitleViewSettingsItemText}"
+				key="Subject">
+				<customControl>
+					<Input  />
+				</customControl>
+			</ViewSettingsCustomItem>	
+			<!-- Tag (formerly: Grouping) -->
+			<ViewSettingsCustomItem
+				text="{i18n>trmTagViewSettingsItemText}"
+				key="Grouping"
+				custom:mobileVisibleCheck="true">
+				<customControl>
+					<mis:TagSearch />
+				</customControl>
+			</ViewSettingsCustomItem>
+
+			<ViewSettingsFilterItem
+				text="{i18n>trmChartICheckBoxTooltip}"
+				key="ShowOnMatrixChartFlag"
+				multiSelect="true">
+				<items>
+					<ViewSettingsItem text="{i18n>trmShowOnRiskChartViewSettingsItemText}" key="ShowOnMatrixChartFlag|true" />
+					<ViewSettingsItem text="{i18n>trmNotShowOnRiskChartViewSettingsItemText}" key="ShowOnMatrixChartFlag|false" />
+				</items>
+			</ViewSettingsFilterItem>
+
+			<!-- Action Subject -->
+			<ViewSettingsCustomItem
+				text="{i18n>generalActionTitle}"
+				key="ActionFilter/Subject">
+				<customControl>
+					<Input  />
+				</customControl>
+			</ViewSettingsCustomItem>
+			<!-- Action Responsible -->
+			<ViewSettingsCustomItem
+				id="idTrmActionsTableSettingsResponsible"
+				text="{i18n>generalResponsible}"
+				key="ActionFilter/Responsible">
+				<customControl>
+					<MultiInput
+						showValueHelp="true"
+						valueHelpOnly="true"
+						valueHelpRequest="onValueHelpPersonMulti"
+						enableMultiLineMode="true"
+						 />
+				</customControl>
+			</ViewSettingsCustomItem>
+			<!-- Action EndDate -->
+			<ViewSettingsCustomItem
+				text="{i18n>generalDueDate}"
+				key="ActionFilter/DueDate">
+				<customControl>
+					<DateRangeSelection displayFormat="short"/>
+				</customControl>
+			</ViewSettingsCustomItem>
+			<!-- Action STatus -->
+			<ViewSettingsFilterItem
+				text="{i18n>generalStatus}"
+				key="ActionFilter/StatusID"
+				items="{vh>/StatusVHSet}"
+				multiSelect="true"
+				custom:mobileVisibleCheck="true">
+				<items>
+					<ViewSettingsItem text="{vh>Status}" key="ActionFilter/StatusID|{vh>StatusID}" />
+				</items>
+			</ViewSettingsFilterItem>
+			<!-- Action Outcome -->
+			<ViewSettingsFilterItem
+				text="{i18n>generalOutcome}"
+				key="ActionFilter/OutcomeID"
+				items="{vh>/OutcomeVHSet}"
+				multiSelect="true"
+				custom:mobileVisibleCheck="true">
+				<items>
+					<ViewSettingsItem text="{vh>Outcome}" key="ActionFilter/OutcomeID|{vh>OutcomeID}" />
+				</items>
+			</ViewSettingsFilterItem>
+			<!-- Action Completion -->
+			<ViewSettingsFilterItem
+				text="{i18n>generalCompletion}"
+				key="ActionFilter/CompletionRate"
+				items="{vh>/CompletionRateVHSet}"
+				multiSelect="true"
+				custom:mobileVisibleCheck="true">
+				<items>
+					<ViewSettingsItem text="{vh>CompletionRate}%" key="ActionFilter/CompletionRate|{vh>CompletionRateID}" />
+				</items>
+			</ViewSettingsFilterItem>
+			<!-- Action Priority -->
+			<ViewSettingsFilterItem
+				text="{i18n>generalPriority}"
+				key="ActionFilter/PriorityID"
+				items="{
+					path:'vh>/PriorityVHSet'
+					}"
+				multiSelect="true"
+				custom:mobileVisibleCheck="true">
+				<items>
+					<ViewSettingsItem text="{vh>Priority}" key="ActionFilter/PriorityID|{vh>PriorityID}" />
+				</items>
+			</ViewSettingsFilterItem>
+			<ViewSettingsCustomItem
+				text="{i18n>generalTag}"
+				key="ActionFilter/Grouping"
+				custom:mobileVisibleCheck="true">
+				<customControl>
+					<mis:TagSearch />
+				</customControl>
+			</ViewSettingsCustomItem>
+			
+			<ViewSettingsFilterItem
+				text="{i18n>generalNotificationsForAction}"
+				multiSelect="true"
+				key="ActionFilter/ActionNotifications/IsNew@ActionFilter/ActionNotifications/IsSoon@ActionFilter/ActionNotifications/IsToday@ActionFilter/ActionNotifications/IsOverdue"
+				>
+				<items>
+					<ViewSettingsItem text="{i18n>accessRestrictionNotificationNew}" key="ActionFilter/ActionNotifications/IsNew|true" />
+					<ViewSettingsItem text="{i18n>accessRestrictionNotificationSoon}" key="ActionFilter/ActionNotifications/IsSoon|true" />
+					<ViewSettingsItem text="{i18n>accessRestrictionNotificationToday}" key="ActionFilter/ActionNotifications/IsToday|true" />
+					<ViewSettingsItem text="{i18n>accessRestrictionNotificationOverdue}" key="ActionFilter/ActionNotifications/IsOverdue|true" />
+					<ViewSettingsItem text="{i18n>accessRestrictionNotificationNoNotification}" key="ActionFilter/ActionNotifications/IsOnGoing|true" />
+				</items>
+			</ViewSettingsFilterItem>
+			<ViewSettingsCustomItem
+				text="{i18n>generalLastChangedRiskAndRiskIssueActionLabelText}"
+				key="ActionFilter/ChangedAt">
+				<customControl>
+					<DatePicker displayFormat="short">
+					<customData>
+						<core:CustomData key="Operator" value="LE" writeToDom="true" />
+					</customData>
+					</DatePicker>
+				</customControl>
+			</ViewSettingsCustomItem>
+		</mis:filterItems>
+	</mis:QuickEditViewSettingsDialog>
+</core:FragmentDefinition>

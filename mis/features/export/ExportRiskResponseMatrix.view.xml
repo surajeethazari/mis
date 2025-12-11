@@ -1,0 +1,98 @@
+<View controllerName="mis.features.export.ExportRiskResponseMatrix"
+	xmlns:core="sap.ui.core"
+	xmlns="sap.m"
+	xmlns:mis="mis.common.controls"
+	xmlns:c="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns:html="http://www.w3.org/1999/xhtml"
+	displayBlock="true">
+
+	<mis:ExportHeader id="header" />
+
+	<Text class="misExportTitle" text="{i18n>exportRRMTitle}" />
+
+	<mis:ExportInfo />
+
+	<Text class="misExportSubTitle" text="{i18n>exportRiskTOC}" />
+	<html:ol class="misExportTOC">
+		<html:li>Risk Respone Matrix</html:li>
+		<html:li>Risk Response</html:li>
+	</html:ol>
+
+	<Text class="misExportSubTitle misNewPage" text="{i18n>exportRRMChartTitle}" />
+	<mis:RiskResponseMatrixChart busyIndicatorDelay="0"
+		showAxis="true"
+		height="90vh"
+		id="diagram"
+		bubbleSize="{BubbleSize}"
+		bubbleColor="{= ${ShowColor} === '' ? '1':${ShowColor}}"
+		class="misExportDiagram misExportDiagramRiskSSU sapUiSmallMarginTop"
+		exportMode="true">
+		<mis:items>
+			<mis:RiskMapChartItem
+				RiskID="{RiskID}"
+				EffectivenessOfAction="{EffRaaID}"
+				EffectivenessOfActivity="{EffAaID}"
+				ShowOnPlotChart="{ShowOnRiskResponseMatrixChartFlag}"
+				Subject="{Subject}"
+				PlottingTrendID="{TrendSortID}"
+				TrendID="{TrendID}"
+				TextObjectType="{TextObjectType}"
+				RelatedActions="{= ${RelatedActions} === undefined ? 0 : ${RelatedActions}.length }"
+				OffsetUpX="{path: 'ShowOnRiskResponseMatrixChart', formatter:'.formatterUpsideX'}"
+				OffsetUpY="{path: 'ShowOnRiskResponseMatrixChart', formatter:'.formatterUpsideY'}"
+			/>
+		</mis:items>
+	</mis:RiskResponseMatrixChart>
+
+	<Text class="misExportSubTitle misNewPage" text="{i18n>exportRiskTableTitle}" />
+	<mis:SimpleTable id="table" class="misExportTable">
+		<mis:columns>
+			<Text text="{i18n>generalRiskId}" c:width="10%"/>
+			<Text text="{i18n>generalRiskTitle}" c:width="25%" />
+			<Text text="{i18n>riskEffectiveness}" c:width="15%"/>
+			<Text text="{i18n>generalTrend}" c:width="10%"/>
+			<Text text="{i18n>riskRelatedActions}" c:width="20%"/>
+			<Text text="{i18n>riskRelatedAssurances}" c:width="20%"  />
+		</mis:columns>
+		<mis:rows>
+			<mis:SimpleRow>
+				<Text text="{RiskID}" />
+				<Text text="{
+					parts: [ 'OrgID', 'SharedOrgID', 'OrgName' ],
+					formatter: '._formatterShared'
+				}{Subject}" />
+				<HBox alignItems="Start">
+					<!-- Effectiveness of Action -->
+					<core:Icon tooltip="{Effectiveness/EffectivenessRaa}" class="misRiskEffectivenessMarker" src="{Effectiveness/EffectivenessRaaIcon}" color="{path: 'Effectiveness/EffectivenessRaaID', formatter: '.setEffectivenessIconColor'}"/>
+					<!-- Effectiveness of Assurance -->
+					<core:Icon tooltip="{Effectiveness/EffectivenessAa}" class="misRiskEffectivenessMarker sapUiLargeMarginBegin" src="{Effectiveness/EffectivenessAaIcon}" color="{path: 'Effectiveness/EffectivenessAaID', formatter: '.setEffectivenessIconColor'}"/>
+				</HBox>
+				<Text text="{Trend}"/>
+				<mis:SimpleTable rows="{RelatedActions}" class="exportSubTable">
+					<mis:rows>
+						<mis:SimpleRow>
+							<Text text="{
+								parts: [ 'ObjLinkToAction/OrgID', 'ObjLinkToAction/SharedOrgID', 'ObjLinkToAction/OrgName' ],
+								formatter: '._formatterShared'
+							}{ObjLinkToAction/Subject}" c:width="100%" />
+						</mis:SimpleRow>
+					</mis:rows>
+				</mis:SimpleTable>
+				<mis:SimpleTable rows="{RelatedActivities}" class="exportSubTable">
+					<mis:rows>
+						<mis:SimpleRow>
+							<Text text="{
+								parts: [ 'ObjLinkToActivity/OrgID', 'ObjLinkToActivity/SharedOrgID', 'ObjLinkToActivity/OrgName' ],
+								formatter: '._formatterShared'
+							}{ObjLinkToActivity/Subject}" c:width="100%" />
+						</mis:SimpleRow>
+					</mis:rows>
+				</mis:SimpleTable>
+			</mis:SimpleRow>
+		</mis:rows>
+	</mis:SimpleTable>
+
+	<html:div class="misExportFooter">
+		<Text text="Produced {path: 'viewModel>/dateNow', type: 'sap.ui.model.type.DateTime', formatOptions: {UTC: false, style:'medium'}} © 2021 Equinor"/>
+	</html:div>
+</View>

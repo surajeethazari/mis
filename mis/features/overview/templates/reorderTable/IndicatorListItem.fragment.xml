@@ -1,0 +1,60 @@
+<ColumnListItem xmlns="sap.m" xmlns:mis="mis.common.controls" xmlns:core="sap.ui.core" xmlns:l="sap.ui.layout">
+	<HBox justifyContent="Begin">
+		<l:VerticalLayout visible="{ path: 'positions>', formatter: '._formatterPIVOutComeTrendVisible' }" class="misOverviewStateIconIndicator">
+			<l:HorizontalLayout visible="{= ${positions>ChangeProperties/AuthOnlyTitleDisplay} === false}">
+				<l:HorizontalLayout visible="{= ${positions>LastPublishedIndicator/OutcomeTrendSetting} !== '3' }">
+					<!-- Live -->
+					<core:Icon src="sap-icon://words/live" tooltip="{i18n>generalLive}"
+						class="misLiveIcon sapUiTinyMarginEnd"
+						visible="{= ${positions>LastPublishedIndicator/PublishingMode} === '1' || ${positions>GeneratingMethod} === '3' }" />
+
+					<!-- Not Live and not published (should show only one icon) -->
+					<core:Icon src="{positions>LastPublishedIndicator/OutcomeIcon}" color="{positions>LastPublishedIndicator/OutcomeColor}" tooltip="{positions>LastPublishedIndicator/PublishingMessage} {i18n>generalNotPublished}"
+						size="16px" width="16px"
+						class="sapUiTinyMarginBegin sapUiTinyMarginEnd"
+						visible="{= ${positions>LastPublishedIndicator/PublishingMode} !== '1' &amp;&amp; ${positions>GeneratingMethod} !== '3' &amp;&amp; ${positions>LastPublishedIndicator/PublishingStatusID} !== '1' }" />
+
+					<!-- Not Live but published -->
+					<core:Icon src="{positions>LastPublishedIndicator/OutcomeIcon}" color="{positions>LastPublishedIndicator/OutcomeColor}" tooltip="{positions>LastPublishedIndicator/PublishingMessage} {i18n>generalOutcome}"
+						size="16px" width="16px"
+						visible="{= ${positions>LastPublishedIndicator/PublishingMode} !== '1' &amp;&amp; ${positions>GeneratingMethod} !== '3' &amp;&amp; ${positions>LastPublishedIndicator/PublishingStatusID} === '1' }" />
+					<core:Icon src="{positions>LastPublishedIndicator/TrendIcon}" color="{positions>LastPublishedIndicator/TrendColor}" tooltip="{i18n>generalTrend}"
+						class="sapUiTinyMarginBegin sapUiTinyMarginEnd"
+						size="16px" width="16px"
+						visible="{= ${positions>LastPublishedIndicator/PublishingMode} !== '1' &amp;&amp; ${positions>GeneratingMethod} !== '3' &amp;&amp; ${positions>LastPublishedIndicator/PublishingStatusID} === '1' }" />
+				</l:HorizontalLayout>
+
+				<!-- NO OUTCOME-AND-TREND Not Live and not published (should show only one icon) -->
+				<core:Icon src="{positions>LastPublishedIndicator/OutcomeIcon}" color="{positions>LastPublishedIndicator/OutcomeColor}" tooltip="{positions>LastPublishedIndicator/PublishingMessage} {i18n>generalNotPublished}"
+					size="16px" width="16px"
+					class="sapUiTinyMarginBegin sapUiTinyMarginEnd"
+					visible="{= ${positions>LastPublishedIndicator/OutcomeTrendSetting} === '3' &amp;&amp; ${positions>LastPublishedIndicator/PublishingMode} !== '1' &amp;&amp; ${positions>GeneratingMethod} !== '3' &amp;&amp; ${positions>LastPublishedIndicator/PublishingStatusID} !== '1' }" />
+
+			</l:HorizontalLayout>
+		</l:VerticalLayout>
+
+
+		<mis:PrefixedLink
+			createdDate="{path: 'positions>CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+			createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+			notificationProperties="{positions>NotificationProperties}"
+			changeProperties="{positions>ChangeProperties}"
+			prefix="{parts: ['positions>OrgID', 'positions>OrgName', 'positions>SharedOrgID'], formatter:'._formatterSharedTextObjectIndicator'}"
+			class="sharedOrgUnitPrefixedLink"
+			prefixSeparator=""
+			linkText="{positions>SubjectConcatenated}"
+			href=""
+			wrapping="true"
+			postfixSeparator="{i18n>indicatorTargetPostfixSeparatorWithMargin}"
+			postfix="{positions>IVTarget}">
+			<mis:icons>
+				<mis:TextIcon text="{positions>LastPublishedIndicator/PeriodName}" class="misNotPublishedIcon" tooltip="{i18n>indicatorLastPublishedIconTooltip} {positions>LastPublishedIndicator/PeriodName}" visible="{= ${positions>LastPublishedIndicator/PeriodID} !== ${positions>PeriodID} &amp;&amp; ${positions>PeriodID} !== 'FUTURE' }" />
+			</mis:icons>
+		</mis:PrefixedLink>
+
+	</HBox>
+
+	<core:Fragment fragmentName="mis.features.overview.templates.reorderTable.AllColumnVisible" type="XML" />
+
+	<core:Fragment fragmentName="mis.features.overview.templates.reorderTable.AllColumnSwitch" type="XML" />
+</ColumnListItem>

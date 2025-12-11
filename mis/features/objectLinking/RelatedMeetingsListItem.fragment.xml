@@ -1,0 +1,34 @@
+<CustomListItem xmlns= "sap.m"
+	xmlns:core="sap.ui.core"
+
+	xmlns:c="mis.common.controls"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<FlexBox alignItems="Center"
+		justifyContent="Start">
+		<items>
+			<VBox width="230px"
+				class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom sapUiSmallMarginEnd">
+				<layoutData>
+					<FlexItemData growFactor="1" />
+				</layoutData>
+
+				<c:PrefixedLink
+					createdDate="{path: 'ObjLinkToMeeting/CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+					dueDate="{path: 'ObjLinkToMeeting/DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+					createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+					dueDateTooltip="{i18n>textObjectNotificationDueTooltip}"
+					notificationProperties="{ObjLinkToMeeting/NotificationProperties}"
+					changeProperties="{ObjLinkToMeeting/ChangeProperties}"
+					class="sharedOrgUnitPrefixedLink sapUiTinyMarginBottom"
+					linkText="{ObjLinkToMeeting/Subject}"
+					tooltip="{i18n>generalTitle}"
+					wrapping="true"
+					press="onTitlePressed"
+					href="{parts: ['ObjLinkToMeeting/ID', 'ObjLinkToMeeting/MISSolutionID', 'ObjLinkToMeeting/PeriodID'], formatter:'._formatterUrlForMeetings'}"
+					/>
+				<Text text="{ObjLinkToMeeting/OrgName}" tooltip="{i18n>generalOrganizationalUnit}" />
+				<Text text="{path: 'ObjLinkToMeeting/StartDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true}}" tooltip="{i18n>generalDueDate}"/>
+			</VBox>
+		</items>
+	</FlexBox>
+</CustomListItem>

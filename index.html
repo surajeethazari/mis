@@ -1,0 +1,86 @@
+<!DOCTYPE HTML>
+<html>
+
+	<head>
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta charset="UTF-8">
+		<script id="misSplashscreen" src="mis/mis/js/splashscreen.js" data-imgurl="mis/mis/js/splash_animation.gif"></script>
+
+		<script id="sap-ui-bootstrap"
+			src="https://ui5.sap.com/1.71.64/resources/sap-ui-core.js"
+			data-sap-ui-async="true"
+			data-sap-ui-accessibility="false"
+			data-sap-ui-compatVersion="edge"
+			data-sap-ui-libs="sap.m"
+			data-sap-ui-theme="mis_equinor"
+			data-sap-ui-oninit="module:sap/ui/core/ComponentSupport"
+            		data-sap-ui-frameOptions="trusted"
+            		data-sap-ui-xx-bindingSyntax="complex"
+			data-sap-ui-theme-roots='{
+				"mis": {
+					"": "./mis/themes/mis/UI5",
+					"mis.common.controls": "./mis",
+					"mis.common.controls.cards": "./mis"
+				},
+				"mis_equinor": {
+					"": "./mis/themes/mis_equinor/UI5",
+					"mis.common.controls": "./mis",
+					"mis.common.controls.cards": "./mis",
+					"mis.common.controls.textobject": "./mis"
+				}
+			}'
+			data-sap-ui-resourceroots='{
+				"mis": "./mis",
+				"mis.common.controls": "./mis/mis/common/controls"
+			}'
+			data-sap-ui-appCacheBuster="./"
+		>
+		</script>
+
+		<script>
+			// Check for incompatible browsers
+			if (sap.ui.Device.browser.msie) {
+				// TODO: use feature detection instead of excluding IE only
+
+				let sBrowserNotSupportedURL = window.location.protocol + "//" + window.location.host;
+				const sSlashPos = window.location.pathname.lastIndexOf("/");
+				if (sSlashPos > -1) {
+					sBrowserNotSupportedURL += window.location.pathname.substring(0, sSlashPos + 1);
+				} else {
+					sBrowserNotSupportedURL += "/";
+				}
+				sBrowserNotSupportedURL += "static/browser-not-supported.html";
+
+				window.location.replace(sBrowserNotSupportedURL);
+
+			} else {
+				// Disable AppCacheBuster for links including the index html
+				// TODO: This should work even with the timestamp in it. We need to investigate further. This is a quickfix. This way deeplinks are ignored but the rest should still bust the cache.
+				sap.ui.core.AppCacheBuster.handleURL = function(sURL) {
+					return sURL.indexOf("/newmis/mis/index.html") === -1;
+				};
+
+				sap.ui.getCore().attachInit(function() {
+					// Force the locale settings to behave in the following way:
+					//  - The language is forced to english
+					//  - The FormatLocale, as used when displaying dates, is set to the browser locale
+					var sLanguage = sap.ui.getCore().getConfiguration().getLanguage();
+					sap.ui.getCore().getConfiguration().setLanguage("en");
+					sap.ui.getCore().getConfiguration().setFormatLocale(sLanguage);
+
+					new sap.ui.core.ComponentContainer({
+						height : "100%",
+						name : "mis"
+					}).placeAt("content");
+				});
+			}
+
+
+		</script>
+	</head>
+
+	<body class="sapUiBody" id="content">
+	</body>
+
+</html>

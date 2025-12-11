@@ -1,0 +1,16 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:p="mis.features.riskPublishing" xmlns:mis="mis.common.controls">
+	<Text visible="{status>/bExpanded}"/>
+	<Text visible="{status>/bExpanded}" />
+	<Text visible="{status>/bExpanded}" />
+	<Text visible="{status>/bExpanded}" text="{Subject}" tooltip="{i18n>generalActionTitle}"/>
+	<Switch visible="{status>/bExpanded}" state="{ path: 'Published', mode: 'OneWay' }"
+		enabled="{= ${status>/bSelected} &amp;&amp; ${SecurityClassificationid} !== '3'}"
+		tooltip="{i18n>generalPublishStatus}"
+		customTextOff="Excluded"
+		customTextOn="Included"/> <!-- No empty string, as this would be the default an thus rendered a word-->
+	<Text visible="{status>/bExpanded}" text="{SecurityClassification}" tooltip="{i18n>generalSecurityLevel}"/>
+	<Text visible="{status>/bExpanded}" text="{path: 'ChangedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" tooltip="{i18n>generalLastChangedLabelText}"/>
+	<Text visible="{status>/bExpanded}" text="{path: 'PublishDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" tooltip="{i18n>generalLastPublished}"/>
+	<Text visible="{status>/bExpanded}" text="{path: 'DelimitDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" tooltip="{i18n>generalDelimitDate}"/>
+	<FlexBox visible="{status>/bExpanded}"/>
+</core:FragmentDefinition>

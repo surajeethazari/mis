@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Home</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Home</h1>
+
+    
+
+
+
+    
+
+
+    <h3> </h3>
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+    <section>
+        <article><h1>MIS Cards Prototype</h1><p>The mis cards prototype was implemented to evaluate a possible solution for card/tile based layout with specialized configuration handling based on context.
+The three main contexts are:</p>
+<ul>
+<li>Organizational Unit</li>
+<li>Meeting</li>
+<li>User (MyArea)</li>
+</ul>
+<p>Depending on the context, different cards can be used or require different values to be manually configured.
+Example: A user might add a Risk-Chart for a specific Org. Unit while in the Org. Unit context this information is preconfigured.</p>
+<h2>Architecture</h2><p>Cards are shown in a CardLayout that gets its configuration from a configuration provider. Where the configuration will be stored is not defined at this point; currently a string store without special authorization is used for demonstration purposes.</p>
+<p>The card library is defined in the library.js file. Cards must inherit from <code>mis.common.controls.cards.Card</code> in order to be used in the layout.
+All card-control available are stored in the <code>mis.common.controls.cards.lib</code> namespace; card implementation outside this namespace are not supported (can not be stored in the configuration) at this point.</p>
+<h3>Classes</h3><p>There are several classes in the library that are intended to make working with cards easier:</p>
+<h4>mis.common.controls.cards.Card</h4><p>The base class for all card implementations.</p>
+<p>Public API methods:</p>
+<ul>
+<li>showConfiguration - Opens the configuration dialog for the card options.</li>
+<li>getConfiguration - Returns the current configuration values as a map. In case configuration is provided by the parent control, the values will be merged.</li>
+</ul>
+<p>Internal (for inheriting classes) API methods:</p>
+<ul>
+<li>addCardOption - Adds an existing property of the control as a configurable card option.</li>
+<li>getCardOptions - Returns all currently available card options.</li>
+<li>getCardValues - Returns the current values for all card options.</li>
+</ul>
+<p>Methods to be overridden:</p>
+<ul>
+<li>onConfigurationChange - Will be called on the card instance when the configuration has changed.</li>
+</ul>
+<h4>mis.common.controls.cards.StandardCard</h4><p>The current base class for all non-list cards in the card library. Contains a header with title and subtitle and a content area.</p>
+<h4>mis.common.controls.cards.ListCard</h4><p>The current base class for all list cards in the card library. Contains a header with title and subtitle and a content area with a list</p>
+<p>The ListCard requires the following public methods to be implemented in the child class:</p>
+<ul>
+<li>getListItem - Returns a list item as template for the bound list</li>
+<li>getBindingPath - Returns the path that the list items should be bound to</li>
+<li>getFilters - Returns filters for the list binding</li>
+<li>getSorters - Returns sorters for the list binding</li>
+</ul>
+<h4>mis.common.controls.cards.SimpleCard</h4><blockquote>
+<p><em>Currently not used for prototype demonstration.</em></p>
+</blockquote>
+<p>Empty card with title and subtitle properties and a content aggregation. Intended to be filled programatically or used inside XML fragments.</p>
+<h4>mis.common.controls.cards.OrgUnitCards</h4><p>A specialized CardLayout that fetches its configuration from a ConfigurationStore and hands its context (Org. Unit) down to its cards as configuration values.</p>
+<h4>mis.common.controls.cards.RiskChartCard</h4><p>Internal base class for the three risk chart types as cards.</p>
+<h4>mis.common.controls.cards.DomBasedCard</h4><blockquote>
+<p><em>Currently not used for prototype demonstration.</em></p>
+</blockquote>
+<p>Cards that display simple HTML or use external libraries that render HTML can inherit from this class and simply override methods to provide content to the renderer.</p>
+<h3>Card Options</h3><p>Cards can be configured by the user. In order to provide options to the user, the card control must have a property and a card option with the same name must be added via the addCardOption API method.</p>
+<p>The following settings are available for card options</p>
+<ul>
+<li>The name of the option (must be a property of the control).</li>
+<li>Possible Values for the option. This will be used to provide value help.</li>
+<li>Title to display as label for this option.</li>
+<li>Whether the value can be filled from the context configuration value and from what property. (<strong><em>Implementation unfinished</em></strong>)</li>
+<li>Whether the property is filled from the context configuration. (<strong><em>Implementation unfinished</em></strong>)</li>
+</ul>
+<p>These values define whether and how the option will be shown in the card configuration dialog when the user configures the card instance.</p>
+<blockquote>
+<p>The concrete configuration dialog implementation and questions like &quot;should options with only one valid value be shown?&quot; are not yet discussed.</p>
+</blockquote>
+<h3>Configuration Store</h3><p>Configuration Stores are used to read the configuration of a card layout context from the back end.
+All Configuration stores like the simple implementation in <code>mis.common.controls.cards.utils.ConfigurationStore</code> must provide the following public interface methods:</p>
+<ul>
+<li>load - Returns a Promise that resolves when the data has been loaded from the back end.</li>
+<li>save - Returns a Promise that resolves when the data has been saved to the back end.</li>
+<li>whenLoaded - Returns a Promise that resolves when the first load has succeeded.</li>
+</ul>
+<blockquote>
+<p>The configuration data is currently saved as JSON representation in a general string store. The final configuration stores need to access a more specific API in the back-end that handles authorization correctly (Right now every user can modify all configuration data).</p>
+</blockquote>
+<h2>Card Layout</h2><p>The Card Layout is the central control for displaying cards and the user interaction with the card library.
+There are three specializd layouts that inherit from the base class to implement the specific contexts in which the cards library can be used.</p>
+<ul>
+<li><code>mis.common.controls.cards.OrgUnitCards</code> - The Card Overview Board in the context of an Organizational Unit</li>
+<li><code>mis.common.controls.cards.MeetingCards</code> - The Card Board for a specific Meeting (<strong><em>Not implemented yet</em></strong>)</li>
+<li><code>mis.common.controls.cards.UserCards</code> - The Card Board for a specific User/MyArea (<strong><em>Not implemented yet</em></strong>)</li>
+</ul>
+<blockquote>
+<p>The plan is to establish an intermediate class between the <code>mis.common.controls.cards.CardLayout</code> class and the specific implementations for the different contexts to seperate layout and configuration logic correctly.</p>
+</blockquote>
+<h3>Layout Content</h3><p>The card layout consists of a content area and a card library that can be activated using buttons on the top left of the layout. The content area consists of one or more groups of cards. Empty card groups are only shown in edit mode (when the card library is visible). Cards can be added to the layout and reordered via drag &amp; drop. The layout always has at least the default group which cannot be removed. Groups can have a title, in case the title is empty, no space is reserved for it in the content area of the layout.</p>
+<h3>The <code>mis.common.controls.cards.CardLayout</code> Base Class</h3><p>The card layout in implemented as a standalone layout that switches between FlexBox and CSS Grid depending on the support of the used browser.
+After the initial rendering all re-rendering of the layout and its children is kept to a minimum. The Layout even takes care of rendering its content when needed outside the normal rendering cycle. All changes to the cards are done dynamically by direct DOM-manipulation without triggering a UI5 re-rendering. In case the string based UI5 rendering has to be used for UI5 controls inside the card content area, the renderer is restricted to the specific control's content area.</p>
+<blockquote>
+<p><em>This increases rendering performance, especially on mobile devices, and enabled efficient drag &amp; drop. It might lead to rendering issues as the prototype has not been thoroughly tested</em></p>
+</blockquote>
+<h2>Card Library</h2><p>Currently the card library consists of seven example cards that work in the context of an Org. Unit CardLayout:</p>
+<ul>
+<li>ActionRingChartCard - A Card showing a ring or pie chart for actions.</li>
+<li>IndicatorMicroChartCard - A card showing a Microchart for a manually configured IVs current PIV (depending on the currently chosen Period).</li>
+<li>ObjectCountCard - A card showing a simple count and a symbol for the configured object type.</li>
+<li>ObjectListCard - A card showing an abbreviated list ob objects. The list fragments can be found in the <code>mis.common.controls.cards.lib.content.objectlists</code> namespace.</li>
+<li>RiskIssueRadarCard - Shows the Risk Issue Radar.</li>
+<li>RiskMapCard - Shows the Risk Map.</li>
+<li>RiskSSUCard - Shows the Risk SSU Matrix.</li>
+</ul></article>
+    </section>
+
+
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="mis.common.controls.cards.BoundItem.html">BoundItem</a></li><li><a href="mis.common.controls.cards.Card.html">Card</a></li><li><a href="mis.common.controls.cards.CardGroup.html">CardGroup</a></li><li><a href="mis.common.controls.cards.CardLayout.html">CardLayout</a></li><li><a href="mis.common.controls.cards.chart.ActionRingChart.html">ActionRingChart</a></li><li><a href="mis.common.controls.cards.chart.NumberChartItem.html">NumberChartItem</a></li><li><a href="mis.common.controls.cards.dialogs.CardConfigurationDialog.html">CardConfigurationDialog</a></li><li><a href="mis.common.controls.cards.dialogs.GroupConfigurationDialog.html">GroupConfigurationDialog</a></li><li><a href="mis.common.controls.cards.DomBasedCard.html">DomBasedCard</a></li><li><a href="mis.common.controls.cards.lib.ActionRingChartCard.html">ActionRingChartCard</a></li><li><a href="mis.common.controls.cards.OrgUnitCards.html">OrgUnitCards</a></li><li><a href="mis.common.controls.cards.RiskChartCard.html">RiskChartCard</a></li><li><a href="mis.common.controls.cards.SimpleCard.html">SimpleCard</a></li><li><a href="mis.common.controls.cards.StandardCard.html">StandardCard</a></li><li><a href="mis.common.controls.cards.utils.ConfigurationStore.html">ConfigurationStore</a></li><li><a href="mis.common.controls.cards.utils.MisUtils.html">MisUtils</a></li><li><a href="mis.common.controls.cards.utils.Utils.html">Utils</a></li></ul><h3>Namespaces</h3><ul><li><a href="mis.common.controls.cards.html">cards</a></li><li><a href="mis.common.controls.cards.charts.html">charts</a></li><li><a href="mis.common.controls.cards.constants.html">constants</a></li><li><a href="mis.common.controls.cards.dialogs.html">dialogs</a></li><li><a href="mis.common.controls.cards.lib.html">lib</a></li><li><a href="mis.common.controls.cards.utils.html">utils</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 3.5.5</a> on Mon Sep 24 2018 11:07:10 GMT+0200 (W. Europe Daylight Time)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

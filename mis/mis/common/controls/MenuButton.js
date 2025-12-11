@@ -1,0 +1,44 @@
+sap.ui.define(["./library", "sap/m/MenuButton"], function(library, SapMMenuButton) {
+	"use strict";
+
+	/////////////////////////////////////////////// Hidden Functions ///////////////////////////////////////////////
+	/////////////////////////////////////////////// Class Definition ///////////////////////////////////////////////
+
+	// This control only exists to allow the menu-open-state to be stylable on the button itself
+	let MenuButton = SapMMenuButton.extend("mis.common.controls.MenuButton", {
+		renderer: "sap.m.MenuButtonRenderer"
+	});
+
+	/////////////////////////////////////////////// Control Lifecycle //////////////////////////////////////////////
+
+	MenuButton.prototype.init = function() {
+		SapMMenuButton.prototype.init.apply(this, arguments);
+
+		this.getAggregation("_button").attachEvent("press", this.onButtonPressed.bind(this));
+	};
+
+	////////////////////////////////////////// Property Getter and Setter //////////////////////////////////////////
+	///////////////////////////////////////// Aggregation Getter and Setter ////////////////////////////////////////
+	//////////////////////////////////////////////// Public Methods ////////////////////////////////////////////////
+	///////////////////////////////////////////////// Event Handler ////////////////////////////////////////////////
+
+	MenuButton.prototype.onButtonPressed = function(oEvent) {
+		const oMenu = this.getMenu();
+		if (!oMenu) {
+			return;
+		}
+		if (this._bPopupOpen) {
+			return;
+		}
+
+		oMenu.attachEventOnce("closed", function() {
+			this.removeStyleClass("misMenuButtonOpenMenu");
+		}.bind(this));
+		this.addStyleClass("misMenuButtonOpenMenu");
+	};
+
+	/////////////////////////////////////////////// Private Functions //////////////////////////////////////////////
+
+	return MenuButton;
+
+});

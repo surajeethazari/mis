@@ -1,0 +1,96 @@
+<mvc:View
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core"
+	xmlns:t="sap.ui.table"
+	xmlns:l="sap.ui.layout"
+	xmlns:u="sap.ui.core.util"
+	xmlns:mis="mis.common.controls"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	controllerName="mis.features.explorer.main.AmbitionStatement"
+	displayBlock="true"
+	>
+	<l:FixFlex class="misTableSizingWorkaround">
+		<l:fixContent>
+			<mis:FilterBar id="filterBar" header="{i18n>generalAmbitionStatement}" reset="onReset" search="onSearch">
+				<mis:FilterItem type="SolutionA2A" ignore="true" label="{i18n>generalSolution}" tooltip="{i18n>generalSolution}" />
+				<mis:FilterItem type="Period" change="onPeriodFilterChanged" label="{i18n>actionPeriodFilterItemLabel}" tooltip="{i18n>actionPeriodFilterItemLabel}" />
+				<mis:FilterItem type="OrgUnit" mandatory="true" valueHelp="onValueHelpMultipleOrgUnits" label="{i18n>generalOrganizationalUnit}" tooltip="{i18n>actionOrgUnitInputTooltip}" /> <!-- class="misMultiLineFilterExpandOneLine" -->
+				<mis:FilterItem type="SubLevel" label="{i18n>actionIncSubLevelFilterItemLabel}" tooltip="{i18n>actionIncSubLevelSwitchTooltip}" />				
+				<mis:FilterItem type="Statement" label="{i18n>generalAmbitionStatement}" tooltip="{i18n>ambitionStatementFilterItemLabelTooltip}" />
+			</mis:FilterBar>
+		</l:fixContent>
+		<l:flexContent>
+			<mis:QuickEditGridTable
+				id="a2aExplorerTable"
+				selectionMode="Multi"
+				visibleRowCountMode="Auto"
+				allowRemove="{= ${userContext>/AuthEditAmbitionStatements} === true}"
+				allowEdit="{= ${userContext>/AuthEditAmbitionStatements} === true}"
+				enableEdit="false"
+				enableRemove="false"
+				allowCreate="false"
+				displayEdit = "true"
+				pressRemove="onRemoveAmbition"
+				pressLink="onCreateLink"
+				createButtonTooltip="{i18n>ambitionStatementCreateButtonTooltip}"
+				removeButtonTooltip="{i18n>ambitionStatementRemoveButtonTooltip}"
+				defaultSorter="OrgNameShort,OrgName,AmbitionStatement,Subject"
+				editModeChange="onTableEditModeChanged"
+				exportType="excel"
+				exportFilename="export_AmbitionStatements"
+				hasExport="true"
+				>
+				<mis:columns>
+					<t:Column
+						width="9rem"
+						autoResizable="true"
+						sortProperty="OrgNameShort" >
+						<Label text="{i18n>generalOrgNameShort}" wrapping="false"  />
+						<t:template>
+							<Text text="{OrgNameShort}" wrapping="false" />
+						</t:template>
+					</t:Column>
+
+
+					<t:Column
+						width="20%"
+						autoResizable="true"
+						sortProperty="OrgName">
+						<Label text="{i18n>generalOrganizationalUnit}" />
+						<t:template>
+							<Text text="{parts:['SharedOrgName', 'OrgName'], formatter:'._formatter.formatterOrgName'}" wrapping="false" tooltip="{parts:['OrgID'], formatter:'._formatterFullPathForOrgID'}" />
+						</t:template>
+					</t:Column>
+
+
+					<t:Column
+						autoResizable="true"
+						sortProperty="AmbitionStatement" visible="{= ${viewModel>/exploreEditable} === false}">
+						<Label text="{i18n>generalAmbitionStatement}" />
+						<t:template>
+							<Text text="{AmbitionStatement}" wrapping="false" tooltip="{i18n>generalAmbitionStatement}" />
+						</t:template>
+						
+					</t:Column>
+					<t:Column
+						autoResizable="true"
+						sortProperty="AmbitionStatement"
+						visible="{viewModel>/exploreEditable}">
+						<Label text="{i18n>generalAmbitionStatement}" />
+						 <t:template>
+							<Input
+								maxLength="120"
+								width="680px"
+								tooltip="{i18n>generalAmbitionStatement}"
+								value="{AmbitionStatement}"
+								enabled="{= ${ChangeProperties/Canedit} === 'X' &amp;&amp; ${ChangeProperties/Autheditambitionstatement} === 'X'}"
+							/>
+						</t:template> 
+								</t:Column>
+
+				</mis:columns>
+			</mis:QuickEditGridTable>
+		</l:flexContent>
+	</l:FixFlex>
+</mvc:View>

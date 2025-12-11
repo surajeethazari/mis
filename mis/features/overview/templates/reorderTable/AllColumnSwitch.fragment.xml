@@ -1,0 +1,14 @@
+<HBox xmlns="sap.m" justifyContent="End">
+	<HBox visible="{device>/misMobile}">
+		<Button icon="sap-icon://arrow-top" enabled="{positions>MoveUpAllowed}" press=".onReorderDialogItemMove(true, $event)" class="misSequenceButton" />
+		<Button icon="sap-icon://arrow-bottom" enabled="{positions>MoveDownAllowed}" press=".onReorderDialogItemMove(false, $event)" class="misSequenceButton" />
+	</HBox>
+
+	<Switch
+		class="misOverviewSwitch"
+		state="{= ${positions>OverviewPosition} !== 9999 }"
+		customTextOn=" "
+		customTextOff=" "
+		change="onReorderDialogOverviewToggled"
+		tooltip="{i18n>generalPositionOnOverviewPerspectives}" />
+</HBox>

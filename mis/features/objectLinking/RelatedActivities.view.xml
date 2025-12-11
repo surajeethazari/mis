@@ -1,0 +1,24 @@
+<mvc:View
+	xmlns:l="sap.ui.layout"
+	xmlns:core="sap.ui.core"
+	xmlns:mvc="sap.ui.core.mvc"
+	controllerName="mis.features.objectLinking.RelatedActivities"
+	xmlns="sap.m">
+	<Toolbar design="Transparent" class="sapMListHdrTBar">
+		<Title text="{i18n>assuranceRelatedActivities}" />
+		<ToolbarSpacer />
+		<Button icon="sap-icon://add"
+				press="onAddPressed"
+				type="Transparent"
+				tooltip="{i18n>assuranceAddRelatedActivityButtonTooltip}"
+				id="addRelatedActivityButton"
+				enabled="{viewModel>/bCanAddRelated}"
+				visible="{viewModel>/bShowAddRelated}"/>
+	</Toolbar>
+	<List id="relatedActivitiesList"
+		growing="false"
+		busyIndicatorDelay="0"
+		noDataText="{i18n>assuranceNoRelatedActivitiesListNoDataText}"
+		mode="None">
+	</List>
+</mvc:View>

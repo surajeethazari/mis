@@ -1,0 +1,56 @@
+<mis:QuickEditTable
+	xmlns="sap.m"
+	xmlns:controls="mis.common.controls"
+	xmlns:c="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:u="sap.ui.core.util"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	id="linksTable"
+	createButtonTooltip="{i18n>generalNewExLinkDialogTitle}"
+	allowCreate="true"
+	fixedLayout="false"
+	defaultSorter="Description"
+	showSortingIndicator="true"
+	pressNew="onCreateNewLink"
+	growing="true"
+	growingScrollToLoad="true"
+	growingThreshold="15"
+	pressSave="_removeErrorMessagesForQuickEditTable"
+	pressCancel="_removeErrorMessagesForQuickEditTable"
+	class="misLinksTable"
+	>
+	<mis:viewSettingsDialog>
+		<c:Fragment fragmentName="mis.features.myArea.LinksTableViewSettings" type="XML" />
+	</mis:viewSettingsDialog>
+	<mis:columns>
+		<Column vAlign="Middle" custom:sortKey="Description">
+			<Text text="{i18n>generalDescription}" wrapping="false" />
+		</Column>		
+			<Column vAlign="Middle" hAlign="Center" width="5%">
+			<Text text="" wrapping="false" />
+		</Column>
+	
+	</mis:columns>
+	
+	<mis:displayTemplate>
+		<ColumnListItem type="Navigation" press="onLinkItemPress">
+			<cells>
+
+				<Link text="{parts: ['Description', 'Link'], formatter:'._formatterLink'}" tooltip="{i18n>generalDescription}"
+							href="{Link}" target="_blank"/>
+
+				<HBox alignItems="Start" justifyContent="Start">
+					<Button icon="sap-icon://sys-cancel"						
+						tooltip="{i18n>generalDeleteButtonText}"
+						text=""
+						type="Transparent"
+						class="relatedObjectButton"
+						press="onDeleteLink"/>
+				</HBox>
+
+
+			</cells>
+		</ColumnListItem>
+	</mis:displayTemplate>
+
+</mis:QuickEditTable >

@@ -1,0 +1,17 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<Button text="{i18n>meetingStartButtonText}"
+		tooltip="{i18n>meetingStartButtonText}"
+		enabled="{= ${state>/meeting/ID} === false &amp;&amp; ${ID} !== undefined }"
+		visible="{= !${device>/misMobile} }"
+		press="onStartMeetingPressed" />
+	<Button text="{i18n>meetingEndButtonText}"
+		tooltip="{i18n>meetingEndButtonText}"
+		enabled="{= ${state>/meeting/ID} !== false}"
+		visible="{= !${device>/misMobile}}"
+		press="onEndMeetingPressed" />
+	<Button icon="sap-icon://share-2"
+		tooltip="{i18n>generalExport}"
+		class="misMeetingExportButton"
+		enabled="{= ${viewModel>/bEditVisible} === true }"
+		press="onExportMeetingPressed" />
+</core:FragmentDefinition>

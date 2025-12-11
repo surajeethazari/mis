@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: dialogs/CardConfigurationDialog.js</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: dialogs/CardConfigurationDialog.js</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>sap.ui.define([
+	"../library", "../utils/Utils", "sap/m/Dialog",
+	"../../SimpleTable", "../../SimpleRow",
+	"sap/m/Button", "sap/m/Input", "sap/m/Label", "sap/m/Select", "sap/m/Switch",
+	"sap/ui/core/Item"
+], function(
+	library, Utils, Dialog,
+	SimpleTable, SimpleRow,
+	Button, Input, Label, Select, Switch,
+	Item
+) {
+	"use strict";
+
+	var oDialogInstance;
+
+	/////////////////////////////////////////////// Hidden Functions ///////////////////////////////////////////////
+
+	/////////////////////////////////////////////// Class Definition ///////////////////////////////////////////////
+
+	/**
+	 * @class
+	 * @name mis.common.controls.cards.dialogs.CardConfigurationDialog
+	 * @public
+	 */
+	var CardConfigurationDialog = Dialog.extend("mis.common.controls.cards.dialogs.CardConfigurationDialog", {
+		metadata: {
+			aggregations: {
+				items: {
+					type: "mis.common.controls.cards.BoundItem",
+					multiple: true
+				}
+			}
+		},
+		renderer: "sap.m.DialogRenderer"
+	});
+
+	/**
+	 * Shows the configuration dislog for a specific card in a card layout
+	 * @param {mis.common.controls.cards.Card} oCard 
+	 * @param {mis.common.controls.cards.CardLayout} oCardLayout 
+	 * @returns {mis.common.controls.cards.dialogs.CardConfigurationDialog}
+	 */
+	CardConfigurationDialog.showFor = function(oCard, oCardLayout) {
+		var mCardOptions = oCard.getCardOptions();
+		if (!oDialogInstance) {
+			oDialogInstance = new CardConfigurationDialog();
+			oDialogInstance.addStyleClass("misCardConfigurationDialog");
+		}
+
+		oDialogInstance.fromOptions({
+			layout: oCardLayout,
+			card: oCard,
+			cardOptions: mCardOptions
+		});
+
+		oDialogInstance.open();
+
+		return oDialogInstance;
+	};
+
+	/////////////////////////////////////////////// Control Lifecycle //////////////////////////////////////////////
+	////////////////////////////////////////// Property Getter and Setter //////////////////////////////////////////
+	///////////////////////////////////////// Aggregation Getter and Setter ////////////////////////////////////////
+	//////////////////////////////////////////////// Public Methods ////////////////////////////////////////////////
+
+	CardConfigurationDialog.prototype.fromOptions = function(mOptions) {
+		this.destroyContent();
+		this.destroyButtons();
+		// A Map to access the input controls by property
+		this.mControlsByProperty = {};
+
+		var oLayout = new SimpleTable();
+
+		for (var sProperty in mOptions.cardOptions) {
+			if (!mOptions.cardOptions.hasOwnProperty(sProperty)) {
+				continue;
+			}
+
+
+			var oContent, oLabel;
+			switch (sProperty) {
+				case "priority":
+					// Ignored for now...
+					break;
+
+				case "width/height":
+					oLabel = new Label({
+						text: "Size"
+					});
+					oContent = this._createOptionContentSize(sProperty, mOptions);
+					break;
+
+				case "groupId":
+					// Ignored - can be changed by Drag/Drop
+					// oLabel = new Label({
+					// 	text: mOptions.cardOptions[sProperty].title
+					// });
+					// oContent = this._createOptionContentGroup(sProperty, mOptions);
+					break;
+
+				case "height":
+				case "width":
+					// Only show if not configured together
+					if (mOptions.cardOptions["width/height"]) {
+						break;
+					}
+					// fallthrough
+				default:
+					oLabel = new Label({
+						text: mOptions.cardOptions[sProperty].title
+					});
+					oContent = this._createOptionContent(sProperty, mOptions);
+			}
+
+			if (oContent) {
+				var oLayoutRow = new SimpleRow();
+				oLayoutRow.addCell(oLabel);
+				oLayoutRow.addCell(oContent);
+				oLayout.addRow(oLayoutRow);
+			}
+		}
+
+		this.addButton(new Button({
+			text: "Ok",
+			press: this._onClose.bind(this, true, mOptions)
+		}));
+		this.addButton(new Button({
+			text: "Cancel",
+			press: this._onClose.bind(this, false, mOptions)
+		}));
+
+
+		this.setTitle("Options for Card");
+		this.addContent(oLayout);
+	};
+
+	///////////////////////////////////////////////// Event Handler ////////////////////////////////////////////////
+
+	CardConfigurationDialog.prototype._onClose = function(bSaveChanges, mOptions, oEvent) {
+		if (bSaveChanges) {
+			var mCardProperties = mOptions.card.getMetadata().getAllProperties();
+
+			for (var sProperty in mOptions.cardOptions) {
+				if (!mOptions.cardOptions.hasOwnProperty(sProperty)) {
+					continue;
+				}
+				if (!this.mControlsByProperty[sProperty]) {
+					// Ignored/hidden property or no selection possible
+					continue;
+				}
+
+				switch (sProperty) {
+					case "priority":
+						// Ignored for now...
+						break;
+
+					case "height":
+					case "width":
+						// Only show if not configured together
+						if (mOptions.cardOptions["width/height"]) {
+							break;
+						}
+						// fallthrough
+					default:
+						if (sProperty.indexOf("/") > -1) {
+							/* eslint-disable no-loop-func */
+							sProperty.split("/").forEach(function(sProp, i) {
+								var sSetter = mCardProperties[sProp]._sMutator;
+								mOptions.card[sSetter](this._getValueFor(mCardProperties, sProperty, i));
+							}.bind(this));
+						} else {
+							var sSetter = mCardProperties[sProperty]._sMutator;
+							mOptions.card[sSetter](this._getValueFor(mCardProperties, sProperty));
+						}
+
+				}
+			}
+
+			// Tell card the configuration changed
+			mOptions.card.triggerConfigurationChange();
+		}
+
+		this.close();
+	};
+
+	/////////////////////////////////////////////// Private Functions //////////////////////////////////////////////
+
+	CardConfigurationDialog.prototype._getValueFor = function(mCardProperties, sPropertyName, iSubProperty) {
+		var vValue;
+
+		var oControl = this.mControlsByProperty[sPropertyName];
+		switch (oControl.getMetadata().getName()) {
+			case "sap.m.Switch":
+				vValue = oControl.getState();
+				break;
+
+			case "sap.m.Select":
+				vValue = oControl.getSelectedKey();
+				break;
+
+			case "sap.m.Input":
+				vValue = oControl.getValue();
+		}
+
+		var sType;
+		if (iSubProperty === undefined) {
+			sType = mCardProperties[sPropertyName].type;
+		} else {
+			// Use sub-property
+			vValue = vValue.split("/")[iSubProperty];
+			sType = mCardProperties[sPropertyName.split("/")[iSubProperty]].type;
+		}
+
+		switch (sType) {
+			case "string":
+				vValue = String(vValue);
+				break;
+
+			case "float":
+				vValue = parseFloat(vValue);
+				break;
+
+			case "int":
+				vValue = parseInt(vValue, 10);
+				break;
+
+			case "boolean":
+				vValue = !!vValue;
+				break;
+
+			default:
+				jQuery.sap.log.error(
+					"[CardConfigurationDialog] Cannot convert value for property \"" + sPropertyName + "\" with " +
+					"type \"" + sType + "\""
+				);
+		}
+
+		return vValue;
+	};
+
+	CardConfigurationDialog.prototype._createOptionContentGroup = function(sProperty, mOptions) {
+		var aGroups = [mOptions.layout.getDefaultGroup()].concat(mOptions.layout.getGroups()).map(function(oGroup) {
+			var sGroupId = oGroup.getGroupId();
+			return {
+				key: sGroupId,
+				text: sGroupId === "" ? "&lt;Default>" : (oGroup.getTitle() + " (" + sGroupId + ")")
+			};
+		});
+
+		this.mControlsByProperty[sProperty] = new Select({
+			items: aGroups.map(function(mGroup) {
+				return new Item(mGroup);
+			}),
+			selectedKey: mOptions.card.getGroupId(),
+			enabled: mOptions.groups.length > 1
+		});
+		return this.mControlsByProperty[sProperty];
+	};
+
+	CardConfigurationDialog.prototype._createOptionContentSize = function(sProperty, mOptions) {
+		// TODO: Is this special case even needed?
+		var aAvailableSizes = [];
+
+		if (mOptions.cardOptions[sProperty]) {
+			aAvailableSizes = mOptions.cardOptions[sProperty].values;
+		} else {
+			mOptions.cardOptions.width.values.forEach(function(iWidth) {
+				mOptions.cardOptions.height.values.forEach(function(iHeight) {
+					aAvailableSizes.push(iWidth + "/" + iHeight);
+				});
+			});
+		}
+
+		if (aAvailableSizes.length > 1) {
+			this.mControlsByProperty[sProperty] = new Select({
+				items: aAvailableSizes.map(function(sSize) {
+					return new Item({
+						key: sSize,
+						text: sSize.replace("/", "x")
+					});
+				}),
+				selectedKey: mOptions.card.getWidth() + "/" + mOptions.card.getHeight()
+			});
+		} else {
+			this.mControlsByProperty[sProperty] = null;
+		}
+
+		return this.mControlsByProperty[sProperty];
+	};
+
+	CardConfigurationDialog.prototype._createOptionContent = function(sProperty, mOptions) {
+		var mCardProperties = mOptions.card.getMetadata().getAllProperties();
+		var sType = mCardProperties[sProperty].type;
+		var mPropertyOptions = mOptions.cardOptions[sProperty];
+
+
+		if (sType === "boolean") {
+			this.mControlsByProperty[sProperty] = new Switch({
+				state: mOptions.card[mCardProperties[sProperty]._sGetter]()
+			});
+		} else if (Array.isArray(mPropertyOptions.values)) {
+			// Only allow the given values
+			if (mPropertyOptions.values.length > 1) {
+				this.mControlsByProperty[sProperty] = new Select({
+					items: mPropertyOptions.values.map(function(vValue) {
+						return new Item({
+							key: vValue,
+							text: vValue
+						});
+					}),
+					selectedKey: mOptions.card[mCardProperties[sProperty]._sGetter]()
+				});
+			} else {
+				this.mControlsByProperty[sProperty] = null;
+			}
+		} else {
+			// Allow free input - convert later
+			this.mControlsByProperty[sProperty] = new Input({
+				value: mOptions.card[mCardProperties[sProperty]._sGetter]()
+			});
+		}
+
+		return this.mControlsByProperty[sProperty];
+	};
+
+	return CardConfigurationDialog;
+
+});</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="mis.common.controls.cards.BoundItem.html">BoundItem</a></li><li><a href="mis.common.controls.cards.Card.html">Card</a></li><li><a href="mis.common.controls.cards.CardGroup.html">CardGroup</a></li><li><a href="mis.common.controls.cards.CardLayout.html">CardLayout</a></li><li><a href="mis.common.controls.cards.chart.ActionRingChart.html">ActionRingChart</a></li><li><a href="mis.common.controls.cards.chart.NumberChartItem.html">NumberChartItem</a></li><li><a href="mis.common.controls.cards.dialogs.CardConfigurationDialog.html">CardConfigurationDialog</a></li><li><a href="mis.common.controls.cards.dialogs.GroupConfigurationDialog.html">GroupConfigurationDialog</a></li><li><a href="mis.common.controls.cards.DomBasedCard.html">DomBasedCard</a></li><li><a href="mis.common.controls.cards.lib.ActionRingChartCard.html">ActionRingChartCard</a></li><li><a href="mis.common.controls.cards.OrgUnitCards.html">OrgUnitCards</a></li><li><a href="mis.common.controls.cards.RiskChartCard.html">RiskChartCard</a></li><li><a href="mis.common.controls.cards.SimpleCard.html">SimpleCard</a></li><li><a href="mis.common.controls.cards.StandardCard.html">StandardCard</a></li><li><a href="mis.common.controls.cards.utils.ConfigurationStore.html">ConfigurationStore</a></li><li><a href="mis.common.controls.cards.utils.MisUtils.html">MisUtils</a></li><li><a href="mis.common.controls.cards.utils.Utils.html">Utils</a></li></ul><h3>Namespaces</h3><ul><li><a href="mis.common.controls.cards.html">cards</a></li><li><a href="mis.common.controls.cards.charts.html">charts</a></li><li><a href="mis.common.controls.cards.constants.html">constants</a></li><li><a href="mis.common.controls.cards.dialogs.html">dialogs</a></li><li><a href="mis.common.controls.cards.lib.html">lib</a></li><li><a href="mis.common.controls.cards.utils.html">utils</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 3.5.5</a> on Mon Sep 24 2018 11:07:09 GMT+0200 (W. Europe Daylight Time)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<Toolbar xmlns="sap.m" class="misTextObjectLinkingToolbar">
+	<SegmentedButton selectedKey="{viewModel>/sObjectType}" width="100%" selectionChange="onChangeTab">
+		<items>
+			<SegmentedButtonItem key="AC"
+				text="Activities" />
+			<SegmentedButtonItem key="FI"
+				text="Findings"
+				visible="{= ${viewModel>/bShowIssuesSelectorButton} === true }" />
+			<SegmentedButtonItem key="LI"
+				text="Lists"
+				visible="{= ${viewModel>/bShowChartsSelectorButton} === true }" />
+		</items>
+	</SegmentedButton>
+</Toolbar>

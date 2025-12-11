@@ -1,0 +1,7 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<Toolbar class="misVariableVHSearchBar sapUiCompFilterBarToolbar">
+		<Input id="valueHelpSearchfield" change="onSearchInTable" class="misVariableVHSearchField"/>
+		<ToolbarSpacer />
+		<Button text="Go" press="onSearchInTable" type="Emphasized" />
+	</Toolbar>
+</core:FragmentDefinition>

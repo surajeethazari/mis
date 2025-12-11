@@ -1,0 +1,201 @@
+<mis:QuickEditTable
+	xmlns="sap.m"
+	xmlns:c="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:u="sap.ui.core.util"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	id="actionsTable"
+	fixedLayout="false"
+	createButtonTooltip="{i18n>actionNewActionQuickEditTableCreateButtonTooltip}"
+	growing="true"
+	growingScrollToLoad="true"
+	growingThreshold="30"
+	defaultSorter="Perspective,Subject"
+	showSortingIndicator="true"
+	pressNew="onCreateNewAction"
+	enableEdit="{= ${ChangeProperties/CanEditActions} === true}"
+	allowEdit="{= !${device>/misMobile}}"
+	allowCreate = "{= !${device>/misMobile}}"
+	enableCreate="{= ${ChangeProperties/CanEditActions} === true}"
+	pressSave="_removeErrorMessagesForQuickEditTable"
+	pressCancel="_removeErrorMessagesForQuickEditTable"
+	pressLink="onCreateLink"
+	exportType="excel"
+	exportFilename="export_Actions"
+	hasExport="true"
+	class="misPartnerReportActionsTable"
+	>
+	<mis:viewSettingsDialog>
+		<c:Fragment fragmentName="mis.features.partnerReports.ActionTableViewSettings" type="XML" />
+	</mis:viewSettingsDialog>
+	<mis:columns>
+		<Column vAlign="Middle" width="18%" custom:sortKey="Perspective">
+			<Text text="{i18n>generalPerspective}" wrapping="false" />
+		</Column>
+		<Column vAlign="Middle" custom:sortKey="Subject">
+			<Text text="{i18n>generalTitle}" wrapping="false" />
+		</Column>
+		<Column vAlign="Middle" width="15%" custom:sortKey="PersonResp">
+			<Text text="{i18n>generalResponsible}" wrapping="false" />
+		</Column>
+		<Column vAlign="Middle" width="9%">
+			<Text text="{i18n>generalDueDate}" wrapping="false" />
+		</Column>
+		<Column vAlign="Middle" width="5%" custom:sortKey="Status,Outcome">
+			<Text text="{i18n>generalStatus}" wrapping="false" />
+		</Column>
+		<Column vAlign="Middle" width="10%" custom:sortKey="CompletionRate" visible="{= !${device>/misMobile}}">
+			<Text text="{i18n>generalCompletion}" wrapping="false" />
+		</Column>
+		<Column hAlign="Begin" width="3rem" custom:sortKey="PriorityID">
+			<Text text="{i18n>generalPriority}" wrapping="false" />
+		</Column>
+		<Column hAlign="Begin" width="6rem" custom:sortKey="Grouping" visible="{= !${device>/misMobile}}">
+			<Text text="{i18n>generalTag}" wrapping="false" />
+		</Column>
+		<Column vAlign="Middle" width="3rem" visible="{= !${device>/misMobile} }">
+			<!-- Related Findings and Risks -->
+			<Text text="" wrapping="false" />
+		</Column>
+	</mis:columns>
+	<mis:displayTemplate>
+		<ColumnListItem type="{= ${ChangeProperties/AuthOnlyTitleDisplay} === true ? 'Inactive' : 'Navigation'}" press="onActionItemPress">
+			<cells>
+				<Text text="{Perspective}" tooltip="{i18n>generalPerspective}" />
+
+				<mis:PrefixedLink
+					createdDate="{path: 'CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+					dueDate="{path: 'DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+					createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+					dueDateTooltip="{i18n>textObjectNotificationDueTooltip}"
+					changedTooltip=""
+					notificationProperties="{NotificationProperties}"
+					changeProperties="{ChangeProperties}"
+					prefix="{parts: [{path:'OrgID'}, {path:'OrgName'}], formatter:'._formatterSharedTextObjectIndicator'}"
+					class="sharedOrgUnitPrefixedLink"
+					prefixSeparator=""
+					linkText="{Subject}"
+					href="{parts: ['ID', 'MISSolutionID', 'PeriodID'], formatter:'._formatterUrlForAction'}"
+					tooltip="{i18n>generalTitle}"
+					wrapping="true" />
+
+				<VBox justifyContent="Center" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<Text text="{ path: 'PersonResponsibles', formatter: '._formatterMultiplePeople' }" tooltip="{i18n>generalResponsible}" class="sapUiTinyMarginBottom" />
+				</VBox>
+				<VBox justifyContent="Center" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<Text text="{path: 'DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" tooltip="{i18n>generalDueDate}" />
+				</VBox>
+
+				<VBox justifyContent="SpaceAround" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<VBox width="8rem" justifyContent="SpaceAround" class="sapUiTinyMarginTop sapUiTinyMarginBottom">
+						<Text text="{Status}" tooltip="{i18n>generalStatus}" class="sapUiTinyMarginBottom" />
+
+						<mis:Info text="{Outcome}" icon="{OutcomeIcon}" color="{OutcomeColor}" />
+					</VBox>
+				</VBox>
+
+				<VBox width="6rem" justifyContent="SpaceAround" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<ProgressIndicator
+						height="20px"
+						percentValue="{path: 'CompletionRate', formatter: '._formatter.completionRate'}"
+						displayValue="{path: 'CompletionRate', formatter: '._formatter.completionRate'}%"
+						tooltip="{i18n>generalCompletion}"
+						showValue="true"
+						state="{ path: 'CompletionRate', formatter: '._formatter._formatterPercent2ValueState' }"
+					/>
+				</VBox>
+
+				<VBox width="6rem">
+					<Text text="{Priority}" tooltip="{i18n>generalPriority}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+				</VBox>
+
+				<Text text="{Grouping}" tooltip="{i18n>generalTag}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+				<HBox justifyContent="SpaceAround" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<Button icon="sap-icon://activity-items"
+                        tooltip="{i18n>generalTasks}"
+                        text="{= ${Tasks}.length === 0 ? '&#160;' : ${Tasks}.length }" 
+                        type="Transparent"
+                        class="relatedObjectButton sapUiTinyMarginRight"
+                        press="onShowTasksForActions"/>
+                    <Button icon="sap-icon://compare-2"
+						tooltip="{i18n>assuranceRelatedRisks}"
+						text="{= ${RelatedRisks}.length === 0 ? '&#160;' : ${RelatedRisks}.length }"
+						type="Transparent"
+						class="relatedObjectButton sapUiTinyMarginRight"
+						press="onShowRelatedRisksForActions"/>					
+				</HBox>
+			</cells>
+		</ColumnListItem>
+	</mis:displayTemplate>
+	<mis:editTemplate>
+		<ColumnListItem type="Inactive">
+			<cells>
+				<Text text="{Perspective}" tooltip="{i18n>generalPerspective}" />
+
+				<mis:PrefixedLink
+					createdDate="{path: 'CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+					dueDate="{path: 'DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+					createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+					dueDateTooltip="{i18n>textObjectNotificationDueTooltip}"
+					notificationProperties="{NotificationProperties}"
+					changeProperties="{ChangeProperties}"
+					prefix="{parts: [{path:'OrgID'}, {path:'OrgName'}], formatter:'._formatterSharedTextObjectIndicator'}"
+					class="sharedOrgUnitPrefixedLink"
+					prefixSeparator=""
+					linkText="{Subject}"
+					href="{parts: ['ID', 'MISSolutionID', 'PeriodID'], formatter:'._formatterUrlForAction'}"
+					tooltip="{i18n>generalTitle}"
+					wrapping="true"
+					enabled="false" />
+
+				<VBox visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<Text text="{ path: 'PersonResponsibles', formatter: '._formatterMultiplePeople' }" tooltip="{i18n>generalResponsible}" class="sapUiTinyMarginBottom" />
+				</VBox>
+
+				<VBox visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<Text text="End: {path: 'DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" tooltip="{i18n>generalDueDate}"/>
+				</VBox>
+
+				<VBox width="100%" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<Text text="{Status}" tooltip="{i18n>generalStatus}" class="sapUiTinyMarginBottom"/>
+
+					<Select items="{path: 'vh>/OutcomeVHSet', templateShareable: 'true'}"
+							selectedKey="{OutcomeID}"
+							width="100%"
+							tooltip="{i18n>generalOutcome}"
+							enabled="{parts: [{path: 'ChangeProperties/CanEdit'}, {path: 'ChangeProperties/AuthEdit'}, {path: 'StatusID'}], formatter: '._formatterForActionTables'}">
+						<c:Item key="{vh>OutcomeID}" text="{vh>Outcome}" />
+					</Select>
+				</VBox>
+
+				<Select items="{path: 'vh>/CompletionRateVHSet', templateShareable: 'true'}"
+						selectedKey="{ path: 'CompletionRate' }"
+						width="100%"
+						tooltip="{i18n>generalCompletion}"
+						enabled="{parts: [{path: 'ChangeProperties/CanEdit'}, {path: 'ChangeProperties/AuthEdit'}, {path: 'StatusID'}], formatter: '._formatterForActionTables'}"
+						visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<c:Item key="{vh>CompletionRateID}" text="{vh>CompletionRate}%" />
+				</Select>
+
+				<Select items="{path: 'vh>/PriorityVHSet', templateShareable: 'true'}"
+						selectedKey="{ path: 'PriorityID' }"
+						width="100%"
+						tooltip="{i18n>generalPriority}"
+						enabled="{parts: [{path: 'ChangeProperties/CanEdit'}, {path: 'ChangeProperties/AuthEdit'}, {path: 'StatusID'}], formatter: '._formatterForActionTables'}"
+						visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<c:Item key="{vh>PriorityID}" text="{vh>Priority}"/>
+				</Select>
+
+				<Input value="{Grouping}" tooltip="{i18n>generalTag}"
+					editable="{parts: [{path: 'ChangeProperties/CanEdit'}, {path: 'ChangeProperties/AuthEdit'}, {path: 'StatusID'}], formatter: '._formatterForActionTables'}"
+					visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+				
+				<VBox visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}">
+					<!-- No related actions in edit mode -->
+				</VBox>
+				
+
+			</cells>
+		</ColumnListItem>
+	</mis:editTemplate>
+</mis:QuickEditTable >

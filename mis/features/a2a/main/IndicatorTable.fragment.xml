@@ -1,0 +1,425 @@
+<mis:QuickEditTable
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:l="sap.ui.layout"
+	xmlns:u="sap.ui.core.util"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	id="indicatorsTable"
+	allowCreate="{= ${ChangeProperties/AuthEditIndicators} === true &amp;&amp; !${device>/misMobile}}"
+	enableCreate="{= ${ChangeProperties/CanEditIndicators} === true &amp;&amp; !${device>/misMobile}}"
+	createButtonTooltip="{i18n>indicatorNewIndicatorTitle}"
+	allowEdit="{= ${ChangeProperties/AuthEditIndicators} === true}"
+	enableEdit="{= ${ChangeProperties/CanEditIndicators} === true &amp;&amp; ${ChangeProperties/CanEdit}}"
+	fixedLayout="true"
+	showSortingIndicator="true"
+	defaultSorter="PerspectiveID,StrategicPillar,SubjectConcatenated,OverviewPosition"
+	growing="true"
+	growingScrollToLoad="true"
+	growingThreshold="30"
+	optimizations="1"
+	pressNew="onCreateNewIndicator"
+	pressSave="_removeErrorMessagesForQuickEditTable"
+	pressCancel="_removeErrorMessagesForQuickEditTable"
+	editModeChange="onIndicatorTableModeSwitch"
+	pressLink="onCreateLink"
+	busyIndicatorDelay="0"
+	exportType="excel"
+	exportFilename="export_Indicators"
+	hasExport="true"
+	class="misIndicatorTable"
+	dataUpdate="onIndicatorDataUpdate">
+	<mis:viewSettingsDialog>
+		<core:Fragment fragmentName="mis.features.a2a.main.IndicatorTableViewSettings" type="XML" />
+	</mis:viewSettingsDialog>
+	<mis:columns>
+		<Column width="10%" custom:sortKey="Perspective">
+			<Text text="{i18n>generalPerspective}" />
+		</Column>
+		<Column width="10%" custom:sortKey="StrategicPillar">
+			<Text text="{i18n>generalStrategicPillars}"/>
+		</Column>
+		<Column width="4rem" custom:sortKey="OutcomeID" visible="{= ${viewModel>/bIsPIVMode} === false}">
+			<Text text="" />
+		</Column>
+		<Column width="3rem" custom:sortKey="OutcomeID" visible="{= ${viewModel>/bIsPIVMode} === true}">
+			<Text text="" />
+		</Column>
+		<Column width="2rem" custom:sortKey="TrendID" visible="{= ${viewModel>/bIsPIVMode} === true}">
+			<Text text="" />
+		</Column>
+		<Column width="4rem" custom:sortKey="PeriodName" visible="{= ${viewModel>/bIsPIVMode} === true}">
+			<Text text="" />
+		</Column>
+		<Column custom:sortKey="SubjectConcatenated">
+			<Text text="{i18n>generalTitle}" />
+		</Column>
+		<Column width="5%">
+			<Text text="{i18n>indicatorActualTextText}" visible="{= ${viewModel>/bIsPIVMode} === true &amp;&amp; ${viewModel>/sSelectedSegment} !== 'L'}"/>
+		</Column>
+		<Column width="6%">
+			<Text text="{i18n>indicatorActualYTDTextText}" visible="{= ${viewModel>/bIsPIVMode} === true &amp;&amp; ${viewModel>/sSelectedSegment} !== 'L'}"/>
+		</Column>
+		<Column width="7%">
+			<Text text="{i18n>indicatorAverageTextText}" visible="{= ${viewModel>/bIsPIVMode} === true &amp;&amp; ${viewModel>/sSelectedSegment} !== 'L'}"/>
+		</Column>
+		<Column width="5%">
+			<Text text="{i18n>indicatorForecastTextText}" visible="{= ${viewModel>/bIsPIVMode} === true &amp;&amp; ${viewModel>/sSelectedSegment} !== 'L'}"/>
+		</Column>
+		<Column width="5%">
+			<Text text="{i18n>indicatorTargetTextText}" visible="{= ${viewModel>/bIsPIVMode} === true &amp;&amp; ${viewModel>/sSelectedSegment} !== 'L'}"/>
+		</Column>
+		<Column width="6%"  hAlign="Center">
+			<Text text="{i18n>indicatorLinkToDrilldown}" />
+		</Column>
+		<Column width="6%"  hAlign="Center">
+			<Text text="{i18n>indicatorLinkToTargetForecast}" />
+		</Column>
+		<Column
+			width="20%"
+			custom:sortKey="IVTarget"
+			visible="{= !${device>/misMobile} &amp;&amp; ${viewModel>/bIsPIVMode} === false }">
+			<Text text="{i18n>indicatorTargetTextText}" />
+		</Column>
+		<Column width="7%" hAlign="Center" visible="{= ${viewModel>/bIsPIVMode} === true}">
+			<Text text="{i18n>indicatorPerformanceToggle}"/>
+		</Column>	
+		<Column width="6%" hAlign="Center" visible="{= ${viewModel>/bIsPIVMode} === true}">
+			<Text text="{i18n>indicatorDashboardToggle}" />
+		</Column>	
+		<Column	width="6rem">
+			<Text text="{i18n>generalOverviewStrategicPillars}" />
+		</Column>
+	</mis:columns>
+	<mis:additionalItems>
+	<ToolbarSpacer/>
+		<SegmentedButton class="indicatorsegmentbutton" id="filterIndicator" selectionChange="onFilterIndicator"  visible="{= ${viewModel>/bIsPIVMode} === true}" selectedKey="{viewModel>/sSelectedSegmentNotFuture}">
+				<items>
+					<SegmentedButtonItem class="indicatorsegmentText" key="A" text="All"/>
+					<SegmentedButtonItem class="indicatorsegmentText" key="M" text="Manual"/>
+					<SegmentedButtonItem class="indicatorsegmentText" text="Live" key = "L" />
+					<SegmentedButtonItem class="indicatorsegmentText" text="{= ${device>/misMobile}? 'Pub': 'Published'}" key = "P"/>
+					<SegmentedButtonItem class="indicatorsegmentText" text="{= ${device>/misMobile}? 'Not Pub': 'Not Published'}" key = "NP" />
+					<SegmentedButtonItem class="indicatorsegmentText" text="{= ${device>/misMobile}? 'Perf Ind': 'Performance'}" key = "PI" />	
+				</items>
+			</SegmentedButton>
+			<SegmentedButton class="indicatorsegmentbutton indfuture" id="filterIndicatorFuture" selectionChange="onFilterIndicator"  visible="{= ${viewModel>/bIsPIVMode} === false}" width="12rem" selectedKey="{viewModel>/sSelectedSegmentFuture}">
+				<items>
+					<SegmentedButtonItem class="indicatorsegmentText" key="A" text="All"/>
+					<SegmentedButtonItem class="indicatorsegmentText" key="M" text="Manual"/>
+					<SegmentedButtonItem class="indicatorsegmentText" key = "L" text="Live"/>
+				</items>
+			</SegmentedButton>
+	<ToolbarSpacer/>
+	</mis:additionalItems>
+	<mis:displayTemplate>
+		<ColumnListItem type="{= ${ChangeProperties/AuthOnlyTitleDisplay} === true ? 'Inactive' : 'Navigation'}" press="onIndicatorItemPress" class="misIndTable misMobileEnabledTableItem">
+			<cells class="misIndTable">
+				<Text text="{Perspective}" tooltip="{i18n>generalPerspective}" />
+
+				<Text text="{StrategicPillar}" tooltip="{StrategicPillar}" />
+				
+				<VBox class="mis-indicator-table-hight-fix" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}">
+					<HBox class="sapUiTinyMarginTop sapUiTinyMarginBottom">
+						<VBox justifyContent="SpaceAround" visible="{= ${OutcomeTrendSetting} !== '3' &amp;&amp; ${ChangeProperties/AuthOnlyTitleDisplay} === false}">
+						<!-- Live -->
+						<core:Icon src="sap-icon://words/live" tooltip="{i18n>generalLive}"
+							class="misLiveIcon sapUiTinyMarginEnd"
+							visible="{= ${PublishingMode} === '1' || ${GeneratingMethod} === '3' }" />
+						</VBox>
+					</HBox>
+				</VBox>
+
+				<VBox class="mis-indicator-table-hight-fix" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}">
+					<HBox class="sapUiTinyMarginTop sapUiTinyMarginBottom">
+						<VBox>
+						<VBox justifyContent="SpaceAround" visible="{= ${OutcomeTrendSetting} !== '3' &amp;&amp; ${ChangeProperties/AuthOnlyTitleDisplay} === false}">
+						<!-- Live -->
+						<core:Icon src="sap-icon://words/live" tooltip="{i18n>generalLive}"
+							class="misLiveIcon sapUiTinyMarginEnd"
+							visible="{= ${LastPublishedIndicator/PublishingMode} === '1' || ${GeneratingMethod} === '3' }" />
+						<!-- Not Live and not published (displayed with Publishing info on tooltip) -->
+						<mis:Info text="" icon="{OutcomeIcon}" color="{OutcomeColor}" tooltip="{PublishingStatus} {PublishingMessage}"
+							visible="{= ${PublishingMode} !== '1' &amp;&amp; ${GeneratingMethod} !== '3' &amp;&amp; ${PublishingStatusID} !== '1' }" />
+						<!-- Not Live but published  -->
+						<mis:Info text="" icon="{OutcomeIcon}" color="{OutcomeColor}" tooltip="{PublishingMessage} {i18n>generalOutcome}"
+							visible="{= ${PublishingMode} !== '1' &amp;&amp; ${GeneratingMethod} !== '3' &amp;&amp; ${PublishingStatusID} === '1' }" />
+						</VBox>
+						<!-- NO OUTCOME-Not Live and not published -->
+						<mis:Info text="" icon="{OutcomeIcon}" color="{OutcomeColor}" tooltip="{PublishingStatus} {PublishingMessage}"
+							visible="{= ${OutcomeTrendSetting} === '3' &amp;&amp; ${PublishingMode} !== '1' &amp;&amp; ${GeneratingMethod} !== '3' &amp;&amp; ${PublishingStatusID} !== '1' }" />
+						</VBox>
+					</HBox>
+				</VBox>
+				
+				<VBox class="mis-indicator-table-hight-fix" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}">
+					<HBox class="sapUiTinyMarginTop sapUiTinyMarginBottom">
+						<VBox> 
+						<VBox justifyContent="SpaceAround">
+						<mis:Info text="" icon="{TrendIcon}" color="{TrendColor}" tooltip="{i18n>generalTrend}"
+								visible="{= ${PublishingMode} !== '1' &amp;&amp; ${GeneratingMethod} !== '3' &amp;&amp; ${PublishingStatusID} === '1' }" />
+						</VBox>
+						</VBox>
+					</HBox>
+				</VBox>
+				<mis:PrefixedLink
+					createdDate="{path: 'CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+					createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+					notificationProperties="{NotificationProperties}"
+					changeProperties="{ChangeProperties}"
+					prefix=""
+					class="sharedOrgUnitPrefixedLink"
+					href="{parts: ['LastPublishedIndicator/ID', 'LastPublishedIndicator/PeriodID'], formatter:'._formatterUrlForIndicatorLastPublishedPeriod'}"
+					prefixSeparator=""
+					linkText=""
+					wrapping="true">
+					<mis:icons>
+						<mis:TextIcon text="{LastPublishedIndicator/PeriodName}" class="misNotPublishedIcon" tooltip="{i18n>indicatorLastPublishedIconTooltip} {LastPublishedIndicator/PeriodName}" 
+						visible="{= ${LastPublishedIndicator/PeriodID} !== ${PeriodID} &amp;&amp; ${PeriodID} !== 'FUTURE' }" 
+						href="{parts: ['LastPublishedIndicator/ID', 'LastPublishedIndicator/PeriodID'], formatter:'._formatterUrlForIndicatorLastPublishedPeriod'}" />
+					</mis:icons>
+				</mis:PrefixedLink>
+
+				<mis:PrefixedLink
+					createdDate="{path: 'CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+					createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+					changeProperties="{ChangeProperties}"
+					prefix="{parts: [{path:'OrgID'}, {path:'OrgName'}], formatter:'._formatterSharedTextObjectIndicator'}"
+					class="sharedOrgUnitPrefixedLink"
+					prefixSeparator=""
+					linkText="{SubjectConcatenated}"
+					href="{path:'ID', formatter:'._formatterUrlForIndicator'}"
+					wrapping="true">
+					<mis:tooltip>
+						<core:Fragment fragmentName="mis.features.a2a.main.IndicatorTableCallout" type="XML" />
+					</mis:tooltip>
+				</mis:PrefixedLink>
+				
+				<FormattedText htmlText="{parts: [{path: 'OutcomeID'}, {path: 'LastPublishedIndicator/Actual'}], formatter: '._formatterIndicatorValue'}" tooltip="{i18n>indicatorActualTextText}" 
+					visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false &amp;&amp; ${viewModel>/sSelectedSegment} !== 'L' &amp;&amp; ${viewModel>/bIsPIVMode} === true}"/>
+				<FormattedText htmlText="{parts: [{path: 'OutcomeID'}, {path: 'LastPublishedIndicator/ActualYtd'}], formatter: '._formatterIndicatorValue'}"
+					 tooltip="{i18n>indicatorActualYTDTextText}" 
+					visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false &amp;&amp; ${viewModel>/sSelectedSegment} !== 'L' &amp;&amp; ${viewModel>/bIsPIVMode} === true}"/>
+				<FormattedText htmlText="{parts: [{path: 'OutcomeID'}, {path: 'LastPublishedIndicator/Average12m'}], formatter: '._formatterIndicatorValue'}"
+					tooltip="{i18n>indicatorAverageTextText}"
+					visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false &amp;&amp; ${viewModel>/sSelectedSegment} !== 'L' &amp;&amp; ${viewModel>/bIsPIVMode} === true}"/>
+				<FormattedText htmlText="{parts: [{path: 'OutcomeID'}, {path: 'LastPublishedIndicator/Forecast'}], formatter: '._formatterIndicatorValue'}"
+					tooltip="{i18n>indicatorForecastTextText}" 
+					visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false &amp;&amp; ${viewModel>/sSelectedSegment} !== 'L' &amp;&amp; ${viewModel>/bIsPIVMode} === true}"/>
+				<FormattedText htmlText="{parts: [{path: 'OutcomeID'}, {path: 'LastPublishedIndicator/Target'}], formatter: '._formatterIndicatorValue'}"
+					tooltip="{i18n>indicatorTargetTextText}" 
+					visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false &amp;&amp; ${viewModel>/sSelectedSegment} !== 'L' &amp;&amp; ${viewModel>/bIsPIVMode} === true}"/>
+				
+				<!--new columns-->
+				<VBox>
+					<HBox visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false &amp;&amp; ${DisplayDrilldown} === true}">
+						<Button text="{i18n>indicatorButtonDrilldown}" press="onDrillDownOpen" 
+								class="indicatorlink" 
+								icon="sap-icon://action"
+								tooltip="{i18n>indicatorButtonTooltipDrilldown}"
+								type="Transparent" 
+								iconFirst="false"/>				
+					</HBox>
+				</VBox>
+				<VBox>
+					<HBox visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false &amp;&amp; ${DisplayTargetForecast} === true}">
+						<Button text="{i18n>indicatorButtonTargetForecast}" press="onTargetnForecastOpen" 
+								class="indicatorlink" 
+								icon="sap-icon://action"
+								tooltip="{i18n>indicatorButtonTooltipTargetForecast}"
+								type="Transparent" 
+								iconFirst="false"/>		
+					</HBox>
+				</VBox>
+				<Text text="{IVTarget}" maxLines="1"
+					 tooltip="{IVTarget}"
+					 visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+					 
+				<ToggleButton icon="sap-icon://bar-chart"  class="misChartAlignment misChartToggleButton sapUiTinyMarginEnd"
+					tooltip="{i18n>togglePerformace}" pressed="{path: 'IndPerfOverview', mode:'sap.ui.model.BindingMode.OneWay'}"
+					enabled="{= !!${a2a>ChangeProperties/CanEditIndicators} &amp;&amp; !!${a2a>ChangeProperties/AuthEditIndicators} }"
+					press="onPerformanceInd" />		
+						 
+				<Switch
+					class="misOverviewSwitch"
+					state="{= ${DashboardPosition} !== 9999}"
+					customTextOn=" "
+					customTextOff=" "
+					change="onDashboardShow"
+					enabled="{= !!${a2a>ChangeProperties/CanEditIndicators} &amp;&amp; !!${a2a>ChangeProperties/AuthEditIndicators} }"
+					tooltip="{i18n>toggleDashboard}" />	
+
+				<VBox direction="Column">
+					<Switch
+						class="misOverviewSwitch"
+						state="{= ${OverviewPosition} !== 9999 }"
+						customTextOn=" "
+						customTextOff=" "
+						change="._overviewTools.onOverViewPositionChanged"
+						enabled="{= !!${a2a>ChangeProperties/CanEditIndicators} &amp;&amp; !!${a2a>ChangeProperties/AuthEditIndicators} }"
+						tooltip="{i18n>generalPositionOnOverviewPerspectives}" />
+					<Switch
+						class="misOverviewSwitch"
+						state="{= ${StrategicPillarsPosition} !== 9999 }"
+						customTextOn=" "
+						customTextOff=" "
+						change="._overviewTools.onOverViewStrategicPillarChanged"
+						enabled="{= !!${a2a>ChangeProperties/CanEditIndicators} &amp;&amp; !!${a2a>ChangeProperties/AuthEditIndicators} &amp;&amp; ${StrategicPillarID} !== ''}"
+						tooltip="{i18n>generalPositionOnOverviewStrategicPillars}" />
+				</VBox>				
+
+			</cells>
+		</ColumnListItem>
+	</mis:displayTemplate>
+	<mis:editTemplate>
+		<ColumnListItem type="Inactive">
+			<cells>
+				<Text text="{Perspective}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+
+				<Text text="{StrategicPillar}" tooltip="{StrategicPillar}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}" />
+				
+				<VBox class="mis-indicator-table-hight-fix" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}">
+					<HBox class="sapUiTinyMarginTop sapUiTinyMarginBottom">
+						<VBox justifyContent="SpaceAround" visible="{= ${OutcomeTrendSetting} !== '3' &amp;&amp; ${ChangeProperties/AuthOnlyTitleDisplay} === false}">
+						<!-- Live -->
+						<core:Icon src="sap-icon://words/live" tooltip="{i18n>generalLive}"
+							class="misLiveIcon sapUiTinyMarginEnd"
+							visible="{= ${PublishingMode} === '1' || ${GeneratingMethod} === '3' }" />
+						</VBox>
+					</HBox>
+				</VBox>
+				<VBox class="mis-indicator-table-hight-fix" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}">
+					<HBox class="sapUiTinyMarginTop sapUiTinyMarginBottom">
+						<layoutData>
+						   <FlexItemData growFactor="1"/>
+						</layoutData>
+						<VBox>
+						<VBox justifyContent="SpaceAround" visible="{= ${OutcomeTrendSetting} !== '3' &amp;&amp; ${ChangeProperties/AuthOnlyTitleDisplay} === false}">
+						<!-- Live -->
+						<core:Icon src="sap-icon://words/live" tooltip="{i18n>generalLive}"
+							class="misLiveIcon sapUiTinyMarginEnd"
+							visible="{= ${LastPublishedIndicator/PublishingMode} === '1' || ${GeneratingMethod} === '3' }" />
+						<!-- Not Live and not published (displayed with Publishing info on tooltip) -->
+						<mis:Info text="" icon="{OutcomeIcon}" color="{OutcomeColor}" tooltip="{PublishingStatus} {PublishingMessage}"
+							visible="{= ${PublishingMode} !== '1' &amp;&amp; ${GeneratingMethod} !== '3' &amp;&amp; ${PublishingStatusID} !== '1' }" />
+						<!-- Not Live but published  -->
+						<mis:Info text="" icon="{OutcomeIcon}" color="{OutcomeColor}" tooltip="{PublishingMessage} {i18n>generalOutcome}"
+							class="sapUiTinyMarginBottom"
+							visible="{= ${PublishingMode} !== '1' &amp;&amp; ${GeneratingMethod} !== '3' &amp;&amp; ${PublishingStatusID} === '1' }" />
+						</VBox>
+						<!-- NO OUTCOME-Not Live and not published -->
+						<mis:Info text="" icon="{OutcomeIcon}" color="{OutcomeColor}" tooltip="{PublishingStatus} {PublishingMessage}"
+							visible="{= ${OutcomeTrendSetting} === '3' &amp;&amp; ${PublishingMode} !== '1' &amp;&amp; ${GeneratingMethod} !== '3' &amp;&amp; ${PublishingStatusID} !== '1' }" />
+						</VBox>
+					</HBox>
+				</VBox>
+				
+				<VBox class="mis-indicator-table-hight-fix" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}">
+					<HBox class="sapUiTinyMarginTop sapUiTinyMarginBottom">
+						<layoutData>
+						   <FlexItemData growFactor="1"/>
+						</layoutData>
+						<mis:Info text="" icon="{TrendIcon}" color="{TrendColor}" tooltip="{i18n>generalTrend}"
+								visible="{= ${PublishingMode} !== '1' &amp;&amp; ${GeneratingMethod} !== '3' &amp;&amp; ${PublishingStatusID} === '1' }" />
+					</HBox>
+				</VBox>
+				<mis:PrefixedLink
+					createdDate="{path: 'CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+					createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+					notificationProperties="{NotificationProperties}"
+					changeProperties="{ChangeProperties}"
+					prefix=""
+					class="sharedOrgUnitPrefixedLink"
+					prefixSeparator=""
+					linkText=""
+					wrapping="true">
+					<mis:icons>
+						<mis:TextIcon text="{LastPublishedIndicator/PeriodName}" class="misNotPublishedIcon" tooltip="{i18n>indicatorLastPublishedIconTooltip} {LastPublishedIndicator/PeriodName}" 
+						visible="{= ${LastPublishedIndicator/PeriodID} !== ${PeriodID} &amp;&amp; ${PeriodID} !== 'FUTURE' }" 
+						href="{parts: ['LastPublishedIndicator/ID', 'LastPublishedIndicator/PeriodID'], formatter:'._formatterUrlForIndicatorLastPublishedPeriod'}" />
+					</mis:icons>
+				</mis:PrefixedLink>
+
+				<mis:PrefixedLink
+					createdDate="{path: 'CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+					createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+					changeProperties="{ChangeProperties}"
+					prefix="{parts: [{path:'OrgID'}, {path:'OrgName'}], formatter:'._formatterSharedTextObjectIndicator'}"
+					class="sharedOrgUnitPrefixedLink"
+					prefixSeparator=""
+					linkText="{SubjectConcatenated}"
+					href="{path:'ID', formatter:'._formatterUrlForIndicator'}"
+					tooltip="{i18n>generalTitle}"
+					wrapping="true">
+				</mis:PrefixedLink>				
+				
+				<Text text="{LastPublishedIndicator/Actual}" tooltip="{i18n>indicatorActualTextText}" 
+					visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false &amp;&amp; ${viewModel>/sSelectedSegment} !== 'L' &amp;&amp; ${viewModel>/bIsPIVMode} === true}"/>
+				<Text text="{LastPublishedIndicator/ActualYtd}" tooltip="{i18n>indicatorActualYTDTextText}" 
+					visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false &amp;&amp; ${viewModel>/sSelectedSegment} !== 'L' &amp;&amp; ${viewModel>/bIsPIVMode} === true}"/>
+				<Text text="{LastPublishedIndicator/Average12m}" tooltip="{i18n>indicatorAverageTextText}"
+					visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false &amp;&amp; ${viewModel>/sSelectedSegment} !== 'L' &amp;&amp; ${viewModel>/bIsPIVMode} === true}"/>
+				<Text text="{LastPublishedIndicator/Forecast}" tooltip="{i18n>indicatorForecastTextText}" 
+					visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false &amp;&amp; ${viewModel>/sSelectedSegment} !== 'L' &amp;&amp; ${viewModel>/bIsPIVMode} === true}"/>
+				<Text text="{LastPublishedIndicator/Target}" tooltip="{i18n>indicatorTargetTextText}" 
+					visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false &amp;&amp; ${viewModel>/sSelectedSegment} !== 'L' &amp;&amp; ${viewModel>/bIsPIVMode} === true}"/>
+				
+				<VBox>
+					<HBox justifyContent="SpaceAround" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false &amp;&amp; ${DisplayDrilldown} === true}">
+						<Button text="{i18n>indicatorButtonDrilldown}" press="onDrillDownOpen" 
+								class="indicatorlink" 
+								icon="sap-icon://action"
+								tooltip="{i18n>indicatorButtonTooltipDrilldown}"
+								type="Transparent" 
+								iconFirst="false"/>				
+					</HBox>
+				</VBox>
+				<VBox>
+					<HBox justifyContent="SpaceAround" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false &amp;&amp; ${DisplayTargetForecast} === true}">
+						<Button text="{i18n>indicatorButtonTargetForecast}" press="onTargetnForecastOpen" 
+								class="indicatorlink" 
+								icon="sap-icon://action"
+								tooltip="{i18n>indicatorButtonTooltipTargetForecast}"
+								type="Transparent" 
+								iconFirst="false"/>		
+					</HBox>
+				</VBox>
+				
+				<Input value="{IVTarget}"
+						tooltip="{IVTarget}"
+						visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"
+						maxLength="{path: '/#IndicatorVariant/IVTarget/@maxLength', type: 'sap.ui.model.type.String'}"/>
+				
+				<ToggleButton icon="sap-icon://bar-chart"  class="misChartAlignment misChartToggleButton sapUiTinyMarginEnd"
+						tooltip="{i18n>togglePerformace}" pressed="{path: 'IndPerfOverview', mode:'sap.ui.model.BindingMode.OneWay'}"
+						enabled="false"/>		
+						 
+				<Switch
+					class="misOverviewSwitch"
+					state="{= ${DashboardPosition} !== 9999 }"
+					customTextOn=" "
+					customTextOff=" "
+					enabled="false"
+					tooltip="{i18n>toggleDashboard}" />	
+
+				<VBox direction="Column">
+					<Switch
+						class="misOverviewSwitch"
+						state="{= ${OverviewPosition} !== 9999 }"
+						customTextOn=" "
+						customTextOff=" "
+						enabled="false"
+						tooltip="{i18n>generalPositionOnOverviewPerspectives}" />
+					<Switch
+						class="misOverviewSwitch"
+						state="{= ${StrategicPillarsPosition} !== 9999 }"
+						customTextOn=" "
+						customTextOff=" "
+						enabled="false"
+						tooltip="{i18n>generalPositionOnOverviewStrategicPillars}" />
+				</VBox>										
+
+			</cells>
+		</ColumnListItem>
+	</mis:editTemplate>
+</mis:QuickEditTable >

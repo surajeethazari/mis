@@ -1,0 +1,12 @@
+<!-- 
+Additional buttons for the access pages
+-->
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<Button text="{i18n>accessOpenRoleDescriptions}" icon="sap-icon://shortcut"
+		binding="{/DocumentLinkSet('ROLE_DESCRIPTIONS')}" press="onOpenRoleDescriptions"
+		/>
+		
+	<Button text="{i18n>accessOpenAccessIT}" icon="sap-icon://shortcut"
+		binding="{/DocumentLinkSet('ACCESS_IT')}" press="onOpenAccessIT"
+		/>
+</core:FragmentDefinition>

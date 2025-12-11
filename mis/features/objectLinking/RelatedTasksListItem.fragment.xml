@@ -1,0 +1,43 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:viz="sap.viz.ui5.controls" xmlns:ui="sap.ui.table" xmlns:c="mis.common.controls">
+	<CustomListItem visible="{= ${relatedTasks>StatusID} !== '3' }">
+						<FlexBox alignItems="Center" justifyContent="Start">
+							<items>
+								<VBox width="270px" class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom sapUiSmallMarginEnd">
+									<layoutData>
+										<FlexItemData growFactor="1" />
+									</layoutData>
+
+									<!-- Show a Link (including notifications), but do not react on clicking for published actions -->
+									<c:PopoverTitleLink
+										createdDate="{path: 'relatedTasks>CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+										dueDate="{path: 'relatedTasks>DueDateTask', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+										createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+										dueDateTooltip="{i18n>textObjectNotificationDueTooltip}"
+										notificationProperties="{relatedTasks>NotificationProperties}"
+										changeProperties="{relatedTasks>ChangeProperties}"
+										class="sharedOrgUnitPrefixedLink"
+										linkText="{relatedTasks>Subject}"
+										href="{parts: ['relatedTasks>ActionID', 'relatedTasks>MISSolutionID', 'relatedTasks>PeriodID'], formatter:'._formatterUrlForTask'}"
+										tooltip="{i18n>generalTitle}"
+										wrapping="true"
+										press="onTitlePressed"/>
+
+									<HBox>
+										<Text text="{relatedTasks>Status}" tooltip="{i18n>generalStatus}" />
+										<Text text="/" class="sapUiTinyMarginBegin sapUiTinyMarginEnd" />
+										<c:Info text="{relatedTasks>Outcome}" icon="{relatedTasks>OutcomeIcon}" color="{relatedTasks>OutcomeColor}" tooltip="{i18n>generalOutcome}" />
+									</HBox>
+
+									<Text text="{path: 'relatedTasks>DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true}}" tooltip="{i18n>generalDueDate}"
+											visible="{= ${relatedTasks>DueDate} !== null}"/>
+
+									<HBox>
+										<Text text="{ path: 'relatedTasks>Responsibles/results', formatter: '._formatterMultiplePeople' }" tooltip="{i18n>generalResponsible} "/>
+										<Text text="/" class="sapUiTinyMarginBegin sapUiTinyMarginEnd" />
+										<Text text="{relatedTasks>OrgName}" tooltip="{i18n>generalOrganizationalUnit}" />
+									</HBox>
+								</VBox>
+							</items>
+						</FlexBox>
+					</CustomListItem>
+</core:FragmentDefinition>

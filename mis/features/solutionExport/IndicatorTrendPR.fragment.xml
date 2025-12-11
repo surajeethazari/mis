@@ -1,0 +1,12 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" >
+	<VBox>
+		<!-- Live -->
+		<core:Icon src="sap-icon://words/live" color="{viewModel>TrendColor}" tooltip="{i18n>generalTrend}"
+			class="misLiveIcon"
+			visible="{= (${viewModel>PublishingMode} === '1' &amp;&amp; ${viewModel>OutcomeTrendSetting} !== '3') || ${viewModel>GeneratingMethod} === '3' }"/>
+
+		<!-- Not Live -->
+		<core:Icon src="{viewModel>TrendIcon}" color="{viewModel>TrendColor}" tooltip="{i18n>generalTrend}: {Trend}"
+			visible="{= ${viewModel>PublishingMode} !== '1' &amp;&amp; ${viewModel>OutcomeTrendSetting} !== '3' &amp;&amp; ${viewModel>GeneratingMethod} !== '3' }"/>
+	</VBox>
+</core:FragmentDefinition>

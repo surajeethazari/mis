@@ -1,0 +1,37 @@
+<core:FragmentDefinition xmlns="sap.m"
+	xmlns:core="sap.ui.core" xmlns:viz="sap.viz.ui5.controls"
+	xmlns:ui="sap.ui.table" xmlns:mis="mis.common.controls">
+	<GenericTile id="meetingsTile" class="misMyFocusTile misGenericTile sapUiTinyMarginBegin sapUiTinyMarginBottom" visible="false" busyIndicatorDelay="0">
+		<TileContent>
+			<VBox>
+				<HBox alignItems='Center'
+					class='sapUiTinyMarginTop sapUiTinyMarginBottom'>
+					<Label design="Bold" text="{i18n>myMeetingsTileTitle}"
+						class=' sapUiTinyMarginEnd sapUiTinyMarginBegin' />
+				</HBox>
+				<Toolbar class="sapUiTinyMarginTop misMyFocusTableHeader" design="Solid">
+						<Text  text="{i18n>generalTitle}" class="sapUiTinyMarginBegin" wrapping="false"/>
+						<ToolbarSpacer width="10rem"/>
+						<Text text="{i18n>generalDate}" wrapping="false" />
+					</Toolbar>
+				<ScrollContainer height="13rem" width="100%" horizontal="false" 
+					vertical="true" focusable="true">					 
+					
+					 <Table id="idMeetingsTileTable" inset="false" growing="true" growingScrollToLoad="true" growingThreshold="{=${/}.length}" class="meetingTable">
+						<columns>
+							<Column width="10rem">
+								<Text text="" wrapping="false" />
+							</Column>
+							<Column width="4rem">
+								<Text text="" wrapping="false" />
+							</Column>
+						</columns>
+						<items>
+							<core:Fragment fragmentName="mis.features.dashboards.Dependencies.MyMeetingColumnListItem" type="XML" />
+						</items> 
+					</Table> 
+				</ScrollContainer>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+</core:FragmentDefinition>

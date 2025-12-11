@@ -1,0 +1,13 @@
+<core:FragmentDefinition xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+		<Button text="{i18n>generalReopenBtn}"
+			tooltip="{i18n>generalReopenBtn}"
+			enabled="{= ${viewModel>/bEditEnabled} &amp;&amp; ${ChangeProperties/CanReopen} }" 			
+			visible="{parts: [{path: 'StatusID'}, {path: 'CurrentVersion'}, {path: 'viewModel>/bEditVisible'}, {path: 'ChangeProperties/AuthEdit'}], formatter: '._formaVisibleReopenBtn'}"
+			press="onReopenPressed" />
+		<Button text="{i18n>riskConfirmAssessment}"
+			tooltip="{i18n>riskConfirmAssessment}"		
+			visible="{= ${viewModel>/bEditVisible} &amp;&amp; ${ChangeProperties/AuthEdit} &amp;&amp; !${viewModel>/bPRRiskAndPublished}}" 
+			enabled="{= ${viewModel>/bEditEnabled} &amp;&amp; ${ChangeProperties/CanEditDetail} }" 
+			press="onSave" />
+</core:FragmentDefinition>

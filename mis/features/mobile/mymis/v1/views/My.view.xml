@@ -1,0 +1,10 @@
+<View controllerName="mis.features.mobile.mymis.v1.views.My"
+	xmlns="sap.m"
+	xmlns:l="sap.ui.layout"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:mm="mis.common.controls.mobile"
+	xmlns:c="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	displayBlock="true">
+	<Text text="My Area" />
+</View>

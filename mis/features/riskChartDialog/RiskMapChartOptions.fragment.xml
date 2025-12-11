@@ -1,0 +1,61 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:l="sap.ui.layout"
+	xmlns="sap.m">
+
+	<VBox class="sapUiBigMargin" width="100%" id="riskDialogOptions">
+		<f:SimpleForm maxContainerCols="2" editable="true" layout="ResponsiveGridLayout" 
+		title="{= ${viewModel>/sRiskChartMap} === '1' ? ${i18n>riskMapChartOptionsSimpleFormTitle} : ${viewModel>/sRiskChartMap} === '2' ? ${i18n>riskMapChartOptionsMonetaryTitle} : ${i18n>riskMapChartOptionsNonMonTitle}}" 
+		labelSpanL="3" labelSpanM="4" emptySpanL="4" emptySpanM="2" columnsL="1" columnsM="1" class="sapUiSizeCompact editableForm ">
+			<f:content class="sapUiFormTitleH4 sapUiLargeMarginTopBottom">
+				<Label text="{i18n>riskMapChartAxisScaleLabelText}" class="sapUiFormTitleH4 " />
+				<Select width="100%" 
+				enabled="{= ${viewModel>/sRiskChartMap} !== '3' &amp;&amp; ${viewModel>/bEditChartOptionsAllowed}}" 
+				visible="{= ${viewModel>/sRiskChartMap} !== '3'}"
+				selectedKey="{optionModel>/MonetaryDimension}" id="fiMonDimension" 
+				tooltip="{i18n>riskMapChartAxisScaleLabelText}">
+					<core:Item text="{i18n>riskChartMonetaryScale5B}" key="1"/>
+					<core:Item text="{i18n>riskChartMonetaryScale1.5B}" key="2"/>
+					<core:Item text="{i18n>riskChartMonetaryScale1B}" key="3"/>
+					<core:Item text="{i18n>riskChartMonetaryScale100M}" key="4"/>
+				</Select>
+				<Label text="{i18n>riskMapChartProbabilityScaleLabelText}" class="sapUIFormTitleH4 sapUiLargeMarginTop"/>
+				<Select width="100%" 
+				enabled="{viewModel>/bEditChartOptionsAllowed}"
+				visible="{ =${viewModel>/sRiskChartMap} !== '3'}"
+				class="sapUiLargeMarginTop" id="fiProbability" selectedKey="{optionModel>/ProbabilityAxisScale}"
+				tooltip="{i18n>riskMapChartProbabilityScaleLabelText}">
+					<core:Item text="{i18n>riskChartProbabilityLevel1}" key="1"/>
+					<core:Item text="{i18n>riskChartProbabilityLevel2}" key="2"/>
+				</Select>
+				<Label text="{i18n>riskMapChartBubbleSizeLabelText}" class="sapUiFormTitleH4 sapUiLargeMarginTop" />
+				<Select width="100%" enabled="{viewModel>/bEditChartOptionsAllowed}" class="sapUiLargeMarginTop" selectedKey="{optionModel>/BubbleSize}">
+					<items >
+						<core:Item key="1" text="{i18n>riskMapChartSizeSmallItemText}" />
+						<core:Item key="2" text="{i18n>riskMapChartSizeMediumItemText}" class="sapUiFormTitleH4"/>
+						<core:Item key="3" text="{i18n>riskMapChartSizeLargeItemText}" class="sapUiFormTitleH4"/>
+					</items>
+				</Select>
+
+				<!--
+				<Label visible="{viewModel>/bShowIsoLineOptions}" text="ISOLine Calculation" class="sapUiFormTitleH4 sapUiLargeMarginTop" /> <Select visible="{viewModel>/bShowIsoLineOptions}" width="100%" enabled="{viewModel>/bEditChartOptionsAllowed}" class="sapUiLargeMarginTop" selectedKey="{viewModel>/iIsoLineSteps}">
+					<items>
+						<core:Item key="5" text="Smooth" />
+						<core:Item key="25" text="Medium" />
+						<core:Item key="75" text="Detailed" />
+						<core:Item key="200" text="Exact" />
+					</items>
+				</Select>
+				-->
+
+				<Label text="{i18n>riskMapChartImpactYAxisLabelText}" class="sapUiFormTitleH4 sapUiLargeMarginTop" />
+				<Switch state="{optionModel>/ShowImpYAxis}" visible="{= ${viewModel>/sRiskChartMap} !== '2' &amp;&amp; ${viewModel>/bEditChartOptionsAllowed}}" enabled="{= ${viewModel>/sRiskChartMap} !== '3' &amp;&amp; ${viewModel>/bEditChartOptionsAllowed}}" class="sapUiLargeMarginTop" />
+				<Label text="{i18n>riskMapChartMonetaryYAxisLabelText}" class="sapUiFormTitleH4 sapUiLargeMarginTop" />
+				<Switch state="{optionModel>/ShowMonYAxis}" visible="{= ${viewModel>/sRiskChartMap} !== '3'}" enabled="{= ${viewModel>/sRiskChartMap} !== '2' &amp;&amp; ${viewModel>/bEditChartOptionsAllowed}}" class="sapUiLargeMarginTop" />
+				<Label text="{i18n>riskMapChartLineBetweenUpAndDownLabelText}" visible ="{= ${viewModel>/sRiskChartMap} !== '3' }" class="sapUiFormTitleH4 sapUiLargeMarginTop" />
+				<Switch state="{optionModel>/ShowSepUpDown}" visible ="{= ${viewModel>/sRiskChartMap} !== '3' }" enabled="{viewModel>/bEditChartOptionsAllowed}" class="sapUiLargeMarginTop" />
+
+			</f:content>
+		</f:SimpleForm>
+	</VBox>
+</core:FragmentDefinition>

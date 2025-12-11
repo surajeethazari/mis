@@ -1,0 +1,29 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:l="sap.ui.layout"
+	xmlns="sap.m">
+
+	<VBox class="sapUiBigMargin" width="100%" id="riskResponseMatrixDialogOptions">
+		<f:SimpleForm maxContainerCols="2" editable="true" layout="ResponsiveGridLayout" 
+		title="{i18n>riskResponseMatrixChartOptionsSimpleFormTitle}" 
+		labelSpanL="3" labelSpanM="4" emptySpanL="4" emptySpanM="2" columnsL="1" columnsM="1" class="sapUiSizeCompact editableForm ">
+			<f:content class="sapUiFormTitleH4 sapUiLargeMarginTopBottom">
+				<Label text="{i18n>riskMapChartBubbleSizeLabelText}" class="sapUiFormTitleH4 sapUiLargeMarginTop" />
+				<Select width="100%" enabled="{viewModel>/bEditChartOptionsAllowed}" class="sapUiLargeMarginTop" selectedKey="{optionModel>/BubbleSize}">
+					<items >
+						<core:Item key="1" text="{i18n>riskMapChartSizeSmallItemText}" class="sapUiFormTitleH4"/>
+						<core:Item key="2" text="{i18n>riskMapChartSizeMediumItemText}" class="sapUiFormTitleH4"/>
+						<core:Item key="3" text="{i18n>riskMapChartSizeLargeItemText}" class="sapUiFormTitleH4"/>
+					</items>
+				</Select>
+				<Label text="{i18n>riskResponseMatrixShowBubbleColor}" class="sapUiFormTitleH4 sapUiLargeMarginTop" />	
+				<Select width="100%" enabled="{viewModel>/bEditChartOptionsAllowed}" class="sapUiLargeMarginTop" selectedKey="{optionModel>/BubbleColor}">
+					<items >
+						<core:Item key="1" text="{i18n>plotWithColors}" class="sapUiFormTitleH4"/>
+						<core:Item key="2" text="{i18n>plotWithoutColors}" class="sapUiFormTitleH4"/>
+					</items>
+				</Select>	
+				</f:content>
+		</f:SimpleForm>
+	</VBox>
+</core:FragmentDefinition>

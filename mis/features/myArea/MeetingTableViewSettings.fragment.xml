@@ -1,0 +1,66 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<ViewSettingsDialog
+		confirm="handleConfirm">
+		<sortItems>
+			<ViewSettingsItem text="{i18n>meetingStartDateAndTimeViewSettingsItemLabel}" key="StartDate" />
+			<ViewSettingsItem text="{i18n>generalTitle}" key="Subject" />
+		</sortItems>
+		<filterItems>
+			<ViewSettingsCustomItem
+				text="{i18n>generalOrgUnit}"
+				key="OrgID">
+				<customControl>
+					<MultiInput 
+						showValueHelp="true"
+						valueHelpOnly="true"
+						valueHelpRequest="onSelectOrgUnitValueHelp"
+						enableMultiLineMode="true"
+						maxTokens="1"
+						 />
+				</customControl>
+			</ViewSettingsCustomItem>
+			<ViewSettingsCustomItem
+				text="{i18n>generalTitle}"
+				key="Subject">
+				<customControl>
+					<Input  />
+				</customControl>
+			</ViewSettingsCustomItem>
+			<ViewSettingsCustomItem
+				text="{i18n>generalDate}"
+				key="StartDate">
+				<customControl>
+					<DateRangeSelection displayFormat="short"/>
+				</customControl>
+			</ViewSettingsCustomItem>
+			<ViewSettingsCustomItem
+				id="idTableSettingsOwner"
+				text="{i18n>generalOwner}"
+				key="OwnerFilter">
+				<customControl>
+					<MultiInput 
+						showValueHelp="true"
+						valueHelpOnly="true"
+						valueHelpRequest="onOwnerValueHelp"
+						enableMultiLineMode="true"
+						 />
+				</customControl>
+			</ViewSettingsCustomItem>
+			<ViewSettingsCustomItem
+				id="idTableSettingsOrganizer"
+				text="{i18n>generalParticipants}"
+				key="OrganizerFilter">
+				<customControl>
+					<MultiInput 
+						showValueHelp="true"
+						valueHelpOnly="true"
+						valueHelpRequest="onOrganizerValueHelp"
+						enableMultiLineMode="true"
+						 />
+				</customControl>
+			</ViewSettingsCustomItem>
+		</filterItems>
+	</ViewSettingsDialog>
+</core:FragmentDefinition>

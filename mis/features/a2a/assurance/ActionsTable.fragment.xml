@@ -1,0 +1,150 @@
+<mis:QuickEditTable
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:l="sap.ui.layout"
+	xmlns:u="sap.ui.core.util"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	id="assuranceActionsTable"
+	allowCreate="false"
+	fixedLayout="false"
+	defaultSorter="DueDate,Subject"
+	showSortingIndicator="true"
+	growing="true"
+	growingScrollToLoad="true"
+	growingThreshold="30"
+	optimizations="1"
+	pressLink="onCreateLink"
+	pressExport="onExcelExport"
+	busyIndicatorDelay="0"
+	class="misAssuranceActionsTable"
+	dataUpdate="onAssuranceActionDataUpdate"
+	allowHTMLExport="true"
+	pressHTMLExport="onHtmlAssuExport"
+	>
+	<mis:viewSettingsDialog>
+		<core:Fragment fragmentName="mis.features.a2a.assurance.ActionsTableViewSettings" type="XML" />
+	</mis:viewSettingsDialog>
+	<mis:columns>
+		<Column vAlign="Middle" width="10rem" custom:sortKey="OrgName">
+			<Text text="{i18n>generalOrganizationalUnit}" />
+		</Column>
+		<Column vAlign="Middle" width="20rem" custom:sortKey="Subject">
+			<Text text="{i18n>assuranceTitle}" wrapping="false" />
+		</Column>
+		<Column vAlign="Middle" width="8rem" custom:sortKey="PersonResp">
+			<Text text="{i18n>assuranceResponsible}" wrapping="false" />
+		</Column>
+		<Column vAlign="Middle" width="9rem">
+			<Text text="{i18n>generalDueDate}" wrapping="false" />
+		</Column>
+		<Column vAlign="Middle" width="5rem" custom:sortKey="OutcomeID,StatusID" visible="{= !${device>/misMobile} }">
+			<Text text="{i18n>assuranceStatus}" wrapping="false" />
+		</Column>
+		<Column vAlign="Middle" width="4rem" custom:sortKey="Grouping" visible="{= !${device>/misMobile} }">
+			<Text text="{i18n>assuranceTag}" wrapping="false" />
+		</Column>		
+		<Column vAlign="Middle" width="20rem">
+			<Text text="{i18n>assuranceFindingTitle}" wrapping="false" />
+		</Column>
+		<Column vAlign="Middle">
+			<Text text="{i18n>assuranceActionsClassification}" wrapping="true" />
+		</Column>
+		<Column vAlign="Middle" width="20rem">
+			<Text text="{i18n>assuranceActivityTitle}" wrapping="false" />
+		</Column>
+		<Column vAlign="Middle" width="10rem">
+			<Text text="{i18n>assuranceActivityType}" wrapping="false" />
+		</Column>
+		
+
+	</mis:columns>
+	<!--
+	No Excel Export! This special case is handled in onExcelExport, see pressExport
+	<mis:exportColumns>
+		<core:Fragment fragmentName="mis.features.a2a.assurance.ActionsExportColumns" type="XML" />
+	</mis:exportColumns>
+	-->
+	<mis:additionalItems2>
+		<ToggleButton class="misToggleButton" text="{i18n>assuranceFindingOrgFilterButtonText}" pressed="{viewModel>/bActionsOrgUnitFilterActive}" press="onOrgUnitFilterPressed" />
+	</mis:additionalItems2>
+	<mis:displayTemplate>
+		<ColumnListItem type="{= ${ChangeProperties/AuthOnlyTitleDisplay} === true ? 'Inactive' : 'Navigation'}" press="onActionItemPress" class="misMobileEnabledTableItem">
+			<cells>
+
+				<Text text="{SharedOrgName}" tooltip="{i18n>generalOrganizationalUnit}" />
+
+				<mis:PrefixedLink
+					linkText="{Subject}"
+					changeProperties="{ChangeProperties}"
+					notificationProperties="{NotificationProperties}"
+					prefix="{parts: ['OrgID', 'SharedOrgID', 'OrgName'], formatter:'._formatter.sharedText' }"
+					prefixSeparator=""					
+					class="sharedOrgUnitPrefixedLink"
+					tooltip="{i18n>assuranceTitle}"
+					wrapping="true"
+					href="{parts: ['ID', 'MISSolutionID', 'PeriodID'], formatter:'._formatterUrlForActionFromAssurance'}" />
+
+				<!-- RESPONSIBLE -->
+				<VBox visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<Text text="{ path: 'PersonResponsibles', formatter: '._formatterMultiplePeople' }"
+							tooltip="{i18n>generalResponsible}"
+							class="sapUiTinyMarginBottom"/>
+				</VBox>
+
+				<!-- DUE DATE -->
+				<VBox visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<Text text="{path: 'DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" tooltip="{i18n>generalDueDate}"/>
+				</VBox>
+
+				<VBox justifyContent="SpaceBetween" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<Text text="{Status}" tooltip="{i18n>generalStatus}" class="sapUiTinyMarginBottom" />
+					<mis:Info text="{Outcome}" icon="{OutcomeIcon}" color="{OutcomeColor}"/>
+				</VBox>
+
+				<Text text="{Grouping}" tooltip="{i18n>assuranceTag}" />				
+
+				<!-- Finding specific cells: -->
+				<VBox items="{path: 'RelatedFindings', templateShareable: false}">
+					<HBox class="sapUiTinyMarginEnd misActionFinding misRelatedHeight">
+						<layoutData>
+							<FlexItemData growFactor="1" minWidth="0"/>
+						</layoutData>
+
+						<mis:PrefixedLink
+							linkText="{ObjLinkToFinding/Subject}"
+							changeProperties="{ObjLinkToFinding/ChangeProperties}"
+							prefixSeparator=""
+							stopEventPropagation="true"							
+							class="sharedOrgUnitPrefixedLink"
+							tooltip="{i18n>assuranceFindingTitle}" 
+							wrapping="true"
+							href="{parts: ['ObjLinkToFinding/ID', 'ObjLinkToFinding/MISSolutionID', 'ObjLinkToFinding/PeriodID'], formatter:'._formatterUrlForFindingFromAssurance'}"/>
+
+					</HBox>
+				</VBox>
+				<VBox items="{path: 'RelatedFindings', templateShareable: false}">
+					<HBox class="sapUiTinyMarginEnd misActionFinding misRelatedHeight">
+						<mis:Info
+							icon="{ObjLinkToFinding/AssuranceClassification/Icon}"
+							text="{ObjLinkToFinding/AssuranceClassification/Classification}"
+							tooltip="{i18n>assuranceFindingClassification}"
+							color="{ObjLinkToFinding/AssuranceClassification/Color}"/>
+					</HBox>			
+				</VBox>
+				<VBox items="{path: 'RelatedFindings', templateShareable: false}">
+					<HBox class="sapUiTinyMarginEnd misActionFinding misRelatedHeight" >
+						<mis:PrefixedLink linkText="{ObjLinkToFinding/ActivityInfo/Subject}" stopEventPropagation="true" wrapping="true"
+							href="{parts: ['ObjLinkToFinding'], formatter:'._formatterUrlForActivityFromAssurance'}" />
+					</HBox>
+				</VBox>
+				<VBox items="{path: 'RelatedFindings', templateShareable: false}">
+					<HBox class="sapUiTinyMarginEnd misActionFinding misRelatedHeight">
+						<Text text="{ObjLinkToFinding/ActivityInfo/ActivityTypeText}" tooltip="{i18n>assuranceType}" wrapping="true" />
+					</HBox>
+				</VBox>
+				
+			</cells>
+		</ColumnListItem>
+	</mis:displayTemplate>
+</mis:QuickEditTable>

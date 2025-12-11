@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: lib/IndicatorMicroChartCard.js</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: lib/IndicatorMicroChartCard.js</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>sap.ui.define([
+	"../library", "../utils/Utils", "../utils/MisUtils", "../StandardCard", "sap/suite/ui/microchart/BulletMicroChart",
+	"sap/suite/ui/microchart/BulletMicroChartData", "sap/ui/model/Filter", "sap/ui/model/FilterOperator"
+], function(
+	library, Utils, MisUtils, StandardCard, BulletMicroChart,
+	BulletMicroChartData, Filter, FilterOperator
+) {
+	"use strict";
+
+	/////////////////////////////////////////////// Hidden Functions ///////////////////////////////////////////////
+
+	/////////////////////////////////////////////// Class Definition ///////////////////////////////////////////////
+
+	/**
+	 * @class
+	 * @name mis.common.controls.cards.lib.ActionRingChartCard
+	 * @public
+	 */
+	var IndicatorMicroChartCard = StandardCard.extend("mis.common.controls.cards.lib.IndicatorMicroChartCard", {
+		metadata: {
+			properties: {
+				IVId: {
+					type: "string",
+					defaultValue: null
+				}
+			}
+		},
+		renderer: "mis.common.controls.cards.CardRenderer"
+	});
+
+
+	/////////////////////////////////////////////// Control Lifecycle //////////////////////////////////////////////
+
+	IndicatorMicroChartCard.prototype.init = function() {
+		StandardCard.prototype.init.apply(this, arguments);
+		this.addCardOption("width/height", { // Override inherited option
+			title: "Size",
+			values: ["2/1"]
+		});
+		this.addCardOption("IVId", {
+			title: "Indicator GUID (IV)",
+			values: null
+		});
+		this.addStyleClass("misIndicatorMicroChartCard");
+	};
+
+	IndicatorMicroChartCard.prototype.createContent = function() {
+		this.setWidth(2);
+		this.setHeight(1);
+		this.setTitle("Indicator");
+		this.setSubtitle("");
+		this.addContent(this._getChart());
+	};
+
+	IndicatorMicroChartCard.prototype.onConfigurationChange = function() {
+		var mConfiguration = this.getConfiguration();
+		if (!this._oChart || !mConfiguration) {
+			return;
+		}
+
+		var mValues = this.getCardValues();
+		if (!mValues.IVId) {
+			return;
+		}
+
+		this.setBusy(true);
+
+		MisUtils.findLatestPIVforIV(
+			this.getModel(), mConfiguration.MISSolutionID, mValues.IVId, mConfiguration.PeriodID
+		).then(function(mPIVData) {
+			this._oChart.bindElement({
+				path: "/IndicatorPeriodVariantSet(ID=guid'" + mPIVData.IndicatorPeriodVariantID +
+					"',MISSolutionID='" + mPIVData.MISSolutionID +
+					"',PeriodID='" + mPIVData.PeriodID + "',SharedOrgID='00000000')"
+			});
+			return Utils.bindingGotData(this._oChart);
+		}.bind(this)).then(
+			this.setBusy.bind(this, false, undefined)
+		);
+	};
+
+	////////////////////////////////////////// Property Getter and Setter //////////////////////////////////////////
+	///////////////////////////////////////// Aggregation Getter and Setter ////////////////////////////////////////
+	//////////////////////////////////////////////// Public Methods ////////////////////////////////////////////////
+	///////////////////////////////////////////////// Event Handler ////////////////////////////////////////////////
+	/////////////////////////////////////////////// Private Functions //////////////////////////////////////////////
+
+	IndicatorMicroChartCard.prototype._getChart = function() {
+		if (!this._oChart) {
+			this._oChart = sap.ui.fragment("mis.common.controls.cards.lib.content.IndicatorMicroChart", "XML", this);
+		}
+		return this._oChart;
+	};
+
+	return IndicatorMicroChartCard;
+});</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="mis.common.controls.cards.BoundItem.html">BoundItem</a></li><li><a href="mis.common.controls.cards.Card.html">Card</a></li><li><a href="mis.common.controls.cards.CardGroup.html">CardGroup</a></li><li><a href="mis.common.controls.cards.CardLayout.html">CardLayout</a></li><li><a href="mis.common.controls.cards.chart.ActionRingChart.html">ActionRingChart</a></li><li><a href="mis.common.controls.cards.chart.NumberChartItem.html">NumberChartItem</a></li><li><a href="mis.common.controls.cards.dialogs.CardConfigurationDialog.html">CardConfigurationDialog</a></li><li><a href="mis.common.controls.cards.dialogs.GroupConfigurationDialog.html">GroupConfigurationDialog</a></li><li><a href="mis.common.controls.cards.DomBasedCard.html">DomBasedCard</a></li><li><a href="mis.common.controls.cards.lib.ActionRingChartCard.html">ActionRingChartCard</a></li><li><a href="mis.common.controls.cards.OrgUnitCards.html">OrgUnitCards</a></li><li><a href="mis.common.controls.cards.RiskChartCard.html">RiskChartCard</a></li><li><a href="mis.common.controls.cards.SimpleCard.html">SimpleCard</a></li><li><a href="mis.common.controls.cards.StandardCard.html">StandardCard</a></li><li><a href="mis.common.controls.cards.utils.ConfigurationStore.html">ConfigurationStore</a></li><li><a href="mis.common.controls.cards.utils.MisUtils.html">MisUtils</a></li><li><a href="mis.common.controls.cards.utils.Utils.html">Utils</a></li></ul><h3>Namespaces</h3><ul><li><a href="mis.common.controls.cards.html">cards</a></li><li><a href="mis.common.controls.cards.charts.html">charts</a></li><li><a href="mis.common.controls.cards.constants.html">constants</a></li><li><a href="mis.common.controls.cards.dialogs.html">dialogs</a></li><li><a href="mis.common.controls.cards.lib.html">lib</a></li><li><a href="mis.common.controls.cards.utils.html">utils</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 3.5.5</a> on Mon Sep 24 2018 11:07:09 GMT+0200 (W. Europe Daylight Time)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

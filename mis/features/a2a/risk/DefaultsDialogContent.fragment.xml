@@ -1,0 +1,31 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:mis="mis.common.controls">
+	<VBox>
+		<Label text="{i18n>riskDefaultsDialogDetailsTitle}" class="misHeading" />
+		<HBox justifyContent="SpaceBetween" alignItems="Center">
+			<Label text="{i18n>riskDefaultsDialogCurrency}" />
+			<Select items="{path: 'vh>/CurrencyVHSet', templateShareable: 'true' }" selectedKey="{orgDefaults>Currency}">
+				<core:Item key="{vh>Currency}" text="{vh>Currency}" tooltip="{vh>CurrencyName}" />
+			</Select>
+		</HBox>
+	</VBox>
+	<VBox>
+		<Label text="{i18n>riskDefaultsDialogRiskRegisterTitle}" class="misHeading" />
+		<HBox justifyContent="SpaceBetween" alignItems="Center">
+			<Label text="{i18n>riskDefaultsDialogView}"/>
+			<Select selectedKey="{ path: 'orgDefaults>DisplayTotalIndicator', type: 'sap.ui.model.type.Boolean', mode: 'TwoWay' }">
+				<core:Item key="false" text="{i18n>riskEquinorShare}" />
+				<core:Item key="true" text="{i18n>riskTotalShare}" />
+			</Select>
+		</HBox>
+	</VBox>
+	<VBox>
+		<Label text="{i18n>riskDefaultsDialogRiskMap}" class="misHeading" />
+		<HBox justifyContent="SpaceBetween" alignItems="Center">
+			<Label text="{i18n>riskDefaultsDialogRiskMapLabel}" class="sapUiSmallMarginEnd"/>
+			<Select selectedKey="{orgDefaults>RiskMapSetting}" change="onRiskMapChange">
+				<core:Item key="2" text="{i18n>riskMapChartSplit}" />				
+				<core:Item key="1" text="{i18n>riskMapChartComplete}" />				
+			</Select>
+		</HBox>
+	</VBox>
+</core:FragmentDefinition>

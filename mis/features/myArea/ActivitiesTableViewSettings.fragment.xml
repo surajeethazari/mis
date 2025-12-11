@@ -1,0 +1,146 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:mis="mis.common.controls" xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<mis:QuickEditViewSettingsDialog confirm="handleConfirm">
+		<mis:sortItems>
+			<!-- <ViewSettingsItem text="{i18n>assuranceOrgUnit}" key="OrgName" /> -->
+			<ViewSettingsItem text="{i18n>assuranceTitle}" key="Subject" />
+			<ViewSettingsItem text="{i18n>assuranceType}" key="ActivityType/SortOrder" />
+			<ViewSettingsItem text="{i18n>assuranceActivityRating}" key="ActivityRating" />
+			<ViewSettingsItem text="{i18n>assuranceStatus}" key="Status/ID" />
+			<!-- <ViewSettingsItem text="{i18n>assuranceTag}" key="Grouping" /> -->
+			<ViewSettingsItem text="{i18n>assuranceOwner}" key="Owner" />
+			<ViewSettingsItem text="{i18n>assuranceResponsible}" key="PersonResp" />
+			<ViewSettingsItem text="{i18n>assuranceStartDate}" key="StartDate" />
+			<ViewSettingsItem text="{i18n>assuranceDueDate}" key="DueDate" />
+		</mis:sortItems>
+		<!--
+		<groupItems>
+			<ViewSettingsItem text="{i18n>assuranceType}" key="TypeID" />
+			<ViewSettingsItem text="{i18n>assuranceOwner}" key="Owner" />
+			<ViewSettingsItem text="{i18n>assuranceResponsible}" key="PersonResp" />
+			<ViewSettingsItem text="{i18n>assuranceStatus}" key="StatusID" />
+		</groupItems>
+		-->
+		<mis:filterItems>
+			<ViewSettingsCustomItem text="{i18n>assuranceOrgUnit}" key="OrgName">
+				<customControl>
+					<Input />
+				</customControl>
+			</ViewSettingsCustomItem>
+
+			<ViewSettingsCustomItem text="{i18n>assuranceTitle}" key="Subject">
+				<customControl>
+					<Input />
+				</customControl>
+			</ViewSettingsCustomItem>
+
+			<ViewSettingsFilterItem text="{i18n>assuranceType}" key="ActivityType/ID" items="{path: 'vh>/ActivityTypeVHSet', filters : [
+{ path : 'LevelID', operator : 'EQ', value1 : '1'}]}" multiSelect="true">
+				<items>
+					<ViewSettingsItem text="{vh>Text}" key="ActivityType/ID|{vh>ID}" />
+				</items>
+			</ViewSettingsFilterItem>
+
+			<ViewSettingsFilterItem text="{i18n>assuranceActivityRating}" key="ActivityRating/Rating" items="{vh>/ActivityRatingVHSet}" multiSelect="true">
+				<items>
+					<ViewSettingsItem text="{vh>Rating}" key="ActivityRating/Rating|{vh>Rating}" />
+				</items>
+			</ViewSettingsFilterItem>
+
+			<ViewSettingsFilterItem text="{i18n>assuranceStatus}" key="Status" items="{
+				path: 'vh>/StatusAdvancedVHSet',
+				filters: [{
+					path: 'ObjectName',
+					operator: 'EQ',
+					value1: 'Activity'
+				}]
+			}" multiSelect="true">
+				<items>
+					<ViewSettingsItem text="{vh>StatusText}" key="Status/ID|{vh>StatusID}" />
+				</items>
+			</ViewSettingsFilterItem>
+
+			<ViewSettingsCustomItem text="{i18n>assuranceFunctionArea}" key="FunctionAreaID">
+				<customControl>
+					<mis:LevelList items="{vh>/FunctionAreaVHSet}" autoselectSublevel="true">
+						<mis:LevelListItem title="{vh>FunctionArea}" info="{vh>ShortName}" key="{vh>FunctionAreaID}" level="0" selected="{vh>__selected}" />
+					</mis:LevelList>
+				</customControl>
+			</ViewSettingsCustomItem>
+
+			<ViewSettingsCustomItem text="{i18n>assuranceProcessArea}" key="ProcessAreaID">
+				<customControl>
+					<mis:LevelList items="{vh>/ProcessAreaVHSet}" autoselectSublevel="true">
+						<mis:LevelListItem title="{vh>ProcessArea}" info="{vh>ShortName}" key="{vh>ProcessAreaID}" parentKey="{vh>ParentID}" level="{vh>Level}" selected="{vh>__selected}" />
+					</mis:LevelList>
+				</customControl>
+			</ViewSettingsCustomItem>
+
+			<ViewSettingsCustomItem text="{i18n>assuranceRiskCategory}" key="RiskCategoryID">
+				<customControl>
+					<mis:LevelList items="{vh>/AssuranceRiskCategoryVHSet}" autoselectSublevel="true">
+						<mis:LevelListItem title="{vh>RiskCategory}" info="{vh>ShortName}" key="{vh>RiskCategoryID}" parentKey="{vh>ParentID}" level="{vh>Level}" selected="{vh>__selected}" />
+					</mis:LevelList>
+				</customControl>
+			</ViewSettingsCustomItem>
+
+			<ViewSettingsCustomItem text="{i18n>assuranceOwner}" key="Owner">
+				<customControl>
+					<MultiInput showValueHelp="true" valueHelpOnly="true" valueHelpRequest="onResponsibleValueHelp" enableMultiLineMode="true" />
+				</customControl>
+			</ViewSettingsCustomItem>
+
+			<ViewSettingsCustomItem text="{i18n>assuranceResponsible}" key="PersonResp">
+				<customControl>
+					<MultiInput showValueHelp="true" valueHelpOnly="true" valueHelpRequest="onResponsibleValueHelp" enableMultiLineMode="true" />
+				</customControl>
+			</ViewSettingsCustomItem>
+
+			<ViewSettingsCustomItem text="{i18n>assuranceStartDate}" key="StartDate">
+				<customControl>
+					<DateRangeSelection displayFormat="short"/>
+				</customControl>
+			</ViewSettingsCustomItem>
+			<ViewSettingsCustomItem text="{i18n>assuranceDueDate}" key="DueDate">
+				<customControl>
+					<DateRangeSelection displayFormat="short" />
+				</customControl>
+			</ViewSettingsCustomItem>
+
+			<ViewSettingsFilterItem text="{i18n>generalNotifications}" multiSelect="true" key="NotificationProperties/IsNew@NotificationProperties/IsSoon@NotificationProperties/IsToday@NotificationProperties/IsOverdue">
+				<items>
+					<ViewSettingsItem custom:OrGroup="1" text="{i18n>accessRestrictionNotificationNew}" key="NotificationProperties/IsNew|true" />
+					<ViewSettingsItem custom:OrGroup="1" text="{i18n>accessRestrictionNotificationSoon}" key="NotificationProperties/IsSoon|true" />
+					<ViewSettingsItem custom:OrGroup="1" text="{i18n>accessRestrictionNotificationToday}" key="NotificationProperties/IsToday|true" />
+					<ViewSettingsItem custom:OrGroup="1" text="{i18n>accessRestrictionNotificationOverdue}" key="NotificationProperties/IsOverdue|true" />
+				</items>
+			</ViewSettingsFilterItem>
+
+			<ViewSettingsFilterItem
+				text="{i18n>generelReadyForClosure}"
+				multiSelect="true"
+				key="RelatedFindingCompleted"
+				>
+				<items>
+					<ViewSettingsItem text="{i18n>generalYes}" key="RelatedFindingCompleted|true" />
+					<ViewSettingsItem text="{i18n>generalNo}" key="RelatedFindingCompleted|false" />
+				</items>
+			</ViewSettingsFilterItem>
+			<ViewSettingsFilterItem
+				text="{i18n>a2aAssuranceWithoutFinding}"
+				multiSelect="true"
+				key="WithoutFinding"
+				>
+				<items>
+					<ViewSettingsItem text="{i18n>generalYes}" key="WithoutFinding|X" />					
+				</items>
+			</ViewSettingsFilterItem>
+
+			<ViewSettingsCustomItem text="{i18n>generalTag}" key="Grouping">
+				<customControl>
+					<mis:TagSearch />
+				</customControl>
+			</ViewSettingsCustomItem>
+
+		</mis:filterItems>
+	</mis:QuickEditViewSettingsDialog>
+</core:FragmentDefinition>

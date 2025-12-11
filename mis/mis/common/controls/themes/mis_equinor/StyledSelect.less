@@ -1,0 +1,63 @@
+@styledSelectedBorderColor: #E6E5E6;
+@styledSelectBackgroundColor: #FFFFFF;
+@styledSelectHoverBackgroundColor: #E6E5E6;
+
+.styledSelect.sapMSlt {
+	background-color: @styledSelectBackgroundColor;
+	
+	> .sapMSltArrow {
+		background-color: transparent;
+		color: #000000;
+		font-size: 0.7rem;
+		line-height: 1.4rem;
+	}
+	.sapMSltLabel {
+		font-size: 0.85rem;
+		padding-top: 1px;
+		color: #000000;
+		padding-left: ~"calc(0.3rem + 4px)";
+		padding-right: ~"calc(0.3rem + 4px)";
+	}
+	.sapMSltNative {
+		padding-right: 1.2rem;
+	}
+	&.sapMSltPressed {
+		background-color: @styledSelectHoverBackgroundColor;
+		> .sapMSltArrow {
+			background-color: transparent;
+			
+			&:before {
+				color: #000000;
+			}
+		}
+	}
+	&.sapMSltHoverable:hover {
+		border-color: @styledSelectedBorderColor;
+		background-color: @styledSelectHoverBackgroundColor;
+		
+		> .sapMSltArrow {
+			background-color: transparent;
+		}
+	}
+}
+html.sap-desktop .styledSelect.sapMSltPressed:not(.sapMSltDisabled) {
+		border-color: @styledSelectedBorderColor;
+		&:focus {
+			border-color: @styledSelectedBorderColor;
+		}
+}
+html.sap-desktop .styledSelect.sapMSlt:not(.sapMSltDisabled):focus {
+	border-color: @styledSelectedBorderColor;
+}
+
+div.styledSelectPopover.sapMSltPicker {
+	box-shadow: 0 0 0 0 #000000;
+	border: 1px solid @styledSelectedBorderColor;
+	border-top-width: 0;
+	
+	.sapMSelectListItem {
+		font-size: 0.85rem;
+		padding-left: 0.6rem;
+		padding-right: 0.3rem;
+	}
+}

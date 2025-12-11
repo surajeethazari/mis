@@ -1,0 +1,152 @@
+<!-- TODO bind allowEdit to the business logic flag and not auth flag when it is available, also for the other tables -->
+<mis:QuickEditTable
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:l="sap.ui.layout"
+	xmlns:u="sap.ui.core.util"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	id="assuranceActivitiesTable"
+	allowCreate="{= ${ChangeProperties/AuthEditActivities} === true}"
+	enableCreate="{= ${ChangeProperties/CanEditActivities} === true}"
+	createButtonTooltip="{i18n>assuranceCreateButtonTooltip}"
+	fixedLayout="false"
+	defaultSorter="Status/ID,ActivityType/SortOrder,Subject"
+	showSortingIndicator="true"
+	growing="true"
+	growingScrollToLoad="true"
+	growingThreshold="30"
+	optimizations="1"
+	pressNew="onCreateNewActivity"
+	pressLearning="onCreateLearningLink"
+	pressLink="onCreateLink"
+	busyIndicatorDelay="0"
+	exportType="excel"
+	exportFilename="export_AssuranceActivities"
+	hasExport="true"
+	exportExpands="PersonResponsible,PersonOwner,RiskCategories,RelatedRisks,RelatedRiskIssues,RelatedFindings,Contributors,ProcessAreas,FunctionAreas,RiskCategories,OrgUnits,OrgUnitsReported,AccessCount,ActivityPlantID"
+	class="misAssuranceActivitiesTable"
+	allowHTMLExport="true"
+	pressHTMLExport="onHtmlAssuExport"
+	>
+	<mis:viewSettingsDialog>
+		<core:Fragment fragmentName="mis.features.a2a.assurance.ActivitiesTableViewSettings" type="XML" />
+	</mis:viewSettingsDialog>
+	<mis:columns>
+		<Column vAlign="Middle" width="12%" custom:sortKey="Subject">
+			<Text text="{i18n>assuranceTitle}" wrapping="false" />
+		</Column>
+		<Column vAlign="Middle" width="11%">
+			<Text text="{i18n>assuranceRiskCategory}" wrapping="true" />
+		</Column>
+		<Column vAlign="Middle" width="9%" custom:sortKey="ActivityType/SortOrder">
+			<Text text="{i18n>assuranceType}" wrapping="false" />
+		</Column>
+		<Column vAlign="Middle" width="6%" custom:sortKey="Status/ID,ActivityRating/Rating">
+			<Text text="{i18n>assuranceStatus}" wrapping="false" />
+		</Column>
+		<Column vAlign="Middle" width="9%" custom:sortKey="Owner">
+			<Text text="{i18n>assuranceOwner}" wrapping="false" />
+		</Column>
+		<Column vAlign="Middle" width="9%" custom:sortKey="PersonResp">
+			<Text text="{i18n>assuranceResponsible}" wrapping="false" />
+		</Column>
+		<Column vAlign="Middle" width="4rem" custom:sortKey="StartDate">
+			<Text text="{i18n>assuranceStartDate}" wrapping="true" />
+		</Column>
+		<Column vAlign="Middle" width="5rem" custom:sortKey="DueDate">
+			<Text text="{i18n>assuranceDueDate}" wrapping="true" />
+		</Column>
+		<Column id="assuranceSharedTo" hAlign="Begin" width="4rem">
+			<Text text="{i18n>generalSharedTo}" tooltip="{i18n>generalSharedTo}" wrapping="true"/>
+		</Column>
+		<Column vAlign="Middle" width="5rem" visible="{= !${device>/misMobile} }">
+			<!-- Related Findings and Risks -->
+			<Text text="" wrapping="false" />
+		</Column>
+		<Column vAlign="Middle" width="5%" custom:sortKey="Grouping" visible="{= !${device>/misMobile} }">
+			<Text text="{i18n>assuranceTag}" wrapping="false" />
+		</Column>
+		<Column width="5%" custom:sortKey="StrategicPillar">
+			<Text text="{i18n>generalStrategicPillars}" />
+		</Column>
+		<Column width="5%" custom:sortKey="StrategicPillarsPosition">
+			<Text text="{i18n>generalSortFilterStrategicPillarOver}" />
+		</Column>
+	</mis:columns>
+		<mis:displayTemplate>
+		<ColumnListItem type="{= ${ChangeProperties/AuthOnlyTitleDisplay} === true ? 'Inactive' : 'Navigation'}" press="onActivityItemPress" class="misMobileEnabledTableItem">
+			<cells>
+				<mis:PrefixedLink
+					linkText="{Subject}"
+					changeProperties="{ChangeProperties}"
+					notificationProperties="{NotificationProperties}"
+					createdDate="{path: 'CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+					dueDate="{path: 'DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+					createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+					dueDateTooltip="{i18n>textObjectNotificationDueTooltip}"
+					changedTooltip=""
+					prefix="{parts: ['OrgID', 'SharedOrgID', 'OrgName'], formatter:'._formatter.sharedText' }"
+					prefixSeparator=""
+					href="{path:'ID', formatter:'._formatterUrlForActvity'}"
+					class="sharedOrgUnitPrefixedLink"
+					wrapping="true"
+					tooltip="{i18n>assuranceTitle}" />
+				<Text text="{ path: 'RiskCategories', formatter: '._formatter.formatterMultipleRiskCategories' }" tooltip="{i18n>assuranceRiskCategory}" />
+				<Text text="{ActivityType/Text}" tooltip="{i18n>assuranceType}" wrapping="true" />
+				<VBox class="sapUiTinyMarginTop sapUiTinyMarginBottom" justifyContent="SpaceAround">
+					<Text text="{Status/Text}" tooltip="{i18n>assuranceStatus}" />
+					<mis:Info
+						icon="{ActivityRating/Icon}"
+						text="{ActivityRating/Rating}"
+						tooltip="{i18n>assuranceActivityRating}"
+						color="{ActivityRating/Color}"/>
+				</VBox>
+				<Text text="{PersonOwner/FirstName} {PersonOwner/LastName}" tooltip="{i18n>generalOwner}" />
+				<Text text="{PersonResponsible/FirstName} {PersonResponsible/LastName}" tooltip="{i18n>generalResponsible}" />
+
+				<Text text="{path: 'StartDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" tooltip="{i18n>assuranceStartDate}" />
+				<Text text="{path: 'DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" tooltip="{i18n>assuranceDueDate}" />
+				
+				<!--Shared To button-->
+				<Button icon="sap-icon://share-2"
+							tooltip="{i18n>generalSharedTo}"
+							text="{= ${Shares}.length === 0 ? '&#160;' : ${Shares}.length }"
+							type="Transparent"
+							class="relatedObjectButton sapUiTinyMarginRight"
+							press="onShowSharedToOrgUnit"/>
+							
+				<HBox justifyContent="SpaceAround" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<Button icon="sap-icon://approvals"
+						tooltip="{i18n>assuranceRelatedFindings}"
+						text="{= ${RelatedFindings}.length === 0 ? '&#160;' : ${RelatedFindings}.length }"
+						type="{= ${RelatedFindingCompleted} === true ? 'Accept':'Transparent'}"
+						class="relatedObjectButton sapUiTinyMarginRight"
+						press="onShowRelatedFindingsForActivities"/>
+					<Button icon="sap-icon://compare-2"
+						tooltip="{i18n>a2aAssuranceRelatedRisks}"
+						text="{= (${RelatedRisks}.length + ${RelatedRiskIssues}.length + ${RelatedRiskTrm}.length) === 0 ? '&#160;' : (${RelatedRisks}.length + ${RelatedRiskIssues}.length + ${RelatedRiskTrm}.length) }"
+						type="Transparent"
+						class="relatedObjectButton sapUiTinyMarginRight"
+						press="onShowRelatedRisksForActivities"/>
+					<Button icon="sap-icon://comment"
+                        tooltip="{i18n>generalComments}"
+                        text="{= ${Comments}.length === 0 ? '&#160;' : ${Comments}.length }" 
+                        type="Transparent"
+                        class="relatedObjectButton sapUiTinyMarginRight"
+                        press="onShowCommentsForActivities"/>
+				</HBox>
+				<Text text="{Grouping}" tooltip="{i18n>assuranceTag}" />
+				<Text text="{StrategicPillarShort}" tooltip="{StrategicPillar}" />
+				<Switch
+						class="misOverviewSwitch"
+						state="{= ${StrategicPillarsPosition} !== 9999 }"
+						customTextOn=" "
+						customTextOff=" "
+						change="._overviewTools.onOverViewStrategicPillarChanged"
+						enabled="{= !!${a2a>ChangeProperties/CanEditActivities} &amp;&amp; !!${a2a>ChangeProperties/AuthEditActivities} &amp;&amp; ${StrategicPillarID} !== ''}"
+						tooltip="{i18n>generalPositionOnOverviewStrategicPillars}" />
+			</cells>
+		</ColumnListItem>
+	</mis:displayTemplate>
+</mis:QuickEditTable>

@@ -1,0 +1,29 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:mis="mis.common.controls" xmlns:l="sap.ui.layout" xmlns:core="sap.ui.core">
+	<mis:Callout class="misCallout misIndicatorCallout" visible="{= ${displaySetting>/bShowCallouts} &amp;&amp; ${indicatorDashboard>LastPublishedIndicator/PublishingStatusID} === '1'}" openDelay="1000" beforeOpen="onBeforeCalloutOpen">
+		<mis:content>
+			<l:Grid defaultSpan="L6 M6 S6" vSpacing="0" hSpacing="0" width="200px" class="sapUiTinyMargin">
+				<Text text="{= ${indicatorDashboard>LastPublishedIndicator/ActualNull} !== true ? ${indicatorDashboard>LastPublishedIndicator/Actual} : ''}" visible="{= !${indicatorDashboard>LastPublishedIndicator/ActualNull} }" textAlign="End" width="100%" />
+				<Label text="{i18n>indicatorActualTextText}" visible="{= !${indicatorDashboard>LastPublishedIndicator/ActualNull} }" class="sapUiTinyMarginBegin" />
+
+				<Text text="{= ${indicatorDashboard>LastPublishedIndicator/ActualYTDNull} !== true ? ${indicatorDashboard>LastPublishedIndicator/ActualYtd} : ''}" visible="{= !${indicatorDashboard>LastPublishedIndicator/ActualYTDNull} }" textAlign="End" width="100%" />
+				<Label text="{i18n>indicatorActualYTDTextText}" visible="{= !${indicatorDashboard>LastPublishedIndicator/ActualYTDNull} }" class="sapUiTinyMarginBegin" />
+
+				<Text text="{= ${indicatorDashboard>LastPublishedIndicator/Average12MNull} !== true ? ${indicatorDashboard>LastPublishedIndicator/Average12m} : ''}" visible="{= !${indicatorDashboard>LastPublishedIndicator/Average12MNull} }" textAlign="End" width="100%" />
+				<Label text="{i18n>indicatorAverageTextText}" visible="{= !${indicatorDashboard>LastPublishedIndicator/Average12MNull} }" class="sapUiTinyMarginBegin" />
+
+				<Text text="{= ${indicatorDashboard>LastPublishedIndicator/ForecastNull} !== true ? ${indicatorDashboard>LastPublishedIndicator/Forecast} : ''}" visible="{= !${indicatorDashboard>LastPublishedIndicator/ForecastNull} }" textAlign="End" width="100%" />
+				<Label text="{i18n>indicatorForecastTextText}" visible="{= !${indicatorDashboard>LastPublishedIndicator/ForecastNull} }" class="sapUiTinyMarginBegin" />
+
+				<Text text="{= ${indicatorDashboard>LastPublishedIndicator/TargetNull} !== true ? ${indicatorDashboard>LastPublishedIndicator/Target} : ''}" visible="{= !${indicatorDashboard>LastPublishedIndicator/TargetNull} }" textAlign="End" width="100%" />
+				<Label text="{i18n>indicatorTargetTextText}" visible="{= !${indicatorDashboard>LastPublishedIndicator/TargetNull} }" class="sapUiTinyMarginBegin" />
+
+				<Text text="{i18n>indicatorCalloutLastPublishedLabel} { path: 'indicatorDashboard>LastPublishedIndicator/LastPublishedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" class="misMarginBottom2 sapUiTinyMarginTop" textAlign="Center" width="100%">
+					<layoutData>
+						<l:GridData span="L12 M12 S12" />
+					</layoutData>
+				</Text>
+			</l:Grid>
+		</mis:content>
+	</mis:Callout>
+</core:FragmentDefinition>
+

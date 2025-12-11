@@ -1,0 +1,24 @@
+<!-- Actions Template -->
+<CustomListItem xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:c="mis.common.controls">
+        <HBox>
+            <core:Icon width="1em" src="{ path: 'strategicPillarsOverview>OutcomeIcon', formatter: '._formatterIcon'}" color="{strategicPillarsOverview>OutcomeColor}" tooltip="Outcome: {strategicPillarsOverview>Outcome}" class="sapUiTinyMarginEnd misOverviewStateIcon"
+                visible="{= ${strategicPillarsOverview>ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+            <c:PrefixedLink
+                createdDate="{path: 'strategicPillarsOverview>CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+                dueDate="{path: 'strategicPillarsOverview>DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+                createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+                dueDateTooltip="{i18n>textObjectNotificationDueTooltip}"
+                notificationProperties="{strategicPillarsOverview>NotificationProperties}"
+                changeProperties="{overvstrategicPillarsOverviewiew>ChangeProperties}"
+                prefix="{parts: [{path:'strategicPillarsOverview>OrgID'}, {path:'strategicPillarsOverview>OrgName'}, {path:'strategicPillarsOverview>SharedOrgID'}], formatter:'._formatterSharedTextObjectIndicator'}"
+                class="sharedOrgUnitPrefixedLink"
+                prefixSeparator=""
+                linkText="{strategicPillarsOverview>Subject}"
+                href="{parts:['strategicPillarsOverview>ID', 'strategicPillarsOverview>PeriodID'], formatter:'._formatterUrlForAction'}"
+                wrapping="true">
+                <c:tooltip>
+                    <core:Fragment fragmentName="mis.features.strategicPillars.templates.ActionsCallout" type="XML" />
+                </c:tooltip>
+            </c:PrefixedLink>
+    </HBox>
+</CustomListItem>

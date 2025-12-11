@@ -1,0 +1,61 @@
+.misPanel {
+	&:focus {
+		outline: 0px solid transparent;
+	}
+
+	&.misPanelExpanded {
+		&> .misPanelButton {
+			transform: rotate(90deg);
+		}
+
+		&>:not(.misPanelButton):not(.misPanelTitle) {
+			opacity: 1;
+		}
+	}
+
+	&.misPanelCollapsed {
+		&>:not(.misPanelButton):not(.misPanelTitle) {
+			opacity: 0;
+		}
+	}
+
+	&>:not(.misPanelButton):not(.misPanelTitle) {
+		transition: opacity ease 1s;
+	}
+
+
+	&> .misPanelButton,
+	&> .misPanelTitle {
+		position: absolute;
+		top: 0;
+		line-height: 32px;
+		transition: transform ease 1s;
+	}
+
+	&> .misPanelButton {
+		cursor: pointer;
+
+		width: 32px;
+		height: 32px;
+		text-align: center;
+		font-size: 1.25rem;
+
+		&::before {
+			content: "\e0e3";
+			font-family: SAP-icons;
+		}
+	}
+
+	&> .misPanelTitle {
+		left: 32px;
+		font-size: 1.25rem;
+	}
+
+
+	transition: height ease 1s;
+
+	padding-top: 32px;
+	overflow: hidden;
+	box-sizing: border-box;
+}
+

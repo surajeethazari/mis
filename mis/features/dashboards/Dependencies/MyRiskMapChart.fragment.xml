@@ -1,0 +1,192 @@
+<core:FragmentDefinition
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+	xmlns:c="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns="sap.m">
+	<mis:RiskMapChart
+		id="riskMapChartTile"
+		press="onPressRiskCharts"		
+		monetaryDimension="{MonetaryDimension}"
+		probabilityAxisScale="{ProbabilityAxisScale}"
+		bubbleSize="{BubbleSize}"
+		showYAxis="{ShowMonYAxis}"
+		showYAxis2="{ShowImpYAxis}"
+		showUpsideDownsideLink="{ShowSepUpDown}"
+		riskShareTotal="{= ${viewModel>/sSelectedRiskShare} === 'Total' }"
+		showReferenceText="false"
+		editMode="{viewModel>/bEditMode}"
+		>
+		<mis:items>
+			<mis:RiskMapChartItem
+				ID="{ID}"
+				RiskID="{RiskID}"
+				OrgID="{OrgID}"
+				SharedOrgID="{SharedOrgID}"
+				OrgName="{OrgName}"
+				UpsideProbability="{UpsideProbability}"
+				RiskCategoryMarker="{RiskCategoryMarker}"
+				DownsideProbability="{DownsideProbability}"
+				BackgroundKnowledge="{BackgroundKnowledge}"
+				BackgroundKnowledgeID="{BackgroundKnowledgeID}"
+				UpsideImpact="{UpsideImpact}"
+				DownsideImpact="{DownsideImpact}"
+				UpsideFigure="{UpsideFigure}"
+				DownsideFigure="{DownsideFigure}"
+				Currency="{Currency}"
+				UpsideImpactTotal="{UpsideImpactTotal}"
+				DownsideImpactTotal="{DownsideImpactTotal}"
+				UpsideFigureTotal="{UpsideFigureTotal}"
+				DownsideFigureTotal="{DownsideFigureTotal}"
+				RiskCategoryMonetary="{RiskCategoryMonetary}"
+				RiskCategoryIntegrity="{RiskCategoryIntegrity}"
+				RiskCategorySSU="{RiskCategorySSU}"
+				ReputationalEffect="{ReputationalEffect}"
+				ShowOnPlotChart="{ShowOnPlotChartFlag}"
+				ShowOnSSUChart="{ShowOnMatrixChartFlag}"
+				MarkerColor="{MarkerColor}"
+				Subject="{Subject}"
+				TrendID="{TrendID}"
+				RelatedActions="{= ${RelatedActions} === undefined ? 0 : ${RelatedActions}.length }"
+				OffsetDownX="{RiskMapOffset/DownsideX}"
+				OffsetDownY="{RiskMapOffset/DownsideY}"
+				OffsetUpX="{RiskMapOffset/UpsideX}"
+				OffsetUpY="{RiskMapOffset/UpsideY}"
+				/>
+		</mis:items>
+		<mis:legendItems>
+			<mis:ChartLegendItem key="0" text="{i18n>riskLegendWhite}" icon="white" />
+			<mis:ChartLegendItem key="0" text="{i18n>riskLegendBlue}" icon="blue" />
+			<mis:ChartLegendItem key="0" text="{i18n>riskLegendPurple}" icon="purple" />
+			<mis:ChartLegendItem key="1" text="{i18n>riskLegendSquare}" icon="square" />
+			<mis:ChartLegendItem key="1" text="{i18n>riskLegendRedOrange}" icon="marker2" />
+			<mis:ChartLegendItem key="1" text="{i18n>riskLegentSolidLine}" icon="marker1" />
+			<mis:ChartLegendItem key="1" text="{i18n>riskLegentSolidLine}" icon="marker" />
+		</mis:legendItems>
+		<mis:bubblePopup>
+			<mis:Container class="misRiskChartPopup" width="auto" height="100%">
+				<HBox visible="{offset/active}" class="misRiskmapOffsetWarning sapUiTinyMarginBottom">
+					<core:Icon src="sap-icon://chart-axis" />
+					<Text text="{i18n>riskMapChartBubbleHasOffset}" class="sapUiTinyMarginBegin" />
+				</HBox>
+				<core:Icon width="1em"
+					src="{path: 'trendID', formatter: '._formatters.riskTrendIDToIcon'}"
+					class="misRiskTrendIconRiskCharts sapUiTinyMarginEnd"
+					visible="{= ${trendID} > 0 }"
+					tooltip="{i18n>generalTrend}"
+					color="{path: 'trendID', formatter: '._formatters.riskTrendIDToIconColor'}"
+					/>
+				<Text text="{text} - " tooltip="{text}" textAlign="Begin" class="sharedOrgUnitPrefixedLink sapUiTinyMarginEnd"/>
+				<mis:PrefixedLink prefix="{parts: ['orgID', 'sharedOrgID', 'orgName'], formatter:'._formatterShared'}" href="{path:'ID', formatter:'._formatterUrlForRisk'}" linkText="{title}" class="sharedOrgUnitPrefixedLink" target="_blank" textAlign="Begin" wrapping="true" />
+				<Text width="100%" />
+
+				<l:HorizontalLayout class="misRiskChartInfoLayout">
+					<VBox width="350px">					
+						<HBox>
+							<Label text="{i18n>generalCalloutReferenceValueDescription}:" class="misCalloutLabel sapUiTinyMarginEnd"  tooltip="{i18n>riskReferenceTooltip}"/>
+							<Text text="{referenceValue}" class="sapUiSmallMarginBottom" tooltip="{referenceValue}" maxLines="2"
+							wrapping="true" />
+						</HBox>
+						<HBox>					
+							<mis:RiskImpactTable risk="{riskObject}" showReferenceValue="true" class="misRiskImpackTableLabel"/>
+						</HBox>
+					</VBox>
+					<f:SimpleForm class="misRiskCalloutForm"
+						visible="{= ${MISSolutionID} === 'A2A'}"						
+						editable="false"
+						layout="ResponsiveGridLayout"
+						labelSpanXL="3"
+						labelSpanL="3"
+						labelSpanM="3"
+						labelSpanS="3"
+						adjustLabelSpan="false"
+						emptySpanXL="4"
+						emptySpanL="4"
+						emptySpanM="4"
+						emptySpanS="0"
+						columnsXL="1"
+						columnsL="1"
+						columnsM="1"
+						singleContainerFullSize="false" >                                                   
+						<f:content>
+							<Label text="{i18n>generalStatus}:" class="misCalloutLabel"/>
+							<Text text="{status}" tooltip="{status}" />
+							<Label text="{i18n>generalRiskOwner}:" tooltip="{i18n>riskOwnerTooltip}" class="misCalloutLabel"/>
+							<Text text="{riskowner}" tooltip="{riskowner}" />
+							<Label text="{i18n>generalRiskManager}:" tooltip="{i18n>riskManagerTooltip}" class="misCalloutLabel"/>                                       
+							<Text text="{riskmanagers}" tooltip="{riskmanagers}" class="misriskCalloutLongTextField">
+								<layoutData>
+									<l:GridData span="XL5 L5 M8 S12"/>
+								</layoutData>
+							</Text>
+						</f:content>
+					</f:SimpleForm>
+                </l:HorizontalLayout>
+
+				<VBox>
+                    <Label text="{i18n>generalDescription}" tooltip="{i18n>generalDescription}" class="misCalloutLabel"/>
+                    <TextArea value="{description}" rows="3" cols="200" editable="false"/>
+                </VBox>
+				<Text width="100%" />
+				<Text text="Related Actions ({relatedActions})" class="misRelatedActionsHeading misCount"/>
+				<ScrollContainer height="315px" vertical="true" horizontal="true">					
+                    <Table items="{path: 'relatedActionList' , sorter: { path: 'Status', descending: true}}" id="relatedActionsTable" inset="false">
+                        <columns>                                               
+                            <Column vAlign="Middle" width="15rem">
+                                <Text text="{i18n>generalTitle}" wrapping="false" />
+                            </Column>       
+                            <Column vAlign="Middle" width="7rem">
+                                <Text text="{i18n>generalResponsible}" wrapping="false" />
+                            </Column>               
+                            <Column vAlign="Middle" width="6rem">
+                                <Text text="{i18n>generalDueDate}" wrapping="true" />
+                            </Column>                   
+                            <Column vAlign="Middle" width="6rem">
+                                <Text text="{i18n>generalOrgUnit}" wrapping="true" />
+                            </Column>
+                            <Column vAlign="Middle" width="6rem">
+                                <Text text="{i18n>generalStatus}" wrapping="false" />
+                            </Column>
+                            <Column vAlign="Middle" width="6rem">
+                                <Text text="{i18n>generalOutcome}" wrapping="true" />
+                            </Column>
+                            <Column vAlign="Middle" width="6rem">
+                                <Text text="{i18n>generalCompletionRate}" wrapping="true" />
+                            </Column>
+                            <Column vAlign="Middle" width="7rem">
+                                <Text text="{i18n>generalPriority}" wrapping="false" />
+                            </Column>           
+                            </columns>
+                                <items>
+                                    <ColumnListItem type="Inactive">
+                                        <cells>                                         
+                                            <mis:PrefixedLink  												
+												changeProperties="{ChangeProperties}"                                                 
+                                                notificationProperties="{NotificationProperties}"                                                                                           
+                                                class="sharedOrgUnitPrefixedLink"												
+                                                linkText="{Subject}"
+                                                tooltip="{Subject}"
+												href="{parts: ['ID', 'MISSolutionID', 'PeriodID'], formatter:'._formatterUrlForAction'}"
+												target="_blank"  />
+                                            <Text text="{path: 'PersonResponsibles', formatter: '._formatterMultipleManagers'}" tooltip="{path: 'PersonResponsibles', formatter: '._formatterMultipleManagers'}"/>
+                                            <Text text="{path: 'DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+                                                tooltip="{i18n>generalDueDate}" />                                          
+                                            <Text text="{SharedOrgNameShort}" tooltip="{i18n>generalOrgUnit}" />
+                                            <Text text="{Status}" tooltip="{i18n>generalStatus}" />
+                                            <HBox fitContainer="true" alignItems="Center" justifyContent="Center" >
+                                                <mis:Info tooltip="{Outcome}" icon="{OutcomeIcon}" color="{OutcomeColor}" />
+                                            </HBox>
+                                            <Text text="{path: 'CompletionRate', formatter: '._formatters.completionRate'}%" tooltip="{i18n>generalCompletion}" />                                            
+                                            <Text text="{Priority}" tooltip="{i18n>generalPriority}" />                                            
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                </ScrollContainer>
+				<Text visible="{= ${message}.length > 0 }" width="100%" class="misWarning" text="{message}" />
+			</mis:Container>
+		</mis:bubblePopup>
+	</mis:RiskMapChart>
+</core:FragmentDefinition>

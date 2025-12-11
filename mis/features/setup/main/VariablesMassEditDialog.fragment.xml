@@ -1,0 +1,43 @@
+<Dialog
+	xmlns="sap.m"
+	xmlns:c="sap.ui.core"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:misrv="mis.common.controls.reportvariables"
+	contentWidth="600px"
+	title="{i18n>reportTemplateNewValue}">
+	<content>
+		<f:Form>
+			<f:layout>
+				<f:ResponsiveGridLayout
+					labelSpanL="3"
+					labelSpanM="3"
+					labelSpanS="3"
+					emptySpanL="1"
+					emptySpanM="1"
+					emptySpanS="1"
+					columnsL="1"
+					columnsM="1" />
+			</f:layout>
+			<f:formContainers>
+				<f:FormContainer>
+					<f:formElements>
+						<f:FormElement label="{i18n>reportTemplateVariable}">
+							<f:fields>
+								<Text text="{variable>/variable/VariableID}" />
+							</f:fields>
+						</f:FormElement>
+						<f:FormElement label="{i18n>reportTemplateVariableValue}">
+							<f:fields>
+								<misrv:ReportVariable dataSource="variable" copyData="false" />
+							</f:fields>
+						</f:FormElement>
+					</f:formElements>
+				</f:FormContainer>
+			</f:formContainers>
+		</f:Form>
+	</content>
+	<buttons>
+		<Button	text="{i18n>appOKButtonText}" press=".onMassEditOk" />
+		<Button	text="{i18n>appCancelButtonText}" press=".onMassEditCancel" />
+	</buttons>
+</Dialog>

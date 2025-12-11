@@ -1,0 +1,159 @@
+<mvc:View
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:l="sap.ui.layout"
+	xmlns:core="sap.ui.core"
+	controllerName="mis.features.meeting.MeetingsPopover"
+	displayBlock="true"
+	class="misMeetingPopover"
+	height="100%"
+	>
+	
+	<HBox height="100%">
+		
+		<VBox 
+			height="100%"
+			width="520px"
+			fitContainer="true">
+			
+			<HBox fitContainer="true" class="misMeetingPopoverMainHBox" height="calc(100% - 2rem)">
+		
+			<ScrollContainer
+				class="misMeetingPopoverMainScrollContainer"
+				focusable="true"
+				id="idMainScrollContainer"
+				height="100%"
+				width="100%"
+				horizontal="false"
+				vertical="true">
+				<l:VerticalLayout class="misMeetingPopoverMainContent" width="100%">
+					
+					<Title text="{i18n>meetingAgendaTitleText}" textAlign="Center" width="100%" class="sapUiSmallMarginTop"/>
+					<Link text="{Subject}" 
+							href="{ path: 'ID', formatter: '._formatterUrlForMeeting' }" 
+							wrapping="true"
+							textAlign="Center"
+							class="sapUiSmallMarginDown"
+							width="100%"/>
+				
+					<List items="{Topics}" updateFinished="onListUpdateFinished" id="idTopicList">
+						<items>
+							<CustomListItem press="onTopicPressed" type="Active"  class="misMeetingPopoverTopicListItem">
+								<Text text="--:--" width="4rem" class="topicStartTime" />
+								<Text text="{Subject}" width="calc(100% - 4rem)" class="sapUiTinyMarginBottom topicTitle"/>
+								
+								<HBox width="calc(100% - 4rem)" visible="false"
+									class="misMeetingPopoverTopicResponsible">
+									<Text text="{ path: 'Responsibles', formatter: '._formatterMultiplePeople' }" 
+										visible="{ path: 'Responsibles', formatter: '._formatterResponsiblesAvailable' }"/>
+								</HBox>
+								
+								
+								<ToggleButton icon="sap-icon://globe"
+									visible="false"
+									tooltip="{i18n>generalExternalLinks}"
+									text="{= ${Links}.length === 0 ? '&#160;' : ${Links}.length }" 
+									type="Transparent"
+									class="relatedObjectMeetingPopoverFirstToogleButton relatedObjectMeetingPopoverToogleButton"
+									width="2.8rem"
+									press="onShowExternalLinks"/>
+								<ToggleButton icon="sap-icon://attachment"
+									visible="false"
+									tooltip="{i18n>generalAttachmentButtonTooltip}"
+									text="{= ${Attachments}.length === 0 ? '&#160;' : ${Attachments}.length }" 
+									type="Transparent"
+									class="relatedObjectMeetingPopoverToogleButton"
+									width="2.8rem"
+									press="onShowAttachments"/>
+								<ToggleButton icon="sap-icon://comment"
+									visible="false"
+									tooltip="{i18n>generalComments}"
+									text="{= ${Comments}.length === 0 ? '&#160;' : ${Comments}.length }" 
+									type="Transparent"
+									class="relatedObjectMeetingPopoverToogleButton"
+									width="2.8rem"
+									press="onShowComments"/>
+								<ToggleButton icon="sap-icon://goal"
+									id="meetingPopoverStratObjToggleButton"
+									visible="false"
+									tooltip="{i18n>strategicObjectiveRelatedStratObjTitleText}"
+									text="{= ${RelatedStrategicObjectives}.length === 0 ? '&#160;' : ${RelatedStrategicObjectives}.length }" 
+									type="Transparent"
+									class="relatedObjectMeetingPopoverToogleButton"
+									width="2.8rem"
+									press="onShowRelatedStrategicObjectives"/>
+								<ToggleButton icon="sap-icon://compare-2"
+									visible="false"
+									tooltip="{i18n>riskRelatedRiskRiskIssuesTitleText}"
+									text="{= (${RelatedRisks}.length + ${RelatedRiskIssues}.length + ${RelatedRiskTrm}.length + ${Charts}.length) === 0 ? '&#160;' : (${RelatedRisks}.length + ${RelatedRiskIssues}.length +  ${RelatedRiskTrm}.length + ${Charts}.length) }"
+									type="Transparent"
+									class="relatedObjectMeetingPopoverToogleButton"
+									width="2.8rem"
+									press="onShowRelatedRisks"/>
+								<ToggleButton icon="sap-icon://complete"
+									visible="false"
+									tooltip="{i18n>generalRelatedActions}"
+									text="{= ${RelatedActions}.length === 0 ? '&#160;' : ${RelatedActions}.length }" 
+									type="Transparent"
+									class="relatedObjectMeetingPopoverToogleButton"
+									width="2.8rem"
+									press="onShowRelatedActions"/>
+								<ToggleButton icon="sap-icon://vertical-bar-chart"
+									visible="false"
+									tooltip="{i18n>indicatorRelatedTitleText}"
+									text="{= ${RelatedIndicators}.length === 0 ? '&#160;' : ${RelatedIndicators}.length }" 
+									type="Transparent"
+									class="relatedObjectMeetingPopoverToogleButton"
+									width="2.8rem"
+									press="onShowRelatedIndicators"/>
+								<ToggleButton icon="sap-icon://shield"
+									visible="false"
+									tooltip="{i18n>assuranceRelatedPopoverTitle}"
+									text="{= (${RelatedActivities}.length + ${RelatedFindings}.length) + ${AssuranceLists}.length === 0 ? '&#160;' : (${RelatedActivities}.length + ${RelatedFindings}.length) + ${AssuranceLists}.length }"
+									type="Transparent"
+									class="relatedObjectMeetingPopoverToogleButton"
+									width="2.8rem"
+									press="onShowRelatedAssurance"/>
+								<ToggleButton icon="sap-icon://opportunity"
+									visible="false"
+									tooltip="Links to Organizational Units"
+									text="{= ${OrgUnits}.length === 0 ? '&#160;' : ${OrgUnits}.length }" 
+									type="Transparent"
+									class="relatedObjectMeetingPopoverToogleButton"
+									width="2.8rem"
+									press="onShowOrgUnits"/>
+							</CustomListItem>
+						</items>
+					</List>
+
+				</l:VerticalLayout>
+				
+				
+			</ScrollContainer>
+			</HBox>
+		
+			<HBox justifyContent="End" class="sapUiTinyMargin misMeetingPopoverBottomButtons">
+				<Button text="TODO refresh" press="onRefreshMeetingPressed" class="sapUiTinyMarginRight" visible="false"/>
+				<Button text="{i18n>meetingEndButtonText}" press="onEndMeetingPressed"/>
+			</HBox>
+		
+		</VBox>
+		
+		<ScrollContainer
+			id="idRightSideScrollContainer"
+			height="100%"
+			width="350px"
+			horizontal="false"
+			vertical="true"
+			focusable="true"
+			visible="false"
+			class="misMeetingPopoverRightSideScrollContainer">
+			<l:VerticalLayout id="idRightSideMenu" width="100%" class="misMeetingPopoverRightSideContent">
+				
+			</l:VerticalLayout>
+			
+		</ScrollContainer>
+		
+	</HBox>
+	
+</mvc:View>

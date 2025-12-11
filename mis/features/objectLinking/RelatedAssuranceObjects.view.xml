@@ -1,0 +1,53 @@
+<mvc:View
+	xmlns:l="sap.ui.layout"
+	xmlns:core="sap.ui.core"
+	xmlns:mvc="sap.ui.core.mvc"
+	controllerName="mis.features.objectLinking.RelatedAssuranceObjects"
+	xmlns="sap.m">
+	<Toolbar design="Transparent" class="sapMListHdrTBar">
+		<Title text="{i18n>assuranceRelatedPopoverTitle}" />
+		<ToolbarSpacer />
+		<Button icon="sap-icon://add"
+				press="onAddPressed"
+				type="Transparent"
+				tooltip="{i18n>assuranceAddRelatedAssuranceItemButtonTooltip}"
+				id="addRelatedAssurance"
+				enabled="{viewModel>/bCanAddRelated}"
+				visible="{viewModel>/bShowAddRelated}"
+				/>
+	</Toolbar>
+	<SegmentedButton selectedKey="{viewModel>/sSelectedType}" width="100%">
+		<items>
+			<SegmentedButtonItem key="AC" text="{i18n>assuranceActivitiesTitle}" />
+			<SegmentedButtonItem key="FI" text="{i18n>assuranceFindingsTitle}" />
+			<SegmentedButtonItem key="LI" text="{i18n>assuranceListsRelatedObject}" />
+		</items>
+	</SegmentedButton>
+	<List id="realtedActivitiesList"
+		visible="{= ${viewModel>/sSelectedType} === 'AC'}"
+		growing="true"
+		growingThreshold="7"
+		growingScrollToLoad="false"
+		busyIndicatorDelay="0"
+		noDataText="{i18n>assuranceNoRelatedActivitiesListNoDataText}"
+		mode="None">
+	</List>
+	<List id="relatedFindingsList"
+		visible="{= ${viewModel>/sSelectedType} === 'FI'}"
+		growing="true"
+		growingThreshold="7"
+		growingScrollToLoad="false"
+		busyIndicatorDelay="0"
+		noDataText="{i18n>assuranceNoRelatedFindingsListNoDataText}"
+		mode="None">
+	</List>
+	<List id="relatedListsList"
+		visible="{= ${viewModel>/sSelectedType} === 'LI'}"
+		growing="true"
+		growingThreshold="7"
+		growingScrollToLoad="false"
+		busyIndicatorDelay="0"
+		noDataText="{i18n>assuranceNoRelatedListsListNoDataText}"
+		mode="None">
+	</List>
+</mvc:View>

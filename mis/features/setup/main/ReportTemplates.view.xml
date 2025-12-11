@@ -1,0 +1,207 @@
+<mvc:View
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:table="sap.ui.table"
+	xmlns:fb="sap.ui.comp.filterbar"
+	xmlns:l="sap.ui.layout"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:u="sap.ui.core.util"
+	xmlns:mis="mis.common.controls"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	controllerName="mis.features.setup.main.ReportTemplates"
+	displayBlock="true"
+	height="100%">
+
+	<l:FixFlex class="misTableSizingWorkaround">
+		<l:fixContent>
+			<mis:FilterBar id="filterBar" header="{i18n>navigationReportTemplatesStandardListItemTitle}" reset="onReset" search="onSearch" filterBarExpanded="{filterModel>/bShowFilterBar}">
+				<mis:FilterItem type="SolutionMulti" change="onSolutionChanged" filterProperty="MISSolutionIDFilter" label="{i18n>generalAllowedMISSolution}" tooltip="{i18n>generalAllowedMISSolution}" />
+				<mis:FilterItem type="Inactive" visible="{= ${userContext>/CanProcessDeletedItems} === true}" label="{i18n>reportShowDeletedFilterItemLabel}" tooltip="{i18n>actionShowDeletedFilterItemLabelTooltip}" />
+				<mis:FilterItem type="Title" label="{i18n>generalTitle}" tooltip="{i18n>actionTitleFilterItemLabelTooltip}" />
+				<mis:FilterItem type="ReportTemplateTypeMulti" label="{i18n>reportTemplateTemplateTypeLabelText}" tooltip="{i18n>reportTemplateTemplateTypeLabelText}" />
+				<mis:FilterItem type="TemplateReportDefinitionOwner" label="{i18n>generalDefOwner}" tooltip="{i18n>generalDefOwner}" />
+				<mis:FilterItem type="ReportDefinition" filterProperty="ReportDefinitionID" valueHelp="onValueHelpReportDefinitionID" change="onReportDefinitionFilterChange" visible="{filterModel>/bShowReportDefValueHelp}" label="{i18n>generalReportDefinition}" tooltip="{i18n>indicatorFilterItemLabelToolTip}" />
+				<mis:FilterItem type="ReportDefinitionPreselected" visible="{filterModel>/bShowReportDefSelect}" label="{i18n>generalReportDefinition}" tooltip="{i18n>reportSelectDefinitionSelectTooltip}" />
+				<mis:FilterItem type="AllowedPublishing" label="{i18n>generalAllowedPublishingLabelText}" tooltip="{i18n>generalAllowedPublishingLabelText}" />
+				<mis:FilterItem type="ReportTechnology" filterProperty="ReportTechnologyID" label="{i18n>reportTemplateReportTechLabelText}" tooltip="{i18n>reportTemplateSelectReportTechnologyFilterItemTooltip}" />
+				<mis:FilterItem type="DefaultPublishingGroup" label="{i18n>indicatorDefaultPublishLabelText}" tooltip="{i18n>indicatorSelectDefaultPubGroupFilterItemTooltip}" />
+				<mis:FilterItem type="ReportID" label="{i18n>reportIDLabelText}" tooltip="{i18n>reportIDLabelText}" />
+				<mis:FilterItem type="ValRange" label="{i18n>actionValidityRangeFilterItemLabel}" tooltip="{i18n>indicatorSelectValidityRangeFilterItemTooltip}" />
+			</mis:FilterBar>
+		</l:fixContent>
+		<l:flexContent>
+			<mis:QuickEditGridTable
+				id="reportTemplatesTable"
+				selectionMode="None"
+				allowEdit="false"
+				allowCreate="{= ${userContext>/AuthEditReportTemplates} === true &amp;&amp; ${filterModel>/bAllowCreate} === true}"
+				pressNew="onCreateNewReportTemplate"
+				defaultSorter="ReportDefinitionSubject,Subject"
+				visibleRowCountMode="Auto"
+				enableColumnFreeze="true"
+				fixedColumnCount="3"
+				pressLink="onCreateLink"
+				linkBase="/Setup/ReportTemplates"
+				exportType="excel"
+				exportFilename="export_ReportTemplates"
+				hasExport="true"
+				>
+				<mis:columns>
+					<table:Column
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						width="10rem">
+						<Label text="{i18n>generalAllowedMISSolution}" />
+						<table:template>
+							<Text text="{parts: [{path: 'A2AAllowed'}, {path: 'PRAllowed'}, {path: 'WRAllowed'}], formatter: '._formatter.formatterAllowedMISSolutions'}"
+								wrapping="false" />
+						</table:template>
+					</table:Column>
+					<table:Column
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						width="20rem"
+						sortProperty="Subject">
+						<Label text="{i18n>generalTitle}" />
+						<table:template>
+							<mis:QuickEditTableLink
+								changeProperties="{ChangeProperties}"
+								class="sharedOrgUnitPrefixedLink">
+								<mis:link>
+									<Link press="onShowReportTemplate" tooltip="{Subject}" text="{Subject}" href="{ path: 'ID', formatter:'._formatterUrlForReportTemplate'}"/>
+								</mis:link>
+								<mis:text>
+									<Text wrapping="false" tooltip="{i18n>authorizationCheckText}" text="{Subject}"/>
+								</mis:text>
+							</mis:QuickEditTableLink>							
+						</table:template>
+					</table:Column>
+					<table:Column
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						width="9rem">
+						<Label text="{i18n>reportTemplateTemplateTypeLabelText}" />
+						<table:template>
+							<Text text="{parts: [{path: 'TemplateForKPIMonitoringReport'}, {path: 'TemplateForDrilldown'}, {path: 'TemplateForTargetAndForecast'}],
+										formatter: '._formatter.formatterTemplateTypes'}"
+								wrapping="false" />
+						</table:template>
+					</table:Column>
+					<table:Column
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						width="12rem"
+						sortProperty="ReportDefinitionSubject" >
+						<Label text="{i18n>generalReportDefinition}" />
+						<table:template>
+							<mis:QuickEditTableLink
+								changeProperties="{ChangeProperties}"
+								class="sharedOrgUnitPrefixedLink">
+								<mis:link>
+									<Link press="onShowReportDefinition" tooltip="{ReportDefinitionSubject}" text="{ReportDefinitionSubject}" href="{ path: 'ReportDefinitionID', formatter:'._formatterUrlForReportDefinition'}"/>
+								</mis:link>
+								<mis:text>
+									<Text wrapping="false" tooltip="{i18n>authorizationCheckText}" text="{ReportDefinitionSubject}"/>
+								</mis:text>
+							</mis:QuickEditTableLink>							
+						</table:template>
+					</table:Column>
+					<table:Column
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						width="10rem"
+						sortProperty="ReportDefinitionStatus" >
+						<Label text="{i18n>reportTemplateDefStatusLabelText}" />
+						<table:template>
+							<Text text="{ReportDefinitionStatus}" wrapping="false" />
+						</table:template>
+					</table:Column>
+					<table:Column
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						width="9rem"
+						sortProperty="ReportTechnology" >
+						<Label text="{i18n>reportTemplateReportTechLabelText}" />
+						<table:template>
+							<Text text="{ path: 'ReportTechnologyID', formatter: '._formatter.reportTechnologyID' }" wrapping="false" />
+						</table:template>
+					</table:Column>
+					<table:Column
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						width="6rem">
+						<Label text="{i18n>reportTechnologyRadioLabel}" />
+						<table:template>
+							<Text text="{ path: 'Syntax', formatter: '._formatter.syntaxFormat' }" wrapping="false" />
+						</table:template>
+					</table:Column>
+					<table:Column
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						width="9rem">
+						<Label text="{i18n>generalAllowedPublishingLabelText}" />
+						<table:template>
+							<Text text="{parts: [{path: 'PublishingModeLive'}, {path: 'PublishingModePublished'}],
+										formatter: '._formatter.formatterAllowedPublishing'}"
+								wrapping="false" />
+						</table:template>
+					</table:Column>
+					<table:Column
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						width="8rem"
+						sortProperty="ReportID" >
+						<Label text="{i18n>reportIDLabelText}" />
+						<table:template>
+							<Text text="{ReportID}" wrapping="false" />
+						</table:template>
+					</table:Column>
+					<table:Column
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						width="10rem"
+						sortProperty="DefaultPublishingGroup" >
+						<Label text="{i18n>indicatorDefaultPublishLabelText}" />
+						<table:template>
+							<Text text="{DefaultPublishingGroup}" wrapping="false" />
+						</table:template>
+					</table:Column>
+					<table:Column
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						width="6rem"
+						sortProperty="StartDate" >
+						<Label text="{i18n>generalStartDate}" />
+						<table:template>
+							<Text text="{path: 'StartDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" wrapping="false" tooltip="{i18n>generalStartDate}" />
+						</table:template>
+					</table:Column>
+					<table:Column
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						width="6rem"
+						sortProperty="EndDate" >
+						<Label text="{i18n>generalEndDate}" />
+						<table:template>
+							<Text text="{path: 'EndDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" wrapping="false" tooltip="{i18n>generalEndDate}" />
+						</table:template>
+					</table:Column>
+				</mis:columns>
+			</mis:QuickEditGridTable>
+
+		</l:flexContent>
+	</l:FixFlex>
+
+</mvc:View>

@@ -1,0 +1,133 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:c="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls">
+
+	<core:Fragment fragmentName="mis.features.textObjectLinking.fragments.RiskRiskIssueToolbar" type="XML"/>
+	<core:Fragment fragmentName="mis.features.textObjectLinking.fragments.SearchField" type="XML"/>
+
+	<Table id="linkableObjectsTable" visible="{= ${viewModel>/sObjectType} === 'R'}">
+		<columns>
+			<Column width="2rem">
+				<Text text="" />
+			</Column>
+			<Column width="5rem">
+				<Text text="" />
+			</Column>
+			<Column>
+				<Label text="{i18n>generalTitle}" />
+			</Column>
+			<Column>
+				<Label text="{i18n>generalRiskCategory}" />
+			</Column>
+		</columns>
+		<items>
+			<ColumnListItem press="onItemPress" type="{path: 'vh>_enabled', formatter: '._formatterRowType' }"
+				visible="{= ${viewModel>/bIsQuickAdd} || ${vh>ChangeProperties/AuthOnlyTitleDisplay} === false }">
+				<cells>
+					<CheckBox enabled="{vh>_enabled}" selected="{vh>_selected}" select="onItemPress" />
+					<core:Icon visible="{= ${vh>_iconVisible} === true }" src="{vh>_icon}" class="misRelationIcon" />
+					<mis:PrefixedLink
+						changeProperties="{vh>ChangeProperties}"
+						prefix="{parts: [{path:'vh>OrgID'}, {path:'vh>OrgName'}], formatter:'._formatterSharedTextObjectIndicator'}"
+						class="sharedOrgUnitPrefixedLink"
+						prefixSeparator=""
+						linkText="{vh>Subject}"
+						enabled="false"
+						wrapping="true" />
+					<Text text="{vh>RiskCategory}" />
+				</cells>
+			</ColumnListItem>
+		</items>
+	</Table>
+
+	<Table id="linkableRiskIssuesTable" visible="{= ${viewModel>/sObjectType} === 'RI'}">
+		<columns>
+			<Column width="2rem">
+				<Text text="" />
+			</Column>
+			<Column>
+				<Label text="{i18n>generalPerspective}" />
+			</Column>
+			<Column width="3rem">
+				<Text text="" />
+			</Column>
+			<Column>
+				<Label text="{i18n>generalTitle}" />
+			</Column>
+			<Column>
+				<Label text="{i18n>generalRiskIssueCategoryI}" />
+			</Column>
+			<Column>
+				<Label text="{i18n>generalRiskIssueCategoryII}" />
+			</Column>
+		</columns>
+		<items>
+			<ColumnListItem press="onItemPress" type="{path: 'vh>_enabled', formatter: '._formatterRowType' }"
+				visible="{= ${viewModel>/bIsQuickAdd} || ${vh>ChangeProperties/AuthOnlyTitleDisplay} === false }">
+				<cells>
+					<CheckBox enabled="{vh>_enabled}" selected="{vh>_selected}" select="onItemPress"/>
+					<Text text="{vh>Perspective}" />
+					<core:Icon visible="{= ${vh>_iconVisible} === true }" src="{vh>_icon}" class="misRelationIcon" />
+					<mis:PrefixedLink
+						changeProperties="{vh>ChangeProperties}"
+						prefix="{parts: [{path:'vh>OrgID'}, {path:'vh>OrgName'}], formatter:'._formatterSharedTextObjectIndicator'}"
+						class="sharedOrgUnitPrefixedLink"
+						prefixSeparator=""
+						linkText="{vh>Subject}"
+						enabled="false"
+						wrapping="true" />
+					<Text text="{vh>RiskIssueCategory1}" visible="{= ${vh>ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+					<Text text="{vh>RiskIssueCategory2}" visible="{= ${vh>ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+				</cells>
+			</ColumnListItem>
+		</items>
+	</Table>
+	
+	<Table id="linkableTaskRisksTable" visible="{= ${viewModel>/sObjectType} === 'TR'}">
+		<columns>
+			<Column width="2rem">
+				<Text text="" />
+			</Column>
+			<Column width="4rem">
+				<Text text="" />
+			</Column>
+			<Column>
+				<Label text="{i18n>generalTitle}" />
+			</Column>
+			<Column>
+				<Label text="{i18n>generalTrimID}" />
+			</Column>
+		</columns>
+		<items>
+			<ColumnListItem press="onItemPress" type="{path: 'vh>_enabled', formatter: '._formatterRowType' }"
+				visible="{= ${viewModel>/bIsQuickAdd} || ${vh>ChangeProperties/AuthOnlyTitleDisplay} === false }">
+				<cells>
+					<CheckBox enabled="{vh>_enabled}" selected="{vh>_selected}" select="onItemPress" />
+					<core:Icon visible="{= ${vh>_iconVisible} === true }" src="{vh>_icon}" class="misRelationIcon" />
+					<mis:PrefixedLink
+						changeProperties="{vh>ChangeProperties}"
+						prefix="{parts: [{path:'vh>OrgID'}, {path:'vh>OrgName'}], formatter:'._formatterSharedTextObjectIndicator'}"
+						class="sharedOrgUnitPrefixedLink"
+						prefixSeparator=""
+						linkText="{vh>Subject}"
+						enabled="false"
+						wrapping="true" />
+					<Text text="{vh>RiskTrmID}" />
+				</cells>
+			</ColumnListItem>
+		</items>
+	</Table>
+
+	<VBox class="sapUiLargeMarginTop sapUiMediumMarginBottom" visible="{= ${viewModel>/sObjectType} === 'CH'}">
+
+		<CheckBox id="chartRiskMap" select="onCheckboxSelect" text="{i18n>generalChartSelectLabelRiskMap}" c:key="P" />
+		<CheckBox id="chartSSU" select="onCheckboxSelect" text="{i18n>generalChartSelectLabelSSU}" c:key="M" />
+		<CheckBox id="chartBI" select="onCheckboxSelect" text="{i18n>generalChartSelectLabelBI}" c:key="M" visible="{viewModel>/bShowIssuesSelectorButton}"/>
+		<CheckBox id="chartRadar" select="onCheckboxSelect" text="{i18n>generalChartSelectLabelIssueRadar}" visible="{viewModel>/bShowIssuesSelectorButton}" c:key="R" />
+		<CheckBox id="chartTrm" select="onCheckboxSelect" text="{i18n>exportTRMChartTitle}" visible="{viewModel>/bShowTRMSelectionButton}" c:key="T" />
+		<CheckBox id="chartRrm" select="onCheckboxSelect" text="{i18n>generalChartSelectLabelRiskResponseMatrix}" visible="{viewModel>/bShowRRMSelectionButton}" c:key="O" />
+	</VBox>
+
+</core:FragmentDefinition>

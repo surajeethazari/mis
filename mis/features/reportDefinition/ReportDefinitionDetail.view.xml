@@ -1,0 +1,302 @@
+<mvc:View
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:core="sap.ui.core"
+	xmlns:c="mis.common.controls"
+	xmlns:l="sap.ui.layout"
+	xmlns:mis="mis.common.controls"
+	controllerName="mis.features.reportDefinition.ReportDefinitionDetail"
+	displayBlock="true"
+	xmlns="sap.m"
+	height="100%">
+	<FlexBox direction="Column" fitContainer="true">
+
+		<!-- Container for header area not in scroll area -->
+		<core:Fragment fragmentName="mis.common.textObject.header.TextObjectHeader"
+					   type="XML" />
+
+		<!-- Container for scroll area -->
+		<FlexBox direction="Row" fitContainer="true" class="misScrollContainerWorkaround">
+			<layoutData>
+			   <FlexItemData growFactor="1"/>
+		   </layoutData>
+
+			<ScrollContainer
+				height="100%"
+				width="100%"
+				horizontal="false"
+				vertical="true"
+				focusable="false">
+				<layoutData>
+				   <FlexItemData growFactor="1"/>
+			   	</layoutData>
+
+				<FlexBox direction="Row" fitContainer="true">
+
+					<VBox class="misDetailsContent">
+						<layoutData>
+						   <FlexItemData growFactor="1"/>
+					   	</layoutData>
+						<f:SimpleForm
+							class="noTitleSimpleForm"
+							visible="{= ${viewModel>/bEditable} === false}"
+							editable="false"
+							layout="ResponsiveGridLayout"
+							labelSpanL="4"
+							labelSpanM="4"
+							adjustLabelSpan="false"
+							emptySpanL="0"
+							emptySpanM="0"
+							columnsL="2"
+							columnsM="2">
+							<f:content>
+								<core:Title />
+
+								<Label text="{i18n>generalDefOwner}"/>
+								<Text text="{Owner}"/>
+
+								<Label text="{i18n>generalStatus}"/>
+								<Text text="{Status}"/>
+
+								<CheckBox text="{i18n>generalExternalReferenceAllowed}" enabled="false" selected="{ExternalReferenceAllowed}" class="misCBRBFullOpacity misTabletCheckboxFix">
+									<layoutData>
+										<l:GridData linebreak="true" indentM="4" indentL="4" indentXL="4" spanM="8" spanL="8" spanXL="8" />
+									</layoutData>
+								</CheckBox>
+
+								<CheckBox text="{i18n>generalManualReportsAllowed}" enabled="false" selected="{ManualReportAllowed}" class="misCBRBFullOpacity misTabletCheckboxFix">
+									<layoutData>
+										<l:GridData linebreak="true" indentM="4" indentL="4" indentXL="4" spanM="8" spanL="8" spanXL="8" />
+									</layoutData>
+								</CheckBox>
+
+								<CheckBox text="{i18n>reportManualSettingOutcomeTrendCheckBoxText}" tooltip="{i18n>reportManualSettingOutcomeTrendCheckBoxText}" enabled="false" selected="{ManualSetOutcomeAndTrendAlllowed}" class="misCBRBFullOpacity misTabletCheckboxFix">
+									<layoutData>
+										<l:GridData linebreak="true" indentM="4" indentL="4" indentXL="4" spanM="8" spanL="8" spanXL="8" />
+									</layoutData>
+								</CheckBox>
+
+								<core:Title/>
+
+								<Label text="{i18n>reportAllowedSolutionLabelText}" tooltip="{i18n>reportAllowedSolutionLabelText}"/>
+								<VBox>
+									<CheckBox text="{i18n>generalAmbitionToAction}" enabled="false" selected="{A2AAllowed}" class="misCBRBFullOpacity misTabletCheckboxFix"/>
+									<CheckBox text="{i18n>generalPartnerReports}" enabled="false" selected="{PRAllowed}" class="misCBRBFullOpacity misTabletCheckboxFix"/>
+									<CheckBox text="{i18n>generalWeeklyReports}" enabled="false" selected="{WRAllowed}" class="misCBRBFullOpacity misTabletCheckboxFix"/>
+								</VBox>
+
+
+								<Label text="{i18n>reportPerspectiveA2ALabelText}" tooltip="{i18n>reportPerspectiveA2ALabelText}"/>
+								<Text visible="{= ${A2AAllowed} === true }"
+									text="{ path: 'A2APerspectives', formatter: '._formatter.formatterMultiplePerspectives' }"/>
+
+								<Label text="{i18n>reportPerspectivePRLabelText}" tooltip="{i18n>reportPerspectivePRLabelText}"/>
+								<Text visible="{= ${PRAllowed} === true }"
+									text="{ path: 'PRPerspectives', formatter: '._formatter.formatterMultiplePerspectives' }"/>
+
+								<Label text="{i18n>reportStrategicPillarA2ALabelText}" tooltip="{i18n>reportStrategicPillarA2ALabelText}"/>
+								<Text visible="{= ${A2AAllowed} === true }"
+									text="{ path: 'A2AStrategicPillars', formatter: '._formatter.formatterMultipleStrategicPillars' }"/>
+
+								<Label text="{i18n>reportStrategicPillarPRLabelText}" tooltip="{i18n>reportStrategicPillarPRLabelText}"/>
+								<Text visible="false"
+									text="{ path: 'PRStrategicPillars', formatter: '._formatter.formatterMultipleStrategicPillars' }"/>
+
+								<Label text="{i18n>reportRecommendedMFLabelText}" tooltip="{i18n>reportRecommendedMFLabelText}"/>
+								<Text text="{RecommendedMeasurementFrequency}"/>
+
+								<Label text="{i18n>reportRecommendedClassificationLabelText}" tooltip="{i18n>reportRecommendedClassificationLabelText}"/>
+								<Text text="{RecommendedClassification}"/>
+
+								<Label text="{i18n>generalWhereUsedLabelText}"/>
+								<VBox>
+									<Link text="{i18n>reportTemplatesLinkText}" press="onReportTemplatesPressed"/>
+									<Link text="{i18n>indicatorIndicatorsLinkText}" press="onPIVReportsPressed"/>
+									<Link text="{i18n>generalAdminofIndLinkText}" press="onIVReportsPressed"/>
+								</VBox>
+
+								<Label text="{i18n>generalLastChange}"/>
+								<HBox>
+									<Text text="{path: 'ChangedAt', type: 'sap.ui.model.type.DateTime', formatOptions: {style:'short'}} · {ChangedByFirstName} {ChangedByLastName}"/>
+									<Link text="{i18n>generalAll}"
+										  class="sapUiSmallMarginBegin allVersionsLink"
+										  press="onShowVersions"
+										  id="testingIDVersionLink"
+										  visible="{viewModel>/bVersionVisible}"/>
+								</HBox>
+
+							</f:content>
+						</f:SimpleForm>
+
+						<f:SimpleForm
+							class="noTitleSimpleForm misSimpleFormEditPaddingFix"
+							visible="{= ${viewModel>/bEditable} === true}"
+							editable="true"
+							layout="ResponsiveGridLayout"
+							labelSpanL="4"
+							labelSpanM="4"
+							adjustLabelSpan="false"
+							emptySpanL="0"
+							emptySpanM="0"
+							columnsL="2"
+							columnsM="2">
+							<f:content>
+								<core:Title />
+
+								<Label text="{i18n>generalDefOwner}" required="true"/>
+								<Select id="defOwner" selectedKey="{OwnerID}" items="{
+									path: '/OwnerVHSet',
+									filters: [ {
+										path: 'CrtMode', operator : 'EQ' , value1: 'C'
+									}]
+								}" forceSelection="false" class="misFormElementMarginFix">
+									<core:Item key="{OwnerID}" text="{Owner}" enabled="{= !${IsObsolete}}" />
+								</Select>
+
+								<Label text="{i18n>generalStatus}"/>
+								<Text text="{Status}"/>
+
+								<Label text=""/>
+								<mis:ValueStateGrid vSpacing="0" hSpacing="0" class="misValueStateGrid">
+									<CheckBox text="{i18n>generalExternalReferenceAllowed}" selected="{ExternalReferenceAllowed}">
+										<layoutData>
+											<l:GridData linebreak="true" indentL="0" indentM="12" spanM="12" spanL="12"/>
+										</layoutData>
+									</CheckBox>
+									<CheckBox text="{i18n>generalManualReportsAllowed}" selected="{ManualReportAllowed}">
+										<layoutData>
+											<l:GridData linebreak="true" indentL="0" indentM="12" spanM="12" spanL="12"/>
+										</layoutData>
+									</CheckBox>
+									<CheckBox text="{i18n>indicatorManOutcomeTrendAllowedCheckBoxText}" selected="{ManualSetOutcomeAndTrendAlllowed}">
+										<layoutData>
+											<l:GridData linebreak="false" indentL="0" indentM="12" spanM="12" spanL="12"/>
+										</layoutData>
+									</CheckBox>
+								</mis:ValueStateGrid>
+
+								<core:Title/>
+
+								<Label text="{i18n>generalAllowedMISSolution}" tooltip="{i18n>generalAllowedMISSolution}" required="true"/>
+								<mis:ValueStateGrid vSpacing="0" hSpacing="0" dummyPropForValueState="{= ${A2AAllowed} === true &amp;&amp; ${WRAllowed} === true &amp;&amp; ${PRAllowed} === true}" class="misFormElementMarginFix">
+									<CheckBox text="{i18n>generalAmbitionToAction}" selected="{A2AAllowed}">
+										<layoutData>
+											<l:GridData linebreak="true" indentL="0" indentM="12" spanM="12" spanL="12"/>
+										</layoutData>
+									</CheckBox>
+									<CheckBox text="{i18n>generalPartnerReports}" selected="{PRAllowed}">
+										<layoutData>
+											<l:GridData linebreak="true" indentL="0" indentM="12" spanM="12" spanL="12"/>
+										</layoutData>
+									</CheckBox>
+									<CheckBox text="{i18n>generalWeeklyReports}" selected="{WRAllowed}">
+										<layoutData>
+											<l:GridData linebreak="false" indentL="0" indentM="12" spanM="12" spanL="12"/>
+										</layoutData>
+									</CheckBox>
+								</mis:ValueStateGrid>
+
+								<Label text="{i18n>reportPerspectiveA2ALabelText}" tooltip="{i18n>reportPerspectiveA2ALabelText}" required="true"/>
+								<mis:ValueStateGrid vSpacing="0" hSpacing="0" dummyPropForValueState="{= ${A2APerspectives}.length > 0  }" visible="{= ${A2AAllowed} === true }" class="misFormElementMarginFix">
+									<MultiComboBox
+										selectedKeys="{viewModel>/aA2APerspectivesSelectedKeys}"
+									  	items="{
+												path: '/PerspectiveVHSet',
+												filters : [
+											        { path : 'MISSolution', operator : 'EQ', value1 : 'A2A'},
+											        { path : 'PeriodID', operator : 'EQ', value1 : 'CURRENT'}
+											    ]
+											}">
+										<core:Item key="{PerspectiveID}" text="{Perspective}"/>
+										<layoutData>
+											<l:GridData linebreak="false" indentL="0" indentM="12" spanM="12" spanL="12"/>
+										</layoutData>
+									</MultiComboBox>
+								</mis:ValueStateGrid>
+
+								<Label text="{i18n>reportPerspectivePRLabelText}" tooltip="{i18n>reportPerspectivePRLabelText}" required="true"/>
+								<mis:ValueStateGrid vSpacing="0" hSpacing="0" dummyPropForValueState="{= ${PRPerspectives}.length > 0 }" visible="{= ${PRAllowed} === true }" class="misFormElementMarginFix">
+									<MultiComboBox
+										selectedKeys="{viewModel>/aPRPerspectivesSelectedKeys}"
+									  	items="{
+												path: '/PerspectiveVHSet',
+												filters : [
+											        { path : 'MISSolution', operator : 'EQ', value1 : 'PR'},
+											        { path : 'PeriodID', operator : 'EQ', value1 : 'CURRENT'}
+											    ]
+											}">
+										<core:Item key="{PerspectiveID}" text="{Perspective}"/>
+										<layoutData>
+											<l:GridData linebreak="false" indentL="0" indentM="12" spanM="12" spanL="12"/>
+										</layoutData>
+									</MultiComboBox>
+								</mis:ValueStateGrid>
+
+								<Label text="{i18n>reportStrategicPillarA2ALabelText}" tooltip="{i18n>reportStrategicPillarA2ALabelText}" required="true"/>
+								<mis:ValueStateGrid vSpacing="0" hSpacing="0" dummyPropForValueState="{= ${A2AStrategicPillars}.length > 0  }" visible="{= ${A2AAllowed} === true }" class="misFormElementMarginFix">
+									<MultiComboBox
+										selectedKeys="{viewModel>/aA2AStrategicPillarsSelectedKeys}"
+									  	items="{
+												path: '/StrategicPillarVHSet',
+												filters : [
+											        { path : 'MISSolutionID', operator : 'EQ', value1 : 'A2A'}
+											    ]
+											}">
+										<core:Item key="{StrategicPillarID}" text="{StrategicPillar}"/>
+										<layoutData>
+											<l:GridData linebreak="false" indentL="0" indentM="12" spanM="12" spanL="12"/>
+										</layoutData>
+									</MultiComboBox>
+								</mis:ValueStateGrid>
+
+								<Label text="{i18n>reportStrategicPillarA2ALabelText}" tooltip="{i18n>reportStrategicPillarA2ALabelText}" required="true"/>
+								<mis:ValueStateGrid vSpacing="0" hSpacing="0" dummyPropForValueState="{= ${PRStrategicPillars}.length > 0  }" visible="false" class="misFormElementMarginFix">
+									<MultiComboBox
+										selectedKeys="{viewModel>/aPRStrategicPillarsSelectedKeys}"
+									  	items="{
+												path: '/StrategicPillarVHSet',
+												filters : [
+											        { path : 'MISSolutionID', operator : 'EQ', value1 : 'A2A'}
+											    ]
+											}">
+										<core:Item key="{StrategicPillarID}" text="{StrategicPillar}"/>
+										<layoutData>
+											<l:GridData linebreak="false" indentL="0" indentM="12" spanM="12" spanL="12"/>
+										</layoutData>
+									</MultiComboBox>
+								</mis:ValueStateGrid>
+
+								<Label text="{i18n>reportRecommendedMFLabelText}" tooltip="{i18n>reportRecommendedMFLabelText}" required="true"/>
+								<Select selectedKey="{RecommendedMeasurementFrequencyID}" items="{/RecommendedMeasurementFrequencyVHSet}" forceSelection="false" class="misFormElementMarginFix">
+									<core:Item key="{RecommendedMeasurementFrequencyID}" text="{RecommendedMeasurementFrequency}" />
+								</Select>
+
+								<Label text="{i18n>reportRecommendedClassificationLabelText}" tooltip="{i18n>reportRecommendedClassificationLabelText}" required="true"/>
+								<Select selectedKey="{RecommendedClassificationID}" items="{/ClassificationVHSet}" forceSelection="false" class="misFormElementMarginFix">
+									<core:Item key="{ClassificationID}" text="{Classification}" />
+								</Select>
+
+							</f:content>
+						</f:SimpleForm>
+
+
+						<Label text="{i18n>generalDescription}" required="{viewModel>/bEditable}"/>
+						<c:RTE id="description" value="{Description}" editable="{= ${viewModel>/bEditable} &amp;&amp; !${device>/misMobile} }" disabled="{= ${viewModel>/bEditable} &amp;&amp; ${device>/misMobile} }" />
+
+
+						<Label text="{i18n>reportOutcomeTrendRulesTitleText}" class="sapUiMediumMarginTop"/>
+						<c:RTE id="outcometrendrules" value="{OutcomeAndTrendRules}" editable="{= ${viewModel>/bEditable} &amp;&amp; !${device>/misMobile} }" disabled="{= ${viewModel>/bEditable} &amp;&amp; ${device>/misMobile} }" />
+					</VBox>
+				</FlexBox>
+
+				<c:Footer additionalText="{i18n>generalCopyrightText}  - {i18n>misVersion}">
+					<core:Item key="{i18n>generalObjectCounter}: " text="{AccessCount/AccessCounter}" />
+					<core:Item key="{i18n>generalLastChange}: " text="{path: 'ChangedAt', type: 'sap.ui.model.type.DateTime', formatOptions: {style:'short'}} · {ChangedByFirstName} {ChangedByLastName}" />
+				</c:Footer>
+
+			</ScrollContainer>
+
+		</FlexBox>
+	</FlexBox>
+
+</mvc:View>

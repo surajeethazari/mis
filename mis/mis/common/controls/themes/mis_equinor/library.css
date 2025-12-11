@@ -1,0 +1,1148 @@
+.footerArea {
+  font-size: 0.75rem;
+  color: #323334;
+}
+.footerArea-minimizable {
+  position: absolute;
+  background-color: #FFFFFF;
+  width: 100%;
+  transition: bottom 0.3s ease-out;
+}
+.footerArea-minimized {
+  bottom: -100px;
+}
+.footerArea-expanded {
+  bottom: 0;
+  padding-top: 1rem;
+}
+.footerAreaItems {
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+.footerAreaItemSeparator {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+.footerAreaAdditionalText {
+  text-align: center;
+}
+.orgHierarchy .sapMSLIImgIcon {
+  width: 1.5em;
+  padding-left: 0.6rem;
+  font-size: 0.875rem;
+}
+.orgHierarchy-L1 .sapMLIBContent {
+  padding-left: 2.1rem;
+}
+.orgHierarchy-L2 .sapMLIBContent {
+  padding-left: 3.1rem;
+}
+.orgHierarchy-Breadcrumb {
+  font-weight: bold;
+}
+.sapUiBody .orgHierarchy .sapMLIBHoverable:hover {
+  background-color: #F2F2F2;
+}
+.sapUiTheme-mis_equinor .orgHierarchy .sapMLIBActive .sapUiIcon::before,
+.orgHierarchy .sapMLIBActive .sapMSLITitleOnly {
+  color: black;
+}
+.misRiskIssueRadar {
+  width: 100%;
+  height: 100%;
+}
+.misRiskIssueRadar:not(.misZoomableChart) {
+  text-align: center;
+}
+.misZoomableChart {
+  cursor: pointer;
+}
+.sapMISMessageNavigationItemCount {
+  text-shadow: 1px 1px 2px white;
+  position: absolute;
+  top: 0.55rem;
+  left: 0.75rem;
+}
+.sapCDValueStateError {
+  border: 2px solid #e52929;
+}
+.sapCDValueStateWarning {
+  border: 2px solid orange;
+}
+.misInfo {
+  font-size: 0.875rem;
+  display: inline-block;
+}
+.misInfoIcon {
+  vertical-align: text-bottom;
+  line-height: 1rem;
+}
+.misQuickEditTableViewSettings.sapMDialog.sapMDialog-CTX.sapMDialogHorScrollDisabled.sapMDialogVerScrollDisabled .sapMDialogScrollCont.sapMDialogStretchContent {
+  height: 100%;
+}
+.misQuickEditTable .sapMListTblHeaderCell {
+  white-space: nowrap;
+}
+.misQuickEditTable .sapMLnk.sapMLnkWrapping {
+  display: inline-block;
+  max-width: 33vw;
+  text-overflow: ellipsis;
+  vertical-align: text-bottom;
+}
+/* commented entries would lead to indicator style like in the sap.ui.table.Table */
+.misColumnSortedAscending,
+.misColumnSortedDescending {
+  /* position: relative; */
+}
+.misColumnSortedAscending::after,
+.misColumnSortedDescending::after {
+  color: #666666;
+  content: "";
+  /* position: absolute; */
+  /* right: 0; */
+  font-family: SAP-Icons;
+  font-size: 0.75rem;
+  /* padding-right: 0.375rem; */
+  padding-left: 0.375rem;
+}
+.misColumnSortedAscending::after {
+  content: "\e1fd";
+}
+.misColumnSortedDescending::after {
+  content: "\e1fc";
+}
+.misHideableContent {
+  transition: height 1s ease;
+  overflow: hidden;
+}
+.misReportVariables .misVariablesBetweenSpacer {
+  line-height: 3rem;
+}
+.sapUiSizeCompact .sapUiForm .misReportVariables .sapMCbBg {
+  left: 0.5rem;
+}
+.misReportVariables .misVariableSelectInputContainer {
+  height: auto;
+}
+.misReportVariables .misPseudoRadioButton .sapMCbBg {
+  border-radius: 2rem;
+  border-width: 1px;
+  width: 0.9rem;
+  height: 0.9rem;
+}
+.misReportVariables .misPseudoRadioButton .sapMCbBg.sapMCbMarkChecked:before {
+  content: "\e255";
+  color: #808080;
+  font-family: "SAP-icons";
+  position: relative;
+  font-size: 0.45rem;
+  left: 0.22rem;
+  top: 0.0925rem;
+}
+html[data-sap-ui-browser^="ie"] .misReportVariables .misPseudoRadioButton .sapMCbBg.sapMCbMarkChecked:before {
+  left: 0.03rem;
+}
+.misVariable.misReadOnlyVariable .sapMInputBaseInner {
+  border: 0px solid #bfbfbf;
+  background: transparent;
+}
+.misVariable.misReadOnlyVariable .sapMMultiInputBorder {
+  border: 0px solid #bfbfbf;
+  background: transparent;
+}
+.misVariable.misReadOnlyVariable .sapMInputBaseDisabled {
+  opacity: 1;
+}
+.misVariable {
+  transition: opacity 350ms ease;
+}
+/****** Value Help Dialog ******/
+.misVariableDialog.sapMDialog .sapMDialogScroll {
+  height: 100%;
+}
+.misVariableDialog.sapMDialog .sapMDialogScrollCont {
+  height: calc(100% - 5rem);
+}
+.misVariableDialog.sapMDialog .misSearchLabel {
+  font-size: 1.25rem;
+  line-height: 2rem;
+  margin-right: 1rem;
+}
+.misVariableDialog.sapMDialog .misVariablesBetweenSpacer {
+  line-height: 2rem;
+  margin: 0px 0.5rem;
+}
+.misVariableDialog.sapMDialog .misVariablesInterval {
+  width: 60%;
+  transform: translate(33%, 1rem) scale(1.5);
+}
+.misVariableDialog.sapMDialog .misSearchField {
+  margin-right: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.misVariableDialog.sapMDialog .misSearchButton {
+  margin-bottom: 0.75rem;
+}
+.misVariableDialog.sapMDialog .misRVTreeContent {
+  flex: none;
+  align-self: center;
+  padding-top: 3px;
+}
+.styledSelect.sapMSlt {
+  background-color: #FFFFFF;
+}
+.styledSelect.sapMSlt > .sapMSltArrow {
+  background-color: transparent;
+  color: #000000;
+  font-size: 0.7rem;
+  line-height: 1.4rem;
+}
+.styledSelect.sapMSlt .sapMSltLabel {
+  font-size: 0.85rem;
+  padding-top: 1px;
+  color: #000000;
+  padding-left: calc(0.3rem + 4px);
+  padding-right: calc(0.3rem + 4px);
+}
+.styledSelect.sapMSlt .sapMSltNative {
+  padding-right: 1.2rem;
+}
+.styledSelect.sapMSlt.sapMSltPressed {
+  background-color: #E6E5E6;
+}
+.styledSelect.sapMSlt.sapMSltPressed > .sapMSltArrow {
+  background-color: transparent;
+}
+.styledSelect.sapMSlt.sapMSltPressed > .sapMSltArrow:before {
+  color: #000000;
+}
+.styledSelect.sapMSlt.sapMSltHoverable:hover {
+  border-color: #E6E5E6;
+  background-color: #E6E5E6;
+}
+.styledSelect.sapMSlt.sapMSltHoverable:hover > .sapMSltArrow {
+  background-color: transparent;
+}
+html.sap-desktop .styledSelect.sapMSltPressed:not(.sapMSltDisabled) {
+  border-color: #E6E5E6;
+}
+html.sap-desktop .styledSelect.sapMSltPressed:not(.sapMSltDisabled):focus {
+  border-color: #E6E5E6;
+}
+html.sap-desktop .styledSelect.sapMSlt:not(.sapMSltDisabled):focus {
+  border-color: #E6E5E6;
+}
+div.styledSelectPopover.sapMSltPicker {
+  box-shadow: 0 0 0 0 #000000;
+  border: 1px solid #E6E5E6;
+  border-top-width: 0;
+}
+div.styledSelectPopover.sapMSltPicker .sapMSelectListItem {
+  font-size: 0.85rem;
+  padding-left: 0.6rem;
+  padding-right: 0.3rem;
+}
+.misPrefixedLink {
+  max-width: 100%;
+  font-size: 0.875rem;
+  font-family: Equinor, 'Lucida Sans', Arial, Helvetica, sans-serif;
+  line-height: normal;
+  text-align: left;
+  display: inline-block;
+  box-sizing: border-box;
+  white-space: pre-line;
+  word-wrap: break-word;
+  cursor: text;
+  color: #333;
+  text-decoration: none;
+}
+.misPrefixedLink .misPrefixedLinkPrePrefix {
+  cursor: pointer;
+}
+.misPrefixedLink .sapMLnk {
+  display: inline;
+  white-space: pre-line;
+}
+.misPrefixedLink.misPrefixedLinkNoWrap {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  word-wrap: normal;
+  overflow: hidden;
+}
+.misPrefixedLink.misPrefixedLinkNoWrap .sapMLnk {
+  white-space: nowrap;
+}
+.misPrefixedLink a {
+  vertical-align: middle;
+}
+.misPrefixedLink a > .misTextIcon {
+  cursor: pointer;
+}
+.misPrefixedLink a > .misTextIcon:hover {
+  background-color: #666;
+}
+.misPrefixedLink .misTextIcon {
+  vertical-align: top;
+  margin-bottom: 0.5em;
+}
+.misPrefixedLink .misPrefixedLinkPrePrefix {
+  position: relative;
+  top: 0px;
+}
+.misPrefixedLink .misPrefixedLinkPrefix {
+  position: relative;
+  top: 0px;
+}
+.misPrefixedLink .misPrefixedLinkSeparator {
+  position: relative;
+  top: 0px;
+}
+.misPrefixedLink .misPrefixedLinkLink {
+  position: relative;
+  top: 0px;
+  word-break: break-word;
+}
+.misPrefixedLink .misPrefixedLinkPostfix {
+  position: relative;
+  top: 0px;
+  font-size: 0.8rem;
+  font-weight: lighter;
+}
+.misPrefixedLink .misPrefixedLinkPostfixSeparator {
+  position: relative;
+  top: 0px;
+  font-size: 0.8rem;
+  font-weight: lighter;
+}
+.scorecard-entries .misPrefixedLink .misTextIcon {
+  vertical-align: top;
+}
+.misActionButton {
+  user-select: none;
+  outline-width: 0;
+  cursor: pointer;
+  height: 1.625rem;
+  font-family: Equinor, 'Lucida Sans', Arial, Helvetica, sans-serif;
+  font-size: 0.85rem;
+  color: #666666;
+  padding-top: 0rem;
+  padding-bottom: 0rem;
+  padding-left: 0.4rem;
+  padding-right: 0.6rem;
+  background-image: none;
+  background: transparent;
+  border-color: transparent;
+  border-radius: 0.125rem;
+}
+.misActionButton .misActionButtonSingleIcon {
+  width: 1rem;
+  cursor: pointer;
+  margin-right: 2px;
+}
+.misActionButton .misActionIcon {
+  transition: opacity 500ms ease, transform 500ms ease;
+  margin-left: 0.5rem;
+  width: 1rem;
+  opacity: 0;
+}
+.misActionButton .misActionIcon.misActionIconNone {
+  display: inline-block;
+}
+.misActionButton .misActionIcon.misActionIconSuccess {
+  color: green;
+}
+.misActionButton .misActionIcon.misActionIconFailure {
+  color: red;
+}
+.misActionButton:hover {
+  color: white;
+  background-color: #FF033D;
+}
+.misActionButton:hover .misActionIcon {
+  background-image: radial-gradient(white 0%, transparent 70%);
+}
+.misActionButton:focus {
+  outline: 1px dotted white;
+  outline-offset: -3px;
+}
+.misActionButton[disabled="disabled"] {
+  color: #c3c3c3;
+}
+.misActionButton[disabled="disabled"]:hover {
+  color: #c3c3c3;
+  background-color: inherit;
+  cursor: auto;
+}
+.misActionButton[disabled="disabled"]:hover .misActionIcon {
+  background-image: none;
+}
+.misActionButton.misSuccess .misActionIcon.misActionIconSuccess {
+  display: inline-block;
+  transform: scale(2) rotate(360deg);
+  opacity: 1;
+}
+.misActionButton.misFailure .misActionIcon.misActionIconFailure {
+  display: inline-block;
+  transform: scale(2) rotate(360deg);
+  opacity: 1;
+}
+.misActionButtonPopup {
+  padding: 0.75rem 1rem;
+  border-radius: 0.15rem;
+}
+.misActionButtonPopup.misSuccess {
+  font-size: 0.875rem;
+  background: #363e43;
+  text-shadow: 0 0.0625rem #000000;
+  color: white;
+  box-shadow: 0 0.125rem 2.75rem 0.125rem rgba(0, 0, 0, 0.5), 0 0.25rem 0.25rem 0 rgba(0, 0, 0, 0.15);
+}
+.misActionButtonPopup.misFailure {
+  background-color: #e99;
+}
+/* hide wad bw helper table for autmatic Indicator Results */
+.resultTypeAutomatic #sapbi_snippet_MIS_STATUS {
+  display: none;
+}
+/* basic stling for excel export */
+.resultTypeManualExcel td span {
+  position: initial!important;
+}
+.resultTypeManualExcel table {
+  border-left-width: 0px;
+  border-right-width: 0px;
+  border-top-color: #8c8c8c;
+  border-bottom-width: 0px;
+  border-left-color: #8c8c8c;
+  border-bottom-color: #8c8c8c;
+  border-right-color: #8c8c8c;
+  border-top-width: 1px;
+}
+.resultTypeManualExcel td {
+  font-size: 11px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: normal;
+  color: #222;
+  font-style: normal;
+}
+.resultTypeManualExcel tr:nth-child(2n) {
+  background-color: #d4d4d4;
+}
+.resultTypeManualExcel td {
+  height: 15px !important;
+  border-right: #8c8c8c 0px solid;
+  border-bottom: #8c8c8c 1px solid;
+}
+.misTagSearch {
+  height: 100%;
+  font-size: 0.875rem;
+  font-family: Equinor, 'Lucida Sans', Arial, Helvetica, sans-serif;
+  line-height: normal;
+}
+.misTagSearch .misTagSearchInput {
+  display: inline-block;
+  margin-right: 0.2rem;
+}
+.misTagSearch button {
+  text-align: center;
+  vertical-align: bottom;
+  color: #FFFFFF;
+  background-color: #FF033D;
+  border-color: transparent;
+  cursor: pointer;
+}
+.misTagSearch button:hover {
+  background-color: #B50C30;
+}
+.misTagSearch .sapMI {
+  height: 1rem;
+}
+.misTagSearch .misTagSearchText {
+  height: 4rem;
+  padding: 1rem;
+}
+.misTagSearch .misTagSearchOptions {
+  height: 3rem;
+  padding: 0.5rem 1rem;
+}
+.misTagSearch .misTokens {
+  height: calc(100% - 12rem);
+  overflow: auto;
+}
+.misTagSearch .misTokens .sapMToken {
+  padding-left: 0.5rem;
+  padding-bottom: 0.2rem;
+  padding-top: 0.1rem;
+  height: auto;
+  margin: 0.2rem 0.2rem;
+  display: inline-block;
+}
+.misTagSearch .misTagSearchInput {
+  width: calc(100% - 3rem);
+}
+.misTagSearch button {
+  width: 2.6rem;
+  height: 1.6rem;
+  text-align: center;
+  vertical-align: bottom;
+  margin-bottom: 0.2rem;
+}
+.misTagSearch .misTokens {
+  min-height: 4rem;
+}
+.sapUiSizeCozy .misTagSearch .misTagSearchInput {
+  width: calc(100% - 3.75rem);
+}
+.sapUiSizeCozy .misTagSearch button {
+  width: 3.5rem;
+  height: 2.5rem;
+  margin-bottom: 0.25rem;
+}
+.sapUiSizeCozy .misTagSearch .misTokens {
+  min-height: 5rem;
+}
+.misQuickEditTableViewSettings .misTagSearch .misTagSearchInput {
+  margin-left: 1.25rem;
+  width: calc(100% - 6rem);
+}
+.sapUiSizeCozy .misQuickEditTableViewSettings .misTagSearch .misTagSearchInput {
+  margin-left: 1.25rem;
+  width: calc(100% - 6.75rem);
+}
+.misTagSearchDialog .misTagSearch .misTagSearchInput {
+  margin-left: 1.25rem;
+  width: calc(100% - 5.25rem);
+}
+.sapUiSizeCozy .misTagSearchDialog .misTagSearch .misTagSearchInput {
+  margin-left: 1.25rem;
+  width: calc(100% - 7rem);
+}
+.misRangeSlider {
+  font-size: 0.875rem;
+}
+.misRangeSlider .misRangeSliderLabels {
+  height: 1.25em;
+  line-height: 1.25em;
+  vertical-align: bottom;
+  display: flex;
+  justify-content: space-between;
+  overflow: visible;
+  user-select: none;
+}
+.misRangeSlider .misHandleTooltip {
+  white-space: nowrap;
+  position: absolute;
+  background-color: white;
+  border: 1px solid #999;
+  padding: 2px 4px 0px 4px;
+  transition: all 400ms ease;
+}
+.misRangeSlider .sapMSliderTooltipContainer,
+.misRangeSlider .sapMSliderLabels,
+.misRangeSlider .sapMSliderTickLabel {
+  display: none !important;
+}
+.misRangeSlider .sapMSliderTick {
+  border-left-color: #333333;
+}
+/** IE Fixes **/
+html[data-sap-ui-browser="ie11"] .misRangeSlider .misRangeSliderLabels span:nth-of-type(1) {
+  position: absolute;
+  left: 0px;
+}
+html[data-sap-ui-browser="ie11"] .misRangeSlider .misRangeSliderLabels span:nth-of-type(2) {
+  position: absolute;
+  right: 0px;
+}
+.misSimpleFlex {
+  display: flex;
+}
+.misRichTextEditor {
+  position: relative;
+  /** Needed to position the expand button as "absolute" **/
+}
+.misRichTextEditor > textarea {
+  visibility: hidden;
+  /** Hide HTML in textarea while TinyMCE is rendering **/
+}
+.misRichTextEditor .mce-path {
+  padding: 0 8px;
+  display: none;
+}
+.misRichTextEditor .mce-statusbar.mce-panel {
+  border-width: 0 !important;
+  background-color: transparent;
+}
+.misRichTextEditor .mce-branding {
+  display: none;
+}
+.misRichTextEditor.misRTEDisabled .mce-statusbar {
+  display: none;
+}
+.misRichTextEditor.misRTEDisabled .mce-tinymce {
+  height: 100%;
+}
+.misRichTextEditor.misRTEDisabled:after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(240, 240, 240, 0.5);
+  position: absolute;
+  top: 0;
+}
+.misRiskImpactTable {
+  margin: 0.5rem 0;
+  color: #333;
+}
+.misRiskImpactTable th {
+  text-align: right;
+  padding: 0.2rem 0 0.25rem 0.5rem;
+  white-space: pre-wrap;
+  color: #666;
+  text-transform: uppercase;
+  font-size: 0.6rem;
+}
+.misRiskImpactTable th .sapMLabel {
+  font-weight: bold;
+}
+.misRiskImpactTable td {
+  text-align: right;
+}
+.misRiskImpactTable td,
+.misRiskImpactTable th {
+  padding: 0px 0.5rem;
+}
+.misRiskImpactTable .misIcon {
+  font-family: 'SAP-icons';
+  font-size: 0.6rem;
+  color: #666;
+}
+.misRiskAnalysisTable {
+  width: 100%;
+  font-size: 0.9rem;
+  border-collapse: collapse;
+  border-bottom: 1px solid #CCCCCC;
+  margin-bottom: 1rem;
+  margin-top: 1rem;
+}
+.misRiskAnalysisTable th.misExternalHeader {
+  text-align: left;
+  border-top: 0px solid transparent;
+  line-height: normal;
+  padding: 0;
+}
+.misRiskAnalysisTable .misRiskHelpText,
+.misRiskAnalysisTable .misRiskHelpLink {
+  margin-bottom: -11px;
+  margin-left: 0.5rem;
+}
+.misRiskAnalysisTable .misRiskHelpLink,
+.misRiskAnalysisTable .misRiskHelpLink.sapMLnk:not(.misPrefixedLinkLink) {
+  color: #FF1243;
+}
+.misRiskAnalysisTable th,
+.misRiskAnalysisTable td {
+  border-top: 1px solid #CCCCCC;
+  text-align: right;
+}
+.misRiskAnalysisTable td {
+  line-height: 2rem;
+  padding: 0 0.5rem;
+}
+.misRiskAnalysisTable td .sapUiIcon {
+  line-height: 2rem;
+}
+.misRiskAnalysisTable td .sapUiIcon {
+  line-height: 2rem;
+}
+.misRiskAnalysisTable th {
+  line-height: 1.4rem;
+  padding: 0.3rem 0.5rem;
+  color: #666666;
+  font-size: 0.85rem;
+  font-weight: normal;
+  white-space: pre-wrap;
+  text-align: right;
+}
+.misRiskAnalysisTable tr.misHeader {
+  background-color: #F7F7F7;
+}
+.misRiskAnalysisTable tr.misFigures {
+  /* background-color: rgb(254, 245, 239); */
+  background-color: #ecf6fb;
+}
+.misRiskAnalysisTable.misShareOnly.misMonetary .misImpact {
+  display: none;
+}
+.misRiskAnalysisTable .misTitles {
+  /* min-width: 11rem; */
+  text-align: left;
+  color: #666666;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  padding-top: 2px;
+  white-space: nowrap;
+}
+.misRiskAnalysisTable .misIconSpace {
+  display: inline-block;
+  width: 0.75rem;
+  text-align: left;
+  font-size: 0.5rem !important;
+  vertical-align: bottom;
+}
+.misRiskAnalysisTable td.misImpact {
+  padding: 0rem !important;
+}
+.misRiskAnalysisTable td.misProbability {
+  padding: 0rem !important;
+}
+.misRiskAnalysisTableWideScreen thead > tr.misHeader th.misTitles {
+  width: 0.75rem;
+}
+.misRiskAnalysisTableWideScreen thead > tr.misHeader th.misImpactFullShare,
+.misRiskAnalysisTableWideScreen thead > tr.misHeader th.misImpact {
+  width: 6.5rem;
+}
+.misRiskAnalysisTableWideScreen thead > tr.misHeader th.misProbability {
+  width: 4rem;
+}
+.misPanel {
+  transition: height ease 1s;
+  padding-top: 32px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.misPanel:focus {
+  outline: 0px solid transparent;
+}
+.misPanel.misPanelExpanded > .misPanelButton {
+  transform: rotate(90deg);
+}
+.misPanel.misPanelExpanded > :not(.misPanelButton):not(.misPanelTitle) {
+  opacity: 1;
+}
+.misPanel.misPanelCollapsed > :not(.misPanelButton):not(.misPanelTitle) {
+  opacity: 0;
+}
+.misPanel > :not(.misPanelButton):not(.misPanelTitle) {
+  transition: opacity ease 1s;
+}
+.misPanel > .misPanelButton,
+.misPanel > .misPanelTitle {
+  position: absolute;
+  top: 0;
+  line-height: 32px;
+  transition: transform ease 1s;
+}
+.misPanel > .misPanelButton {
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  text-align: center;
+  font-size: 1.25rem;
+}
+.misPanel > .misPanelButton::before {
+  content: "\e0e3";
+  font-family: SAP-icons;
+}
+.misPanel > .misPanelTitle {
+  left: 32px;
+  font-size: 1.25rem;
+}
+html:not(.misMobile) .sapMList.misDragDropEnabled [data-sap-ui-draggable=true] {
+  cursor: move;
+  cursor: grab;
+}
+html:not(.misMobile) .sapMList.misDragDropEnabled table {
+  table-layout: auto;
+}
+html:not(.misMobile) .sapMList.misDragDropEnabled .sapMListTblHighlightCell {
+  width: 2rem;
+}
+html:not(.misMobile) .sapMList.misDragDropEnabled .sapMListTblHighlightCell::before {
+  content: "\00E1FA";
+  font-family: 'SAP-icons';
+  margin-left: 1rem;
+}
+html:not(.misMobile) .sapMList.misDragDropEnabled .sapMListTblRow:hover {
+  background-color: rgba(255, 3, 29, 0.09);
+}
+/*
+// No Support for Drag And Drop on mobile
+html.misMobile .sapMList.misDragDropEnabled {}
+*/
+.misAppLayout {
+  display: grid;
+  grid-template-areas: "n c";
+  grid-template-columns: 2.5rem 1fr;
+  box-sizing: border-box;
+  height: 100%;
+  width: 100%;
+  background: aliceblue;
+}
+.misAppLayout .misAppLayoutNavigation {
+  grid-area: n;
+}
+.misAppLayout .misAppLayoutContent {
+  grid-area: c;
+  overflow: hidden;
+}
+.misAppLayout .misAppLayoutContent > .sapUiView {
+  height: 100%;
+  box-sizing: border-box;
+}
+.misAppLayout .misAppLayoutContent > .misSolutionView,
+.misAppLayout .misAppLayoutContent > .misMyAreaView {
+  padding-left: 0.5rem;
+}
+.misNavigationBlockLayer {
+  display: none;
+}
+.misNavigationBlockLayer.misExpanded,
+.misNavigationBlockLayer.misActive {
+  content: "";
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  z-index: 1;
+}
+.misNavigationSubMenu {
+  opacity: 0;
+  transition: opacity ease 300ms;
+  background-color: white;
+  border-top: 1px solid #ccc;
+  border-right: 1px solid #ccc;
+  top: calc(2*2.5rem);
+  bottom: 0;
+  width: 15rem;
+  transition: left ease 300ms;
+}
+.misNavigationSubMenu.misActive {
+  opacity: 1;
+  position: fixed;
+  z-index: 2;
+}
+.misNavigationSubMenu.misActive {
+  left: 2.5rem;
+}
+.misNavigationSubMenu.misActive.misExpanded {
+  left: 15rem;
+}
+.misNavigationItem.misTextNavigationItem {
+  width: 100%;
+  line-height: 2.5rem;
+  justify-content: start;
+  padding-left: 1rem;
+  box-sizing: border-box;
+  font-size: 0.875rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: inline-block;
+  user-select: none;
+}
+.misNavigation {
+  width: 2.5rem;
+  position: absolute;
+  z-index: 3;
+  transition: width ease 300ms;
+  height: 100%;
+  box-sizing: border-box;
+  padding-bottom: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid #ccc;
+  outline: none;
+  background-color: white;
+  overflow: hidden;
+}
+.misNavigation.misExpanded {
+  width: 15rem;
+}
+.misNavigation .misNavigationTop,
+.misNavigation .misNavigationBottom {
+  display: flex;
+  flex-direction: column;
+}
+.misNavigation .misNavigationTop::after {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 0;
+  top: calc(2*2.5rem);
+  height: calc(100% - calc(2*2.5rem));
+  width: 2.5rem;
+  box-sizing: border-box;
+  border-right: 1px solid #ccc;
+  z-index: -1;
+}
+.misNavigation .misNavigationItem.misHomeItem {
+  height: calc(2*2.5rem);
+}
+.misNavigation .misNavigationItem.misHomeItem .misCollapsedContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: calc(2*2.5rem);
+}
+.misNavigation .misNavigationItem.misHomeItem .misCollapsedContent img {
+  width: 70%;
+  height: auto;
+}
+.misNavigation .misNavigationItem.misHomeItem .misCollapsedContent .sapUiIcon:hover {
+  background-color: #F2F2F2;
+}
+.misNavigation .misNavigationItem.misHomeItem .misExpandedContent {
+  display: none;
+}
+.misNavigation .misNavigationItem.misHomeItem:hover {
+  background-color: transparent;
+}
+.misNavigation .misNavigationItem.misHomeItem.misActive,
+.misNavigation .misNavigationItem.misHomeItem.misActive:hover,
+.misNavigation .misNavigationItem.misHomeItem.misSelected,
+.misNavigation .misNavigationItem.misHomeItem.misSelected:hover {
+  color: black;
+  background-color: transparent;
+}
+.misNavigation.misExpanded .misNavigationItem.misHomeItem .misCollapsedContent {
+  display: none;
+}
+.misNavigation.misExpanded .misNavigationItem.misHomeItem .misExpandedContent {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 15rem;
+  height: calc(2*2.5rem);
+  padding-left: 0;
+}
+.misNavigation.misExpanded .misNavigationItem.misHomeItem .misExpandedContent img {
+  width: 75%;
+  height: auto;
+  border-right: 1px solid transparent;
+}
+.misNavigation .misNavigationItem.misMessageNavigationItem,
+.misNavigation .misNavigationItem.misMessageNavigationItem.misActive,
+.misNavigation .misNavigationItem.misMessageNavigationItem.misActive:hover,
+.misNavigation .misNavigationItem.misMessageNavigationItem.misSelected,
+.misNavigation .misNavigationItem.misMessageNavigationItem.misSelected:hover {
+  color: #FF033D;
+}
+.misNavigation .misNavigationItem.misMessageNavigationItem .sapMText,
+.misNavigation .misNavigationItem.misMessageNavigationItem.misActive .sapMText,
+.misNavigation .misNavigationItem.misMessageNavigationItem.misActive:hover .sapMText,
+.misNavigation .misNavigationItem.misMessageNavigationItem.misSelected .sapMText,
+.misNavigation .misNavigationItem.misMessageNavigationItem.misSelected:hover .sapMText {
+  color: #333;
+}
+.misNavigation .misNavigationItem.misMessageNavigationItem.misMessageError,
+.misNavigation .misNavigationItem.misMessageNavigationItem.misActive.misMessageError,
+.misNavigation .misNavigationItem.misMessageNavigationItem.misActive:hover.misMessageError,
+.misNavigation .misNavigationItem.misMessageNavigationItem.misSelected.misMessageError,
+.misNavigation .misNavigationItem.misMessageNavigationItem.misSelected:hover.misMessageError {
+  color: #ff1f01;
+}
+.misNavigation .misNavigationItem.misMessageNavigationItem.misMessageWarning,
+.misNavigation .misNavigationItem.misMessageNavigationItem.misActive.misMessageWarning,
+.misNavigation .misNavigationItem.misMessageNavigationItem.misActive:hover.misMessageWarning,
+.misNavigation .misNavigationItem.misMessageNavigationItem.misSelected.misMessageWarning,
+.misNavigation .misNavigationItem.misMessageNavigationItem.misSelected:hover.misMessageWarning {
+  color: #ffa601;
+}
+.misNavigation .misNavigationItem.misMessageNavigationItem.misMessageSuccess,
+.misNavigation .misNavigationItem.misMessageNavigationItem.misActive.misMessageSuccess,
+.misNavigation .misNavigationItem.misMessageNavigationItem.misActive:hover.misMessageSuccess,
+.misNavigation .misNavigationItem.misMessageNavigationItem.misSelected.misMessageSuccess,
+.misNavigation .misNavigationItem.misMessageNavigationItem.misSelected:hover.misMessageSuccess {
+  color: #0dc000;
+}
+.misNavigation .misNavigationItem.misMessageNavigationItem.misMessageInformation,
+.misNavigation .misNavigationItem.misMessageNavigationItem.misActive.misMessageInformation,
+.misNavigation .misNavigationItem.misMessageNavigationItem.misActive:hover.misMessageInformation,
+.misNavigation .misNavigationItem.misMessageNavigationItem.misSelected.misMessageInformation,
+.misNavigation .misNavigationItem.misMessageNavigationItem.misSelected:hover.misMessageInformation {
+  color: #015aff;
+}
+.misNavigation.misExpanded .misAdvancedNavigationItem.misHasChildren {
+  display: grid;
+  grid-template-columns: 2.5rem calc(15rem - 2 * 2.5rem) 2.5rem;
+}
+.misNavigation.misExpanded .misAdvancedNavigationItem.misHasChildren::after {
+  font-family: 'SAP-icons';
+  content: "";
+  display: block;
+  height: 2.5rem;
+  text-align: center;
+  line-height: 2.5rem;
+}
+.misNavigation .misNavigationItem {
+  display: flex;
+  height: 2.5rem;
+  box-sizing: border-box;
+  outline-color: white;
+}
+.misNavigation .misNavigationItem .misCollapsedContent {
+  width: 2.5rem;
+  height: 2.5rem;
+  line-height: 2.5rem;
+  display: block;
+  border-right: 1px solid #ccc;
+  box-sizing: border-box;
+}
+.misNavigation .misNavigationItem .misCollapsedContent > * {
+  height: 2.5rem;
+  line-height: 2.5rem;
+  width: 2.5rem;
+  box-sizing: border-box;
+}
+.misNavigation .misNavigationItem .misExpandedContent {
+  opacity: 0;
+  transition: opacity ease 300ms;
+  padding-left: 1.5rem;
+  box-sizing: border-box;
+  width: calc(15rem - 2.5rem);
+}
+.misNavigation .misNavigationItem .misExpandedContent > * {
+  height: 2.5rem;
+  line-height: 2.5rem;
+  width: calc(15rem - 2.5rem);
+  box-sizing: border-box;
+}
+.misNavigation.misExpanded .misNavigationItem .misExpandedContent {
+  opacity: 1;
+}
+.misNavigation .misMeetingNavigationItem .misCollapsedContent > .sapUiIcon {
+  color: #FF033D;
+}
+.misNavigationItem {
+  outline: 1px dotted white;
+  outline-offset: -2px;
+}
+.misNavigationItem,
+.misNavigationItem .sapUiIcon,
+.misNavigationItem .sapMText {
+  cursor: pointer;
+}
+.misNavigationItem .sapMText {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  padding-top: 2px;
+}
+.misNavigationItem.misActive,
+.misNavigationItem.misActive .sapMText,
+.misNavigationItem.misSelected,
+.misNavigationItem.misSelected .sapMText,
+.misNavigationItem.misActive:hover,
+.misNavigationItem.misActive .sapMText:hover,
+.misNavigationItem.misSelected:hover,
+.misNavigationItem.misSelected .sapMText:hover {
+  color: white;
+}
+.misNavigationItem.misActive,
+.misNavigationItem.misActive .sapMText,
+.misNavigationItem.misActive:hover,
+.misNavigationItem.misActive .sapMText:hover {
+  background-color: #FF033D;
+}
+.misNavigationItem.misSelected.misSelectedAlternative,
+.misNavigationItem.misSelected.misSelectedAlternative .sapMText,
+.misNavigationItem.misSelected.misSelectedAlternative:hover,
+.misNavigationItem.misSelected.misSelectedAlternative .sapMText:hover {
+  color: white;
+  background-color: #999;
+}
+.misNavigationItem.misDisabled {
+  opacity: 0.5;
+}
+.misNavigationItem.misDisabled,
+.misNavigationItem.misDisabled .sapUiIcon,
+.misNavigationItem.misDisabled .sapMText {
+  cursor: not-allowed;
+}
+.misNavigationItem:hover {
+  color: black;
+  background-color: #F2F2F2;
+}
+.misNavigationItem.misActive {
+  color: white;
+  background-color: #FF033D;
+}
+.misFavoritesNavigation .misFavoriteHomeIcon {
+  color: transparent;
+}
+.misFavoritesNavigation > div:hover .misFavoriteHomeIcon {
+  color: #999;
+}
+.misFavoritesNavigation .misFavoriteDeleteIcon {
+  color: transparent;
+}
+.misFavoritesNavigation > div:hover .misFavoriteDeleteIcon {
+  color: #999;
+}
+.misFavoritesNavigation > div {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr 2.5rem;
+  grid-auto-rows: 2.5rem;
+}
+.misFavoritesNavigation > div.misIsHome .misFavoriteHomeIcon {
+  color: black;
+}
+.misFavoritesNavigation .sapUiIcon,
+.misFavoritesNavigation .sapMText,
+.misFavoritesNavigation .sapMLnk {
+  cursor: pointer;
+  height: 2.5rem;
+  line-height: 2.5rem;
+}
+.misFavoritesNavigation .sapMLnk {
+  padding-top: 2px;
+}
+.misLevelListItem {
+  height: 1.75rem;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-size: 0.875rem;
+  padding: 0 0.5rem;
+  box-sizing: border-box;
+}
+.misLevelListItem .sapMSLIDiv.sapMSLITitleDiv {
+  flex-direction: row-reverse;
+}
+.misLevelListItem .sapMSLIDiv.sapMSLITitleDiv .sapMSLIInfo {
+  padding-left: 0;
+  text-align: left;
+}
+.misLevelListItem .sapMSLIDiv.sapMSLITitleDiv .sapMSLIInfo {
+  width: 6rem;
+}
+.misLevelListItem.misLevel0 .sapMSLIDiv.sapMSLITitleDiv .sapMSLIInfo {
+  padding-left: 1rem;
+}
+.misLevelListItem.misLevel1 {
+  padding-left: 1.5rem;
+}
+.misLevelListItem.misLevel2 {
+  padding-left: 3rem;
+}
+.misLevelListItem.misLevel3 {
+  padding-left: 4.5rem;
+}
+.misLevelListItem.misLevel4 {
+  padding-left: 6rem;
+}
+.misLevelListItem.misLevel5 {
+  padding-left: 7.5rem;
+}
+html.misMobile .misLevelListItem {
+  height: 3rem;
+  font-size: 1rem;
+}
+/*# sourceMappingURL=webapp/mis/common/controls/themes/mis_equinor/library.css.map */

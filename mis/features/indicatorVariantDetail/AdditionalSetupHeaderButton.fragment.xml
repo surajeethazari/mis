@@ -1,0 +1,5 @@
+<Button xmlns="sap.m"
+		text="{i18n>generalSetupButtonText}" 
+		tooltip="{i18n>generalSetupButtonText}"
+		press="onNavToSetupPressed"
+		/>

@@ -1,0 +1,68 @@
+<CustomListItem xmlns= "sap.m" xmlns:core="sap.ui.core" xmlns:mis="mis.common.controls" xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<FlexBox alignItems="Center" justifyContent="Start">
+		<items>
+			<VBox width="270px" class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom sapUiSmallMarginEnd">
+				<layoutData>
+					<FlexItemData growFactor="1" />
+				</layoutData>
+
+				<mis:PrefixedLink
+					createdDate="{path: 'ObjLinkToRiskTrm/CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+					createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+					changedTooltip="{i18n>textObjectNotificationRiskRiskIssueChangedTooltip}"
+					notificationProperties="{ObjLinkToRiskTrm/NotificationProperties}"
+					changeProperties="{ObjLinkToRiskTrm/ChangeProperties}"
+					class="sharedOrgUnitPrefixedLink sapUiTinyMarginBottom"
+					prefixSeparator=" "
+					linkText="{ObjLinkToRiskTrm/Subject}"
+					press="onTaskRiskTitlePressed"
+					wrapping="true"
+					href="{parts: ['ObjLinkToRiskTrm/ID', 'ObjLinkToRiskTrm/MISSolutionID', 'ObjLinkToRiskTrm/PeriodID'], formatter:'._formatterUrlForTaskRisk'}"
+					tooltip="{i18n>generalTitle}"/>
+
+				<mis:TrmImpactTable risk="{ObjLinkToRiskTrm/}"/>
+				
+				<HBox>
+				<Text text="{i18n>generalTrend}: "/>
+				<mis:Info text="{path: 'ObjLinkToRiskTrm/TrendID', formatter: '._formatters.riskTrendIDToText'}"
+						class="misRiskTrendInfoRelatedObjects sapUiTinyMarginBegin"
+						icon="{path: 'ObjLinkToRiskTrm/TrendID', formatter: '._formatters.riskTrendIDToIcon'}"						
+						iconColor="{path: 'ObjLinkToRiskTrm/TrendID', formatter: '._formatters.riskTrendIDToIconColor'}"
+						/>
+				<Text text="/" class="sapUiTinyMarginBegin sapUiTinyMarginEnd"/>
+				<Text text="{i18n>generalStatus}: " visible="{= ${ObjLinkToRiskTrm/Status} !== ''}"/>
+				<Text class="sapUiTinyMarginBegin" text="{ObjLinkToRiskTrm/Status}" />
+				</HBox>
+				
+				<HBox visible="{= ${ObjLinkToRiskTrm/ChangeProperties/AuthOnlyTitleDisplay} === false}">
+					<HBox>
+						<layoutData>
+						   <FlexItemData growFactor="0"/>
+					   </layoutData>
+						<core:Icon
+							src="sap-icon://words/A2A"
+							class="misA2AIcon sapUiTinyMarginEnd"
+							tooltip="{i18n>generalA2A}"
+							visible="{path: 'ObjLinkToRiskTrm', formatter: '.formatterA2AIndicatorVisible'}" />
+						<core:Icon
+							src="sap-icon://words/PR"
+							class="misA2AIcon sapUiTinyMarginEnd"
+							tooltip="{i18n>generalA2A}"
+							visible="{path: 'ObjLinkToRiskTrm', formatter: '.formatterPRIndicatorVisible'}" />
+					</HBox>
+					<Text class="sapUiTinyMarginTop" text="{ObjLinkToRiskTrm/OrgName}" tooltip="{i18n>generalOrganizationalUnit}">
+						<layoutData>
+							<FlexItemData growFactor="1" minWidth="0" />
+						</layoutData>
+					</Text>
+				</HBox>
+
+			</VBox>
+			<mis:RemoveConfirmationButton 
+				delete="onDeletePressed"
+				message="{i18n>generalRemoveRelatedConfirmation}"
+				enabled="{viewModel>/bCanRemoveRelated}"
+				visible="{viewModel>/bAuthEdit}"/>
+		</items>
+	</FlexBox>
+</CustomListItem>

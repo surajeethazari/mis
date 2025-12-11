@@ -1,0 +1,89 @@
+<VBox visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}" xmlns="sap.m" xmlns:core="sap.ui.core">
+	<VBox visible="{= ${viewModel>/sSelectedRiskShare} === 'Equinor' }">
+		<HBox class="misNumeric" visible="{RiskCategoryMonetary}">
+			<Text text=" "/> <!-- Dummy Text to keep layout if other controls are not visible -->
+			<Text visible="{= ${UpsideImpact} >= 0 }"
+				text="{
+					path: 'UpsideImpact',
+					type: 'sap.ui.model.odata.type.Double',
+					formatOptions: {
+						minIntegerDigits: 1,
+						minFractionDigits: 0,
+						maxFractionDigits: 2
+					}
+				}"
+				class="sapUiTinyMarginEnd" wrapping="false" tooltip="{i18n>generalImpact}"/>
+			<core:Icon visible="{= ${UpsideImpact} >= 0 }" src="sap-icon://arrow-top" color="#808080" size="0.5rem" class="misRiskArrowIcons"/>
+		</HBox>
+		<HBox class="misNumeric">
+			<Text text=" "/> <!-- Dummy Text to keep layout if other controls are not visible -->
+			<Text visible="{= ${DownsideImpact} >= 0 &amp;&amp; ${RiskCategoryMonetary} === true }"
+				text="{
+					path: 'DownsideImpact',
+					type: 'sap.ui.model.odata.type.Double',
+					formatOptions: {
+						minIntegerDigits: 1,
+						minFractionDigits: 0,
+						maxFractionDigits: 2
+					}
+				}"
+				class="sapUiTinyMarginEnd" wrapping="false" tooltip="{= ${RiskCategoryMonetary} ? ${i18n>generalImpact} : 'Predefined Category'}"/>
+			<Text visible="{= ${DownsideImpact} >= 0 &amp;&amp; ${RiskCategoryMonetary} === false }"
+				text="{
+					path: 'DownsideImpact',
+					type: 'sap.ui.model.odata.type.Double',
+					formatOptions: {
+						minIntegerDigits: 1,
+						minFractionDigits: 0,
+						maxFractionDigits: 1
+					}
+				}"
+				class="sapUiTinyMarginEnd" wrapping="false" tooltip="{= ${RiskCategoryMonetary} ? ${i18n>generalImpact} : 'Predefined Category'}"/>
+			<core:Icon visible="{= ${DownsideImpact} >= 0 }" src="sap-icon://arrow-bottom" color="#808080" size="0.5rem" class="misRiskArrowIcons"/>
+		</HBox>
+	</VBox>
+
+	<VBox visible="{= ${viewModel>/sSelectedRiskShare} === 'Total' }">
+		<HBox class="misNumeric" visible="{RiskCategoryMonetary}">
+			<Text text=" "/> <!-- Dummy Text to keep layout if other controls are not visible -->
+			<Text visible="{= ${UpsideImpactTotal} >= 0 }"
+				text="{
+					path: 'UpsideImpactTotal',
+					type: 'sap.ui.model.odata.type.Double',
+					formatOptions: {
+						minIntegerDigits: 1,
+						minFractionDigits: 0,
+						maxFractionDigits: 2
+					}
+				}"
+				class="sapUiTinyMarginEnd" wrapping="false" tooltip="{i18n>generalImpact}"/>
+			<core:Icon visible="{= ${UpsideImpactTotal} >= 0 }" src="sap-icon://arrow-top" color="#808080" size="0.5rem" class="misRiskArrowIcons"/>
+		</HBox>
+		<HBox class="misNumeric">
+			<Text text=" "/> <!-- Dummy Text to keep layout if other controls are not visible -->
+			<Text visible="{= ${DownsideImpactTotal} >= 0 &amp;&amp; ${RiskCategoryMonetary} === true }"
+				text="{
+					path: 'DownsideImpactTotal',
+					type: 'sap.ui.model.odata.type.Double',
+					formatOptions: {
+						minIntegerDigits: 1,
+						minFractionDigits: 0,
+						maxFractionDigits: 2
+					}
+				}"
+				class="sapUiTinyMarginEnd" wrapping="false" tooltip="{= ${RiskCategoryMonetary} ? ${i18n>generalImpact} : 'Predefined Category'}"/>
+			<Text visible="{= ${DownsideImpactTotal} >= 0 &amp;&amp; ${RiskCategoryMonetary} === false }"
+				text="{
+					path: 'DownsideImpactTotal',
+					type: 'sap.ui.model.odata.type.Double',
+					formatOptions: {
+						minIntegerDigits: 1,
+						minFractionDigits: 0,
+						maxFractionDigits: 1
+					}
+				}"
+				class="sapUiTinyMarginEnd" wrapping="false" tooltip="{= ${RiskCategoryMonetary} ? ${i18n>generalImpact} : 'Predefined Category'}"/>
+			<core:Icon visible="{= ${DownsideImpactTotal} >= 0 }" src="sap-icon://arrow-bottom" color="#808080" size="0.5rem" class="misRiskArrowIcons"/>
+		</HBox>
+	</VBox>
+</VBox>

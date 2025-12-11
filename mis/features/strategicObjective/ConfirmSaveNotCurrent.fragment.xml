@@ -1,0 +1,9 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<VBox justifyContent="SpaceBetween">
+		<Text width="100%" text="{i18n>actionConfirmSaveFollowingVersionsText}" />
+		<RadioButtonGroup select="handleSaveOptionSelect" selectedIndex="0">
+			<RadioButton text="{i18n>actionConfirmSaveFollowingVersionsOptionCurrent}"/>
+			<RadioButton text="{i18n>actionConfirmSaveFollowingVersionsOptionFuture}"/>
+		</RadioButtonGroup>
+	</VBox>
+</core:FragmentDefinition>

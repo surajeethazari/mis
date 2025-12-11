@@ -1,0 +1,354 @@
+<VBox xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:viz="sap.viz.ui5.controls" 
+	xmlns:viz.data="sap.viz.ui5.data" xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds">
+    <!-- Toolbar -->
+	<Toolbar  class="misChartviewToolbar sapUiSmallMarginBottom sapUiSmallMarginTop" >
+		<content>
+			<ToolbarSpacer/>
+			<Button 
+				visible="{riskLiveReportModel>/bRefreshable}"
+				icon="sap-icon://synchronize"
+				tooltip="{i18n>generalReloadData}"
+				press="onPressRefresh"
+				class="misRefreshButton"/>
+			<mis:ActionButton icon="sap-icon://chain-link"
+				press="onPressGlobalGetLink"
+				text="{i18n>generalGetLink}"
+				class="misLiveReportsGetLinkButton"
+				tooltip="{i18n>generalGetLink}"/>
+			<Button
+				id="idGlobalFilter"
+				icon="sap-icon://filter"
+				text="{i18n>globalFilters}" 
+				class="misLiveReportsFilterButtons"
+				tooltip="{i18n>globalFilters}" 
+				press="onPressFilters"/>
+			<ToggleButton
+				text="{i18n>actionExcludeSharingLabel}" 
+				class="misChartviewToggleButton"
+				pressed="{riskLiveReportModel>/bExcludeSharingBtnPressed}" 
+				tooltip="{i18n>actionExcludeSharingSwitchTooltip}" 
+				press="onPressExcludeSharing"/>
+			<ToggleButton
+				text="{i18n>actionIncSubLevelFilterItemLabel}" 
+				class="misChartviewToggleButton"
+				pressed="{riskLiveReportModel>/bSubLevelBtnPressed}" 
+				tooltip="{i18n>actionIncSubLevelSwitchTooltip}" 
+				enabled="false"/>	
+		</content>
+	</Toolbar>
+
+	<HBox class="liveReportsChartWrapper">
+    	<!-- Report tiles will be listed here-->
+
+		<!-- 1. Risk total overview -->
+		<GenericTile id="idRiskTotalOverviewTile" class="misGenericTile misGenericTileHighlight sapUiTinyMargin" busyIndicatorDelay="0" visible="{= ${riskLiveReportModel>/bRiskTotalOverviewTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>liveRiskTotalOverviewTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idRiskTotalOverviewFilter" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="{= ${riskLiveReportModel>/bRiskTotalOverviewFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+								<customData>
+									<core:CustomData key="is-changed" value="{riskLiveReportModel>/bRiskTotalOverviewFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${riskLiveReportModel>/bRiskTotalOverviewTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{riskLiveReportModel>/bRiskTotalOverviewTileHasData}">
+							<viz:VizFrame id="idRiskTotalOverviewChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onRiskTotalOverviewDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>	
+				</VBox>
+			</TileContent>
+		</GenericTile>
+
+		<!-- 2. Risk Category -->
+		<GenericTile id="idRiskCategoryTile" class="misGenericTile sapUiTinyMargin" busyIndicatorDelay="0" visible="{= ${riskLiveReportModel>/bRiskCategoryTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>liveRiskCategoryTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idRiskCategoryFilter" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="{= ${riskLiveReportModel>/bRiskCategoryFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+								<customData>
+									<core:CustomData key="is-changed" value="{riskLiveReportModel>/bRiskCategoryFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${riskLiveReportModel>/bRiskCategoryTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{riskLiveReportModel>/bRiskCategoryTileHasData}">
+							<viz:VizFrame id="idRiskCategoryChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onRiskCategoryDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>	
+				</VBox>
+			</TileContent>
+		</GenericTile>
+
+		<!-- 3. Risk Action -->
+		<GenericTile id="idRiskActionTile" class="misGenericTile sapUiTinyMargin" busyIndicatorDelay="0" visible="{= ${riskLiveReportModel>/bRiskActionTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>liveRiskActionTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idRiskActionFilter" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="{= ${riskLiveReportModel>/bRiskActionFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+								<customData>
+									<core:CustomData key="is-changed" value="{riskLiveReportModel>/bRiskActionFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${riskLiveReportModel>/bRiskActionTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{riskLiveReportModel>/bRiskActionTileHasData}">
+							<viz:VizFrame id="idRiskActionChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onRiskActionDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>	
+				</VBox>
+			</TileContent>
+		</GenericTile>
+
+		<!-- 4. SSU Risks -->
+		<GenericTile id="idSSURiskTile" class="misGenericTile sapUiTinyMargin" busyIndicatorDelay="0" visible="{= ${riskLiveReportModel>/bRiskSSUTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>liveSSURiskTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idRiskSSUFilter" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="{= ${riskLiveReportModel>/bRiskSSUFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+								<customData>
+									<core:CustomData key="is-changed" value="{riskLiveReportModel>/bRiskSSUFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${riskLiveReportModel>/bRiskSSUTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{riskLiveReportModel>/bRiskSSUTileHasData}">
+							<viz:VizFrame id="idRiskSSUChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onRiskSSUDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>	
+				</VBox>
+			</TileContent>
+		</GenericTile>
+
+		<!-- 5. BI Risks -->
+		<GenericTile id="idBIRiskTile" class="misGenericTile sapUiTinyMargin" busyIndicatorDelay="0" visible="{= ${riskLiveReportModel>/bRiskBITileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>liveBIRiskTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idRiskBIFilter" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="{= ${riskLiveReportModel>/bRiskBIFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+								<customData>
+									<core:CustomData key="is-changed" value="{riskLiveReportModel>/bRiskBIFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${riskLiveReportModel>/bRiskBITileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{riskLiveReportModel>/bRiskBITileHasData}">
+							<viz:VizFrame id="idRiskBIChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onRiskBIDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>	
+				</VBox>
+			</TileContent>
+		</GenericTile>
+
+		<!-- 6. Risk Trends -->
+		<GenericTile id="idRiskTrendTile" class="misGenericTile sapUiTinyMargin" busyIndicatorDelay="0" visible="{= ${riskLiveReportModel>/bRiskTrendTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>liveRiskTrendTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idRiskTrendFilter" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="{= ${riskLiveReportModel>/bRiskTrendFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+								<customData>
+									<core:CustomData key="is-changed" value="{riskLiveReportModel>/bRiskTrendFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${riskLiveReportModel>/bRiskTrendTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{riskLiveReportModel>/bRiskTrendTileHasData}">
+							<viz:VizFrame id="idRiskTrendChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onRiskTrendDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>	
+				</VBox>
+			</TileContent>
+		</GenericTile>
+
+		<!-- 7. Risk Status -->
+		<GenericTile id="idRiskStatusTile" class="misGenericTile sapUiTinyMargin" busyIndicatorDelay="0" visible="{= ${riskLiveReportModel>/bRiskStatusTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>liveRiskStatusTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idRiskStatusFilter" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="{= ${riskLiveReportModel>/bRiskStatusFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+								<customData>
+									<core:CustomData key="is-changed" value="{riskLiveReportModel>/bRiskStatusFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${riskLiveReportModel>/bRiskStatusTileHasData}}" class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{riskLiveReportModel>/bRiskStatusTileHasData}">
+							<viz:VizFrame id="idRiskStatusChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onRiskStatusDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>	
+				</VBox>
+			</TileContent>
+		</GenericTile>
+
+		<!-- 8. Risk Factors -->
+		<GenericTile id="idRiskFactorTile" class="misGenericTile sapUiTinyMargin" busyIndicatorDelay="0" visible="{= ${riskLiveReportModel>/bRiskFactorTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>liveRiskFactorsTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idRiskFactorFilter" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="{= ${riskLiveReportModel>/bRiskFactorFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+								<customData>
+									<core:CustomData key="is-changed" value="{riskLiveReportModel>/bRiskFactorFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${riskLiveReportModel>/bRiskFactorTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{riskLiveReportModel>/bRiskFactorTileHasData}">
+							<viz:VizFrame id="idRiskFactorChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onRiskFactorDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>	
+				</VBox>
+			</TileContent>
+		</GenericTile>
+
+		<!-- 9. Risk Issue Action Status -->
+		<GenericTile id="idRiskIssueActionStatusTile" class="misGenericTile sapUiTinyMargin" busyIndicatorDelay="0" visible="{= ${riskLiveReportModel>/bRiskIssueActionStatusTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>liveRiskIssueActionStatusTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idRiskIssueActionFilter" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="{= ${riskLiveReportModel>/bRiskIssueActionStatusFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+								<customData>
+									<core:CustomData key="is-changed" value="{riskLiveReportModel>/bRiskIssueActionStatusFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${riskLiveReportModel>/bRiskIssueActionStatusTileHasData}}" class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{riskLiveReportModel>/bRiskIssueActionStatusTileHasData}">
+							<viz:VizFrame id="idRiskIssueActionStatusChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onRiskIssueActionStatusDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>	
+				</VBox>
+			</TileContent>
+		</GenericTile>
+
+		<!-- 10. Risk Issues Trend -->
+		<GenericTile id="idRiskIssueTrendTile" class="misGenericTile sapUiTinyMargin" busyIndicatorDelay="0" visible="{= ${riskLiveReportModel>/bRiskIssueTrendTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>liveRiskIssueTrendTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idRiskIssueTrendFilter" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="{= ${riskLiveReportModel>/bRiskIssueTrendFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+								<customData>
+									<core:CustomData key="is-changed" value="{riskLiveReportModel>/bRiskIssueTrendFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${riskLiveReportModel>/bRiskIssueTrendTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{riskLiveReportModel>/bRiskIssueTrendTileHasData}">
+							<viz:VizFrame id="idRiskIssueTrendChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onRiskIssueTrendDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>	
+				</VBox>
+			</TileContent>
+		</GenericTile>
+
+		<!-- 11. Risk Issues Status -->
+		<GenericTile id="idRiskIssueStatusTile" class="misGenericTile sapUiTinyMargin" busyIndicatorDelay="0" visible="{= ${riskLiveReportModel>/bRiskIssueStatusTileVisible} === '0' ? false:true}">
+			<TileContent >
+				<VBox>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Label design="Bold" wrapping="true" text="{i18n>liveRiskIssueStatusTileTitle}" class="sapUiTinyMarginEnd" />
+						<HBox justifyContent="SpaceAround">
+							<Button id="idRiskIssueStatusFilter" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="{= ${riskLiveReportModel>/bRiskIssueStatusFilterIconChanged} === '0'? 'sap-icon://filter':'sap-icon://add-filter'}" press="onPressFilters">
+								<customData>
+									<core:CustomData key="is-changed" value="{riskLiveReportModel>/bRiskIssueStatusFilterApplied}" writeToDom="true" />
+								</customData>
+							</Button>
+							<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" press="onGraphTilePress"/>
+						</HBox>
+					</HBox>
+					<VBox >
+						<VBox visible="{= !${riskLiveReportModel>/bRiskIssueStatusTileHasData}}"  class="misA2AChartNoDataSection" justifyContent="Center" alignItems="Center">
+							<Title text="No Data"/>
+						</VBox>
+						<VBox visible="{riskLiveReportModel>/bRiskIssueStatusTileHasData}">
+							<viz:VizFrame id="idRiskIssueStatusChart" vizType="stacked_column" height="17rem" width="18rem" selectData="onRiskIssueStatusDataSelect" >
+							</viz:VizFrame>
+						</VBox>
+					</VBox>	
+				</VBox>
+			</TileContent>
+		</GenericTile>
+	</HBox>
+</VBox>

@@ -1,0 +1,361 @@
+@misNavigationWidth: 2.5rem;
+@misNavigationWidthExpanded: 15rem;
+@misNavigationItemHeight: 2.5rem;
+@misNavigationHomeItemHeight: calc(2* @misNavigationItemHeight);
+@misNavigationTransitionDuration: 300ms;
+
+// Area to notice outside clicks and hover
+.misNavigationBlockLayer {
+	display: none;
+}
+.misNavigationBlockLayer.misExpanded,
+.misNavigationBlockLayer.misActive {
+	content: "";
+	display: block;
+	position: fixed;
+	top: 0;
+	left: 0;
+	bottom: 0;
+	right: 0;
+	z-index: 1;
+}
+
+// Dom Element containing the submenu
+.misNavigationSubMenu {
+	opacity: 0;
+	transition: opacity ease 300ms;
+
+	background-color: white;
+	border-top: 1px solid #ccc;
+	border-right: 1px solid #ccc;
+	top: @misNavigationHomeItemHeight;
+	bottom: 0;
+	width: @misNavigationWidthExpanded;
+
+	transition: left ease @misNavigationTransitionDuration;
+};
+.misNavigationSubMenu.misActive {
+	opacity: 1;
+	position: fixed;
+	z-index: 2;
+}
+.misNavigationSubMenu.misActive {
+	left: @misNavigationWidth;
+}
+.misNavigationSubMenu.misActive.misExpanded {
+	left: @misNavigationWidthExpanded;
+}
+
+
+// TextNavigationItem (used in submenus)
+.misNavigationItem.misTextNavigationItem {
+	width: 100%;
+	line-height: @misNavigationItemHeight;
+	justify-content: start;
+	padding-left: 1rem;
+	box-sizing: border-box;
+	font-size: 0.875rem;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	display: inline-block;
+	user-select: none;
+}
+
+.misNavigation {
+	width: @misNavigationWidth;
+	&.misExpanded {
+		width: @misNavigationWidthExpanded;
+	}
+
+	position: absolute;
+	z-index: 3;
+	transition: width ease @misNavigationTransitionDuration;
+
+	height: 100%;
+	box-sizing: border-box;
+	padding-bottom: 0.5rem;
+
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+
+	border-right: 1px solid #ccc;
+	outline: none;
+	background-color: white;
+	overflow: hidden;
+
+	.misNavigationTop,
+	.misNavigationBottom {
+		display: flex;
+		flex-direction: column;
+	}
+
+
+
+	// Always show line along the fulll height after the home item
+	.misNavigationTop::after {
+		content: "";
+		display: block;
+		position: absolute;
+		left: 0;
+		top: @misNavigationHomeItemHeight;
+		height: calc(100% - @misNavigationHomeItemHeight);
+		width: 2.5rem;
+		box-sizing: border-box;
+		border-right: 1px solid #ccc;
+		z-index: -1;
+	}
+
+
+
+	// .misNavigationBottom {}
+	// .misStandardNavigationItem {}
+	// .misAdvancedNavigationItem {}
+
+
+	// HomeItem shows Equinor Logo and expand arrow
+	// Difference to normal NavigationItems: CollapsedContent is hidden when Navigation is expanded
+	.misNavigationItem.misHomeItem {
+		height: @misNavigationHomeItemHeight;
+
+		.misCollapsedContent {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			height: @misNavigationHomeItemHeight;
+
+			img {
+				width: 70%;
+				height: auto;
+			}
+
+			.sapUiIcon:hover {
+				background-color: #F2F2F2;
+			}
+		}
+		.misExpandedContent {
+			display: none;
+		}
+
+		&:hover {
+			background-color: transparent;
+		}
+
+		&.misActive, &.misActive:hover,
+		&.misSelected, &.misSelected:hover {
+			color: black;
+			background-color: transparent;
+
+		}
+	}
+	&.misExpanded .misNavigationItem.misHomeItem {
+		.misCollapsedContent {
+			display: none;
+		}
+		.misExpandedContent {
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-end;
+			width: @misNavigationWidthExpanded;
+			height: @misNavigationHomeItemHeight;
+			padding-left: 0;
+
+			img {
+				width: 75%;
+				height: auto;
+				border-right: 1px solid transparent;
+			}
+		}
+	}
+
+	// MessageNavigationItem (shows message popover)
+	.misNavigationItem.misMessageNavigationItem {
+		&,
+		&.misActive, &.misActive:hover,
+		&.misSelected, &.misSelected:hover {
+			color: #FF033D;
+
+			.sapMText {
+				color: #333;
+			}
+	
+			&.misMessageError {
+				color: rgb(255, 31, 1);
+			}
+			&.misMessageWarning {
+				color: rgb(255, 166, 1);
+			}
+			&.misMessageSuccess {
+				color: rgb(13, 192, 0);
+			}
+			&.misMessageInformation {
+				color: rgb(1, 90, 255);
+			}
+		}
+	}
+
+
+	// AdvancedNavigationItem (parent item for submenus)
+	&.misExpanded .misAdvancedNavigationItem.misHasChildren {
+		display: grid;
+		grid-template-columns: @misNavigationWidth calc(@misNavigationWidthExpanded - 2 * @misNavigationWidth) @misNavigationWidth;
+
+		&::after {
+			font-family: 'SAP-icons';
+			content: "";
+			display: block;
+			height: @misNavigationItemHeight;
+			text-align: center;
+			line-height: @misNavigationItemHeight;
+		}
+	}
+
+	// NavigationItem (when Navigation is collapsed)
+	.misNavigationItem {
+		display: flex;
+		height: @misNavigationItemHeight;
+		box-sizing: border-box;
+		outline-color: white;
+
+		.misCollapsedContent {
+			width: @misNavigationWidth;
+			height: @misNavigationItemHeight;
+			line-height: @misNavigationItemHeight;
+
+			display: block;
+			border-right: 1px solid #ccc;
+			box-sizing: border-box;
+
+			>* {
+				height: @misNavigationItemHeight;
+				line-height: @misNavigationItemHeight;
+				width: @misNavigationWidth;
+				box-sizing: border-box;
+			}
+		}
+
+		.misExpandedContent {
+			opacity: 0;
+			transition: opacity ease @misNavigationTransitionDuration;
+
+			padding-left: 1.5rem;
+			box-sizing: border-box;
+			width: calc(@misNavigationWidthExpanded - @misNavigationWidth);
+
+			>* {
+				height: @misNavigationItemHeight;
+				line-height: @misNavigationItemHeight;
+				width: calc(@misNavigationWidthExpanded - @misNavigationWidth);
+				box-sizing: border-box;
+			}
+		}
+	}
+
+	// NavigationItem when Navigation is expanded
+	&.misExpanded .misNavigationItem {
+		.misExpandedContent {
+			opacity: 1;
+		}
+	}
+
+	.misMeetingNavigationItem .misCollapsedContent > .sapUiIcon {
+		color: #FF033D;
+	}
+}
+
+// Other controls inside NavigationItems
+.misNavigationItem {
+	outline: 1px dotted white;
+	outline-offset: -2px;
+
+	&, & .sapUiIcon, .sapMText {
+		cursor: pointer;
+	}
+
+	.sapMText {
+		font-size: 0.75rem;
+		text-transform: uppercase;
+		padding-top: 2px;
+	}
+
+	&.misActive,
+	&.misActive .sapMText,
+	&.misSelected,
+	&.misSelected .sapMText {
+		&, &:hover {
+			color: white;
+		}
+	}
+
+	&.misActive,
+	&.misActive .sapMText {
+		&, &:hover {
+			background-color: #FF033D;
+		}
+	}
+
+	&.misSelected.misSelectedAlternative,
+	&.misSelected.misSelectedAlternative .sapMText {
+		&, &:hover {
+			color: white;
+			background-color: #999;
+		}
+	}
+
+	&.misDisabled {
+		opacity: 0.5;
+
+		&, & .sapUiIcon, .sapMText {
+			cursor: not-allowed;
+		}
+	}
+
+	&:hover {
+		color: black;
+		background-color: #F2F2F2;
+	}
+
+	&.misActive {
+		color: white;
+		background-color: #FF033D;
+
+	}
+}
+
+.misFavoritesNavigation {
+	.misFavoriteHomeIcon {
+		color: transparent;
+	}
+	> div:hover .misFavoriteHomeIcon {
+		color: #999;
+	}
+
+	.misFavoriteDeleteIcon {
+		color: transparent;
+	}
+	> div:hover .misFavoriteDeleteIcon {
+		color: #999;
+	}
+
+	> div {
+		display: grid;
+		grid-template-columns: @misNavigationWidth 1fr @misNavigationWidth;
+		grid-auto-rows: @misNavigationItemHeight;
+
+		&.misIsHome .misFavoriteHomeIcon {
+			color: black;
+		}
+	}
+
+	.sapUiIcon, .sapMText, .sapMLnk  {
+		cursor: pointer;
+		height: @misNavigationItemHeight;
+		line-height: @misNavigationItemHeight;
+	}
+
+	.sapMLnk {
+		padding-top: 2px;
+	}
+
+}

@@ -1,0 +1,194 @@
+<View controllerName="mis.features.export.ExportRiskBI"
+	xmlns="sap.m"
+	xmlns:mis="mis.common.controls"
+	xmlns:c="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns:html="http://www.w3.org/1999/xhtml"
+	displayBlock="true">
+
+	<mis:ExportHeader id="header" />
+
+	<Text class="misExportTitle" text="{i18n>exportRiskBITitle}" />
+
+	<mis:ExportInfo />
+
+	<Text class="misExportSubTitle" text="{i18n>exportRiskTOC}" />
+	<html:ol class="misExportTOC">
+		<html:li>Business Integrity Risk Matrix</html:li>
+		<html:li>Risks</html:li>
+		<html:li class="actionsHeading">Actions Related to Risks</html:li>
+		<html:li class="assuranceHeading">Assurance Activities Related to Risks</html:li>
+	</html:ol>
+
+	<Text class="misExportSubTitle misNewPage" text="{i18n>exportRiskBIChartTitle}" />
+	<mis:RiskBIChart
+		height="90vh"
+		id="diagram"
+		class="misExportDiagram misExportDiagramRiskSSU"
+		exportMode="true">
+		<mis:SSUMode>
+			<mis:RiskSSUMode FullDisplay="true" showPopups="false" />
+		</mis:SSUMode>
+		<mis:SSUitems>
+			<mis:RiskMapChartItem
+				RiskID="{RiskID}"
+				UpsideProbability="{UpsideProbability}"
+				DownsideProbability="{DownsideProbability}"
+				BackgroundKnowledge="{BackgroundKnowledge}"
+				BackgroundKnowledgeID="{BackgroundKnowledgeID}"
+				UpsideImpact="{UpsideImpact}"
+				DownsideImpact="{DownsideImpact}"
+				UpsideFigure="{UpsideFigure}"
+				DownsideFigure="{DownsideFigure}"
+				RiskCategoryMonetary="{RiskCategoryMonetary}"
+				RiskCategoryIntegrity="{RiskCategoryIntegrity}"
+				RiskCategorySSU="{RiskCategorySSU}"
+				ReputationalEffect="{ReputationalEffect}"
+				ShowOnPlotChart="{ShowOnPlotChartFlag}"
+				ShowOnSSUChart="{ShowOnBIMatrixChartFlag}"
+				MarkerColor="{MarkerName}"
+				OffsetUpX="{path: 'ShowOnMatrixChart', formatter:'.formatterUpsideX'}"
+				OffsetUpY="{path: 'ShowOnMatrixChart', formatter:'.formatterUpsideY'}"
+			/>
+		</mis:SSUitems>
+	</mis:RiskBIChart>
+
+	<Text class="misExportSubTitle misNewPage" text="{i18n>exportRiskTableTitle}" />
+	<mis:SimpleTable id="table" class="misExportTable">
+		<mis:columns>
+			<Text text="{i18n>generalRiskId}" c:width="6rem"/>
+			<Text text="{i18n>generalRiskTitle}" c:width="25%" />
+			<Text text="{i18n>generalRiskOwner}" c:width="15rem" visible="{= ${viewModel>/sMISSolutionID} === 'A2A' }"/>
+			<Text text="{i18n>generalRiskFactors}" />
+			<Text text="{i18n>generalRiskFactorsDescription}" c:width="15rem" visible="{= ${viewModel>/sMISSolutionID} === 'PR' }"/>
+			<Text text="{i18n>generalTrend}" c:width="6rem"/>
+			<Text text="{i18n>generalStatus}" c:width="6rem"/>
+			<Text text="{i18n>riskRelatedActions}" c:width="25%"/>
+		</mis:columns>
+		<mis:rows>
+			<mis:SimpleRow>
+				<Text text="{RiskID}" />
+				<Text text="{
+					parts: [ 'OrgID', 'SharedOrgID', 'OrgName' ],
+					formatter: '._formatterShared'
+				}{Subject}" />
+				<Text text="{RiskOwner/FullName}" tooltip="{RiskOwner/FullName}" visible="{= ${viewModel>/sMISSolutionID} === 'A2A' }"/>
+				<Text text="{path: 'RiskFactorTypes', formatter: '._formatRiskFactorTypes'}"/>
+				<Text text="{RiskFactors}" visible="{= ${viewModel>/sMISSolutionID} === 'PR' }"/>
+				<Text text="{Trend}"/>
+				<Text text="{StatusText}" />
+				<mis:SimpleTable rows="{RelatedActions}" class="exportSubTable">
+					<mis:rows>
+						<mis:SimpleRow>
+							<Text text="{
+								parts: [ 'ObjLinkToAction/OrgID', 'ObjLinkToAction/SharedOrgID', 'ObjLinkToAction/OrgName' ],
+								formatter: '._formatterShared'
+							}{ObjLinkToAction/Subject}" c:width="100%" />
+						</mis:SimpleRow>
+					</mis:rows>
+				</mis:SimpleTable>
+			</mis:SimpleRow>
+		</mis:rows>
+	</mis:SimpleTable>
+
+
+	<Text class="misExportSubTitle misNewPage" text="{i18n>exportRiskActionTableTitle}" visible="{viewModel>/bShowActions}" />
+	<mis:SimpleTable id="actiontable" class="misExportTable" visible="{viewModel>/bShowActions}">
+		<mis:columns>
+			<Text text="{i18n>generalActionTitle}" />
+			<Text text="{i18n>generalOrganizationalUnit}" c:width="6rem" />
+			<Text text="{i18n>generalResponsible}" c:width="6rem" visible="{= ${viewModel>/sMISSolutionID} === 'A2A' }" />
+			<Text text="{i18n>generalDueDate}" c:width="5rem" visible="{= ${viewModel>/sMISSolutionID} === 'A2A' }" />
+			<Text text="{i18n>generalCompletion}" c:width="6rem" />
+			<Text text="{i18n>generalOutcome}" c:width="6rem" />
+			<Text text="{i18n>generalStatus}" c:width="4rem" />
+			<Text text="{i18n>generalPerspective}" c:width="6rem" />
+			<Text text="{i18n>generalRiskId} &amp; {i18n>generalTitle}" c:minWidth="12rem" />
+		</mis:columns>
+		<mis:rows>
+			<mis:SimpleRow>
+				<Text text="{
+					parts: [ 'OrgID', 'SharedOrgID', 'OrgName' ],
+					formatter: '._formatterShared'
+				}{Subject}" />
+				<Text text="{SharedOrgName}" />
+				<Text text="{
+					path: 'PersonResponsible',
+					formatter: '._formatterPerson'
+				}" visible="{= ${viewModel>/sMISSolutionID} === 'A2A' }" />
+
+				<Text text="{
+					path: 'DueDate',
+					type: 'sap.ui.model.type.Date',
+					formatOptions: {
+						UTC: true,
+						style:'short'
+					}
+				}" visible="{= ${viewModel>/sMISSolutionID} === 'A2A' }" />
+				<Text text="{
+					path: 'CompletionRate',
+					formatter: '._formatterCompletion'
+				}" />
+				<Text text="{Outcome}" />
+				<Text text="{Status}" />
+				<Text text="{Perspective}" />
+
+				<mis:SimpleTable rows="{RelatedRisks}" class="exportSubTable">
+					<mis:rows>
+						<mis:SimpleRow>
+							<Text text="{
+								parts: [ 'ObjLinkToRisk/OrgID', 'ObjLinkToRisk/SharedOrgID', 'ObjLinkToRisk/OrgName', 'ObjLinkToRisk/RiskID', 'ObjLinkToRisk/Subject'],
+								formatter: '._formatterSharedMiddle'
+							}" c:width="100%" />
+						</mis:SimpleRow>
+					</mis:rows>
+				</mis:SimpleTable>
+			</mis:SimpleRow>
+		</mis:rows>
+	</mis:SimpleTable>
+
+	<Text class="misExportSubTitle misNewPage" text="{i18n>exportRiskAssuTableTitle}" visible="{viewModel>/bShowAssurance}" />
+	<mis:SimpleTable id="assurancetable" class="misExportTable" visible="{viewModel>/bShowAssurance}">
+		<mis:columns>
+			<Text text="{i18n>generalId}" wrapping="false" class="misColumnRequired" c:width="3rem"/>		
+			<Text text="{i18n>riskTitleCategoryTextText}"  c:width="7rem"/>			
+			<Text text="{i18n>riskAssuranceActivity}"  wrapping="false" c:width="9rem"/>
+			<Text text="{i18n>generalOrganizationalUnit}"  wrapping="false" c:width="5rem"/>
+			<Text text="{i18n>assuranceActivityTypeTooltip}" wrapping="false" c:width="5rem"/>			
+		</mis:columns>
+		<mis:rows>
+			<mis:SimpleRow>
+				<Text text="{RiskID}" visible="{= ${viewModel>/sMISSolutionID} === 'A2A' }" />
+
+				<Text text="{RiskCategory}" />						
+
+				<mis:SimpleTable rows="{ path: 'RelatedActivities', templateShareable: false }" class="exportSubTable">
+					<mis:rows>
+						<mis:SimpleRow>
+							<Text text="{ObjLinkToActivity/Subject}"/>
+						</mis:SimpleRow>
+					</mis:rows>
+				</mis:SimpleTable>
+
+				<mis:SimpleTable rows="{ path: 'RelatedActivities', templateShareable: false }" class="exportSubTable">
+					<mis:rows>
+						<mis:SimpleRow>
+							<Text text="{ObjLinkToActivity/OrgName}"/>
+						</mis:SimpleRow>
+					</mis:rows>
+				</mis:SimpleTable>
+
+				<mis:SimpleTable rows="{ path: 'RelatedActivities', templateShareable: false }" class="exportSubTable">
+					<mis:rows>
+						<mis:SimpleRow>
+							<Text text="{ObjLinkToActivity/ActivityType/Text}" />
+						</mis:SimpleRow>
+					</mis:rows>
+				</mis:SimpleTable>			
+
+			</mis:SimpleRow>
+		</mis:rows>
+	</mis:SimpleTable>
+	<html:div class="misExportFooter">
+		<Text text="Produced {path: 'viewModel>/dateNow', type: 'sap.ui.model.type.DateTime', formatOptions: {UTC: false, style:'medium'}} © 2025 Equinor"/>
+	</html:div>
+</View>

@@ -1,0 +1,145 @@
+<mvc:View
+	controllerName="mis.features.indicatorVariantDetail.OutcomeAndTrends"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:core="sap.ui.core"
+	xmlns:l="sap.ui.layout"
+	xmlns:c="mis.common.controls"
+	xmlns="sap.m"
+	height="100%">
+
+	<VBox>
+		<MessageStrip id="notpublishedmessage" type="Warning" visible="{dialogModel>/bNotPublishedInReport}"/>
+		<f:SimpleForm visible="{dialogModel>/bShowUpload}">
+			<f:content>
+
+			<core:Title text="{i18n>indicatorDialogPublishSubtitle}" />
+
+			<c:CustomUploadCollection
+				id="uploadCollection"
+				busyIndicatorDelay="100"
+				multiple="true"
+				showSeparators="All"
+				change="onChange"
+				instantUpload="false"
+				beforeUploadStarts="onBeforeUploadStarts"
+				mode="SingleSelectMaster"
+				addButtonTooltip="{i18n>generalAddAttachmentsButtonTooltip}"
+				>
+			</c:CustomUploadCollection>
+
+			</f:content>
+		</f:SimpleForm>
+
+
+		<f:SimpleForm
+			editable="true"
+			layout="ResponsiveGridLayout"
+			labelSpanL="4"
+			labelSpanM="4"
+			adjustLabelSpan="false"
+			visible="{dialogModel>/bShowOutcomeTrend}"
+			emptySpanL="2"
+			emptySpanM="2"
+			columnsL="2"
+			columnsM="2"
+			singleContainerFullSize="false">
+			<f:content>
+				<core:Title text="{i18n>indicatorDialogOutcomeAndTrendSubtitle}" />
+
+				<Label text="{i18n>generalOutcome}" />
+				<Select
+					id="fiOutcome"
+					items="{
+						path: 'vh>/OutcomeIndicatorVHSet',
+						parameters: {
+							additionalElement: {
+								'OutcomeID': ' ',
+								'Outcome': ' '
+							}
+						},
+						filters: [ {
+							path: 'CrtMode', operator : 'EQ' , value1: 'C'
+						}]
+					}"
+					selectedKey="{dialogModel>/sOutcomeID}"
+					forceSelection="false"
+					width="100%">
+					<core:Item key="{vh>OutcomeID}" text="{vh>Outcome}" enabled="{= !${vh>IsObsolete}}" />
+				</Select>
+
+
+				<Label text="{i18n>generalTrend}" />
+				<Select
+					id="fiTrend"
+					items="{
+						path: 'vh>/TrendVHSet',
+						parameters: {
+							additionalElement: {
+								'TrendID': ' ',
+								'Trend': ' '
+							}
+						},
+						filters: [ {
+								path: 'CrtMode', operator : 'EQ' , value1: 'C'
+						}]
+					}"
+					selectedKey="{dialogModel>/sTrendID}"
+					forceSelection="false"
+					width="100%">
+					<core:Item key="{vh>TrendID}" text="{vh>Trend}" enabled="{= !${vh>IsObsolete}}"/>
+				</Select>
+
+			</f:content>
+		</f:SimpleForm>
+
+		<f:SimpleForm
+			visible="{dialogModel>/bShowPublishManual}"
+			maxContainerCols="2"
+			editable="true"
+			layout="ResponsiveGridLayout"
+			labelSpanL="{dialogModel>/nLabelSpanL}"
+			labelSpanM="{dialogModel>/nLabelSpanM}"
+			adjustLabelSpan="false"
+			emptySpanL="{dialogModel>/nEmptySpanL}"
+			emptySpanM="{dialogModel>/nEmptySpanM}"
+			columnsL="{dialogModel>/nColumsL}"
+			columnsM="{dialogModel>/nColumsM}"
+			singleContainerFullSize="false"
+			class="sapUiSizeCompact editableForm ">
+			<f:content class="sapUiFormTitleH4 sapUiLargeMarginTopBottom">
+
+				<core:Title
+					text="{i18n>indicatorDialogListViewSubtitle}" />
+				<Label
+					text="{i18n>indicatorActualTextText}" />
+				<Input
+					value="{dialogModel>/nActual}"
+					editable="{dialogModel>/bEditable}"/>
+				<Label
+					text="{i18n>indicatorActualYTDTextText}" />
+				<Input
+					value="{dialogModel>/nActualYtd}"
+					editable="{dialogModel>/bEditable}"/>
+				<Label
+					text="{i18n>indicatorAverageTextText}" />
+				<Input
+					value="{dialogModel>/nAverage12m}"
+					editable="{dialogModel>/bEditable}"/>
+
+				<core:Title id="sTitleTarget" />
+				<Label
+					text="{i18n>indicatorTargetTextText}" />
+				<Input
+					value="{dialogModel>/nTarget}"
+					editable="{dialogModel>/bEditable}"/>
+				<Label
+					text="{i18n>indicatorForecastTextText}" />
+				<Input
+					value="{dialogModel>/nForecast}"
+					editable="{dialogModel>/bEditable}"/>
+
+			</f:content>
+		</f:SimpleForm>
+	</VBox>
+</mvc:View>

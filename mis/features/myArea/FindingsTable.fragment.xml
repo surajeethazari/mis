@@ -1,0 +1,114 @@
+<mis:QuickEditTable
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:l="sap.ui.layout"
+	xmlns:u="sap.ui.core.util"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	id="assuranceFindingsTable"
+	allowCreate="false"
+	enableCreate="false"
+	createButtonTooltip="{i18n>assuranceCreateButtonTooltip}"
+	fixedLayout="false"
+	defaultSorter="AssuranceClassification/Classification,Status/ID"
+	sortOperator="true,false"
+	showSortingIndicator="true"
+	growing="true"
+	growingScrollToLoad="true"
+	growingThreshold="30"
+	optimizations="1"
+	busyIndicatorDelay="0"
+	class="misAssuranceFindingsTable"
+	>
+	<mis:viewSettingsDialog>
+		<core:Fragment fragmentName="mis.features.myArea.FindingsTableViewSettings" type="XML" />
+	</mis:viewSettingsDialog>
+	<mis:columns>
+		<Column hAlign="Begin" vAlign="Middle" custom:sortKey="OrgName">
+			<Text text="{i18n>generalOrganizationalUnit}" wrapping="true" />
+		</Column>
+		<Column vAlign="Middle" custom:sortKey="Subject">
+			<Text text="{i18n>assuranceTitle}" wrapping="false" />
+		</Column>
+		<Column vAlign="Middle" width="8%" custom:sortKey="Status/ID,AssuranceClassification/Classification">
+			<Text text="{i18n>assuranceStatus}" wrapping="false" />
+		</Column>
+		<Column vAlign="Middle" width="11%">
+			<Text text="{i18n>assuranceResponsible}" wrapping="false" />
+		</Column>
+		<Column vAlign="Middle" custom:sortKey="Grouping" visible="{= !${device>/misMobile} }">
+			<Text text="{i18n>assuranceTag}" wrapping="false" />
+		</Column>
+		<Column vAlign="Middle" width="4rem" visible="{= !${device>/misMobile} }">
+			<Text text="" wrapping="false" /> <!-- Related Actions -->
+		</Column>
+		
+		<Column hAlign="Begin" vAlign="Middle" custom:sortKey="ActivityInfo/OrgName">
+			<Text text="{i18n>assuranceActivityOrganizationalUnit}" wrapping="true" />
+		</Column>
+		<Column vAlign="Middle" custom:sortKey="ActivityInfo/Subject">
+			<Text text="{i18n>assuranceActivityTitle}" wrapping="false" />
+		</Column>		
+	</mis:columns>
+		<mis:displayTemplate>
+		<ColumnListItem type="{= ${ChangeProperties/AuthOnlyTitleDisplay} === true ? 'Inactive' : 'Navigation'}" press="onFindingItemPress" class="misMobileEnabledTableItem">
+			<cells>
+
+				<Text text="{OrgName}" tooltip="{i18n>generalOrganizationalUnit}" />
+
+				<mis:PrefixedLink
+					linkText="{Subject}"
+					changeProperties="{ChangeProperties}"
+					prefix="{parts: ['OrgID', 'SharedOrgID', 'OrgName'], formatter:'._formatter.sharedText' }"
+					prefixSeparator=""
+					class="sharedOrgUnitPrefixedLink"
+					wrapping="true"
+					tooltip="{i18n>assuranceTitle}" 
+					href="{parts: ['ID', 'MISSolutionID', 'PeriodID'], formatter:'._formatterUrlForFinding'}"/>
+
+				<VBox class="sapUiTinyMarginTop sapUiTinyMarginBottom" justifyContent="SpaceAround">
+					<Text text="{Status/Text}" tooltip="{i18n>assuranceStatus}" class="sapUiTinyMarginBottom"/>
+					<mis:Info
+						icon="{AssuranceClassification/Icon}"
+						text="{AssuranceClassification/Classification}"
+						tooltip="{i18n>assuranceClassification}"
+						color="{AssuranceClassification/Color}"/>
+				</VBox>
+
+				<Text text="{ path: 'PersonResponsibles', formatter: '._formatterMultiplePeople' }"
+							wrapping="true"
+							tooltip="{i18n>generalResponsible}"
+							visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"
+							/>
+				
+				<Text text="{Grouping}" tooltip="{i18n>assuranceTag}" />
+					
+				<HBox justifyContent="SpaceAround">
+					<Button icon="sap-icon://complete"
+						tooltip="{i18n>generalRelatedActions}"
+						text="{= ${RelatedActions}.length === 0 ? '&#160;' : ${RelatedActions}.length }"
+						type="{= ${RelatedActionCompleted} === true ? 'Accept':'Transparent'}"
+						class="relatedObjectButton sapUiTinyMarginRight"
+						press="onShowRelatedActionsPopoverForFinding"/>
+					<Button icon="sap-icon://comment"
+                        tooltip="{i18n>generalComments}"
+                        text="{= ${Comments}.length === 0 ? '&#160;' : ${Comments}.length }" 
+                        type="Transparent"
+                        class="relatedObjectButton sapUiTinyMarginRight"
+                        press="onShowCommentsForFindings"/>
+				</HBox>
+
+				<Text text="{ActivityInfo/OrgName}" tooltip="{i18n>assuranceActivityOrganizationalUnit}" />
+
+				<mis:PrefixedLink
+					linkText="{ActivityInfo/Subject}"
+					class="sharedOrgUnitPrefixedLink"
+					tooltip="{i18n>assuranceActivityTitle}"
+					wrapping="true"
+					stopEventPropagation="true" 
+					href="{parts: ['ActivityInfo/ID', 'MISSolutionID', 'PeriodID'], formatter:'._formatterUrlForActivity'}"/>
+				
+			</cells>
+		</ColumnListItem>
+	</mis:displayTemplate>
+</mis:QuickEditTable>

@@ -1,0 +1,50 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:mis="mis.common.controls">
+
+	<core:Fragment fragmentName="mis.features.textObjectLinking.fragments.SearchField" type="XML"/>
+
+	<Table id="linkableFindingTable" xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:mis="mis.common.controls">
+		<columns>
+			<Column width="2rem">
+				<Text text="" />
+			</Column>
+			<Column width="5rem">
+				<Text text="" />
+			</Column>
+			<Column>
+				<Label text="{i18n>generalTitle}" />
+			</Column>
+			<Column width="20%" hAlign="Center">
+				<Label text="{i18n>assuranceClassification}" />
+			</Column>
+			<Column width="20%">
+				<Label text="{i18n>generalResponsible}" />
+			</Column>
+			<Column width="15%">
+				<Label text="{i18n>assuranceActivityTitle}" />
+			</Column>
+		</columns>
+		<items>
+			<ColumnListItem press="onItemPress" type="{path: 'vh>_enabled', formatter: '._formatterRowType' }"
+				visible="{= ${viewModel>/bIsQuickAdd} || ${vh>ChangeProperties/AuthOnlyTitleDisplay} === false }">
+				<cells>
+					<CheckBox enabled="{vh>_enabled}" selected="{vh>_selected}" select="onItemPress" />
+					<core:Icon visible="{= ${vh>_iconVisible} === true }" src="{vh>_icon}" class="misRelationIcon" />
+					<mis:PrefixedLink
+						changeProperties="{vh>ChangeProperties}"
+						prefix="{parts: [{path:'vh>OrgID'}, {path:'vh>OrgName'}], formatter:'._formatterSharedTextObjectIndicator'}"
+						class="sharedOrgUnitPrefixedLink"
+						prefixSeparator=""
+						linkText="{vh>Subject}"
+						enabled="false"
+						wrapping="true" />
+					<core:Icon
+						src="{vh>AssuranceClassification/Icon}"
+						tooltip="{vh>AssuranceClassification/Classification}"
+						color="{vh>AssuranceClassification/Color}"/>
+					<Text text="{path: 'vh>PersonResponsibles', formatter: '._formatterMultiplePeople' }" visible="{= ${vh>ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+					<Text text="{vh>ActivityInfo/Subject}"/>
+				</cells>
+			</ColumnListItem>
+		</items>
+	</Table>
+</core:FragmentDefinition>

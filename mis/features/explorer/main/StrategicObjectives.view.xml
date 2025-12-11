@@ -1,0 +1,294 @@
+<mvc:View
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:l="sap.ui.layout"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:u="sap.ui.core.util"
+	xmlns:mis="mis.common.controls"
+	xmlns:t="sap.ui.table"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	controllerName="mis.features.explorer.main.StrategicObjectives"
+	displayBlock="true"
+	>
+	<l:FixFlex class="misTableSizingWorkaround">
+		<l:fixContent>
+			<mis:FilterBar id="filterBar" header="{i18n>generalStrategicObjectives}" reset="onReset" search="onSearch">
+				<mis:FilterItem type="SolutionA2A" label="{i18n>generalSolution}" tooltip="{i18n>generalSolution}" />
+				<mis:FilterItem type="PeriodPlusEmpty" change="onPeriodFilterChanged" label="{i18n>actionPeriodFilterItemLabel}" tooltip="{i18n>actionPeriodFilterItemLabel}" />
+				<mis:FilterItem type="OrgUnit" mandatory="true" valueHelp="onValueHelpMultipleOrgUnits" label="{i18n>generalOrganizationalUnit}" tooltip="{i18n>actionOrgUnitInputTooltip}" />
+				<mis:FilterItem type="SubLevel" label="{i18n>actionIncSubLevelFilterItemLabel}" tooltip="{i18n>actionIncSubLevelSwitchTooltip}" />
+				<mis:FilterItem type="PerspectiveA2A" label="{i18n>generalPerspective}" tooltip="{i18n>actionPerspectiveSwitchTooltip}" />				
+				<mis:FilterItem type="StrategicPillar" label="{i18n>generalStrategicPillars}" tooltip="{i18n>actionStrategicPillarTooltip}" />				
+				<mis:FilterItem type="Inactive" visible="{= ${userContext>/CanProcessDeletedItems} === true}" label="{i18n>reportShowDeletedFilterItemLabel}" tooltip="{i18n>actionShowDeletedFilterItemLabelTooltip}" /> <!--  Label and tool-tip Changed for OSS382419/2018 -->
+				<mis:FilterItem type="NotificationsNewOnly" label="{i18n>generalNotifications}" tooltip="{i18n>generalNotifications}" />
+				<mis:FilterItem type="Title" label="{i18n>generalTitle}" tooltip="{i18n>actionTitleFilterItemLabelTooltip}" />
+				<mis:FilterItem type="ValRange" change="onValRangeChanged" mandatory="{viewModel>/bEmptyPeriodSelected}" label="{i18n>actionValidityRangeFilterItemLabel}" tooltip="{i18n>actionValidityDateRangeSelectionTooltip}" />
+			</mis:FilterBar>
+		</l:fixContent>
+		<l:flexContent>
+			<mis:QuickEditGridTable
+				id="objectiveTable"
+				selectionMode="None"
+				allowEdit="{= ${userContext>/AuthEditStratObjective} === true}"
+				allowCreate="{= ${userContext>/AuthEditStratObjective} === true}"
+				createButtonTooltip="{i18n>strategicObjectiveNewObjQuickEditGridTableCreateButtonTooltip}"
+				pressNew="onCreateNewStrategicObjective"
+				defaultSorter="OrgNameShort,OrgName,Perspective,Subject"
+				visibleRowCountMode="Auto"
+				editModeChange="onTableEditModeChanged"
+				enableColumnFreeze="true"
+				fixedColumnCount="2"
+				pressLink="onCreateLink"
+				exportType="excel"
+				exportFilename="export_StrategicObjectives"
+				displayEdit = "true"
+				hasExport="true">
+				<mis:columns>
+					<t:Column
+						width="10rem"
+						autoResizable="true"
+						sortProperty="OrgNameShort" >
+						<Label text="{i18n>generalOrgNameShort}" wrapping="false"  />
+						<t:template>
+							<Text text="{OrgNameShort}" wrapping="false" />
+						</t:template>
+					</t:Column>
+					<t:Column
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						width="11rem"
+						sortProperty="OrgName" >
+						<Label text="{i18n>generalOrganizationalUnit}" tooltip="{i18n>generalOrganizationalUnit}"/>
+						<t:template>
+							<Text text="{OrgName}" wrapping="false" tooltip="{parts:['OrgID'], formatter:'._formatterFullPathForOrgID'}" />
+						</t:template>
+					</t:Column>
+					<t:Column
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						width='10rem'
+						sortProperty="Perspective"
+						visible="{= ${viewModel>/exploreEditable} === false}">
+						<Label text="{i18n>generalPerspective}" tooltip="{i18n>generalPerspective}" />
+						<t:template>
+							<Text text="{Perspective}" wrapping="false" />
+						</t:template>						
+					</t:Column>
+					<t:Column
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						width='10rem'
+						sortProperty="Perspective"
+						visible="{viewModel>/exploreEditable}">
+						<Label text="{i18n>generalPerspective}" tooltip="{i18n>generalPerspective}" />						
+						<t:template>
+							<Select items="{PerspectivesVH}" selectedKey="{PerspectiveID}" enabled="{= ${ChangeProperties/CanEdit} &amp;&amp; ${ChangeProperties/AuthEdit}}" >
+								<core:Item key="{PerspectiveID}" text="{Perspective}"/>
+							</Select>
+						</t:template>
+					</t:Column>
+
+					<t:Column
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						width='10rem'
+						sortProperty="StrategicPillar"
+						visible="{= ${viewModel>/exploreEditable} === false}">
+						<Label text="{i18n>generalStrategicPillars}" tooltip="{i18n>generalStrategicPillars}" />
+						<t:template>
+							<Text text="{StrategicPillar}" wrapping="false" />
+						</t:template>						
+					</t:Column>
+					<t:Column
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						width="10rem"
+						sortProperty="StrategicPillar"
+						visible="{viewModel>/exploreEditable}">
+						<Label text="{i18n>generalStrategicPillars}" tooltip="{i18n>generalStrategicPillars}" />						
+						<t:template>
+							<Select forceSelection="false" items="{StrategicPillarVH}" selectedKey="{StrategicPillarID}" enabled="{= ${ChangeProperties/CanEdit} &amp;&amp; ${ChangeProperties/AuthEdit}}" >
+								<core:Item key="{StrategicPillarID}" text="{StrategicPillar}"/>
+							</Select>
+						</t:template>
+					</t:Column>
+					
+					<t:Column
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						minWidth='160'
+						sortProperty="Subject"
+						visible="{= ${viewModel>/exploreEditable} === false}">
+						<Label text="{i18n>generalTitle}" tooltip="{i18n>generalTitle}" />
+						<t:template>
+							<mis:QuickEditTableLink
+								changeProperties="{ChangeProperties}"
+								notificationProperties="{NotificationProperties}"
+								class="sharedOrgUnitPrefixedLink misPrefixedLinkNoWrap" >
+								<mis:link>
+									<Link press="onOpenStrategicObjective" tooltip="{Subject}" text="{Subject}" href="{parts: [{path: 'ID'}, {path: 'MISSolutionID'}, {path:'PeriodID'}], formatter:'._formatterUrlForStrategicObjective'}"/>
+								</mis:link>
+								<mis:text>
+									<Text wrapping="false" tooltip="{i18n>authorizationCheckText}" text="{Subject}"/>
+								</mis:text>
+							</mis:QuickEditTableLink>
+						</t:template>						
+					</t:Column>
+					<t:Column
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						minWidth='160'
+						sortProperty="Subject"
+						visible="{viewModel>/exploreEditable}">
+						<Label text="{i18n>generalTitle}" tooltip="{i18n>generalTitle}" />						
+						<t:template>
+							<Input value="{Subject}"
+									enabled="{= ${ChangeProperties/CanEdit} &amp;&amp; ${ChangeProperties/AuthEdit}}"
+									visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>
+					</t:Column>
+					
+					<t:Column
+						width="7rem"
+						sortProperty="StartDate"
+						visible="{= ${viewModel>/exploreEditable} === false}">
+						<Label text="{i18n>generalStartDate}" tooltip="{i18n>generalStartDate}" />
+						<t:template>
+							<Text
+								text="{path: 'StartDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+								tooltip="{path: 'StartDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+								visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>						
+					</t:Column>
+					<t:Column
+						width="7rem"
+						sortProperty="StartDate"
+						visible="{viewModel>/exploreEditable}">
+						<Label text="{i18n>generalStartDate}" tooltip="{i18n>generalStartDate}" />
+						<t:template>							
+							<DatePicker value="{path: 'StartDate', type: 'sap.ui.model.type.Date', formatOptions: { UTC: true, style:'short'}}"
+										enabled="{= ${ChangeProperties/CanEdit} &amp;&amp; ${ChangeProperties/AuthEdit} &amp;&amp; ${ChangeProperties/CanChangeStartDate}}"
+										minDate="{path: '/LowestStartdateStratobj', formatter: '._formatters.dateTimeToDate', model: 'textObjectRules'}"
+										visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>
+					</t:Column>
+					
+					<t:Column
+						width="7rem"
+						sortProperty="EndDate"
+						visible="{= ${viewModel>/exploreEditable} === false}">
+						<Label text="{i18n>generalEndDate}" tooltip="{i18n>generalEndDate}" />
+						<t:template>
+							<Text
+								text="{path: 'EndDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+								tooltip="{path: 'EndDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+								visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>						
+					</t:Column>
+					<t:Column
+						width="7rem"
+						sortProperty="EndDate"
+						visible="{viewModel>/exploreEditable}">
+						<Label text="{i18n>generalEndDate}" tooltip="{i18n>generalEndDate}" />
+						<t:template>							
+							<DatePicker value="{path: 'EndDate', type: 'sap.ui.model.type.Date', formatOptions: { UTC: true, style:'short'}}"
+									minDate="{path: '/LowestEnddate', formatter: '._formatters.dateTimeToDate', model: 'textObjectRules'}"
+									enabled="{= ${ChangeProperties/CanEdit} &amp;&amp; ${ChangeProperties/AuthEdit} &amp;&amp; ${ChangeProperties/CanChangeEndDate}}"
+									visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"
+									/>
+						</t:template>
+					</t:Column>
+					
+					<t:Column
+						width="6rem"
+						hAlign="Center"
+						sortProperty="OverviewPosition"
+						visible="{= ${viewModel>/exploreEditable} === false}">
+						<Label text="{i18n>generalPerspective}" tooltip="{i18n>generalSortFilterOverview}" />
+						<t:template>
+							<Switch
+								class="misOverviewSwitch"
+								state="{= ${OverviewPosition} !== 9999 }"
+								customTextOn=" "
+								customTextOff=" "
+								change="._overviewTools.onOverViewPositionChanged"
+								enabled="{= ${userContext>/AuthEditStratObjective} &amp;&amp; ${ChangeProperties/CanEditOverview}}"
+								tooltip="{i18n>generalPositionOnOverviewPerspectives}" />
+						</t:template>						
+					</t:Column>
+					<t:Column
+						width="6rem"
+						hAlign="Center"
+						sortProperty="OverviewPosition"
+						visible="{viewModel>/exploreEditable}">
+						<Label text="{i18n>generalPerspective}" tooltip="{i18n>generalSortFilterOverview}" />
+						<t:template>							
+							<Switch
+								class="misOverviewSwitch"
+								state="{= ${OverviewPosition} !== 9999 }"
+								customTextOn=" "
+								customTextOff=" "
+								enabled="false"
+								tooltip="{i18n>generalPositionOnOverviewPerspectives}" />
+						</t:template>
+					</t:Column>
+
+					<t:Column
+						width="6rem"
+						hAlign="Center"
+						sortProperty="StrategicPillarsPosition"
+						visible="{= ${viewModel>/exploreEditable} === false}">
+						<Label text="{i18n>generalStrategicPillars}" tooltip="{i18n>generalSortFilterStrategicPillarOver}" />
+						<t:template>							
+							<Switch
+								class="misOverviewSwitch"
+								state="{= ${StrategicPillarsPosition} !== 9999 }"
+								customTextOn=" "
+								customTextOff=" "
+								change="._overviewTools.onOverViewStrategicPillarChanged"
+								enabled="{= !!${userContext>/AuthEditStratObjective} &amp;&amp; !!${ChangeProperties/CanEditOverview} &amp;&amp; ${StrategicPillarID} !== ''}"
+								tooltip="{i18n>generalPositionOnOverviewStrategicPillars}" />
+						</t:template>						
+					</t:Column>
+					<t:Column
+						width="6rem"
+						hAlign="Center"
+						sortProperty="StrategicPillarsPosition"
+						visible="{viewModel>/exploreEditable}">
+						<Label text="{i18n>generalStrategicPillars}" tooltip="{i18n>generalSortFilterStrategicPillarOver}" />
+						<t:template>														
+							<Switch
+								class="misOverviewSwitch"
+								state="{= ${StrategicPillarsPosition} !== 9999 }"
+								customTextOn=" "
+								customTextOff=" "
+								enabled="false"
+								tooltip="{i18n>generalPositionOnOverviewStrategicPillars}" />
+						</t:template>
+					</t:Column>
+
+					<t:Column
+						width="11rem"
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						sortProperty="SecurityClassification">
+						<Text text="{i18n>generalSecurityClassification}" wrapping="false"  tooltip="{i18n>generalSecurityClassification}"/>
+						<t:template>
+							<Text text="{SecurityClassification}" wrapping="false" tooltip="{ path:'SecurityClassificationID', formatter:'._formatterSecurityClassification'}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+						</t:template>
+					</t:Column>
+				</mis:columns>
+			</mis:QuickEditGridTable>
+
+		</l:flexContent>
+	</l:FixFlex>
+
+</mvc:View>

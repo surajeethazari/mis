@@ -1,0 +1,38 @@
+<core:FragmentDefinition xmlns="sap.ui.table" xmlns:m="sap.m" xmlns:l="sap.ui.layout" xmlns:core="sap.ui.core" xmlns:mis="mis.common.controls">
+	
+	<!-- TODO: Should be replaced by sap.ui.comp.ValueHelp if possible-->
+	
+	<core:Fragment fragmentName="mis.common.controls.reportvariables.SearchBar" type="XML"/>
+	
+	<l:FixFlex fixFirst="false" fixContentSize="2rem" vertical="true" class="misVariableVHMain">
+		<l:flexContent>
+			<Table id="valueHelpTable" visibleRowCountMode="Auto" threshold="1000">
+				<columns>
+					<Column
+						autoResizable="true"
+						sortProperty="Value" >
+						<m:Label text="{Description}" />
+						<template>
+							<m:Text text="{odata>Value}" />
+						</template>
+					</Column>
+					<Column
+						autoResizable="true"
+						sortProperty="Text" >
+						<m:Label text="Description" />
+						<template>
+							<m:Text text="{odata>Text}" />
+						</template>
+					</Column>
+				</columns>
+			</Table>
+		</l:flexContent>
+		<l:fixContent>
+			<m:MultiInput id="valueHelpSelection" visible="false" enabled="false" enableMultiLineMode="false" width="100%" tokens="{selection>/selectedValues}">
+				<m:tokens>
+					<m:Token text="{selection>}" key="{selection>}" delete="onTokenDeletion"/>
+				</m:tokens>
+			</m:MultiInput>
+		</l:fixContent>
+	</l:FixFlex>
+</core:FragmentDefinition>

@@ -1,0 +1,116 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:core="sap.ui.core"
+	xmlns:c="mis.common.controls"
+	xmlns:mis="mis.common.controls"
+	xmlns:l="sap.ui.layout">
+
+<f:SimpleForm
+	editable="true"
+	layout="ResponsiveGridLayout"
+	labelSpanL="3"
+	labelSpanM="3"
+	adjustLabelSpan="false"
+	emptySpanL="0"
+	emptySpanM="0"
+	columnsL="1"
+	columnsM="1"
+	title="{= ${viewModel>/bCreateMode} &amp;&amp; !${viewModel>/bCopyMode} ? '' : '1. General Data'}">
+	<f:content>
+
+		<core:Fragment fragmentName="mis.common.textObject.SecurityClassification" type="XML" />
+
+		<Label text="{i18n>generalSolutionAndOrganizationalUnit}"
+				visible="{= ${viewModel>/bCreateMode} === true &amp;&amp; !${viewModel>/bCopyMode} }"/>
+		<Text text="{viewModel>/sMISSolution} / {viewModel>/sOrgUnitName}"
+				visible="{= ${viewModel>/bCreateMode} === true &amp;&amp; !${viewModel>/bCopyMode} }"
+				/>
+
+		<Label text="{i18n>generalReportDefinition}" required="true"/>
+		<mis:ValueStateGrid vSpacing="0" hSpacing="0" width="24rem"
+						dummyStringPropForValueState="{= ${ReportDefinitionID}}">
+			<Input value="{ReportDefinition}"
+					enabled="{= ${viewModel>/bCreateMode} === true &amp;&amp; !${viewModel>/bCopyMode}}"
+					showValueHelp="true"
+					valueHelpRequest="onReportDefinitionValueHelp"
+					valueHelpOnly="true"
+					>
+					<layoutData>
+						<l:GridData indent="L0 M0 S0" span="L10 M10 S10" />
+					</layoutData>
+			</Input>
+			<Link text="{i18n>indicatorS1OpenLinkText}" press="openReportDefinition" class="sapUiSmallMarginBegin" visible="{viewModel>/bStep1OpenReportDefinitionLinkVisible}">
+				<layoutData>
+					<l:GridData indent="L0 M0 S0" span="L2 M2 S2" />
+				</layoutData>
+			</Link>
+		</mis:ValueStateGrid>
+
+
+		<Label text="{i18n>generalDefOwner}"/>
+		<Text text="{DefinitionOwner}"/>
+
+		<Label text="{i18n>generalTitle}" visible="{= ${viewModel>/bCreateMode} === true &amp;&amp; !${viewModel>/bCopyMode}}"/>
+		<Input value="{Subject}"
+				valueLiveUpdate="true"
+				visible="{= ${viewModel>/bCreateMode} === true &amp;&amp; !${viewModel>/bCopyMode}}"
+				width="20rem"/>
+
+		<Label text="{i18n>indicatorS1CombinedTitleLabelText}" visible="{= ${viewModel>/bCreateMode} === true}" />
+		<Text text="{ReportDefinition} {Subject} " visible="{= ${viewModel>/bCreateMode} === true}"/>
+
+		<!--Binding is done in controller because it depends on report definition-->
+		<Label text="{i18n>generalPerspective}" required="true"/>
+		<Select id="perspectiveSelect"
+							enabled="{viewModel>/bPerspectiveSelectEnabled}"
+							visible="{viewModel>/bPerspectiveSelectVisible}"
+							width="20rem"
+							forceSelection="false"
+							selectedKey="{PerspectiveID}"
+							change="onPerspectiveSelected"
+							/>
+
+		<Label text="{i18n>generalStrategicPillars}" required="true"/>
+		<Select id="strategicPillarSelect"
+							enabled="{viewModel>/bStrategicPillarSelectEnabled}"
+							visible="{viewModel>/bStrategicPillarSelectVisible}"
+							width="20rem"
+							forceSelection="false"
+							selectedKey="{StrategicPillarID}"
+							change="onStrategicPillarSelected"
+							/>							
+
+		<Label text="{i18n>actionStartEndDateLabelText}" required="true"/>
+		<HBox>
+			<c:DatePicker value="{path: 'StartDate', type: 'sap.ui.model.type.Date', formatOptions: { UTC: true, style:'medium'}}"
+						enabled="{ChangeProperties/CanChangeStartDate}"
+						minDate="{parts:['viewModel>/sMISSolution', 'textObjectRules>/LowestStartdateIndicatorA2A', 'textObjectRules>/LowestStartdateIndicatorPR', 'textObjectRules>/LowestStartdateIndicatorWR', 'ChangeProperties/CanChangeStartDate'], formatter: '._formatterLowestStartDateTimeToDate'}"
+						width="8.5rem"
+						visible="{= ${viewModel>/bPIVMode} === false}"
+						change="onStartDateChanged"/>
+			<c:DatePicker value="{path: 'StartDateIV', type: 'sap.ui.model.type.Date', formatOptions: { UTC: true, style:'medium'}}"
+						enabled="false"
+						width="8.5rem"
+						visible="{= ${viewModel>/bPIVMode} === true}"/>
+			<Text text="-" width="1rem" textAlign="Center" class="sapUiSmallMarginBegin sapUiSmallMarginEnd" />
+			<c:DatePicker value="{path: 'EndDate', type: 'sap.ui.model.type.Date', formatOptions: { UTC: true, style:'medium'}}"
+						minDate="{parts:['viewModel>/sMISSolution', 'textObjectRules>/LowestStartdateIndicatorA2A', 'textObjectRules>/LowestStartdateIndicatorPR', 'textObjectRules>/LowestStartdateIndicatorWR', 'ChangeProperties/CanChangeStartDate'], formatter: '._formatterLowestStartDateTimeToDate'}"
+						enabled="{ChangeProperties/CanChangeEndDate}"
+						width="8.5rem"
+						visible="{= ${viewModel>/bPIVMode} === false}"
+						change="onEndDateChanged"
+						/>
+			<c:DatePicker value="{path: 'EndDateIV', type: 'sap.ui.model.type.Date', formatOptions: { UTC: true, style:'medium'}}"
+						enabled="false"
+						width="8.5rem"
+						visible="{= ${viewModel>/bPIVMode} === true}"/>
+		</HBox>
+
+		<Label text="{i18n>actionPublishingPeriodFilterItemLabel}" visible="{= ${viewModel>/bCreateMode} === false}"/>
+		<Text text="{parts: ['viewModel>/bPIVMode','i18n>indicatorStep1PublishingPeriodIV','PeriodID'], formatter:'._formatterGetIVPeriodname'}" visible="{= ${viewModel>/bCreateMode} === false}"/>
+
+	</f:content>
+</f:SimpleForm>
+
+</core:FragmentDefinition>

@@ -1,0 +1,51 @@
+<CustomListItem xmlns= "sap.m" xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns:c="mis.common.controls">
+	<FlexBox alignItems="Center" justifyContent="Start">
+		<items>
+			<VBox width="270px" class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom sapUiSmallMarginEnd">
+				<layoutData>
+					<FlexItemData growFactor="1" />
+				</layoutData>
+
+				<c:PrefixedLink
+					createdDate="{path: 'ObjLinkToRiskIssue/CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" 
+					createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"						
+					changedTooltip="{i18n>textObjectNotificationRiskRiskIssueChangedTooltip}"
+					notificationProperties="{ObjLinkToRiskIssue/NotificationProperties}"	
+					changeProperties="{ObjLinkToRiskIssue/ChangeProperties}"				
+					class="sharedOrgUnitPrefixedLink sapUiTinyMarginBottom"
+					prefixSeparator=" "
+					linkText="{ObjLinkToRiskIssue/Subject}"
+					press="onRiskIssueTitlePressed"
+					wrapping="true"
+					href="{parts: ['ObjLinkToRiskIssue/ID', 'ObjLinkToRiskIssue/MISSolutionID', 'ObjLinkToRiskIssue/PeriodID'], formatter:'._formatterUrlForRiskIssue'}"
+					tooltip="{i18n>generalTitle}"/>
+
+				<HBox visible="{= ${ObjLinkToRiskIssue/ChangeProperties/AuthOnlyTitleDisplay} === false}">
+					<Text text="{ObjLinkToRiskIssue/RiskIssueCategory1}" tooltip="{i18n>riskIssueRelatedRiskCatITextTooltip}" />
+					<Text text="/" class="sapUiTinyMarginBegin sapUiTinyMarginEnd" visible="{= ${ObjLinkToRiskIssue/RiskIssueCategory2} !== '' }" />
+					<Text text="{ObjLinkToRiskIssue/RiskIssueCategory2}" tooltip="{i18n>riskIssueRelatedRiskCatIITextTooltip}" visible="{= ${ObjLinkToRiskIssue/RiskIssueCategory2} !== '' }" />
+				</HBox>
+				<Text text="{ObjLinkToRiskIssue/Importance}" tooltip="{i18n>generalImportance}" visible="{= ${ObjLinkToRiskIssue/ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+				
+				<HBox>
+				<Text text="{i18n>generalTrend}: "/>
+				<c:Info text="{path: 'ObjLinkToRiskIssue/TrendID', formatter: '._formatters.riskTrendIDToText'}"
+						class="misRiskTrendInfoRelatedObjects sapUiTinyMarginBegin"
+						icon="{path: 'ObjLinkToRiskIssue/TrendID', formatter: '._formatters.riskTrendIDToIcon'}" 						
+						iconColor="{path: 'ObjLinkToRiskIssue/TrendID', formatter: '._formatters.riskTrendIDToIconColor'}"
+						/>
+				<Text text="/" class="sapUiTinyMarginBegin sapUiTinyMarginEnd"/>
+				<Text text="{i18n>generalStatus}: " visible="{= ${ObjLinkToRiskIssue/Status} !== ''}"/>
+				<Text class="sapUiTinyMarginBegin" text="{ObjLinkToRiskIssue/Status}" />
+				</HBox>
+				
+				<Text text="{ObjLinkToRiskIssue/OrgName}" tooltip="{i18n>generalOrganizationalUnit}" visible="{= ${ObjLinkToRiskIssue/ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+			</VBox>
+			<c:RemoveConfirmationButton 
+				delete="onDeletePressed"
+				message="{i18n>generalRemoveRelatedConfirmation}"
+				enabled="{viewModel>/bCanRemoveRelated}"
+				visible="{viewModel>/bAuthEdit}"/>
+		</items>
+	</FlexBox>
+</CustomListItem>

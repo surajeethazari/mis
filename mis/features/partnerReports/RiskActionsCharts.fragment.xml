@@ -1,0 +1,96 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls">
+
+	<HBox>
+		<VBox >
+			<HBox alignItems="Center" class="misRiskMapChartHeader misRiskChartHeader">
+				<Label text="{i18n>riskLabelMapChart}"  class="misChartLabel"/>
+				<Button icon="sap-icon://share-2" tooltip="Export" type="Transparent" press="onExportRisks" class="misContentButton misChartButton"/>				
+			</HBox>
+			<HBox height="130px">
+				<mis:RiskMapChart
+					width="165px"
+					height="110px"
+					id="riskActionsMapChart"
+					class="misZoomableChart misRiskMapChartThumb"
+					press="onShowRiskActionsMapChartInDialog"
+					monetaryDimension="{MonetaryDimension}"
+					probabilityAxisScale="{ProbabilityAxisScale}"
+					bubbleSize="2"
+					showYAxis="false"
+					showYAxis2="false"
+					showUpsideDownsideLink="false"
+					showReferenceText="false"
+					disableAnimations="true"
+					>
+					<mis:items>
+						<mis:RiskMapChartItem
+							RiskID="{RiskID}"
+							UpsideProbability="{UpsideProbability}"
+							RiskCategoryMarker="{RiskCategoryMarker}"
+							DownsideProbability="{DownsideProbability}"
+							BackgroundKnowledge="{BackgroundKnowledge}"
+							BackgroundKnowledgeID="{BackgroundKnowledgeID}"
+							UpsideImpact="{UpsideImpact}"
+							DownsideImpact="{DownsideImpact}"
+							UpsideFigure="{UpsideFigure}"
+							DownsideFigure="{DownsideFigure}"
+							RiskCategoryMonetary="{RiskCategoryMonetary}"
+							RiskCategoryIntegrity="{RiskCategoryIntegrity}"
+							RiskCategorySSU="{RiskCategorySSU}"
+							ReputationalEffect="{ReputationalEffect}"
+							ShowOnPlotChart="{ShowOnPlotChartFlag}"
+							ShowOnSSUChart="{ShowOnMatrixChartFlag}"
+							MarkerColor="{MarkerColor}"
+							Subject="{Subject}"
+							RelatedActions="{= ${RelatedActions} === undefined ? 0 : ${RelatedActions}.length }"
+						/>
+					</mis:items>
+				</mis:RiskMapChart>
+			</HBox>
+		</VBox>
+
+		<VBox>
+			<HBox alignItems="Center" class="misRiskSSUChartHeader misRiskChartHeader">
+				<Label text="{i18n>riskLabelSSUChart}"  class="misChartLabel"/>
+				<Button icon="sap-icon://share-2" tooltip="Export" type="Transparent" press="onExportRisksSSU" class="misContentButton misChartButton"/>				
+			</HBox>
+			<HBox height="130px">
+			<mis:RiskSSUChart
+				width="165px"
+				height="110px"
+				id="riskActionsSSUChart"
+				class="misZoomableChart"
+				press="onShowRiskActionsSSUChartInDialog">
+				<mis:SSUMode>
+					<mis:RiskSSUMode FullDisplay="false" />
+				</mis:SSUMode>
+				<mis:SSUitems>
+					<mis:RiskMapChartItem
+						RiskID="{RiskID}"
+						UpsideProbability="{UpsideProbability}"
+						DownsideProbability="{DownsideProbability}"
+						BackgroundKnowledge="{BackgroundKnowledge}"
+						BackgroundKnowledgeID="{BackgroundKnowledgeID}"
+						UpsideImpact="{UpsideImpact}"
+						DownsideImpact="{DownsideImpact}"
+						UpsideFigure="{UpsideFigure}"
+						DownsideFigure="{DownsideFigure}"
+						RiskCategoryMonetary="{RiskCategoryMonetary}"
+						RiskCategoryIntegrity="{RiskCategoryIntegrity}"
+						RiskCategorySSU="{RiskCategorySSU}"
+						ReputationalEffect="{ReputationalEffect}"
+						ShowOnPlotChart="{ShowOnPlotChartFlag}"
+						ShowOnSSUChart="{ShowOnMatrixChartFlag}"
+						MarkerColor="{MarkerName}"
+					/>
+				</mis:SSUitems>
+			</mis:RiskSSUChart >
+			</HBox>
+		</VBox>
+
+	</HBox>
+
+</core:FragmentDefinition>

@@ -1,0 +1,28 @@
+<ColumnListItem xmlns="sap.m" xmlns:mis="mis.common.controls" xmlns:core="sap.ui.core">
+	<HBox>
+		<core:Icon width="1em"
+				src="{path: 'positions>TrendID', formatter: '._formatterRiskTrendIDToIcon'}"
+				color="{path: 'positions>TrendID', formatter: '._formatRiskTrendIDToIconColor'}"
+				class="misRiskTrendIconOverview sapUiTinyMarginEnd"
+				visible="{= ${positions>TrendID} > 0  }"
+				tooltip="{positions>Trend}"
+				/>
+
+		<mis:PrefixedLink
+			createdDate="{path: 'positions>CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+			createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+			changedTooltip="{i18n>textObjectNotificationRiskRiskIssueChangedTooltip}"
+			notificationProperties="{positions>NotificationProperties}"
+			changeProperties="{positions>ChangeProperties}"
+			width="100%"
+			prefix="{parts: [{path:'positions>OrgID'}, {path:'positions>OrgName'}, {path:'positions>SharedOrgID'}], formatter:'._formatterSharedTextObjectIndicator'}"
+			class="sharedOrgUnitPrefixedLink"
+			prefixSeparator=" "
+			linkText="{positions>Subject}"
+			href=""
+			wrapping="true" />
+	</HBox>
+	<core:Fragment fragmentName="mis.features.overview.templates.reorderTable.AllColumnVisible" type="XML" />
+
+	<core:Fragment fragmentName="mis.features.overview.templates.reorderTable.AllColumnSwitch" type="XML" />
+</ColumnListItem>

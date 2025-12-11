@@ -1,0 +1,50 @@
+<mis:QuickEditTable 
+	xmlns="sap.m"
+	xmlns:c="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:u="sap.ui.core.util"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	id="approvalsTable"
+	fixedLayout="false"
+	growing="true"
+	growingScrollToLoad="true"
+	growingThreshold="15"
+	allowCreate="false"
+	class="misApprovalsTable"
+	showSortingIndicator="true"
+	>
+	<mis:viewSettingsDialog>
+		<c:Fragment fragmentName="mis.features.myArea.ApprovalsTableViewSettings" type="XML" />
+	</mis:viewSettingsDialog>
+	<mis:columns>
+		<Column vAlign="Middle" width="20%" custom:sortKey="OrgName,Perspective">
+			<Text text="{i18n>generalDefOwner}" wrapping="false" />
+		</Column>
+		<Column vAlign="Middle" custom:sortKey="Subject">
+			<Text text="{i18n>generalReportDefinition}" wrapping="false" />
+		</Column>
+		<Column vAlign="Middle" width="15%" custom:sortKey="Status">
+			<Text text="{i18n>generalStatus}" wrapping="false" />
+		</Column>
+		<Column vAlign="Middle" width="15%" custom:sortKey="PersonResp">
+			<Text text="{i18n>generalMyAreaLastChange}" wrapping="false" />
+		</Column>
+	</mis:columns>
+	<mis:displayTemplate>
+		<ColumnListItem type="Navigation" press="onApprovalItemPress">
+			<cells>
+				<Text text="{Owner}" tooltip="{i18n>generalDefOwner}"/>
+				
+				<HBox>
+					<Link text="{Subject}" wrapping="true" tooltip="{i18n>generalTitle}" 
+						  href="{path:'ID', formatter:'._formatterUrlForReportDefinition'}" />
+				</HBox>
+
+				<Text text="{Status}" tooltip="{i18n>generalStatus}"/>
+
+				<Text text="{path: 'ChangedAt', type: 'sap.ui.model.type.DateTime', formatOptions: {style:'short'}} · {ChangedByFirstName} {ChangedByLastName}"
+					  tooltip="{i18n>generalMyAreaLastChange}"/>
+			</cells>
+		</ColumnListItem>
+	</mis:displayTemplate>
+</mis:QuickEditTable >

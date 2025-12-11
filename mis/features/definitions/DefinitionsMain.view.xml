@@ -1,0 +1,109 @@
+<mvc:View
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:table="sap.ui.table"
+	xmlns:fb="sap.ui.comp.filterbar"
+	xmlns:l="sap.ui.layout"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:u="sap.ui.core.util"
+	xmlns:mis="mis.common.controls"
+	xmlns:t="sap.ui.table"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	controllerName="mis.features.definitions.DefinitionsMain"
+	displayBlock="true">
+	<l:FixFlex class="misTableSizingWorkaround">
+		<l:fixContent>
+			<mis:FilterBar id="filterBar" header="{i18n>reportDefinitionFilterBarHeader}" reset="onReset" search="onSearch">
+				<mis:FilterItem type="SolutionMulti" filterProperty="MISSolutionIDFilter" change="onSolutionChanged" label="{i18n>generalAllowedMISSolution}" tooltip="{i18n>generalAllowedMISSolution}" />
+				<mis:FilterItem type="Inactive" visible="{= ${userContext>/CanProcessDeletedItems} === true}" label="{i18n>reportShowDeletedFilterItemLabel}" tooltip="{i18n>actionShowDeletedFilterItemLabelTooltip}" />
+				<mis:FilterItem type="Title" label="{i18n>generalTitle}" tooltip="{i18n>actionTitleFilterItemLabelTooltip}" />
+				<mis:FilterItem type="ReportDefinitionOwner" label="{i18n>generalDefOwner}" tooltip="{i18n>generalDefOwner}" />
+				<mis:FilterItem type="ReportDefinitionStatus" label="{i18n>generalStatus}" tooltip="{i18n>generalStatus}" />
+				<mis:FilterItem type="AllowedGeneratingMethodMulti" label="Allowed Generating Method" tooltip="{i18n>generalAllowedGeneratingMethod}" />
+			</mis:FilterBar>
+		</l:fixContent>
+		<l:flexContent>
+			<mis:QuickEditGridTable
+				id="reportDefinitionsTable"
+				selectionMode="None"
+				allowEdit="false"
+				allowCreate="{= ${userContext>/AuthEditReportDefinitions} === true}"
+				pressNew="onCreateNewReportDefinition"
+				defaultSorter="Owner,Subject"
+				visibleRowCountMode="Auto"
+				pressLink="onCreateLink"
+				exportType="excel"
+				exportFilename="export_Definitions"	
+				hasExport="true"			
+				>
+				<mis:columns>
+					<t:Column
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						width='auto'
+						sortProperty="Subject">
+						<Label text="{i18n>generalTitle}" />
+						<t:template>
+							<mis:QuickEditTableLink changeProperties="{ChangeProperties}" class="sharedOrgUnitPrefixedLink">
+								<mis:link>
+									<Link href="{parts: ['ID'], formatter: '._formatterUrlForReportDefinition'}" text="{Subject}" press="onShowReportDefinition" wrapping="false" tooltip="{Subject}" />
+								</mis:link>
+								<mis:text>
+									<Text wrapping="false" tooltip="{i18n>authorizationCheckText}" text="{Subject}"/>
+								</mis:text>
+							</mis:QuickEditTableLink>
+						</t:template>
+						<!-- Since no edit mode is enabled removed edit template -->						
+					</t:Column>
+					<t:Column
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						width="8rem"
+						sortProperty="Status" >
+						<Label text="{i18n>generalStatus}" />
+						<t:template>
+							<Text text="{Status}" wrapping="false" />
+						</t:template>
+					</t:Column>
+					<t:Column
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						width="12rem"
+						sortProperty="Owner" >
+						<Label text="{i18n>generalDefOwner}" />
+						<t:template>
+							<Text text="{Owner}" wrapping="false" />
+						</t:template>
+					</t:Column>
+					<t:Column
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						width="15rem" >
+						<Label text="{i18n>generalAllowedGeneratingMethod}" />
+						<t:template>
+							<Text text="{parts: [{path: 'ManualReportAllowed'}, {path: 'ExternalReferenceAllowed'}], formatter: '._formatter.formatterAllowedGeneratingMethod'}"
+								wrapping="false" />
+						</t:template>
+					</t:Column>
+					<t:Column
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						width="10rem">
+						<Label text="{i18n>reportAllowedSolutionLabelText}" />
+						<t:template>
+							<Text text="{parts: [{path: 'A2AAllowed'}, {path: 'PRAllowed'}, {path: 'WRAllowed'}], formatter: '._formatter.formatterAllowedMISSolutions'}"
+								wrapping="false" />
+						</t:template>
+					</t:Column>
+				</mis:columns>
+			</mis:QuickEditGridTable>
+
+		</l:flexContent>
+	</l:FixFlex>
+
+</mvc:View>

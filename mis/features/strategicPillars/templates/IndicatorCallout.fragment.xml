@@ -1,0 +1,28 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:mis="mis.common.controls" xmlns:l="sap.ui.layout" xmlns:core="sap.ui.core">
+	<mis:Callout class="misCallout misIndicatorCallout" visible="{= ${display>/bShowCallouts} &amp;&amp; ${strategicPillarsOverview>LastPublishedIndicator/PublishingStatusID} === '1'}" openDelay="1000" beforeOpen="onBeforeCalloutOpen">
+		<mis:content>
+			<l:Grid defaultSpan="L6 M6 S6" vSpacing="0" hSpacing="0" width="200px" class="sapUiTinyMargin">
+				<Text text="{= ${strategicPillarsOverview>LastPublishedIndicator/ActualNull} !== true ? ${strategicPillarsOverview>LastPublishedIndicator/Actual} : ''}" visible="{= !${strategicPillarsOverview>LastPublishedIndicator/ActualNull} }" textAlign="End" width="100%" />
+				<Label text="{i18n>indicatorActualTextText}" visible="{= !${strategicPillarsOverview>LastPublishedIndicator/ActualNull} }" class="sapUiTinyMarginBegin" />
+
+				<Text text="{= ${strategicPillarsOverview>LastPublishedIndicator/ActualYTDNull} !== true ? ${strategicPillarsOverview>LastPublishedIndicator/ActualYtd} : ''}" visible="{= !${strategicPillarsOverview>LastPublishedIndicator/ActualYTDNull} }" textAlign="End" width="100%" />
+				<Label text="{i18n>indicatorActualYTDTextText}" visible="{= !${strategicPillarsOverview>LastPublishedIndicator/ActualYTDNull} }" class="sapUiTinyMarginBegin" />
+
+				<Text text="{= ${strategicPillarsOverview>LastPublishedIndicator/Average12MNull} !== true ? ${strategicPillarsOverview>LastPublishedIndicator/Average12m} : ''}" visible="{= !${strategicPillarsOverview>LastPublishedIndicator/Average12MNull} }" textAlign="End" width="100%" />
+				<Label text="{i18n>indicatorAverageTextText}" visible="{= !${strategicPillarsOverview>LastPublishedIndicator/Average12MNull} }" class="sapUiTinyMarginBegin" />
+
+				<Text text="{= ${strategicPillarsOverview>LastPublishedIndicator/ForecastNull} !== true ? ${strategicPillarsOverview>LastPublishedIndicator/Forecast} : ''}" visible="{= !${strategicPillarsOverview>LastPublishedIndicator/ForecastNull} }" textAlign="End" width="100%" />
+				<Label text="{i18n>indicatorForecastTextText}" visible="{= !${strategicPillarsOverview>LastPublishedIndicator/ForecastNull} }" class="sapUiTinyMarginBegin" />
+
+				<Text text="{= ${strategicPillarsOverview>LastPublishedIndicator/TargetNull} !== true ? ${strategicPillarsOverview>LastPublishedIndicator/Target} : ''}" visible="{= !${strategicPillarsOverview>LastPublishedIndicator/TargetNull} }" textAlign="End" width="100%" />
+				<Label text="{i18n>indicatorTargetTextText}" visible="{= !${strategicPillarsOverview>LastPublishedIndicator/TargetNull} }" class="sapUiTinyMarginBegin" />
+
+				<Text text="{i18n>indicatorCalloutLastPublishedLabel} { path: 'strategicPillarsOverview>LastPublishedIndicator/LastPublishedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" class="misMarginBottom2 sapUiTinyMarginTop" textAlign="Center" width="100%">
+					<layoutData>
+						<l:GridData span="L12 M12 S12" />
+					</layoutData>
+				</Text>
+			</l:Grid>
+		</mis:content>
+	</mis:Callout>
+</core:FragmentDefinition>

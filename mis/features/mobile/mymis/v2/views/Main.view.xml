@@ -1,0 +1,41 @@
+<View controllerName="mis.features.mobile.mymis.v2.views.Main"
+	xmlns="sap.m"
+	xmlns:l="sap.ui.layout"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:mm="mis.common.controls.mobile.v2"
+	xmlns:c="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	displayBlock="true">
+	<mm:MyArea id="myArea">
+		<mm:tiles>
+			<mm:Tile
+				viewName="mis.features.mobile.mymis.v2.views.My"
+				title="My Overview"
+				icon="sap-icon://person-placeholder"
+				number=""
+				text="Objects"
+				/>
+			<mm:Tile
+				viewName="mis.features.mobile.mymis.v2.views.Actions"
+				title="My Actions"
+				icon="sap-icon://complete"
+				number="25"
+				text="Actions"
+				/>
+			<mm:Tile
+				viewName="mis.features.mobile.mymis.v2.views.Meetings"
+				title="My Meetings"
+				icon="sap-icon://sys-monitor"
+				number="11"
+				text="Meetings"
+				/>
+			<mm:Tile
+				viewName="mis.features.mobile.mymis.v2.views.Approvals"
+				title="My Approvals"
+				icon="sap-icon://message-warning"
+				number="2"
+				text="Approvals"
+				/>
+		</mm:tiles>
+	</mm:MyArea>
+</View>

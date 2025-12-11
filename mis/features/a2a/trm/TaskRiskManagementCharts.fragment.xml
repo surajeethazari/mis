@@ -1,0 +1,42 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls">
+		<!-- TRM Chart -->
+		<VBox>
+			<HBox alignItems="Center" justifyContent="Center" class="misRiskTRMChartHeader">
+				<Label text="{i18n>riskLabelTRMChart}"  class="misChartLabel"/>
+				<!-- <Button icon="sap-icon://share-2" tooltip="Export" type="Transparent" press="onExportTRMChart" class="misContentButton misChartButton"/>				 -->
+			</HBox>
+			<HBox height="130px">
+			<mis:TRMChart
+				busyIndicatorDelay="0"
+				width="165px"
+				height="110px"
+				id="riskTRMChart"
+				class="misZoomableChart"
+				press="onShowTRMChartInDialog"
+				showUpsideDownsideLink="false">
+				<mis:TRMitems>
+					<mis:RiskMapChartItem
+						RiskID="{RiskID}"
+						UpsideProbability="{UpsideProbability}"
+						DownsideProbability="{DownsideProbability}"
+						BackgroundKnowledge="{BackgroundKnowledge}"
+						BackgroundKnowledgeID="{BackgroundKnowledgeID}"
+						UpsideImpact="{UpsideImpact}"
+						DownsideImpact="{DownsideImpact}"
+						ShowOnPlotChart="{ShowOnMatrixChartFlag}"
+						Subject="{Subject}"
+						TrendID="{TrendID}"
+						RelatedActions="{= ${RelatedActions} === undefined ? 0 : ${RelatedActions}.length }"
+						OffsetDownX="{RiskMapOffset/DownsideX}"
+						OffsetDownY="{RiskMapOffset/DownsideY}"
+						OffsetUpX="{RiskMapOffset/UpsideX}"
+						OffsetUpY="{RiskMapOffset/UpsideY}"
+					/>
+				</mis:TRMitems>
+			</mis:TRMChart >
+			</HBox>
+		</VBox>
+</core:FragmentDefinition>

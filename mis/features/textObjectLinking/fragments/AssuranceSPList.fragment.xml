@@ -1,0 +1,23 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:c="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls">
+
+	<core:Fragment fragmentName="mis.features.textObjectLinking.fragments.AssuranceToolbarSP" type="XML"/>
+
+    <VBox visible="{= ${viewModel>/sObjectType} === 'AC' }">
+		<core:Fragment fragmentName="mis.features.textObjectLinking.fragments.ActivitySPList" type="XML"/>
+    </VBox>
+
+	<VBox visible="{= ${viewModel>/sObjectType} === 'FI' }">
+		<core:Fragment fragmentName="mis.features.textObjectLinking.fragments.FindingSPList" type="XML"/>
+    </VBox>
+
+	<VBox class="sapUiLargeMarginTop sapUiMediumMarginBottom" visible="{= ${viewModel>/sObjectType} === 'LI'}">
+		<CheckBox id="listActivity" select="onCheckboxSelect" text="{i18n>assuranceActivitiesTitle}" c:key="AC" />
+		<CheckBox id="listFinding" select="onCheckboxSelect" text="{i18n>assuranceFindingsTitle}" c:key="FI" />
+		<CheckBox id="listAction" select="onCheckboxSelect" text="{i18n>assuranceActionsTitle}" c:key="A" />
+	</VBox>
+
+</core:FragmentDefinition>

@@ -1,0 +1,38 @@
+<CustomListItem xmlns= "sap.m" xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns:c="mis.common.controls">
+	<FlexBox alignItems="Center" justifyContent="Start">
+		<items>
+			<VBox width="270px" class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom sapUiSmallMarginEnd">
+				<layoutData>
+					<FlexItemData growFactor="1" />
+				</layoutData>
+
+				<!-- Show a Link (including notifications), but do not react on clicking for published actions -->
+				<c:PrefixedLink
+					createdDate="{path: 'ObjLinkToActivity/CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+					dueDate="{path: 'ObjLinkToActivity/DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+					createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+					dueDateTooltip="{i18n>textObjectNotificationDueTooltip}"
+					notificationProperties="{ObjLinkToActivity/NotificationProperties}"
+					changeProperties="{ObjLinkToActivity/ChangeProperties}"
+					class="sharedOrgUnitPrefixedLink sapUiTinyMarginBottom"
+					linkText="{ObjLinkToActivity/Subject}"
+					tooltip="{i18n>generalTitle}"
+					wrapping="true"
+					press="onTitlePressed"
+					href="{parts: ['ObjLinkToActivity/ID', 'ObjLinkToActivity/MISSolutionID', 'ObjLinkToActivity/PeriodID'], formatter:'._formatterUrlForActivity'}"
+					/>
+
+				<Text text="{ObjLinkToActivity/ActivityType/Text}" tooltip="{i18n>assuranceType}" />
+
+				<Text text="{ObjLinkToActivity/Status/Text}" tooltip="{i18n>assuranceStatus}" />
+
+				<Text text="{ObjLinkToActivity/OrgName}" tooltip="{i18n>assuranceOrgUnit}" />
+			</VBox>
+			<c:RemoveConfirmationButton 
+				delete="onDeletePressed"
+				message="{i18n>generalRemoveRelatedConfirmation}"
+				enabled="{viewModel>/bCanRemoveRelated}"
+				visible="{viewModel>/bShowRemoveRelated}"/>
+		</items>
+	</FlexBox>
+</CustomListItem>

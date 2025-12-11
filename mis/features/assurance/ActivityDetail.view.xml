@@ -1,0 +1,126 @@
+<mvc:View controllerName="mis.features.assurance.ActivityDetail" displayBlock="true" height="100%" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" xmlns:core="sap.ui.core" xmlns:mis="mis.common.controls">
+	<DetailsLayout id="details" editMode="{= ${viewModel>/bEditable} === true}" xmlns="mis.common.controls.textobject" xmlns:m="sap.m">
+		<header>
+			<core:Fragment fragmentName="mis.common.textObject.header.head" type="XML" />
+			<core:Fragment fragmentName="mis.common.textObject.header.title" type="XML" />
+			<core:Fragment fragmentName="mis.common.textObject.header.messages" type="XML" />
+			<core:Fragment fragmentName="mis.common.textObject.header.buttons" type="XML" />
+		</header>
+		<relations>
+			<core:Fragment fragmentName="mis.common.textObject.TextObjectButtonBar" type="XML" />
+		</relations>
+		<left>
+			<Access
+				id="accessLevel"
+				title="{i18n>textObjectLimitAccess}"
+				value="{= !!${viewModel>/bNewMode} ? ${viewModel>/sDefaultRestriction} : ${SecurityClassification} }"
+				titleOnly="{= !!${viewModel>/bNewMode} ? ${viewModel>/bDefaultTitleVisible} : ${ChangeProperties/RestrictionOnlyTitleDisplay} }"
+				hasUsers="{= ${Restriction} !== undefined &amp;&amp; ${Restriction/RestrictionUser}.length > 0}"
+				press="onLimitAccess"
+				visible="{viewModel>/bShowSecurityClassification}" />
+
+			<Person title="{i18n>assuranceOwner}" value="{Owner}" initialValue="{PersonOwner}" enabled="{ChangePropertiesSpecific/CanEditOwner}" tooltip="{i18n>assuranceOwnerTooltip}"/>
+			<Person title="{i18n>assuranceResponsible}" value="{PersonResp}" initialValue="{PersonResponsible}" enabled="{ChangePropertiesSpecific/CanEditResponsible}"  tooltip="{i18n>assuranceRespTooltip}"/>
+			<PersonMulti title="{i18n>assuranceContributors}" value="{Contributors}" enabled="{ChangePropertiesSpecific/CanEditContributors}" tooltip="{i18n>assuranceContributorTooltip}"/>
+
+			<DoubleDate
+				title="{i18n>assuranceStartEndDate}"
+				value="{StartDate}"
+				min="{textObjectRules>/LowestStartdateActivity}"
+				enabled="{ChangeProperties/CanChangeStartDate}"
+				value2="{EndDate}"
+				enabled2="false"
+				mandatory="true"
+				errorMessageFieldName="Start Date" 
+				tooltip="{i18n>assuranceSEDateTooltip}"
+				afterChangeStartDate="onAfterChangeStartDate"/>
+			<Date 				
+				title="{i18n>assuranceActualStartDate}"
+			 	value="{ActualStartDate}" 
+				min="{ActualStartDate}"
+			 	enabled="false"  
+			 	tooltip="{i18n>assuranceActualStartDate}"/>
+			<Date 
+				id="idActivityDueDate"
+				title="{i18n>assuranceDueDate}"
+			 	value="{DueDate}" 
+			 	afterChange="onAfterChangeDueDate"
+				min="{StartDate}"
+			 	mandatory="true"  
+			 	enabled="{ChangePropertiesSpecific/CanEditDueDate}"  
+			 	tooltip="{i18n>assuranceDueDateTooltip}"/><!-- <m:VBox>
+				<m:Label text="{i18n>generalStrategicPillars}" tooltip="{i18n>generalStrategicPillars}" />												
+				<m:Select id="strategicPillarSelect" items="{StrategicPillarVHSet}" selectedKey="{StrategicPillarID}" enabled="{ChangeProperties/CanEditStrategicPillar}" >
+					<core:Item key="{StrategicPillarID}" text="{StrategicPillar}"/>
+				</m:Select>						
+			</m:VBox> -->
+			<StrategicPillar
+				id="strategicPillarsSelect"
+				title="{i18n>generalStrategicPillars}" 
+				mandatory="true" 
+				value="{StrategicPillar}"
+				valueHelpPath="vh>/StrategicPillarVHSet"
+				selectedKey="{StrategicPillarID}"				
+				itemKeyPath="vh>StrategicPillarID"
+				itemTextPath="vh>StrategicPillar"/>
+		</left>
+		<right>
+			<ReadOnly title="{i18n>assuranceStatus}" value="{Status/Text}"  tooltip="{i18n>assuranceStatusTooltip}"/>
+			<!-- <Select title="{i18n>assuranceType}"
+				select="onTypeSelected"
+				value="{ActivityType/ID}"
+				valueHelpPath="vh>/ActivityTypeVHSet"
+				displayTextPath="ActivityType/Text"
+				itemKeyPath="vh>ID"
+				itemTextPath="vh>Text"
+				mandatory="true"
+				enabled="{ChangePropertiesSpecific/CanEditActivityType}"
+				/> -->
+			<Type id="fieldAssuranceType" title="{i18n>assuranceType}" mandatory="true" selectionChange="testChange"
+				 enabled="{ChangePropertiesSpecific/CanEditActivityType}" value="{ActivityType}"  tooltip="{i18n>assuranceType}"/>
+
+			<!-- <ProcessAreaMulti id="ProcessAreaInput" title="{i18n>assuranceProcessArea}"  tooltip="{i18n>assurancePATooltip}" 
+				value="{ProcessAreas}" mandatory="true"  enabled="{ChangePropertiesSpecific/Caneditprocessareas}"/> -->
+			<FunctionAreaMulti id="FunctionAreaInput" title="{i18n>assuranceFunctionArea}"  tooltip="{i18n>assuranceFAActivityTooltip}" 
+				value="{FunctionAreas}" mandatory="true"  enabled="{ChangePropertiesSpecific/CanEditFunctionAreas}"/>
+			<RiskCategoryMulti id="RiskCatInput" title="{i18n>assuranceRiskCategory}" value="{RiskCategories}" 
+				mandatory="true"  enabled="{ChangePropertiesSpecific/CanEditRiskCategories}" tooltip="{i18n>assuranceRCTooltip}"/>
+			<Plant id="PlantInput" title="{i18n>assurancePlantFilterTitle}" value="{ActivityPlantID}"  tooltip="{i18n>assurancePlantTooltip}"
+				mandatory="false"  enabled="{ChangePropertiesSpecific/CanEditPlant}"/>
+			<ExternalAssuranceProvider id="fieldExtAssuranceProvider" title="{i18n>assuranceExternalAssuranceProvider}" 
+				 enabled="{ChangePropertiesSpecific/CanEditExtAssuProv}" value="{ExternalAssuranceProviders}"  tooltip="{i18n>assuranceEAPTooltip}"/>
+			<String id="fieldCompany" title="{i18n>assuranceCompany}" value="{Company}" max="120"  
+				enabled="{ChangePropertiesSpecific/CanEditCompany}"  tooltip="{i18n>assuranceCompTooltip}"/>
+			<String id="fieldAssuranceProvider" title="{i18n>assuranceAssuranceProvider}" value="{AssuranceProvider}" 
+				max="120"  enabled="{ChangePropertiesSpecific/CanEditAssuProv}"  tooltip="{i18n>assuranceAPTooltip}"/>
+			<OrgUnitMulti id="fieldOrgUnit" title="{i18n>assuranceOrgUnitInScope}" value="{OrgUnits}"  tooltip="{i18n>assuranceOrgUnitTooltip}" 
+				enabled="{ChangePropertiesSpecific/CanEditOrgUnit}"/>
+			<OrgUnitMulti id="fieldOrgUnitReported" title="{i18n>assuranceOrgUnitReported}" value="{OrgUnitsReported}"  tooltip="{i18n>assuranceOrgUnitTooltip}" 
+				enabled="false" visible="{= ${Status/ID} === 'SUBMITTED' &amp;&amp; ${ActivityType/OrgUnitsReported} === '2'}"/>
+			<ActivityRating id= "fieldAssuranceRating" title="{i18n>assuranceActivityRating}" visible="false" 
+				enabled="{ChangePropertiesSpecific/CanEditRating}"  tooltip="{i18n>assuranceRatingTooltip}"/>
+			<String title="{i18n>assuranceTag}" value="{Grouping}"  enabled="{ChangePropertiesSpecific/CanEditTag}"  tooltip="{i18n>assuranceTagTooltip}"/>
+			<LastChange
+				title="{i18n>assuranceLastChange}"
+				textobject="{}"
+				linkVisible="{viewModel>/bVersionVisible}"
+				linkTitle="{i18n>generalAll}"
+				linkPress="onShowVersions"
+				visible="{= !${viewModel>/bEditable} }"
+				/>
+		</right>
+		<full>
+			<ExpandedTitle editMode="{= ${viewModel>/bEditable}}" title="{i18n>assurancePurpose}" value="{Description}" 
+				enabled="{ChangePropertiesSpecific/CanEditDescription}" tooltip="{i18n>assurancePurposeTooltip}"/>
+			<ExpandedTitle id="fieldExeSummary" editMode="{= ${viewModel>/bEditable}}" title="{i18n>assuranceExecutiveSummary}" 
+				value="{ExecutiveSummary}" enabled="{ChangePropertiesSpecific/CanEditExecutiveSummary}" tooltip="{i18n>assuranceESTooltip}"/>
+			<Text title="{i18n>assuranceLearning}" value="{Learning}" enabled="{ChangePropertiesSpecific/CanEditLearning}" tooltip="{i18n>assuranceLearTooltip}"/>
+			<Text id="fieldCAILearning" title="{i18n>assuranceCAILearning}" value="{COALearning}"  tooltip="{i18n>assuranceCAILTooltip}"
+				enabled="{ChangePropertiesSpecific/CanEditCOALearning}" />
+			<core:Fragment fragmentName="mis.features.assurance.ActivityFindings" type="XML" />
+		</full>
+		<footer>
+			<core:Fragment fragmentName="mis.common.textObject.TextObjectFooter" type="XML" />
+		</footer>
+	</DetailsLayout>
+</mvc:View>

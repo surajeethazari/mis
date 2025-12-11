@@ -1,0 +1,38 @@
+<!-- 
+Additional buttons for the report definition screen e.g. approval buttons 
+the hbox is only used as a container to be able to iterate over the controls
+-->
+<HBox xmlns="sap.m">
+	<!-- visible="{= ${viewModel>/bEditVisible} &amp;&amp; ${ChangeProperties/AuthEdit}}" -->
+	<Button text="{i18n>generalReleaseForApprovalButtonText}" 
+			tooltip="{i18n>generalReleaseForApprovalButtonText}"
+			press="onReleaseForApprovalPressed" 
+			enabled="{= ${viewModel>/bEditable} === false}"
+			visible="{= ${viewModel>/bReleaseForApprovalVisible} === true &amp;&amp; ${ChangeProperties/CanReleaseForApproval} === true &amp;&amp; ${ChangeProperties/AuthEdit}  &amp;&amp; ${viewModel>/bVersionDisplayed} === false}" 
+			/>
+	<Button text="{i18n>generalApproveButtonText}" 
+			tooltip="{i18n>generalApproveButtonText}"
+			press="onApprovePressed" 
+			enabled="{= ${viewModel>/bEditable} === false}"
+			visible="{= ${ChangeProperties/CanApprove} === true &amp;&amp; ${ChangeProperties/AuthAdmin} === true &amp;&amp; ${viewModel>/bVersionDisplayed} === false}"/>
+	<Button text="{i18n>generalRejectButtonText}" 
+			tooltip="{i18n>generalRejectButtonText}"
+			press="onRejectPressed" 
+			enabled="{= ${viewModel>/bEditable} === false}"
+			visible="{= ${ChangeProperties/CanReject} === true &amp;&amp; ${ChangeProperties/AuthAdmin} === true &amp;&amp; ${viewModel>/bVersionDisplayed} === false}"/>
+	<Button text="{i18n>generalRetireButtonText}" 
+			tooltip="{i18n>generalRetireButtonText}"
+			press="onRetirePressed" 
+			enabled="{= ${viewModel>/bEditable} === false}"
+			visible="{=${ChangeProperties/CanRetire} === true &amp;&amp; ${ChangeProperties/AuthAdmin} === true &amp;&amp; ${viewModel>/bVersionDisplayed} === false}"/>
+	<Button text="{i18n>generalReactivateButtonText}" 
+			tooltip="{i18n>generalReactivateButtonText}"
+			press="onReactivatePressed" 
+			enabled="{= ${viewModel>/bEditable} === false}"
+			visible="{= ${ChangeProperties/CanReactivate} === true &amp;&amp; ${ChangeProperties/AuthAdmin} === true &amp;&amp; ${viewModel>/bVersionDisplayed} === false}"/>
+	<Button text="{i18n>generalNewTemplateButtonText}" 
+			tooltip="{i18n>generalNewTemplateButtonText}"
+			press="onNewTemplatePressed" 
+			enabled="{= ${viewModel>/bEditable} === false &amp;&amp; ${ChangeProperties/CanCreateTemplate} === true}"
+			visible="{= ${userContext>/AuthEditReportTemplates} === true &amp;&amp; ${viewModel>/bVersionDisplayed} === false &amp;&amp; ${viewModel>/bEditable} === false &amp;&amp; !${device>/misMobile}}"/>
+</HBox>

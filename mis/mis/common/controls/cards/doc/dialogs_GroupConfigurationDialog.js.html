@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: dialogs/GroupConfigurationDialog.js</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: dialogs/GroupConfigurationDialog.js</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>sap.ui.define([
+	"../library", "../utils/Utils", "sap/m/Dialog", "../CardGroup",
+	"../../SimpleTable", "../../SimpleRow",
+	"sap/m/Button", "sap/m/Input", "sap/m/Label", "sap/m/Select", "sap/m/Switch", "sap/m/ScrollContainer", "sap/m/Text",
+	"sap/ui/core/Item"
+], function(
+	library, Utils, Dialog, CardGroup,
+	SimpleTable, SimpleRow,
+	Button, Input, Label, Select, Switch, ScrollContainer, Text,
+	Item
+) {
+	"use strict";
+
+	var oDialogInstance;
+	var rSanitizeId = /[^A-Za-z0-9 ]/g;
+
+	/////////////////////////////////////////////// Hidden Functions ///////////////////////////////////////////////
+
+	/////////////////////////////////////////////// Class Definition ///////////////////////////////////////////////
+
+
+	/**
+	 * @class
+	 * @name mis.common.controls.cards.dialogs.GroupConfigurationDialog
+	 * @public
+	 */
+	var GroupConfigurationDialog = Dialog.extend("mis.common.controls.cards.dialogs.GroupConfigurationDialog", {
+		metadata: {
+			aggregations: {
+				items: {
+					type: "mis.common.controls.cards.BoundItem",
+					multiple: true
+				}
+			}
+		},
+		renderer: "sap.m.DialogRenderer"
+	});
+
+
+	/**
+	 * Shows the configuration dislog for a specific card in a card layout
+	 * @param {mis.common.controls.cards.CardLayout} oCardLayout 
+	 * @param {function} fnOnClose
+	 * @returns {mis.common.controls.cards.dialogs.CardConfigurationDialog}
+	 */
+	GroupConfigurationDialog.showFor = function(oCardLayout, fnOnClose) {
+		if (!oDialogInstance) {
+			oDialogInstance = new GroupConfigurationDialog();
+			oDialogInstance.addStyleClass("misGroupConfigurationDialog");
+		}
+
+		var aAllGroups = [oCardLayout.getDefaultGroup()].concat(oCardLayout.getGroups());
+		oDialogInstance.createContentAdd({
+			layout: oCardLayout,
+			groups: aAllGroups,
+			groupIds: aAllGroups.map(function(oGroup) {
+				return oGroup.getGroupId();
+			})
+		});
+
+		oDialogInstance.open();
+		oDialogInstance.attachEventOnce("afterClose", fnOnClose);
+		return oDialogInstance;
+	};
+
+	/////////////////////////////////////////////// Control Lifecycle //////////////////////////////////////////////
+	////////////////////////////////////////// Property Getter and Setter //////////////////////////////////////////
+	///////////////////////////////////////// Aggregation Getter and Setter ////////////////////////////////////////
+	//////////////////////////////////////////////// Public Methods ////////////////////////////////////////////////
+
+	GroupConfigurationDialog.prototype.createContentAdd = function(mOptions) {
+		this.destroyContent();
+		this.destroyButtons();
+
+		var oLabel = new Label({
+			text: "New Group Name"
+		});
+		this._oNewGroupInput = new Input();
+
+
+		this._oGroupList = new ScrollContainer({
+			height: "16rem",
+			width: "80%",
+			content: mOptions.groups.map(this._createGroupItem.bind(this))
+		}).data("colspan", "3");
+
+
+		var oAddButton = new Button({
+			text: "+",
+			press: function() {
+				var sGroupTitle = this._oNewGroupInput.getValue();
+				if (sGroupTitle) {
+					var sGroupId = this._createGroupId(mOptions, sGroupTitle);
+					this._oGroupList.addContent(this._createGroupItem({
+						groupId: sGroupId,
+						title: sGroupTitle
+					}));
+					mOptions.groupIds.push(sGroupId);
+				}
+			}.bind(this)
+		});
+
+
+		var oOkButton = new Button({
+			text: "Ok",
+			press: this._onClose.bind(this, true, mOptions)
+		});
+
+		// this.addButton(new Button({
+		// 	text: "Cancel",
+		// 	press: this._onClose.bind(this, false, mOptions)
+		// }));
+
+
+		this.setTitle("Add New Group");
+		this.addContent(new SimpleTable({
+			rows: [new SimpleRow({
+				cells: [oLabel, this._oNewGroupInput, oAddButton]
+			}), new SimpleRow({
+				cells: [this._oGroupList]
+			})]
+		}));
+		this.addButton(oOkButton);
+	};
+
+	///////////////////////////////////////////////// Event Handler ////////////////////////////////////////////////
+
+	GroupConfigurationDialog.prototype._onClose = function(bSaveChanges, mOptions, oEvent) {
+		if (bSaveChanges) {
+			this._oGroupList.getContent().forEach(function(oGroupEntry) {
+				var sGroupId = oGroupEntry.data("groupId");
+				if (sGroupId &amp;&amp; mOptions.groupIds.indexOf(sGroupId) === -1) {
+					mOptions.layout.addGroup(new CardGroup({
+						groupId: sGroupId,
+						title: oGroupEntry.data("title")
+					}));
+				}
+			}.bind(this));
+		}
+
+		this.close();
+	};
+
+
+
+	/////////////////////////////////////////////// Private Functions //////////////////////////////////////////////
+
+
+	GroupConfigurationDialog.prototype._createGroupItem = function(oGroup) {
+		var sTitle, sGroupId;
+		if (oGroup.getTitle) {
+			sGroupId = oGroup.getGroupId();
+			sTitle = sGroupId === "" ? "&lt;Default>" : oGroup.getTitle();
+		} else {
+			sGroupId = oGroup.groupId;
+			sTitle = sGroupId === "" ? "&lt;Default>" : oGroup.title;
+		}
+
+		var oBox = new sap.m.HBox({
+			items: [new Text({
+				text: sTitle
+			}), new Button({
+				icon: "sap-icon://delete",
+				press: function(oEvent) {
+					// TODO: delete
+				}
+			})]
+		});
+		oBox.data("groupId", sGroupId);
+		oBox.data("sTitle", sTitle);
+		oBox.addStyleClass("misGroupEntry");
+		return oBox;
+	};
+
+
+	GroupConfigurationDialog.prototype._createGroupId = function(mOptions, sGroupTitle) {
+		var sGroupName = sGroupTitle.replace(rSanitizeId, "").replace(" ", "").toLowerCase();
+
+		var sGroupId = sGroupName;
+		var i = 0;
+		while (mOptions.groupIds.indexOf(sGroupId) > -1) {
+			++i;
+			sGroupId = sGroupName + "-" + i;
+		}
+
+		return sGroupName;
+	};
+
+	return GroupConfigurationDialog;
+
+});</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="mis.common.controls.cards.BoundItem.html">BoundItem</a></li><li><a href="mis.common.controls.cards.Card.html">Card</a></li><li><a href="mis.common.controls.cards.CardGroup.html">CardGroup</a></li><li><a href="mis.common.controls.cards.CardLayout.html">CardLayout</a></li><li><a href="mis.common.controls.cards.chart.ActionRingChart.html">ActionRingChart</a></li><li><a href="mis.common.controls.cards.chart.NumberChartItem.html">NumberChartItem</a></li><li><a href="mis.common.controls.cards.dialogs.CardConfigurationDialog.html">CardConfigurationDialog</a></li><li><a href="mis.common.controls.cards.dialogs.GroupConfigurationDialog.html">GroupConfigurationDialog</a></li><li><a href="mis.common.controls.cards.DomBasedCard.html">DomBasedCard</a></li><li><a href="mis.common.controls.cards.lib.ActionRingChartCard.html">ActionRingChartCard</a></li><li><a href="mis.common.controls.cards.OrgUnitCards.html">OrgUnitCards</a></li><li><a href="mis.common.controls.cards.RiskChartCard.html">RiskChartCard</a></li><li><a href="mis.common.controls.cards.SimpleCard.html">SimpleCard</a></li><li><a href="mis.common.controls.cards.StandardCard.html">StandardCard</a></li><li><a href="mis.common.controls.cards.utils.ConfigurationStore.html">ConfigurationStore</a></li><li><a href="mis.common.controls.cards.utils.MisUtils.html">MisUtils</a></li><li><a href="mis.common.controls.cards.utils.Utils.html">Utils</a></li></ul><h3>Namespaces</h3><ul><li><a href="mis.common.controls.cards.html">cards</a></li><li><a href="mis.common.controls.cards.charts.html">charts</a></li><li><a href="mis.common.controls.cards.constants.html">constants</a></li><li><a href="mis.common.controls.cards.dialogs.html">dialogs</a></li><li><a href="mis.common.controls.cards.lib.html">lib</a></li><li><a href="mis.common.controls.cards.utils.html">utils</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 3.5.5</a> on Mon Sep 24 2018 11:07:09 GMT+0200 (W. Europe Daylight Time)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

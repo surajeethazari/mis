@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: StandardCard.js</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: StandardCard.js</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>sap.ui.define([
+	"./library",
+	"./Card",
+	"./utils/Utils",
+	"sap/m/Label",
+	"sap/m/Text",
+	"sap/m/Dialog",
+	"sap/ui/model/Filter",
+	"sap/ui/model/FilterOperator",
+	"mis/common/constants/constants",
+	"mis/common/controls/Container",
+	"mis/features/riskChartDialog/RiskMapChartDialog.controller",
+	"mis/features/riskChartDialog/RiskSSUChartDialog.controller"
+], function(
+	library, Card, Utils, Label, Text, Dialog, Filter, FilterOperator,
+	constants, Container, RiskMapChartDialog, RiskSSUChartDialog
+) {
+	"use strict";
+
+	/////////////////////////////////////////////// Hidden Functions ///////////////////////////////////////////////
+
+
+
+	/////////////////////////////////////////////// Class Definition ///////////////////////////////////////////////
+
+
+	/**
+	 * @class
+	 * @extends mis.common.controls.cards.Card
+	 * @name mis.common.controls.cards.StandardCard
+	 */
+	var StandardCard = Card.extend("mis.common.controls.cards.StandardCard", {
+		metadata: {
+			properties: {
+				title: {
+					type: "string",
+					defaultValue: ""
+				},
+				subtitle: {
+					type: "string",
+					defaultValue: ""
+				}
+			}
+		},
+		renderer: "mis.common.controls.cards.CardRenderer"
+	});
+
+
+	/////////////////////////////////////////////// Control Lifecycle //////////////////////////////////////////////
+
+
+	StandardCard.prototype.init = function() {
+		Card.prototype.init.apply(this, arguments);
+
+		this.addCardOption("title", {
+			title: "Title",
+			values: null
+		});
+		this.addCardOption("subtitle", {
+			title: "Subtitle",
+			values: null
+		});
+
+		this.addStyleClass("misStandardCard");
+		this._initContent();
+		this.createContent();
+	};
+
+
+
+	////////////////////////////////////////// Property Getter and Setter //////////////////////////////////////////
+
+	/**
+	 * Returns the title of the card
+	 * 
+	 * @name mis.common.controls.cards.StandardCard#getTitle
+	 * @returns {string} the title
+	 * @function
+	 * @public
+	 */
+	StandardCard.prototype.getTitle = Utils.ui5Delegator("_oTitle", "getText");
+
+	/**
+	 * Sets the title of the card
+	 * 
+	 * @name mis.common.controls.cards.StandardCard#setTitle
+	 * @param {string} sTitle - The title to be shown in the card header
+	 * @returns {mis.common.controls.cards.StandardCard} this-reference for method chaining
+	 * @function
+	 * @public
+	 */
+	StandardCard.prototype.setTitle = Utils.ui5Delegator("_oTitle", "setText");
+
+	/**
+	 * Returns the subtitle of the card
+	 * 
+	 * @name mis.common.controls.cards.StandardCard#getTitle
+	 * @returns {string} the subtitle
+	 * @function
+	 * @public
+	 */
+	StandardCard.prototype.getSubtitle = Utils.ui5Delegator("_oSubtitle", "getText");
+
+	/**
+	 * Sets the subtitle of the card
+	 * 
+	 * @name mis.common.controls.cards.StandardCard#setSubtitle
+	 * @param {string} sTitle - The subtitle to be shown in the card header
+	 * @returns {mis.common.controls.cards.StandardCard} this-reference for method chaining
+	 * @function
+	 * @public
+	 */
+	StandardCard.prototype.setSubtitle = Utils.ui5Delegator("_oSubtitle", "setText");
+
+	///////////////////////////////////////// Aggregation Getter and Setter ////////////////////////////////////////
+
+	//////////////////////////////////////////////// Public Methods ////////////////////////////////////////////////
+
+	///////////////////////////////////////// StandardCard "API" //////////////////////////////////////////
+
+	StandardCard.prototype._initContent = function() {
+		this._oTitle = new Label({
+			text: "Chart"
+		});
+		this._oSubtitle = new Text({
+			text: "for current OrgUnit"
+		});
+
+		var oTitleContainer = new Container({
+			height: ""
+		});
+		oTitleContainer.addStyleClass("misCardTitleContainer");
+		oTitleContainer.addContent(this._oTitle);
+		oTitleContainer.addContent(this._oSubtitle);
+
+		this._oContentContainer = new Container({
+			height: ""
+		});
+		this._oContentContainer.addStyleClass("misCardContentContainer");
+
+		// Add to original content aggregation
+		Card.prototype.addContent.apply(this, [oTitleContainer]);
+		Card.prototype.addContent.apply(this, [this._oContentContainer]);
+	};
+
+	///////////////////////////////////////// Aggregation "content" ////////////////////////////////////////
+
+	StandardCard.prototype.addContent = function() {
+		return this._oContentContainer.addContent.apply(this._oContentContainer, arguments);
+	};
+
+	StandardCard.prototype.insertContent = function(oContent, iIndex) {
+		return this._oContentContainer.insertContent.apply(this._oContentContainer, arguments);
+	};
+
+	StandardCard.prototype.removeContent = function(oContent) {
+		return this._oContentContainer.removeContent.apply(this._oContentContainer, arguments);
+	};
+
+	StandardCard.prototype.removeAllContent = function() {
+		return this._oContentContainer.removeAllContent.apply(this._oContentContainer, arguments);
+	};
+
+	StandardCard.prototype.destroyContent = function() {
+		return this._oContentContainer.destroyContent.apply(this._oContentContainer, arguments);
+	};
+
+
+	///////////////////////////////////////////////// Event Handler ////////////////////////////////////////////////
+
+	/////////////////////////////////////////////// Private Functions //////////////////////////////////////////////
+
+
+	return StandardCard;
+
+});</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="mis.common.controls.cards.BoundItem.html">BoundItem</a></li><li><a href="mis.common.controls.cards.Card.html">Card</a></li><li><a href="mis.common.controls.cards.CardGroup.html">CardGroup</a></li><li><a href="mis.common.controls.cards.CardLayout.html">CardLayout</a></li><li><a href="mis.common.controls.cards.chart.ActionRingChart.html">ActionRingChart</a></li><li><a href="mis.common.controls.cards.chart.NumberChartItem.html">NumberChartItem</a></li><li><a href="mis.common.controls.cards.dialogs.CardConfigurationDialog.html">CardConfigurationDialog</a></li><li><a href="mis.common.controls.cards.dialogs.GroupConfigurationDialog.html">GroupConfigurationDialog</a></li><li><a href="mis.common.controls.cards.DomBasedCard.html">DomBasedCard</a></li><li><a href="mis.common.controls.cards.lib.ActionRingChartCard.html">ActionRingChartCard</a></li><li><a href="mis.common.controls.cards.OrgUnitCards.html">OrgUnitCards</a></li><li><a href="mis.common.controls.cards.RiskChartCard.html">RiskChartCard</a></li><li><a href="mis.common.controls.cards.SimpleCard.html">SimpleCard</a></li><li><a href="mis.common.controls.cards.StandardCard.html">StandardCard</a></li><li><a href="mis.common.controls.cards.utils.ConfigurationStore.html">ConfigurationStore</a></li><li><a href="mis.common.controls.cards.utils.MisUtils.html">MisUtils</a></li><li><a href="mis.common.controls.cards.utils.Utils.html">Utils</a></li></ul><h3>Namespaces</h3><ul><li><a href="mis.common.controls.cards.html">cards</a></li><li><a href="mis.common.controls.cards.charts.html">charts</a></li><li><a href="mis.common.controls.cards.constants.html">constants</a></li><li><a href="mis.common.controls.cards.dialogs.html">dialogs</a></li><li><a href="mis.common.controls.cards.lib.html">lib</a></li><li><a href="mis.common.controls.cards.utils.html">utils</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 3.5.5</a> on Mon Sep 24 2018 11:07:09 GMT+0200 (W. Europe Daylight Time)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

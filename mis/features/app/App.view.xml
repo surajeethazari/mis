@@ -1,0 +1,81 @@
+<mvc:View
+	controllerName="mis.features.app.App"
+	xmlns="mis.common.controls.navigation"
+	xmlns:mis="mis.common.controls"
+	xmlns:core="sap.ui.core"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:m="sap.m"
+	displayBlock="true"
+	busy="{viewModel>/busy}"
+	height="100%"
+	id="testingIDAppView"
+	class="misAppView"
+	> 
+	<mis:AppLayout id="app">
+		<mis:navigation>
+			<Navigation id="appNavigation" navigate="onNavigation">
+				<top>
+					<HomeItem target="emptyStart" />
+
+					<StandardNavigationItem target="myArea" icon="sap-icon://person-placeholder" text="{i18n>navigationMyAreaAdvancedNavListItemText}" />
+					<StandardNavigationItem target="definitionsMain" visible="{= !${device>/misMobile} }" icon="sap-icon://education" text="{i18n>navigationDefinitionsAdvancedNavListItemText}" />
+
+					<AdvancedNavigationItem target="setup" visible="{= !${device>/misMobile} }" icon="sap-icon://action-settings" text="{i18n>navigationSetupAdvancedNavListItemText}">
+						<TextNavigationItem target="setupAccessObjects" text="{i18n>navigationAccessObjectsStandardListItemTitle}" />
+						<TextNavigationItem target="setupAccessRoles" text="{i18n>navigationAccessRolesStandardListItemTitle}" />
+						<TextNavigationItem target="setupReportTemplates" text="{i18n>navigationReportTemplatesStandardListItemTitle}" />
+						<TextNavigationItem target="setupIndicators" text="{i18n>navigationIndicatorStandardListItemTitle}" />
+						<TextNavigationItem target="setupVariables" text="{i18n>navigationVariablesStandardListItemTitle}" />
+					</AdvancedNavigationItem>
+
+					<AdvancedNavigationItem target="explore" visible="{= !${device>/misMobile} }" icon="sap-icon://business-objects-explorer" text="{i18n>navigationExplorerAdvancedNavListItemText}">
+						<TextNavigationItem target="explorerAmbitionStatement" text="{i18n>generalAmbitionStatements}" />
+						<TextNavigationItem target="explorerStrategicObjectives" text="{i18n>generalStrategicObjectives}" />
+						<TextNavigationItem target="explorerRisks" text="{i18n>generalRisksLabel}" />
+						<TextNavigationItem target="explorerRiskIssues" text="{i18n>generalRiskIssuesLabel}" />
+						<TextNavigationItem target="explorerTaskRisks" text="{i18n>generalTaskRisksLabel}" />
+						<TextNavigationItem target="explorerActions" text="{i18n>generalActions}" />
+						<TextNavigationItem target="explorerActivities" text="{i18n>assuranceActivitiesExploreTitle}" />
+						<TextNavigationItem target="explorerFindings" text="{i18n>assuranceFindingsExploreTitle}" />
+						<TextNavigationItem target="explorerAssuranceActions" text="{i18n>navigationAssuranceActionsTitle}" />
+						<TextNavigationItem target="explorerMeetings" text="{i18n>generalMeetings}" />
+						<TextNavigationItem target="explorerTasks" text="{i18n>generalTasks}" />
+						<TextNavigationItem target="explorerIndicators" text="{i18n>navigationIndicatorStandardListItemTitle}" />
+					</AdvancedNavigationItem>
+
+					<StandardNavigationItem target="a2aMain" visible="{userContext>/CanUseA2A}" icon="sap-icon://letters/A" text="{i18n>generalAmbitionToAction}" />
+					<StandardNavigationItem target="prMain" visible="{userContext>/CanUsePR}" icon="sap-icon://letters/P" text="{i18n>generalPartnerReports}" />
+					<StandardNavigationItem target="wrMain" visible="{userContext>/CanUseWR}" icon="sap-icon://letters/W" text="{i18n>generalWeeklyReports}" />
+
+					<AdvancedNavigationItem target="orgHierarchy" class="misSelectedAlternative" id="orgHierarchyNavigationListItem" icon="sap-icon://org-chart" text="{i18n>navigationFindOrgUnitAdvancedNavListItemText}" menuWidth="300px">
+						<OrgHierarchyNavigation
+							xmlns="mis.features.favOrgHierarchy"
+							solutionID="{viewModel>/MISSolutionID}"
+							orgUnitID="{viewModel>/OrgUnitID}"
+							select="onOrgUnitSelected" />
+					</AdvancedNavigationItem>
+
+					<AdvancedNavigationItem target="orgFavorites" class="misSelectedAlternative" id="favoritesNavigationListItem" icon="sap-icon://favorite" text="{i18n>navigationFavoritesAdvancedNavListItem}" menuWidth="300px" >
+						<FavoritesNavigation
+							xmlns="mis.features.favOrgHierarchy"
+							solutionID="{viewModel>/MISSolutionID}"
+							periodID="{viewModel>/PeriodID}"
+							select="onFavSelected" />
+					</AdvancedNavigationItem>
+
+					<StandardNavigationItem visible="{= ${state>/meeting/ID} !== false }" noNavigation="true" noActivation="true" icon="sap-icon://sys-monitor" class="misMeetingNavigationItem" text="{i18n>meetingActiveAdvancedNavListItemText}" press="onMeetingItemPress" />
+					<StandardNavigationItem visible="{= ${systemMessages>/results}.length > 0 }" noNavigation="true" noActivation="true" icon="sap-icon://message-warning" press="onShowSystemMessages" />
+					<StandardNavigationItem noNavigation="true" noActivation="true" icon="sap-icon://home" text="{i18n>navigationHomeAdvancedNavListItem}" tooltip="{i18n>navigationHomeAdvancedNavListItem}" press="onPressNavigateToHome" />
+				</top>
+				<bottom>
+					<MessageNavigationItem noNavigation="true" icon="sap-icon://message-warning" text="{i18n>navigationMessagesAdvancedNavListItem}" tooltip="{i18n>navigationErrorIconTooltip}" press="onShowMessages" />
+
+					<StandardNavigationItem noNavigation="true" icon="sap-icon://sys-help" text="{i18n>navigationHelpAdvancedNavListItem}" tooltip="{i18n>navigationHelpIconTooltip}" binding="{/DocumentLinkSet('GENERAL_HELP')}" press="onShowHelp" />
+				</bottom>
+			</Navigation>
+		</mis:navigation>
+		<mis:content>
+			<!-- Content set by router -->
+		</mis:content>
+	</mis:AppLayout>
+</mvc:View>

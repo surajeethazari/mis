@@ -1,0 +1,94 @@
+<mvc:View
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:core="sap.ui.core"
+	xmlns:c="mis.common.controls"
+	controllerName="mis.features.comments.CommentDetail"
+	displayBlock="true"
+	xmlns="sap.m"
+	height="100%">
+	<FlexBox direction="Column" fitContainer="true">
+
+		<!-- Container for header area not in scroll area -->
+		<core:Fragment fragmentName="mis.common.textObject.header.CommentDetailTextObjectHeader"
+					   type="XML" />
+
+		<!-- Container for scroll area -->
+		<FlexBox direction="Row" fitContainer="true" class="misScrollContainerWorkaround">
+			<layoutData>
+			   <FlexItemData growFactor="1"/>
+		   </layoutData>
+
+			<ScrollContainer
+				height="100%"
+				width="100%"
+				horizontal="false"
+				vertical="true"
+				focusable="false">
+				<layoutData>
+				   <FlexItemData growFactor="1"/>
+			   	</layoutData>
+
+				<FlexBox direction="Row" fitContainer="true">
+
+					<VBox class="sapUiLargeMarginEnd">
+						<layoutData>
+						   <FlexItemData growFactor="1"/>
+					   	</layoutData>
+						<f:SimpleForm
+							class="noTitleSimpleForm"
+							visible="{= ${viewModel>/bEditable} === false}"
+							editable="false"
+							layout="ResponsiveGridLayout"
+							labelSpanL="2"
+							labelSpanM="2"
+							adjustLabelSpan="false"
+							emptySpanL="0"
+							emptySpanM="0"
+							columnsL="1"
+							columnsM="1">
+							<f:content>
+								<core:Title/>
+
+								<Label text="{i18n>commentsSummaryLabelText}" />
+								<Text text="{Summary}" />
+
+								<Label text="{i18n>generalLastChange}"/>
+								<Text text="{path: 'ChangedAt', type: 'sap.ui.model.type.DateTime', formatOptions: {style:'short'}} · {ChangedByFirstName} {ChangedByLastName}"/>
+							</f:content>
+						</f:SimpleForm>
+
+						<f:SimpleForm
+							class="noTitleSimpleForm"
+							visible="{= ${viewModel>/bEditable} === true}"
+							editable="true"
+							layout="ResponsiveGridLayout"
+							labelSpanL="2"
+							labelSpanM="2"
+							adjustLabelSpan="false"
+							emptySpanL="0"
+							emptySpanM="0"
+							columnsL="1"
+							columnsM="1">
+							<f:content>
+								<core:Title />
+
+								<Label text="{i18n>commentsSummaryLabelText}" />
+								<TextArea value="{Summary}" rows="3" />
+
+								<Label text="{i18n>generalLastChange}" visible="{viewModel>/bShowChangeDateTime}" />
+								<Text text="{path: 'ChangedAt', type: 'sap.ui.model.type.DateTime', formatOptions: {style:'short'}} · {ChangedByFirstName} {ChangedByLastName}" visible="{viewModel>/bShowChangeDateTime}" />
+							</f:content>
+						</f:SimpleForm>
+
+						<Label text="{i18n>generalDescription}"/>
+						<c:RTE id="description" value="{Description}" editable="{= ${viewModel>/bEditable} &amp;&amp; !${device>/misMobile} }" disabled="{= ${viewModel>/bEditable} &amp;&amp; ${device>/misMobile} }" />
+					</VBox>
+				</FlexBox>
+
+			</ScrollContainer>
+
+		</FlexBox>
+	</FlexBox>
+
+</mvc:View>

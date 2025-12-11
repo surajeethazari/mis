@@ -1,0 +1,35 @@
+<mvc:View
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:l="sap.ui.layout"
+	xmlns:core="sap.ui.core"
+	xmlns:c="mis.common.controls"
+	controllerName="mis.features.attachments.Attachments"
+	displayBlock="true"
+	xmlns="sap.m"
+	class="misAttachmentsPopover">
+
+	<VBox>
+
+		<c:CustomUploadCollection
+			id="uploadCollection"
+			class="misUploadCollection"
+			multiple="false"
+			showSeparators="All"
+			change="onChange"
+			fileDeleted="onFileDeleted"
+			fileRenamed="onFileRenamed"
+			fileSizeExceed="onFileSizeExceed"
+			selectionChange="onSelectionChange"
+			typeMissmatch="onTypeMissmatch"
+			uploadComplete="onUploadComplete"
+			beforeUploadStarts="onBeforeUploadStarts"
+			mode="SingleSelectMaster"
+			beforeDeleteConfirmation="onBeforeDeleteConfirmation"
+			afterDeleteConfirmationCancel="onAfterDeleteConfirmationCancel"
+			numberOfAttachmentsText="{i18n>generalAttachmentButtonTooltip}"
+			addButtonTooltip="{i18n>generalAddAttachmentsButtonTooltip}">
+		</c:CustomUploadCollection>
+
+	</VBox>
+
+</mvc:View>

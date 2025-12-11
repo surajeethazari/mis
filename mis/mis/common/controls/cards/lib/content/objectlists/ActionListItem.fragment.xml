@@ -1,0 +1,16 @@
+<core:FragmentDefinition xmlns="sap.m"
+	xmlns:c="mis.common.controls"
+	xmlns:l="sap.ui.layout"
+	xmlns:core="sap.ui.core">
+	<ColumnListItem class="misNoMargin" type="Active" press="onItemPressed">
+		<HBox justifyContent="SpaceBetween" height="80px">
+			<Label text="{Subject}" class="misTitle" width="calc(370px - 8rem)" />
+
+			<VBox width="8rem" justifyContent="SpaceBetween">
+				<Text text="NOT" />
+				<Text text="YET" />
+				<Text text="IMPLEMENTED" />
+			</VBox>
+		</HBox>
+	</ColumnListItem>
+</core:FragmentDefinition>

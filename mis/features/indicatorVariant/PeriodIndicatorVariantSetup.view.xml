@@ -1,0 +1,61 @@
+<mvc:View
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:core="sap.ui.core"
+	controllerName="mis.features.indicatorVariant.PeriodIndicatorVariantSetup"
+	displayBlock="true"
+	xmlns="sap.m"
+	height="100%">
+	<FlexBox direction="Column" fitContainer="true">
+
+		<!-- Container for header area not in scroll area -->
+		<core:Fragment fragmentName="mis.common.textObject.header.TextObjectHeader"
+					   type="XML" />
+
+		<!-- Container for scroll area -->
+		<FlexBox direction="Row" fitContainer="true" class="misScrollContainerWorkaround">
+			<layoutData>
+			   <FlexItemData growFactor="1"/>
+		   </layoutData>
+
+			<ScrollContainer
+				height="100%"
+				width="100%"
+				horizontal="false"
+				vertical="true"
+				focusable="false">
+				<layoutData>
+				   <FlexItemData growFactor="1"/>
+			   	</layoutData>
+
+				<FlexBox direction="Row" fitContainer="true">
+
+					<VBox>
+						<layoutData>
+						   <FlexItemData growFactor="1"/>
+					   	</layoutData>
+
+					   	<VBox visible="{= ${viewModel>/bEditable} === false}">
+						   	<core:Fragment fragmentName="mis.features.indicatorVariant.steps.Step1Display" type="XML" />
+						   	<core:Fragment fragmentName="mis.features.indicatorVariant.steps.Step2Display" type="XML" />
+						   	<core:Fragment fragmentName="mis.features.indicatorVariant.steps.Step3Display" type="XML" />
+						   	<core:Fragment fragmentName="mis.features.indicatorVariant.steps.Step4Display" type="XML" />
+					   	</VBox>
+					   	<VBox visible="{= ${viewModel>/bEditable} === true}">
+						   	<core:Fragment fragmentName="mis.features.indicatorVariant.steps.Step1Edit" type="XML" />
+						   	<core:Fragment fragmentName="mis.features.indicatorVariant.steps.Step2Edit" type="XML" />
+						   	<core:Fragment fragmentName="mis.features.indicatorVariant.steps.Step3Edit" type="XML" />
+						   	<core:Fragment fragmentName="mis.features.indicatorVariant.steps.Step4Edit" type="XML" />
+					   	</VBox>
+					</VBox>
+
+				</FlexBox>
+
+				<core:Fragment fragmentName="mis.common.textObject.TextObjectFooter" type="XML" />
+
+			</ScrollContainer>
+
+		</FlexBox>
+	</FlexBox>
+
+</mvc:View>

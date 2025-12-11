@@ -1,0 +1,191 @@
+<mvc:View
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core"
+	xmlns:l="sap.ui.layout"
+	xmlns:u="sap.ui.core.util"
+	xmlns:mis="mis.common.controls"
+	xmlns:t="sap.ui.table"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	controllerName="mis.features.explorer.main.Tasks"
+	displayBlock="true">
+	<l:FixFlex class="misTableSizingWorkaround">
+		<l:fixContent>
+			<mis:FilterBar id="filterBar" header="{i18n>generalTasks}" reset="onReset" search="onSearch">
+				<mis:FilterItem type="SolutionA2APR" change="onSolutionChanged" label="{i18n>generalSolution}" tooltip="{i18n>generalSolution}" />
+				<mis:FilterItem type="PeriodPlusEmpty" change="onPeriodFilterChanged" label="{i18n>actionPeriodFilterItemLabel}" tooltip="{i18n>actionPeriodFilterItemLabel}" />
+				<mis:FilterItem type="OrgUnit" mandatory="true" valueHelp="onValueHelpOrgUnitInAction" label="{i18n>generalOrganizationalUnit}" tooltip="{i18n>actionOrgUnitInputTooltip}" />
+				<mis:FilterItem type="SubLevel" label="{i18n>actionIncSubLevelFilterItemLabel}" tooltip="{i18n>actionIncSubLevelSwitchTooltip}" />
+				<mis:FilterItem type="PerspectiveA2A" label="{i18n>generalPerspective}" tooltip="{i18n>actionPerspectiveSwitchTooltip}" />
+				<mis:FilterItem type="PerspectivePR" label="{i18n>generalPerspective}" tooltip="{i18n>actionPerspectiveSwitchTooltip}" />			
+				<mis:FilterItem type="StrategicPillar" label="{i18n>generalStrategicPillars}" tooltip="{i18n>actionStrategicPillarTooltip}" />							 
+				<mis:FilterItem type="Sharing" label="{i18n>generalSharing}" tooltip="{i18n>generalSharing}" />
+				<mis:FilterItem type="NotificationsForTasks" label="{i18n>generalNotifications}" change="onMultiComboSelectAll" tooltip="{i18n>generalNotifications}" />
+				<mis:FilterItem type="Title" label="{i18n>generalTitle}" tooltip="{i18n>actionTitleFilterItemLabelTooltip}" /> <!-- for input control: tooltip="{i18n>reportTitleInputTooltip}" -->
+				<mis:FilterItem type="Responsible" valueHelp="onValueHelpPersonMulti" label="{i18n>generalTaskResponsible}" tooltip="{i18n>actionResponsibleFilterItemLabelTooltip}" />
+				<!-- <mis:FilterItem type="ResponsibleActionAndTask" filterProperty="ActionPersonResp" label="{i18n>generalResponsibeActionAndTaskItemLabel}" tooltip="{i18n>generalResponsibeActionAndTaskItemTooltip}" /> -->
+				<mis:FilterItem type="DueDateTaskRange" change="onDueDateChanged" mandatory="{viewModel>/bEmptyPeriodSelected}" label="{i18n>generalDueDate}" tooltip="{i18n>generalDueDate}" />
+				<mis:FilterItem type="Status" label="{i18n>generalStatus}" tooltip="{i18n>actionStatusFilterItemLabelTooltip}" change="onMultiComboSelectAll"/>
+				<mis:FilterItem type="Outcome" label="{i18n>generalOutcome}" tooltip="{i18n>actionOutcomeFilterItemLabelTooltip}" />
+				<mis:FilterItem type="ActionTitle" label="{i18n>generalActionTitle}" tooltip="{i18n>actionTitleFilterItemLabelTooltip}" />
+				<mis:FilterItem type="ActionResponsible" valueHelp="onValueHelpPersonMulti" label="{i18n>generalActionResponsible}" tooltip="{i18n>actionResponsibleFilterItemLabelTooltip}" />
+				<mis:FilterItem type="TaskGroup" label="{i18n>generalTaskTag}" tooltip="{i18n>generalTaskTag}" />
+			</mis:FilterBar>
+		</l:fixContent>
+		<l:flexContent>
+			<mis:QuickEditGridTable
+				id="tasksTable"
+				selectionMode="None"
+				visibleRowCountMode="Auto"
+				enableEdit="false"
+				allowEdit="false"
+				allowCreate="false"
+				pressLink="onCreateLink"
+				defaultSorter="SharedOrgNameShort,SharedOrgName,Perspective,ActionSubject,Subject"
+				exportType="excel"
+				exportFilename="export_Tasks"
+				hasExport="true"
+				>
+				<mis:columns>
+					<t:Column
+						width="9rem"
+						autoResizable="true"
+						sortProperty="SharedOrgNameShort" >
+						<Label text="{i18n>generalOrgNameShort}" wrapping="false"  />
+						<t:template>
+							<Text text="{SharedOrgNameShort}" wrapping="false" />
+						</t:template>
+					</t:Column>
+
+					<t:Column
+						width="5%"
+						autoResizable="true"
+						sortProperty="SharedOrgName" >
+						<Label text="{i18n>generalOrganizationalUnit}" wrapping="false"  />
+						<t:template>
+							<Text text="{parts:['SharedOrgName', 'OrgName'], formatter:'._formatter.formatterOrgName'}" wrapping="false" tooltip="{parts:['SharedOrgID'], formatter:'._formatterFullPathForOrgID'}"/>
+						</t:template>
+					</t:Column>
+
+					<t:Column
+						width="5%"
+						autoResizable="true"
+						sortProperty="Perspective" >
+						<Label text="{i18n>generalPerspective}" wrapping="false" />
+						<t:template>
+							<Text text="{Perspective}" wrapping="false" tooltip="{i18n>generalPerspective}" />
+						</t:template>
+					</t:Column>
+
+					 <t:Column
+						width="7%"
+						autoResizable="true"
+						sortProperty="StrategicPillar"
+						visible="{viewModel>/bA2Aonly}" >
+						<Label text="{i18n>generalStrategicPillars}" wrapping="false" />
+						<t:template>
+							<Text text="{StrategicPillar}" wrapping="false" tooltip="{i18n>generalStrategicPillars}" />
+						</t:template>
+					</t:Column> 
+
+					<!-- TASK TITLE -->
+					<t:Column
+						autoResizable="true"
+						sortProperty="Subject" >
+						<Label text="{i18n>generalTitle}" wrapping="false" tooltip="{i18n>generalTitle}"/>
+						<t:template>
+							<mis:PrefixedLink
+								linkText="{Subject}"
+								tooltip="{i18n>generalTitle}"
+								class="misPrefixedLinkNoWrap"
+								wrapping="false"
+								notificationProperties="{NotificationPropertiesTask}"
+								prefixSeparator=""
+								/>
+
+						</t:template>
+					</t:Column>
+
+
+
+					<!-- TASK RESPONSIBLE -->
+					<t:Column
+						width="10%"
+						autoResizable="true" >
+						<Label text="{i18n>generalTaskResponsible}" wrapping="false" />
+						<t:template>
+							<Text text="{ path: 'TaskResponsibles', formatter: '._formatterMultiplePeople' }" wrapping="false" tooltip="{ path: 'TaskResponsibles', formatter: '._formatterMultiplePeople' }"/>
+						</t:template>
+					</t:Column>
+
+
+					<t:Column
+						width="5rem"
+						autoResizable="true"
+						sortProperty="DueDateTask" >
+						<Label text="{i18n>generalDueDate}" wrapping="false" />
+						<t:template>
+							<Text text="{path: 'DueDateTask', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" wrapping="false" tooltip="{i18n>generalDueDate}" />
+						</t:template>
+					</t:Column>
+
+					<t:Column
+						width="6%"
+						autoResizable="true"
+						sortProperty="Status" >
+						<Label text="{i18n>generalStatus}" wrapping="false" />
+						<t:template>
+							<Text text="{Status}" wrapping="false" tooltip="{i18n>generalStatus}" />
+						</t:template>
+					</t:Column>
+
+
+					<t:Column
+						width="8%"
+						autoResizable="true"
+						sortProperty="Outcome">
+						<Label text="{i18n>generalOutcome}" wrapping="false" />
+						<t:template>
+							<Text text="{Outcome}" wrapping="false" tooltip="{i18n>generalOutcome}" />
+						</t:template>
+					</t:Column>
+
+
+					<!-- ACTION TITLE -->
+					<t:Column
+						autoResizable="true"
+						sortProperty="ActionSubject" >
+						<Label text="{i18n>generalActionTitle}" wrapping="false" tooltip="{i18n>generalActionTitle}"/>
+						<t:template>
+							<mis:QuickEditTableLink
+								changeProperties="{ChangeProperties}"
+								prefix="{
+									parts: ['SharedOrgName', 'OrgName'],
+									formatter:'._formatterSharedOrg'
+								}"
+								class="sharedOrgUnitPrefixedLink">
+								<mis:link>
+									<Link press="onOpenAction" tooltip="{ActionSubject}" text="{ActionSubject}" href="{parts: [{path: 'ActionID'}, {path: 'MISSolutionID'}, {path:'PeriodID'}], formatter:'._formatterUrlForAction'}"/>
+								</mis:link>
+								<mis:text>
+									<Text wrapping="false" tooltip="{i18n>authorizationCheckText}" text="{Subject}"/>
+								</mis:text>
+							</mis:QuickEditTableLink>
+						</t:template>
+					</t:Column>
+
+					<!-- ACTION RESPONSIBLE -->
+					<t:Column
+						width="10%"
+						autoResizable="true" >
+						<Label text="{i18n>generalActionResponsible}" wrapping="false" />
+						<t:template>
+							<Text text="{ path: 'ActionResponsibles', formatter: '._formatterMultiplePeople' }"  wrapping="false" />
+						</t:template>
+					</t:Column>
+
+				</mis:columns>
+			</mis:QuickEditGridTable>
+		</l:flexContent>
+	</l:FixFlex>
+</mvc:View>

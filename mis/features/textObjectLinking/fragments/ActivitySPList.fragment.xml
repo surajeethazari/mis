@@ -1,0 +1,54 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:mis="mis.common.controls">
+
+	<core:Fragment fragmentName="mis.features.textObjectLinking.fragments.SearchField" type="XML"/>
+
+	<Table id="linkableActivityTable" xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:mis="mis.common.controls">
+		<columns>
+			<Column width="2rem">
+				<Text text="" />
+			</Column>			
+			<Column>
+				<Label text="{i18n>generalStrategicPillars}" />
+			</Column>
+			<Column width="5rem">
+				<Text text="" />
+			</Column>
+			<Column>
+				<Label text="{i18n>assuranceTitle}" />
+			</Column>
+			<Column width="15%">
+				<Label text="{i18n>assuranceType}" />
+			</Column>
+			<!-- <Column width="15%">
+				<Label text="{i18n>assuranceOwner}" />
+			</Column>
+			<Column width="15%">
+				<Label text="{i18n>assuranceResponsible}" />
+			</Column> -->
+		</columns>
+		<items>
+			<ColumnListItem press="onItemPress" type="{path: 'vh>_enabled', formatter: '._formatterRowType' }"
+				visible="{= ${viewModel>/bIsQuickAdd} || ${vh>ChangeProperties/AuthOnlyTitleDisplay} === false }">
+				<cells>
+					<CheckBox enabled="{vh>_enabled}" selected="{vh>_selected}" select="onItemPress" />
+					<Text text="{vh>StrategicPillar}" />
+					<core:Icon visible="{= ${vh>_iconVisible} === true }" src="{vh>_icon}" class="misRelationIcon" />
+					<mis:PrefixedLink
+						changeProperties="{vh>ChangeProperties}"
+						prefix="{parts: [{path:'vh>OrgID'}, {path:'vh>OrgName'}], formatter:'._formatterSharedTextObjectIndicator'}"
+						class="sharedOrgUnitPrefixedLink"
+						prefixSeparator=""
+						linkText="{vh>Subject}"
+						enabled="false"
+						wrapping="true" />
+
+					<Text text="{vh>ActivityType/Text}" />
+
+					<!-- <Text text="{vh>PersonOwner/FirstName} {vh>PersonOwner/LastName}" visible="{= ${vh>ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+
+					<Text text="{vh>PersonResponsible/FirstName} {vh>PersonResponsible/LastName}" visible="{= ${vh>ChangeProperties/AuthOnlyTitleDisplay} === false }"/> -->
+				</cells>
+			</ColumnListItem>
+		</items>
+	</Table>
+</core:FragmentDefinition>

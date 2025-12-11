@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: DomBasedCard.js</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: DomBasedCard.js</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>sap.ui.define(["./library", "./Card", "./CardRenderer", "./utils/Utils"], function(library, Card, CardRenderer, Utils) {
+	"use strict";
+
+	/////////////////////////////////////////////// Hidden Functions ///////////////////////////////////////////////
+
+	/////////////////////////////////////////////// Class Definition ///////////////////////////////////////////////
+
+
+	/**
+	 * @class
+	 * @extends mis.common.controls.cards.Card
+	 * @name mis.common.controls.cards.DomBasedCard
+	 */
+	var DomBasedCard = Card.extend("mis.common.controls.cards.DomBasedCard", {
+
+		metadata: {},
+
+		renderer: Utils.extend(CardRenderer, "mis.common.controls.cards.DomBasedCardRenderer", {
+			renderContent: function(oRm, oControl) {}
+		})
+
+	});
+
+
+	/////////////////////////////////////////////// Control Lifecycle //////////////////////////////////////////////
+
+
+	DomBasedCard.prototype.onAfterRendering = function() {
+		var oDom = this.getDomRef();
+		if (!oDom) {
+			return;
+		}
+
+		var vContent = this.getMode() === "edit" ?
+			this.provideCardContentEditMode(oDom) :
+			this.provideCardContentDisplayMode(oDom);
+
+		if (Array.isArray(vContent)) {
+			vContent.forEach(oDom.appendChild.bind(oDom));
+		} else if (vContent) {
+			oDom.appendChild(vContent);
+		}
+	};
+
+
+	////////////////////////////////////////// Property Getter and Setter //////////////////////////////////////////
+
+	///////////////////////////////////////// Aggregation Getter and Setter ////////////////////////////////////////
+
+	/**
+	 * All calls to addContent will be ignored. Content aggregation will not be rendered.
+	 * 
+	 * @public
+	 * @function
+	 * @name mis.common.controls.cards.DomBasedCard#addContent
+	 */
+	DomBasedCard.prototype.addContent = function() {
+		jQuery.sap.log.error("[DomBasedCard] Cannot add to content aggregation. Content will be ignored.");
+	};
+
+	//////////////////////////////////////////////// Public Methods ////////////////////////////////////////////////
+
+	/**
+	 * Provides the card content HTML or control(s) in display mode
+	 *
+	 * ***** Overwrite in child class ******
+	 *
+	 * @param {HTMLElement} oDom - The Card DOM for direct manipulation
+	 * @returns {HTMLElement|HTMLElement[]} The content for the tile in display mode
+	 * @public
+	 * @function
+	 * @name mis.common.controls.cards.DomBasedCard#provideCardContentDisplayMode
+	 */
+	DomBasedCard.prototype.provideCardContentDisplayMode = function(oDom) {
+		return this._createErrorNode("DomBasedCard implementation must provide implementation for provideCardContentDisplayMode");
+	};
+
+	/**
+	 * Provides the card content HTML or control(s) in edit mode
+	 *
+	 * ***** Overwrite in child class ******
+	 *
+	 * @param {HTMLElement} oDom - The Card DOM for direct manipulation
+	 * @returns {HTMLElement|HTMLElement[]} The content for the tile in display mode
+	 * @public
+	 * @function
+	 * @name mis.common.controls.cards.DomBasedCard#provideCardContentEditMode
+	 */
+	DomBasedCard.prototype.provideCardContentEditMode = function(oDom) {
+		return this._createErrorNode("DomBasedCard implementation must provide implementation for provideCardContentEditMode");
+	};
+
+	///////////////////////////////////////////////// Event Handler ////////////////////////////////////////////////
+
+	/////////////////////////////////////////////// Private Functions //////////////////////////////////////////////
+
+	DomBasedCard.prototype._createErrorNode = function(sErrorMessage) {
+		jQuery.sap.log.error("[DomBasedCard] " + sErrorMessage);
+		var oNode = document.createElement("span");
+		oNode.classList.add("misError");
+		oNode.appendChild(document.createTextNode(sErrorMessage));
+		return oNode;
+	};
+
+	return DomBasedCard;
+
+});</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="mis.common.controls.cards.BoundItem.html">BoundItem</a></li><li><a href="mis.common.controls.cards.Card.html">Card</a></li><li><a href="mis.common.controls.cards.CardGroup.html">CardGroup</a></li><li><a href="mis.common.controls.cards.CardLayout.html">CardLayout</a></li><li><a href="mis.common.controls.cards.chart.ActionRingChart.html">ActionRingChart</a></li><li><a href="mis.common.controls.cards.chart.NumberChartItem.html">NumberChartItem</a></li><li><a href="mis.common.controls.cards.dialogs.CardConfigurationDialog.html">CardConfigurationDialog</a></li><li><a href="mis.common.controls.cards.dialogs.GroupConfigurationDialog.html">GroupConfigurationDialog</a></li><li><a href="mis.common.controls.cards.DomBasedCard.html">DomBasedCard</a></li><li><a href="mis.common.controls.cards.lib.ActionRingChartCard.html">ActionRingChartCard</a></li><li><a href="mis.common.controls.cards.OrgUnitCards.html">OrgUnitCards</a></li><li><a href="mis.common.controls.cards.RiskChartCard.html">RiskChartCard</a></li><li><a href="mis.common.controls.cards.SimpleCard.html">SimpleCard</a></li><li><a href="mis.common.controls.cards.StandardCard.html">StandardCard</a></li><li><a href="mis.common.controls.cards.utils.ConfigurationStore.html">ConfigurationStore</a></li><li><a href="mis.common.controls.cards.utils.MisUtils.html">MisUtils</a></li><li><a href="mis.common.controls.cards.utils.Utils.html">Utils</a></li></ul><h3>Namespaces</h3><ul><li><a href="mis.common.controls.cards.html">cards</a></li><li><a href="mis.common.controls.cards.charts.html">charts</a></li><li><a href="mis.common.controls.cards.constants.html">constants</a></li><li><a href="mis.common.controls.cards.dialogs.html">dialogs</a></li><li><a href="mis.common.controls.cards.lib.html">lib</a></li><li><a href="mis.common.controls.cards.utils.html">utils</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 3.5.5</a> on Mon Sep 24 2018 11:07:09 GMT+0200 (W. Europe Daylight Time)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

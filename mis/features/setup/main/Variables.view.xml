@@ -1,0 +1,185 @@
+<mvc:View
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core"
+	xmlns:table="sap.ui.table"
+	xmlns:fb="sap.ui.comp.filterbar"
+	xmlns:l="sap.ui.layout"
+	xmlns:u="sap.ui.core.util"
+	xmlns:mis="mis.common.controls"
+	xmlns:misrv="mis.common.controls.reportvariables"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	controllerName="mis.features.setup.main.Variables"
+	displayBlock="true"
+	height="100%"
+	>
+	<l:FixFlex class="misTableSizingWorkaround">
+		<l:fixContent>
+			<mis:FilterBar id="filterBar" header="{i18n>generalVariablesMassEdit}" reset="onReset" search="onSearch" >
+				<mis:FilterItem type="Solution" change="onSolutionChanged" label="{i18n>generalSolution}" tooltip="{i18n>generalSolution}" />
+				<mis:FilterItem type="Period" change="onPeriodFilterChanged" mandatory="true" label="{i18n>actionPeriodFilterItemLabel}" tooltip="{i18n>actionPeriodFilterItemLabel}" />
+				<mis:FilterItem type="OrgUnit" valueHelp="onOrgUnitVHPressed" label="{i18n>generalOrganizationalUnit}" tooltip="{i18n>actionOrgUnitInputTooltip}" /> <!-- class="misMultiLineFilterExpandOneLine" -->
+				<mis:FilterItem type="SubLevel" label="{i18n>actionIncSubLevelFilterItemLabel}" tooltip="{i18n>actionIncSubLevelSwitchTooltip}" />
+				<mis:FilterItem type="ReportDefinition" filterProperty="ReportDefinitionID" valueHelp="onValueHelpReportDefinitionID" change="onReportDefinitionFilterChange" label="{i18n>generalReportDefinition}" tooltip="{i18n>indicatorFilterItemLabelToolTip}" />
+				<mis:FilterItem type="ReportTemplate" valueHelp="onValueHelpReportTemplateID" label="{i18n>reportTemplateGeneralLabel}" tooltip="{i18n>reportTemplateSelectFilterItemTooltip}" />
+				<mis:FilterItem type="ReportID" mandatory="true" filterOperator="EQ" label="{i18n>indicatorReportAppIDFilterLabel}" tooltip="{i18n>indicatorReportAppIDFilterLabel}" />
+				<mis:FilterItem type="Variable" mandatory="true" label="{i18n>reportVariableLabel}" tooltip="{i18n>reportVariableLabel}" />
+			</mis:FilterBar>
+		</l:fixContent>
+		<l:flexContent>
+			<mis:QuickEditGridTable
+				id="variablesTable"
+				selectionMode="None"
+				visibleRowCountMode="Auto"
+				displayEdit="true"
+				allowEdit="{= ${userContext>/AuthEditIndicators} === true}"
+				allowCreate="false"
+				editModeChange="onEditModeChanged"
+				defaultSorter="OrgNameShort,ReportTemplateSubject,OrgName,Subject,TemplateType"
+				threshold="999999"
+				pressLink="onCreateLink"
+				>
+				<mis:columns>
+					<table:Column
+						width="auto"
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						sortProperty="ReportTemplateSubject" >
+						<Label text="{i18n>reportTemplateGeneralLabel}" tooltip="{i18n>reportTemplateGeneralLabel}" />
+						<table:template>
+							<mis:QuickEditTableLink	changeProperties="{ChangeProperties}" class="sharedOrgUnitPrefixedLink">
+									<mis:link>
+										<Link href="{parts: ['ReportTemplateID'], formatter: '._formatterUrlForReportTemplate'}" text="{ReportTemplateSubject}" press="onShowReportTemplate" wrapping="false"  tooltip="{ReportTemplateSubject}"/>
+									</mis:link>
+									<mis:text>
+										<Text wrapping="false" tooltip="{i18n>authorizationCheckText}" text="{ReportTemplateSubject}"/>
+									</mis:text>
+							</mis:QuickEditTableLink>
+						</table:template>
+					</table:Column>
+
+					<table:Column
+						width="7.5rem"
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						sortProperty="TemplateType" >
+						<Label text="{i18n>reportTemplateTemplateTypeLabelText}" tooltip="{i18n>reportTemplateTemplateTypeLabelText}"/>
+						<table:template>
+							<Text text="{ path: 'TemplateType', formatter: '._formatterTemplateType' }" wrapping="false" tooltip="{ path: 'TemplateType', formatter: '._formatterTemplateType' }" />
+						</table:template>
+					</table:Column>
+
+					<table:Column
+						width="auto"
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						sortProperty="ReportDefinitionSubject" >
+						<Label text="{i18n>reportTemplateReportDefinition}" tooltip="{i18n>reportTemplateReportDefinition}"/>
+						<table:template>
+							<mis:QuickEditTableLink changeProperties="{ChangeProperties}" class="sharedOrgUnitPrefixedLink">
+								<mis:link>
+									<Link href="{parts: ['ReportDefinitionID'], formatter: '._formatterUrlForReportDefinition'}" text="{ReportDefinitionSubject}" press="onShowReportDefinition" wrapping="false" tooltip="{ReportDefinitionSubject}" />
+								</mis:link>
+								<mis:text>
+									<Text wrapping="false" tooltip="{i18n>authorizationCheckText}" text="{ReportDefinitionSubject}"/>
+								</mis:text>
+							</mis:QuickEditTableLink>
+						</table:template>
+					</table:Column>
+
+					<table:Column
+						width="auto"
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						sortProperty="SubjectConcatenated">
+						<Label text="{i18n>reportTemplateVariableUseLocationTitle}" tooltip="{i18n>reportTemplateVariableUseLocationTitle}"/>
+						<table:template>
+							<mis:QuickEditTableLink
+								changeProperties="{ChangeProperties}"
+								class="sharedOrgUnitPrefixedLink">
+								<mis:link>
+									<Link press="onShowVariableLocation" tooltip="{SubjectConcatenated}" text="{SubjectConcatenated}" href="{parts: [{path: 'Object_Guid'}, {path: 'MISSolutionID'}, {path:'PeriodID'}], formatter:'._formatterUrlForIndicators'}"/>
+								</mis:link>
+								<mis:text>
+									<Text wrapping="false" tooltip="{i18n>authorizationCheckText}" text="{SubjectConcatenated}"/>
+								</mis:text>
+							</mis:QuickEditTableLink>
+						</table:template>
+					</table:Column>
+
+					<table:Column
+						width="9rem"
+						autoResizable="true"
+						sortProperty="OrgNameShort">
+						<Label text="{i18n>generalOrgNameShort}" wrapping="false"  />
+						<table:template>
+							<Text text="{OrgNameShort}" wrapping="false" />
+						</table:template>
+					</table:Column>
+
+					<table:Column
+						width="5rem"
+						flexible="true"
+						resizable="true"
+						autoResizable="true"
+						sortProperty="OrgName">
+						<Label text="{i18n>generalOrganizationalUnit}" tooltip="{i18n>generalOrganizationalUnit}"/>
+						<table:template>
+							<Text text="{OrgName}" wrapping="false" tooltip="{parts:['OrgID'], formatter:'._formatterFullPathForOrgID'}" />
+						</table:template>
+					</table:Column>
+
+					<table:Column
+						width="9rem"
+						autoResizable="true"
+						sortProperty="ManualVariable">
+						<Label text="{i18n>generalQueryVariableName}" wrapping="false"  />
+						<table:template>
+							<Text text="{parts:['ReportTechnologyID', 'ManualVariable', 'VariableID'], formatter:'._formatterDSQueryVariableID'}" wrapping="false" />
+						</table:template>
+					</table:Column>
+
+					<table:Column
+						width="10rem"
+						flexible="true"
+						resizable="true"
+						autoResizable="true" >
+						<Text text="{i18n>reportTemplateCurrentValue}" wrapping="false"  tooltip="{i18n>reportTemplateCurrentValue}"/>
+						<table:template>
+							<misrv:ReportVariable dataSource="default" editable="false" class="misReadOnlyVariable" tooltip="{VariableID}" />
+						</table:template>
+					</table:Column>
+
+					<table:Column
+						width="24rem"
+						flexible="true"
+						resizable="true"
+						autoResizable="true" 
+						visible="{= ${viewModel>/exploreEditable} === false}">
+						<Text text="{i18n>reportTemplateNewValue}" wrapping="false"  tooltip="{i18n>reportTemplateCurrentValue}"/>
+						<table:template>
+							<Text text="" />
+						</table:template>
+					</table:Column>
+					<table:Column
+						width="24rem"
+						flexible="true"
+						resizable="true"
+						visible= "{viewModel>/exploreEditable}"
+						autoResizable="true" >
+						<Text text="{i18n>reportTemplateNewValue}" wrapping="false"  tooltip="{i18n>reportTemplateCurrentValue}"/>
+						<table:template>
+							<misrv:ReportVariable dataSource="default" editable="{= ${variable>IsPeriodVariable} !== true }" copyData="true" tooltip="{ path: '', formatter: '._formatterVariableTooltip' }" />
+						</table:template>
+					</table:Column>
+
+
+				</mis:columns>
+			</mis:QuickEditGridTable>
+		</l:flexContent>
+	</l:FixFlex>
+</mvc:View>

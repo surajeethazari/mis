@@ -1,0 +1,30 @@
+<CustomListItem xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:c="mis.common.controls">
+    <HBox>
+
+        <core:Icon width="1em"
+                src="{path: 'strategicPillarsOverview>TrendID', formatter: '._formatterRiskTrendIDToIcon'}"
+                color="{path: 'strategicPillarsOverview>TrendID', formatter: '._formatRiskTrendIDToIconColor'}"
+                class="misRiskTrendIconOverview sapUiTinyMarginEnd"
+                visible="{= ${strategicPillarsOverview>TrendID} > 0  }"
+                tooltip="{strategicPillarsOverview>Trend}"
+                />
+
+        <c:PrefixedLink
+            createdDate="{path: 'strategicPillarsOverview>CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+            createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+            changedTooltip="{i18n>textObjectNotificationRiskRiskIssueChangedTooltip}"
+            notificationProperties="{strategicPillarsOverview>NotificationProperties}"
+            changeProperties="{strategicPillarsOverview>ChangeProperties}"
+            width="100%"
+            prefix="{parts: [{path:'strategicPillarsOverview>OrgID'}, {path:'strategicPillarsOverview>OrgName'}, {path:'strategicPillarsOverview>SharedOrgID'}], formatter:'._formatterSharedTextObjectIndicator'}"
+            class="sharedOrgUnitPrefixedLink"
+            prefixSeparator=" "
+            linkText="{strategicPillarsOverview>Subject}"
+            href="{parts: ['strategicPillarsOverview>ID', 'strategicPillarsOverview>RiskType', 'strategicPillarsOverview>PeriodID'], formatter:'._formatterUrlForRiskRiskIssue'}"
+            wrapping="true">
+            <c:tooltip>
+                <core:Fragment fragmentName="mis.features.strategicPillars.templates.RisksCallout" type="XML" />
+            </c:tooltip>
+        </c:PrefixedLink>
+    </HBox>
+</CustomListItem>

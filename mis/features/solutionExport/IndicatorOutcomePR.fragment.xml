@@ -1,0 +1,16 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" >
+	<VBox>
+		<!-- Live -->
+		<core:Icon src="sap-icon://words/live" color="{viewModel>OutcomeColor}" tooltip="{i18n>generalOutcome}"
+			class="misLiveIcon"
+			visible="{= (${viewModel>PublishingMode} === '1' &amp;&amp; ${viewModel>OutcomeTrendSetting} !== '3') || ${viewModel>GeneratingMethod} === '3' }"/>
+
+		<!-- Not Live -->
+		<core:Icon src="{viewModel>OutcomeIcon}" color="{viewModel>OutcomeColor}" tooltip="{viewModel>PublishingMessage} {i18n>generalOutcome}: {viewModel>Outcome}"
+			visible="{= ${viewModel>PublishingMode} !== '1' &amp;&amp; ${viewModel>OutcomeTrendSetting} !== '3' &amp;&amp; ${viewModel>GeneratingMethod} !== '3' }"/>
+
+		<!-- NO OUTCOME-AND-TREND Not Live and not published (should show only one icon) -->
+		<core:Icon src="{viewModel>OutcomeIcon}" color="{viewModel>OutcomeColor}" tooltip="{viewModel>PublishingMessage} {i18n>generalOutcome}: {viewModel>Outcome}"
+			visible="{= ${viewModel>OutcomeTrendSetting} === '3' &amp;&amp; ${viewModel>PublishingMode} !== '1' &amp;&amp; ${viewModel>GeneratingMethod} !== '3' &amp;&amp; ${viewModel>PublishingStatusID} !== '1' }"/>
+	</VBox>
+</core:FragmentDefinition>

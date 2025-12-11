@@ -1,0 +1,78 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls">
+	<mis:RiskResponseMatrixChart 
+	   	busyIndicatorDelay="0" 
+	   	id="riskResponseMatrixChart"
+		showAxis="true"
+		bubbleSize="{BubbleSize}"
+		bubbleColor="{= ${ShowColor} === '' ? '1':${ShowColor}}"
+		editMode="{viewModel>/bEditMode}">
+		<mis:items>
+			<mis:RiskMapChartItem
+				RiskID="{RiskID}"
+				EffectivenessOfAction="{EffRaaID}"
+				EffectivenessOfActivity="{EffAaID}"
+				ShowOnPlotChart="{ShowOnRiskResponseMatrixChartFlag}"
+				Subject="{Subject}"
+				PlottingTrendID="{TrendSortID}"
+				TrendID="{TrendID}"
+				TextObjectType="{TextObjectType}"
+				RelatedActions="{= ${RelatedActions} === undefined ? 0 : ${RelatedActions}.length }"
+				OffsetUpX="{path: 'ShowOnRiskResponseMatrixChart', formatter:'._formatters.formatterUpsideX'}"
+				OffsetUpY="{path: 'ShowOnRiskResponseMatrixChart', formatter:'._formatters.formatterUpsideY'}"
+			/>
+		</mis:items>
+		<mis:bubblePopup>
+			<mis:Container class="misRiskChartPopup" width="auto" height="auto">
+				<HBox visible="{offset/active}" class="misRiskmapOffsetWarning sapUiTinyMarginBottom">
+					<core:Icon src="sap-icon://chart-axis" />
+					<Text text="{i18n>riskMapChartBubbleHasOffset}" class="sapUiTinyMarginBegin" />
+				</HBox>
+				<core:Icon width="1em"
+					src="{path: 'trendID', formatter: '._formatters.riskTrendIDToIcon'}"
+					class="misRiskTrendIconRiskCharts sapUiTinyMarginEnd"
+					visible="{= ${trendID} > 0 }"
+					tooltip="{i18n>generalTrend}"
+					color="{path: 'trendID', formatter: '._formatters.riskTrendIDToIconColor'}"
+					/>
+				<Text text="{text} - " tooltip="{text}" textAlign="Begin" class="sharedOrgUnitPrefixedLink sapUiTinyMarginEnd"/>
+				<mis:PrefixedLink prefix="{parts: ['orgID', 'sharedOrgID', 'orgName'], formatter:'._formatterShared'}" href="{parts: ['ID', 'textObjectType'], formatter:'._formatterUrlForRiskResponse'}" linkText="{title}" class="sharedOrgUnitPrefixedLink" target="_blank" textAlign="Begin" wrapping="true" />
+				<Text width="100%" />
+
+				<HBox class="misRelatedActionsHeading">
+					<Text text="{i18n>riskEffectivenessActionLabel}: " />
+					<Text visible="true" text="{parts: ['effectivenessOfAction'], formatter:'._formattEffectiveness'}" />
+				</HBox>
+				<HBox class="misRelatedActionsHeading">	
+					<Text text="{i18n>riskEffectivenessAssuranceLabel}: " />
+					<Text text="{parts: ['effectivenessOfActivity'], formatter:'._formattEffectiveness'}" />
+				</HBox>
+
+				<Text width="100%" />
+				<HBox class="misRelatedActionsHeading">
+					<Text text="0 Related Actions" visible="{= ${relatedActions} === 0}" />
+					<Text text="Related Actions" visible="{= ${relatedActions} > 0}" />
+					<Text text="({relatedActions})" visible="{= ${relatedActions} &lt;= 5 &amp;&amp; ${relatedActions} > 0 }" class="misCount" />
+					<Text text="({= ${relatedActions} > 5 ? '5' : ${relatedActions} }/{relatedActions})" visible="{= ${relatedActions} > 5}" class="misCount" />
+				</HBox>
+				<VBox items="{ path: 'relatedActionList', length: 5 }" class="misRelatedActionsList">
+					<Link href="{path:'ID', formatter:'._formatterUrlForAction'}" text="{Subject}" target="_blank" textAlign="Begin" wrapping="true" />
+				</VBox>
+
+				<Text width="100%" />
+				<HBox class="misRelatedActionsHeading">
+					<Text text="0 Related Activities" visible="{= ${relatedActivities} === 0}" />
+					<Text text="Related Activities" visible="{= ${relatedActions} > 0}" />
+					<Text text="({relatedActivities})" visible="{= ${relatedActivities} &lt;= 5 &amp;&amp; ${relatedActivities} > 0 }" class="misCount" />
+					<Text text="({= ${relatedActivities} > 5 ? '5' : ${relatedActivities} }/{relatedActivities})" visible="{= ${relatedActivities} > 5}" class="misCount" />
+				</HBox>
+				<VBox items="{ path: 'relatedActivitiesList', length: 5 }" class="misRelatedActionsList">
+					<Link href="{path:'ID', formatter:'._formatterUrlForActivities'}" text="{Subject}" target="_blank" textAlign="Begin" wrapping="true" />
+				</VBox>
+				<Text visible="{= ${message}.length > 0 }" width="100%" class="misWarning" text="{message}" />
+			</mis:Container>
+		</mis:bubblePopup>
+	</mis:RiskResponseMatrixChart>
+</core:FragmentDefinition>

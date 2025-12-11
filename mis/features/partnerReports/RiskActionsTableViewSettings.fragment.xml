@@ -1,0 +1,183 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:mis="mis.common.controls"
+	xmlns:core="sap.ui.core"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<mis:QuickEditViewSettingsDialog
+		confirm="handleConfirm">
+		<mis:sortItems>
+			
+			<!-- Sorter for Risk -->
+			<ViewSettingsItem text="{i18n>generalRiskId}" key="RiskID" />
+			<ViewSettingsItem text="{i18n>generalRiskTitle}" key="Subject" />
+			<ViewSettingsItem text="{i18n>generalRiskCategory}" key="RiskCategory" custom:mobileVisibleCheck="true"/>
+			<ViewSettingsItem text="{i18n>riskShowOnRiskChart}" key="ShowOnPlotChartFlag" custom:mobileVisibleCheck="true"/>
+			<ViewSettingsItem text="{i18n>riskShowOnSSUChart}" key="ShowOnMatrixChartFlag" custom:mobileVisibleCheck="true"/>			
+			
+
+		</mis:sortItems>
+
+
+		<mis:filterItems>
+			
+			<!-- Risk Subject -->
+			<ViewSettingsCustomItem
+				text="{i18n>riskTitleViewSettingsItemText}"
+				key="Subject">
+				<customControl>
+					<Input  />
+				</customControl>
+			</ViewSettingsCustomItem>
+			<!-- Risk Category -->
+			<ViewSettingsFilterItem
+				text="{i18n>generalRiskCategory}"
+				key="RiskCategoryID"
+				items="{
+					path: 'vh>/RiskCategoryVHSet',
+					filters: [{
+						path: 'Level',
+						operator: 'EQ',
+						value1: '0'
+					}]
+				}"
+				multiSelect="true"
+				custom:mobileVisibleCheck="true">
+				<items>
+					<ViewSettingsItem text="{vh>RiskCategory}" key="RiskCategoryID|{vh>RiskCategoryID}" />
+				</items>
+			</ViewSettingsFilterItem>
+
+			<!-- Risk ShowOnRiskChart -->
+			<ViewSettingsFilterItem
+				text="{i18n>riskShowOnRiskChart}"
+				key="ShowOnPlotChartFlag"
+				multiSelect="true"
+				custom:mobileVisibleCheck="true">
+				<items>
+					<ViewSettingsItem text="{i18n>riskShowOnRiskChartViewSettingsItemText}" key="ShowOnPlotChartFlag|true" />
+					<ViewSettingsItem text="{i18n>riskNotShowOnRiskChartViewSettingsItemText}" key="ShowOnPlotChartFlag|false" />
+				</items>
+			</ViewSettingsFilterItem>
+
+			<!-- Risk ShowOnSSUChart -->
+			<ViewSettingsFilterItem
+				text="{i18n>riskShowOnSSUChart}"
+				key="ShowOnMatrixChartFlag"
+				multiSelect="true"
+				custom:mobileVisibleCheck="true">
+				<items>
+					<ViewSettingsItem text="{i18n>riskShowOnSSUChartViewSettingsItemText}" key="ShowOnMatrixChartFlag|true" />
+					<ViewSettingsItem text="{i18n>riskNotShowOnSSUChartViewSettingsItemText}" key="ShowOnMatrixChartFlag|false" />
+				</items>
+			</ViewSettingsFilterItem>
+			
+			
+			<!-- Action Subject -->
+			<ViewSettingsCustomItem
+				text="{i18n>generalActionTitle}"
+				key="ActionFilter/Subject">
+				<customControl>
+					<Input  />
+				</customControl>
+			</ViewSettingsCustomItem>
+			<!-- Action Responsible -->
+			<ViewSettingsCustomItem
+				id="idRiskActionsTableSettingsResponsible"
+				text="{i18n>generalResponsible}"
+				key="ActionFilter/Responsible">
+				<customControl>
+					<MultiInput
+						showValueHelp="true"
+						valueHelpOnly="true"
+						valueHelpRequest="onValueHelpPersonMulti"
+						enableMultiLineMode="true"
+						 />
+				</customControl>
+			</ViewSettingsCustomItem>
+			<!-- Action EndDate -->
+			<ViewSettingsCustomItem
+				text="{i18n>generalDueDate}"
+				key="ActionFilter/DueDate">
+				<customControl>
+					<DateRangeSelection displayFormat="short"/>
+				</customControl>
+			</ViewSettingsCustomItem>
+			<!-- Action STatus -->
+			<ViewSettingsFilterItem
+				text="{i18n>generalStatus}"
+				key="ActionFilter/StatusID"
+				items="{vh>/StatusVHSet}"
+				multiSelect="true"
+				custom:mobileVisibleCheck="true">
+				<items>
+					<ViewSettingsItem text="{vh>Status}" key="ActionFilter/StatusID|{vh>StatusID}" />
+				</items>
+			</ViewSettingsFilterItem>
+			<!-- Action Outcome -->
+			<ViewSettingsFilterItem
+				text="{i18n>generalOutcome}"
+				key="ActionFilter/OutcomeID"
+				items="{vh>/OutcomeVHSet}"
+				multiSelect="true"
+				custom:mobileVisibleCheck="true">
+				<items>
+					<ViewSettingsItem text="{vh>Outcome}" key="ActionFilter/OutcomeID|{vh>OutcomeID}" />
+				</items>
+			</ViewSettingsFilterItem>
+			<!-- Action Completion -->
+			<ViewSettingsFilterItem
+				text="{i18n>generalCompletion}"
+				key="ActionFilter/CompletionRate"
+				items="{vh>/CompletionRateVHSet}"
+				multiSelect="true"
+				custom:mobileVisibleCheck="true">
+				<items>
+					<ViewSettingsItem text="{vh>CompletionRate}%" key="ActionFilter/CompletionRate|{vh>CompletionRateID}" />
+				</items>
+			</ViewSettingsFilterItem>
+			<!-- Action Priority -->
+			<ViewSettingsFilterItem
+				text="{i18n>generalPriority}"
+				key="ActionFilter/PriorityID"
+				items="{
+					path:'vh>/PriorityVHSet'
+					}"
+				multiSelect="true"
+				custom:mobileVisibleCheck="true">
+				<items>
+					<ViewSettingsItem text="{vh>Priority}" key="ActionFilter/PriorityID|{vh>PriorityID}" />
+				</items>
+			</ViewSettingsFilterItem>
+			<ViewSettingsCustomItem
+				text="{i18n>generalTag}"
+				key="ActionFilter/Grouping"
+				custom:mobileVisibleCheck="true">
+				<customControl>
+					<mis:TagSearch />
+				</customControl>
+			</ViewSettingsCustomItem>
+			
+			<ViewSettingsFilterItem
+				text="{i18n>generalNotificationsForAction}"
+				multiSelect="true"
+				key="ActionFilter/ActionNotifications/IsNew@ActionNotifications/IsSoon@ActionNotifications/IsToday@ActionNotifications/IsOverdue"
+				>
+				<items>
+					<ViewSettingsItem text="{i18n>accessRestrictionNotificationNew}" key="ActionFilter/ActionNotifications/IsNew|true" />
+					<ViewSettingsItem text="{i18n>accessRestrictionNotificationSoon}" key="ActionFilter/ActionNotifications/IsSoon|true" />
+					<ViewSettingsItem text="{i18n>accessRestrictionNotificationToday}" key="ActionFilter/ActionNotifications/IsToday|true" />
+					<ViewSettingsItem text="{i18n>accessRestrictionNotificationOverdue}" key="ActionFilter/ActionNotifications/IsOverdue|true" />
+					<ViewSettingsItem text="{i18n>accessRestrictionNotificationNoNotification}" key="ActionFilter/ActionNotifications/IsOnGoing|true" />
+				</items>
+			</ViewSettingsFilterItem>
+			<ViewSettingsCustomItem
+				text="{i18n>generalLastChangedPriorToSetDateLabelText}"
+				key="ActionFilter/ChangedAt">
+				<customControl>
+					<DatePicker displayFormat="short"/>
+				</customControl>
+			</ViewSettingsCustomItem>
+
+		</mis:filterItems>
+	</mis:QuickEditViewSettingsDialog>
+</core:FragmentDefinition>

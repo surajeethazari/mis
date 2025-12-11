@@ -1,0 +1,64 @@
+<mvc:View
+	xmlns:l="sap.ui.layout"
+	xmlns:core="sap.ui.core"
+	xmlns:mvc="sap.ui.core.mvc"
+	controllerName="mis.features.objectLinking.RelatedRisks"
+	xmlns="sap.m">
+	 <!-- TODO: Can we use constants for risk (R) and risk issue (RI) type in this file? -->
+	<Toolbar design="Transparent" class="sapMListHdrTBar">
+		<Title text="{viewModel>/sPopoverTitle}" />
+		<ToolbarSpacer />
+		<Button icon="sap-icon://add"
+				press="onAddPressed"
+				type="Transparent"
+				tooltip="{i18n>riskAddRelatedRiskRiskIssuesButtonTooltip}"
+				id="addRelatedRiskButton"
+				enabled="{viewModel>/bCanAddRelated}"
+				visible="{viewModel>/bAuthEdit}"
+				/>
+	</Toolbar>
+	<SegmentedButton selectedKey="{viewModel>/sSelectedType}" width="100%" visible="{= ${viewModel>/bShowRiskIssueSelectorButton} === true || ${viewModel>/bShowChartsSelectorButton} === true}">
+		<items>
+			<SegmentedButtonItem key="R" text="{i18n>generalRisksLabel}" />
+			<SegmentedButtonItem key="RI" text="{i18n>generalRiskIssuesLabel}" visible="{= ${viewModel>/bShowRiskIssueSelectorButton} === true}" />
+			<SegmentedButtonItem key="TR" text="{i18n>riskTRMRelatedObject}" visible="{= ${viewModel>/bShowTRMSelectionButton} === true }" />
+			<SegmentedButtonItem key="CH" text="{i18n>generalChartsLabel}" visible="{= ${viewModel>/bShowChartsSelectorButton} === true }" />
+		</items>
+	</SegmentedButton>
+	<List id="relatedRisksList"
+		visible="{= ${viewModel>/sSelectedType} === 'R'}"
+		growing="true"
+		growingThreshold="7"
+		growingScrollToLoad="false"
+		busyIndicatorDelay="0"
+		noDataText="{i18n>riskNoRelatedRisksListNoDataText}"
+		mode="None">
+	</List>
+	<List id="relatedRiskIssuesList"
+		visible="{= ${viewModel>/sSelectedType} === 'RI'}"
+		growing="true"
+		growingThreshold="7"
+		growingScrollToLoad="false"
+		busyIndicatorDelay="0"
+		noDataText="{i18n>riskIssueNoRelatedRiskIssuesListNoDataText}"
+		mode="None">
+	</List>
+	<List id="relatedTaskRisksList"
+		visible="{= ${viewModel>/sSelectedType} === 'TR'}"
+		growing="true"
+		growingThreshold="7"
+		growingScrollToLoad="false"
+		busyIndicatorDelay="0"
+		noDataText="{i18n>riskNoRelatedTaskRisksListNoDataText}"
+		mode="None">
+	</List>
+	<List id="relatedChartsList"
+		visible="{= ${viewModel>/sSelectedType} === 'CH'}"
+		growing="true"
+		growingThreshold="7"
+		growingScrollToLoad="false"
+		busyIndicatorDelay="0"
+		noDataText="{i18n>generalRelatedChartsListNoDataText}"
+ 		mode="None">
+ 	</List>
+</mvc:View>

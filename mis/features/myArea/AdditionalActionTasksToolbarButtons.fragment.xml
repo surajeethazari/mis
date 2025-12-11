@@ -1,0 +1,17 @@
+<!--
+Additional buttons for the action task list
+-->
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+		<SegmentedButton class="actionsegmentbutton" id="filterActionTasks" selectionChange="onActionTaskQuickFilterPressed">
+				<items>					
+					<SegmentedButtonItem class="indicatorsegmentText" text="Actions" key = "AC" />
+					<SegmentedButtonItem class="indicatorsegmentText" text="Tasks" key = "T"/>
+				</items>
+			</SegmentedButton>
+	<ToolbarSpacer/>
+	<ToggleButton
+		class="misToggleButton"
+		text="Active Only"
+		pressed="{viewModel>/bActionTaskActiveOnlyFilter}"
+		press="onActionTaskQuickFilterPressed" />
+</core:FragmentDefinition>

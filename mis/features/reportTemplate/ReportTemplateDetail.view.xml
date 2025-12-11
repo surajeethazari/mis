@@ -1,0 +1,569 @@
+<mvc:View
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:core="sap.ui.core"
+	xmlns:c="mis.common.controls"
+	xmlns:l="sap.ui.layout"
+	xmlns:mis="mis.common.controls"
+	xmlns:rv="mis.common.controls.reportvariables"
+	controllerName="mis.features.reportTemplate.ReportTemplateDetail"
+	displayBlock="true"
+	xmlns="sap.m"
+	height="100%">
+	<FlexBox direction="Column" fitContainer="true" class="misReportTemplate">
+
+		<!-- Container for header area not in scroll area -->
+		<core:Fragment fragmentName="mis.common.textObject.header.TextObjectHeader"
+					   type="XML" />
+
+		<!-- Container for scroll area -->
+		<FlexBox direction="Row" fitContainer="true" class="misScrollContainerWorkaround">
+			<layoutData>
+			   <FlexItemData growFactor="1"/>
+		   </layoutData>
+
+			<ScrollContainer
+				height="100%"
+				width="100%"
+				horizontal="false"
+				vertical="true"
+				focusable="false">
+				<layoutData>
+				   <FlexItemData growFactor="1"/>
+			   	</layoutData>
+
+				<FlexBox direction="Row" fitContainer="true">
+
+					<VBox id="detailContent" class="misDetailsContent">
+						<layoutData>
+						   <FlexItemData growFactor="1"/>
+					   	</layoutData>
+						<f:SimpleForm
+							class="noTitleSimpleForm"
+							visible="{= ${viewModel>/bEditable} === false}"
+							editable="true"
+							layout="ResponsiveGridLayout"
+							labelSpanL="4"
+							labelSpanM="4"
+							adjustLabelSpan="false"
+							emptySpanL="0"
+							emptySpanM="0"
+							columnsL="2"
+							columnsM="2">
+							<f:content>
+
+								<core:Title/>
+								<Title text="{i18n>generalDefinition}" />
+								<Label text="{i18n>generalReportDefinition}"/>
+								<Link text="{ReportDefinitionSubject}" press="onOpenReportDefinitionPressed"/>
+
+								<Label text="{i18n>generalDefOwner}"/>
+								<Text text="{ReportDefinitionOwner}"/>
+
+								<Label text="{i18n>reportTemplateDefStatusLabelText}" tooltip="{i18n>reportTemplateDefStatusLabelText}"/>
+								<Text text="{ReportDefinitionStatus}"/>
+
+								<core:Title/>
+								<Title text="{i18n>generalAllowedMISSolution}" />
+								<mis:ValueStateGrid vSpacing="0" hSpacing="0">
+									<mis:layoutData>
+										<l:GridData span="L12 M12 S12" />
+									</mis:layoutData>
+
+									<Label text="{i18n>generalDefinition}" textAlign="Center" width="100%">
+										<layoutData>
+											<l:GridData indent="L4 M4 S4" span="L2 M2 S2" />
+										</layoutData>
+									</Label>
+
+									<Label text="{i18n>generalTemplate}" textAlign="Center" width="100%">
+										<layoutData>
+											<l:GridData indent="L0 M0 S0" span="L2 M2 S2"/>
+										</layoutData>
+									</Label>
+
+									<Label text="{i18n>generalAmbitionToAction}" class="allowedMisGridLabel" textAlign="End" width="100%">
+										<layoutData>
+											<l:GridData linebreak="true" indent="L0 M0 S0" span="L4 M4 S4" />
+										</layoutData>
+									</Label>
+
+									<FlexBox fitContainer="true" alignItems="Center" justifyContent="Center">
+										<layoutData>
+											<l:GridData indent="L0 M0 S0" span="L2 M2 S2"/>
+										</layoutData>
+										<CheckBox selected="{ReportDefinitionA2AAllowed}" enabled="false" class="allowedMisGridCheckBox misCBRBFullOpacity" />
+									</FlexBox>
+
+									<FlexBox fitContainer="true" alignItems="Center" justifyContent="Center">
+										<layoutData>
+											<l:GridData indent="L0 M0 S0" span="L2 M2 S2"/>
+										</layoutData>
+										<CheckBox selected="{A2AAllowed}" enabled="false" class="allowedMisGridCheckBox misCBRBFullOpacity"/>
+									</FlexBox>
+
+									<Label text="{i18n>generalPartnerReports}" class="allowedMisGridLabel" textAlign="End" width="100%">
+										<layoutData>
+											<l:GridData linebreak="true" indent="L0 M0 S0" span="L4 M4 S4" />
+										</layoutData>
+									</Label>
+									<FlexBox fitContainer="true" alignItems="Center" justifyContent="Center">
+										<layoutData>
+											<l:GridData indent="L0 M0 S0" span="L2 M2 S2"/>
+										</layoutData>
+										<CheckBox selected="{ReportDefinitionPRAllowed}" enabled="false" class="allowedMisGridCheckBox misCBRBFullOpacity"/>
+									</FlexBox>
+									<FlexBox fitContainer="true" alignItems="Center" justifyContent="Center">
+										<layoutData>
+											<l:GridData indent="L0 M0 S0" span="L2 M2 S2"/>
+										</layoutData>
+										<CheckBox selected="{PRAllowed}" enabled="false" class="allowedMisGridCheckBox misCBRBFullOpacity"/>
+									</FlexBox>
+
+									<Label text="{i18n>generalWeeklyReports}" class="allowedMisGridLabel" textAlign="End" width="100%">
+										<layoutData>
+											<l:GridData linebreak="true" indent="L0 M0 S0" span="L4 M4 S4" />
+										</layoutData>
+									</Label>
+									<FlexBox fitContainer="true" alignItems="Center" justifyContent="Center">
+										<layoutData>
+											<l:GridData indent="L0 M0 S0" span="L2 M2 S2"/>
+										</layoutData>
+										<CheckBox selected="{ReportDefinitionWRAllowed}" enabled="false" class="allowedMisGridCheckBox misCBRBFullOpacity"/>
+									</FlexBox>
+									<FlexBox fitContainer="true" alignItems="Center" justifyContent="Center">
+										<layoutData>
+											<l:GridData indent="L0 M0 S0" span="L2 M2 S2"/>
+										</layoutData>
+										<CheckBox selected="{WRAllowed}" enabled="false" class="allowedMisGridCheckBox misCBRBFullOpacity"/>
+									</FlexBox>
+								</mis:ValueStateGrid>
+
+
+								<core:Title/>
+								<Title text="{i18n>generalTemplate}" />
+								<Label text="{i18n>actionStartEndDateLabelText}"/>
+								<Text text="{path: 'StartDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}} - {path: 'EndDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"/>
+
+								<Label text="{i18n>reportTemplateTemplateTypeLabelText}"/>
+								<mis:ValueStateGrid vSpacing="0" hSpacing="0">
+									<CheckBox text="{i18n>reportTemplateKeyPerfIndCheckBoxText}" selected="{TemplateForKPIMonitoringReport}" enabled="false" class="misCBRBFullOpacity">
+										<layoutData>
+											<l:GridData linebreak="true" indentL="0" indentM="12" spanM="12" spanL="12"/>
+										</layoutData>
+									</CheckBox>
+									<CheckBox text="{i18n>generalDrilldown}" selected="{TemplateForDrilldown}" enabled="false" class="misCBRBFullOpacity">
+										<layoutData>
+											<l:GridData linebreak="true" indentL="0" indentM="12" spanM="12" spanL="12"/>
+										</layoutData>
+									</CheckBox>
+									<CheckBox text="{i18n>generalTargetAndForecast}" selected="{TemplateForTargetAndForecast}" enabled="false" class="misCBRBFullOpacity">
+										<layoutData>
+											<l:GridData linebreak="true" indentL="0" indentM="12" spanM="12" spanL="12"/>
+										</layoutData>
+									</CheckBox>
+								</mis:ValueStateGrid>
+
+								<core:Title/>
+								<Title text="{i18n>reportTemplateReportSpecTitleText}" />
+								<Label text="{i18n>reportTemplateReportTechLabelText}"/>
+								<Text text="{ReportTechnology}"/>
+
+								<Label text="{i18n>reportTemplateAllowPublishModeLabelText}" tooltip="{i18n>reportTemplateAllowPublishModeLabelText}"/>
+								<mis:ValueStateGrid vSpacing="0" hSpacing="0" >
+									<CheckBox text="{i18n>generalLive}" selected="{PublishingModeLive}" enabled="false" class="misCBRBFullOpacity">
+										<layoutData>
+											<l:GridData linebreak="false" indent="L0 M0 S0" span="L6 M6 S6"/>
+										</layoutData>
+									</CheckBox>
+									<CheckBox text="{i18n>generalPublished}" selected="{PublishingModePublished}" enabled="false" class="misCBRBFullOpacity">
+										<layoutData>
+											<l:GridData linebreak="false" indent="L0 M0 S0" span="L6 M6 S6"/>
+										</layoutData>
+									</CheckBox>
+								</mis:ValueStateGrid>
+								
+								<!-- Syntax radio -->
+								
+								<Label text="{i18n>reportTechnologyRadioLabel}" visible="{= ${path: 'ReportDefinitionID', formatter: '._formatterStringFilled'} &amp;&amp; ${ReportTechnologyID} === 'SAC' }"/>
+								<RadioButtonGroup columns="3" enabled="false" selectedIndex="{path: 'Syntax', type: 'mis.common.types.RadioButtonGroupIndex'}"
+									visible="{= ${path: 'ReportDefinitionID', formatter: '._formatterStringFilled'} &amp;&amp; ${ReportTechnologyID} === 'SAC' }">	
+									<RadioButton text="DUMMY FOR OFFSET" visible="false" />								
+									<RadioButton text="{i18n>reportTechnologySACRadio1}" />
+									<RadioButton text="{i18n>reportTechnologySACRadio2}"/>
+									<RadioButton text="{i18n>reportTechnologySACRadio3}" />
+								</RadioButtonGroup>
+
+								<!-- Text for Report id id-->
+								<Label text="{i18n>reportIDLabelText}"
+										visible="{= ${ReportTechnologyID} === 'WAD' }"/>
+								<Text text="{ReportID}"
+										visible="{= ${ReportTechnologyID} === 'WAD' }"/>
+
+								<!-- Text for DS app id-->
+								<Label text="{i18n>reportAppIDLabelText}"
+										visible="{= ${ReportTechnologyID} === 'DS' }"/>
+								<Text text="{ReportID}"
+										visible="{=  ${ReportTechnologyID} === 'DS' }"/>
+								
+								<!-- Text for SAC app id-->
+								<Label text="{i18n>reportSACAppIDLabelText}"
+										visible="{= ${ReportTechnologyID} === 'SAC' &amp;&amp; ${Syntax} !== '3'}"/>
+								<Text text="{ReportID}"
+										visible="{=  ${ReportTechnologyID} === 'SAC' &amp;&amp; ${Syntax} !== '3'}"/>
+								
+								<!-- Text for SAC story id-->
+								<Label text="{i18n>reportSACStoryIDLabelText}"
+										visible="{= ${ReportTechnologyID} === 'SAC' &amp;&amp; ${Syntax} === '3'}"/>
+								<Text text="{ReportID}"
+										visible="{=  ${ReportTechnologyID} === 'SAC' &amp;&amp; ${Syntax} === '3'}"/>
+
+								<Label text="{i18n>indicatorDefaultPublishLabelText}" tooltip="{i18n>indicatorDefaultPublishLabelText}"
+									visible="{PublishingModePublished}"/>
+								<Text text="{DefaultPublishingGroup}" visible="{PublishingModePublished}"/>
+
+
+								<Label text="{i18n>generalDescription}"/>
+								<Text text="{Description}"/>
+
+								<Label text="{i18n>generalWhereUsedLabelText}"/>
+								<VBox>
+									<Link text="{i18n>indicatorIndFilterBarHeader}"
+										press="onPIVReportsPressed"/>
+									<Link text="{i18n>generalAdminofIndLinkText}"
+										press="onIVReportsPressed"/>
+								</VBox>
+
+								<Label text="{i18n>generalLastChange}"/>
+								<HBox>
+									<Text text="{path: 'ChangedAt', type: 'sap.ui.model.type.DateTime', formatOptions: {style:'short'}} · {ChangedByFirstName} {ChangedByLastName}"/>
+									<Link text="{i18n>generalAll}"
+										  class="sapUiSmallMarginBegin allVersionsLink"
+										  press="onShowVersions"
+										  id="testingIDVersionLink"
+										  visible="{viewModel>/bVersionVisible}"/>
+
+								</HBox>
+
+								<core:Title/>
+
+							</f:content>
+						</f:SimpleForm>
+
+						<f:SimpleForm
+							class="noTitleSimpleForm"
+							visible="{= ${viewModel>/bEditable} === true}"
+							editable="true"
+							layout="ResponsiveGridLayout"
+							labelSpanL="4"
+							labelSpanM="4"
+							adjustLabelSpan="false"
+							emptySpanL="0"
+							emptySpanM="0"
+							columnsL="2"
+							columnsM="2">
+							<f:content>
+								<core:Title/>
+								<Title text="{i18n>generalDefinition}" />
+								<Label text="{i18n>generalReportDefinition}" required="true"/>
+								<Input value="{ReportDefinitionSubject}"
+										enabled="{viewModel>/bNewMode}"
+										visible="{= ${ReportDefinitionID} ? true : true}"
+										showValueHelp="true"
+										valueHelpRequest="onReportDefinitionValueHelp"
+										valueHelpOnly="true"
+										id="testingIDReportDefinitionInput">
+								</Input>
+								<Link text="{i18n>indicatorS1OpenLinkText}" press="onOpenReportDefinitionPressed"
+										visible="{path: 'ReportDefinitionID', formatter: '._formatterStringFilled'}"/>
+
+								<Label text="{i18n>generalDefOwner}"/>
+								<Text text="{ReportDefinitionOwner}"/>
+
+								<Label text="{i18n>reportTemplateRepDefStatusLabelText}" tooltip="{i18n>reportTemplateRepDefStatusLabelText}"/>
+								<Text text="{ReportDefinitionStatus}"/>
+
+
+<!-- TODO layout and error handling binding -->
+								<core:Title/>
+								<Title text="{i18n>generalAllowedMISSolution}" visible="{path: 'ReportDefinitionID', formatter: '._formatterStringFilled'}"/>
+								<mis:ValueStateGrid visible="{path: 'ReportDefinitionID', formatter: '._formatterStringFilled'}"
+													vSpacing="0"
+													hSpacing="0"
+													dummyPropForValueState="{= ${A2AAllowed} === true &amp;&amp; ${PRAllowed} === true &amp;&amp; ${WRAllowed} === true }">
+									<mis:layoutData>
+										<l:GridData span="L12 M12 S12" />
+									</mis:layoutData>
+
+									<Label text="{i18n>generalDefinition}" textAlign="Center" width="100%">
+										<layoutData>
+											<l:GridData indent="L4 M4 S4" span="L2 M2 S2" />
+										</layoutData>
+									</Label>
+
+									<Label text="{i18n>generalTemplate}" required="true" textAlign="Center" width="100%">
+										<layoutData>
+											<l:GridData indent="L0 M0 S0" span="L2 M2 S2"/>
+										</layoutData>
+									</Label>
+
+									<Label text="{i18n>generalAmbitionToAction}" class="allowedMisGridLabel" textAlign="End" width="100%">
+										<layoutData>
+											<l:GridData linebreak="true" indent="L0 M0 S0" span="L4 M4 S4" />
+										</layoutData>
+									</Label>
+									<FlexBox fitContainer="true" alignItems="Center" justifyContent="Center">
+										<layoutData>
+											<l:GridData indent="L0 M0 S0" span="L2 M2 S2"/>
+										</layoutData>
+										<CheckBox selected="{ReportDefinitionA2AAllowed}" enabled="false" class="allowedMisGridCheckBox"/>
+									</FlexBox>
+									<FlexBox fitContainer="true" alignItems="Center" justifyContent="Center">
+										<layoutData>
+											<l:GridData indent="L0 M0 S0" span="L2 M2 S2"/>
+										</layoutData>
+										<CheckBox selected="{A2AAllowed}" enabled="{= ${ReportDefinitionA2AAllowed} === true  || ${A2AAllowed} === true}" class="allowedMisGridCheckBox"/>
+									</FlexBox>
+
+									<Label text="{i18n>generalPartnerReports}" class="allowedMisGridLabel" textAlign="End" width="100%">
+										<layoutData>
+											<l:GridData linebreak="true" indent="L0 M0 S0" span="L4 M4 S4" />
+										</layoutData>
+									</Label>
+									<FlexBox fitContainer="true" alignItems="Center" justifyContent="Center">
+										<layoutData>
+											<l:GridData indent="L0 M0 S0" span="L2 M2 S2"/>
+										</layoutData>
+										<CheckBox selected="{ReportDefinitionPRAllowed}" enabled="false" class="allowedMisGridCheckBox"/>
+									</FlexBox>
+									<FlexBox fitContainer="true" alignItems="Center" justifyContent="Center">
+										<layoutData>
+											<l:GridData indent="L0 M0 S0" span="L2 M2 S2"/>
+										</layoutData>
+										<CheckBox selected="{PRAllowed}" enabled="{= ${ReportDefinitionPRAllowed} === true || ${PRAllowed} === true}" class="allowedMisGridCheckBox"/>
+									</FlexBox>
+
+									<Label text="{i18n>generalWeeklyReports}" class="allowedMisGridLabel" textAlign="End" width="100%">
+										<layoutData>
+											<l:GridData linebreak="true" indent="L0 M0 S0" span="L4 M4 S4" />
+										</layoutData>
+									</Label>
+									<FlexBox fitContainer="true" alignItems="Center" justifyContent="Center">
+										<layoutData>
+											<l:GridData indent="L0 M0 S0" span="L2 M2 S2"/>
+										</layoutData>
+										<CheckBox selected="{ReportDefinitionWRAllowed}" enabled="false" class="allowedMisGridCheckBox"/>
+									</FlexBox>
+									<FlexBox fitContainer="true" alignItems="Center" justifyContent="Center">
+										<layoutData>
+											<l:GridData indent="L0 M0 S0" span="L2 M2 S2"/>
+										</layoutData>
+										<CheckBox selected="{WRAllowed}" enabled="{= ${ReportDefinitionWRAllowed} === true || ${WRAllowed} === true}" class="allowedMisGridCheckBox"/>
+									</FlexBox>
+								</mis:ValueStateGrid>
+
+
+<!-- minDate="{path: '/LowestStartdate', formatter: '._formatterDateTimeToDate', model: 'textObjectRules'}" -->
+								<core:Title/>
+								<Title text="{i18n>generalTemplate}" visible="{path: 'ReportDefinitionID', formatter: '._formatterStringFilled'}"/>
+								<Label text="{i18n>actionStartEndDateLabelText}" visible="{path: 'ReportDefinitionID', formatter: '._formatterStringFilled'}"/>
+								<mis:DatePicker value="{path: 'StartDate', type: 'sap.ui.model.type.Date', formatOptions: { UTC: true, style:'medium'}}"
+											enabled="{ChangeProperties/CanChangeStartDate}"
+											visible="{path: 'ReportDefinitionID', formatter: '._formatterStringFilled'}"
+											>
+									<mis:layoutData>
+										<l:GridData span="L3 M3 S3" />
+									</mis:layoutData>
+								</mis:DatePicker>
+								<Text text="-" textAlign="Center" visible="{path: 'ReportDefinitionID', formatter: '._formatterStringFilled'}">
+									<layoutData>
+										<l:GridData span="L1 M1 S1" />
+									</layoutData>
+								</Text>
+								<mis:DatePicker value="{path: 'EndDate', type: 'sap.ui.model.type.Date', formatOptions: { UTC: true, style:'medium'}}"
+											enabled="{ChangeProperties/CanChangeEndDate}"
+											visible="{path: 'ReportDefinitionID', formatter: '._formatterStringFilled'}">
+									<mis:layoutData>
+										<l:GridData span="L3 M3 S3" />
+									</mis:layoutData>
+								</mis:DatePicker>
+
+
+							<!-- TODO binding for error handling -->
+								<Label text="{i18n>reportTemplateTemplateTypeLabelText}" required="true" visible="{path: 'ReportDefinitionID', formatter: '._formatterStringFilled'}"/>
+								<mis:ValueStateGrid visible="{path: 'ReportDefinitionID', formatter: '._formatterStringFilled'}"
+													vSpacing="0" hSpacing="0"
+													dummyPropForValueState="{= ${TemplateForKPIMonitoringReport} === true &amp;&amp; ${TemplateForDrilldown} === true &amp;&amp; ${TemplateForTargetAndForecast} === true}">
+									<CheckBox text="{i18n>reportTemplateKeyPerfIndCheckBoxText}" selected="{TemplateForKPIMonitoringReport}">
+										<layoutData>
+											<l:GridData linebreak="true" indentL="0" indentM="12" spanM="12" spanL="12"/>
+										</layoutData>
+									</CheckBox>
+									<CheckBox text="{i18n>generalDrilldown}" selected="{TemplateForDrilldown}">
+										<layoutData>
+											<l:GridData linebreak="true" indentL="0" indentM="12" spanM="12" spanL="12"/>
+										</layoutData>
+									</CheckBox>
+									<CheckBox text="{i18n>generalTargetAndForecast}" selected="{TemplateForTargetAndForecast}">
+										<layoutData>
+											<l:GridData linebreak="true" indentL="0" indentM="12" spanM="12" spanL="12"/>
+										</layoutData>
+									</CheckBox>
+								</mis:ValueStateGrid>
+
+
+
+								<core:Title/>
+								<Title text="{i18n>reportTemplateReportSpecTitleText}" visible="{path: 'ReportDefinitionID', formatter: '._formatterStringFilled'}"/>
+								<Label text="{i18n>reportTemplateReportTechLabelText}" tooltip="{i18n>reportTemplateReportTechLabelText}" required="true"
+										visible="{path: 'ReportDefinitionID', formatter: '._formatterStringFilled'}"/>
+								<Select selectedKey="{ReportTechnologyID}"
+														visible="{path: 'ReportDefinitionID', formatter: '._formatterStringFilled'}"
+														enabled="{viewModel>/bNewMode}"
+														items="{/ReportTechnologyVHSet}"
+														change="onReportTechnologyChanged"
+														forceSelection="false">
+									<core:Item key="{ReportTechnologyID}" text="{ReportTechnology}" />
+								</Select>
+
+								<Label text="{i18n>reportTemplateAllowPublishModeLabelText}" tooltip="{i18n>reportTemplateAllowPublishModeLabelText}"
+									visible="{path: 'ReportDefinitionID', formatter: '._formatterStringFilled'}" required="true"/>
+								<mis:ValueStateGrid vSpacing="0" hSpacing="0"
+													dummyPropForValueState="{= ${PublishingModeLive} === true &amp;&amp; ${PublishingModePublished} === true}"
+													visible="{path: 'ReportDefinitionID', formatter: '._formatterStringFilled'}">
+									<CheckBox text="{i18n>generalLive}" selected="{PublishingModeLive}" enabled="{= ${ReportTechnologyID} === 'WAD'}">
+										<layoutData>
+											<l:GridData linebreak="false" indent="L0 M0 S0" span="L6 M6 S6"/>
+										</layoutData>
+									</CheckBox>
+									<CheckBox text="{i18n>generalPublished}" selected="{PublishingModePublished}" enabled="{= ${ReportTechnologyID} === 'WAD'}">
+										<layoutData>
+											<l:GridData linebreak="false" indent="L0 M0 S0" span="L6 M6 S6"/>
+										</layoutData>
+									</CheckBox>
+								</mis:ValueStateGrid>								
+								
+								<Label text="{i18n>reportTechnologyRadioLabel}" required="true"  visible="{= ${path: 'ReportDefinitionID', formatter: '._formatterStringFilled'} &amp;&amp; ${ReportTechnologyID} === 'SAC' }"/>
+								<RadioButtonGroup columns="3" id="idQuerySyntax"
+									visible="{= ${path: 'ReportDefinitionID', formatter: '._formatterStringFilled'} &amp;&amp; ${ReportTechnologyID} === 'SAC' }"
+									selectedIndex="{path: 'Syntax', type: 'mis.common.types.RadioButtonGroupIndex'}"  enabled="{viewModel>/bNewMode}">	
+									<RadioButton text="DUMMY FOR OFFSET" visible="false" />								
+									<RadioButton text="{i18n>reportTechnologySACRadio1}" />
+									<RadioButton text="{i18n>reportTechnologySACRadio2}" />
+									<RadioButton text="{i18n>reportTechnologySACRadio3}" />
+								</RadioButtonGroup>
+
+								<Label text="{i18n>reportIDLabelText}" required="true" visible="{= ${path: 'ReportDefinitionID', formatter: '._formatterStringFilled'} &amp;&amp; ${ReportTechnologyID} === 'WAD' }"/>
+								<Input value="{ReportID}"
+										visible="{= ${path: 'ReportDefinitionID', formatter: '._formatterStringFilled'} &amp;&amp; ${ReportTechnologyID} === 'WAD' }"
+										enabled="{= ${viewModel>/bNewMode} &amp;&amp; ${ReportTechnologyID} === 'WAD' }"
+										showValueHelp="true"
+										valueHelpRequest="onReportIDValueHelp"
+										valueHelpOnly="true"
+										id="testingIDReportInput">
+								</Input>
+
+								<!-- Input for DS app id-->
+								<Label text="{i18n>reportAppIDLabelText}" required="true" 
+									visible="{= ${path: 'ReportDefinitionID', formatter: '._formatterStringFilled'} &amp;&amp; ${ReportTechnologyID} === 'DS' }"/>
+								<Input value="{ReportID}"
+										visible="{= ${path: 'ReportDefinitionID', formatter: '._formatterStringFilled'} &amp;&amp; ${ReportTechnologyID} === 'DS' }"
+										enabled="{= ${viewModel>/bNewMode} &amp;&amp; ${ReportTechnologyID} === 'DS' }"
+										id="testingIDAppIDInput">
+								</Input>
+
+								<Label text="{i18n>reportSACAppIDLabelText}" required="true" visible="{= ${path: 'ReportDefinitionID', formatter: '._formatterStringFilled'} &amp;&amp; ${ReportTechnologyID} === 'SAC'  &amp;&amp; ${Syntax} !== '3'}"/>
+								<Input value="{ReportID}"
+										visible="{= ${path: 'ReportDefinitionID', formatter: '._formatterStringFilled'} &amp;&amp; ${ReportTechnologyID} === 'SAC'  &amp;&amp; ${Syntax} !== '3'}"
+										enabled="{= ${viewModel>/bNewMode} &amp;&amp; ${ReportTechnologyID} === 'SAC' }"
+										id="testingIDAppIDInputSCA">
+								</Input>
+								
+								<Label text="{i18n>reportSACStoryIDLabelText}" required="true" visible="{= ${path: 'ReportDefinitionID', formatter: '._formatterStringFilled'} &amp;&amp; ${ReportTechnologyID} === 'SAC'  &amp;&amp; ${Syntax} === '3'}"/>
+								<Input value="{ReportID}"
+										visible="{= ${path: 'ReportDefinitionID', formatter: '._formatterStringFilled'} &amp;&amp; ${ReportTechnologyID} === 'SAC'  &amp;&amp; ${Syntax} === '3'}"
+										enabled="{= ${viewModel>/bNewMode} &amp;&amp; ${ReportTechnologyID} === 'SAC' }"
+										id="testingIDStoryIDInputSCA">
+								</Input>
+
+								<Label text="{i18n>indicatorDefaultPublishLabelText}" tooltip="{i18n>indicatorDefaultPublishLabelText}"
+									required="true" visible="{= ${PublishingModePublished} === true}"/>
+								<Select selectedKey="{DefaultPublishingGroupID}"
+														items="{
+															path: '/PublishingGroupVHSet',
+															filters: [ {
+															path: 'CrtMode', operator : 'EQ' , value1: 'C'
+															} ]
+														}"
+														forceSelection="false"
+														visible="{= ${PublishingModePublished} === true}">
+									<core:Item key="{PublishingGroupID}" text="{PublishingGroup}" />
+								</Select>
+
+								<Label text="{i18n>generalDescription}" visible="{path: 'ReportDefinitionID', formatter: '._formatterStringFilled'}"/>
+								<TextArea value="{Description}" rows="3" visible="{path: 'ReportDefinitionID', formatter: '._formatterStringFilled'}"/>
+
+								<core:Title/>
+
+							</f:content>
+						</f:SimpleForm>
+
+						<Title text="{i18n>reportTemplateDefaultSettingsQueriesTitleText}" visible="{= ${ReportTechnologyID} === 'DS' || ${ReportTechnologyID} === 'SAC' }" />
+						<HBox justifyContent="End" visible="{= ${viewModel>/bEditable} &amp;&amp; ${ReportTechnologyID} === 'DS' || ${ReportTechnologyID} === 'SAC'}" >
+							<Button text="New" press="onNewQuery" />
+						</HBox>
+						<rv:ReportQueries id="idReportQueries"
+							class="sapUiMediumMarginBottom"
+							visible="{= ${ReportTechnologyID} === 'DS' || ${ReportTechnologyID} === 'SAC'}"
+							queriesPath="Queries"
+							editable="{= ${viewModel>/bEditable} === true}"
+							queryIDValueHelp="onQueryIDValueHelp"
+							queryValidated="onQueryValidated">
+						</rv:ReportQueries>
+
+
+						<!-- ReportVariables table -->
+						<Title text="{i18n>reportTemplateDefaultSettingsVariablesTitleText}"
+								visible="{= ${path: 'ReportDefinitionID', formatter: '._formatterStringFilled'} }"
+								/>
+						<FlexBox
+							alignItems="Start"
+							justifyContent="SpaceBetween"
+							visible="{= ${path: 'ReportDefinitionID', formatter: '._formatterStringFilled'} }"
+							>
+							<items>
+								<CheckBox text="{i18n>reportTemplateEnforcePerdiodVariableCheckBoxText}"
+											enabled="{= ${viewModel>/bEditable} === true}"
+											selected="{EnforcePeriodVariable}"
+											visible="{path: 'ReportDefinitionID', formatter: '._formatterStringFilled'}"/>
+								<Button text="New" press="onNewVariable" visible="{= ${ReportTechnologyID} === 'DS' || ${ReportTechnologyID} === 'SAC' &amp;&amp; ${viewModel>/bEditable} === true }" />
+							</items>
+						</FlexBox>
+						<rv:ReportVariables id="idReportVariables"
+											reportTemplateMode="{= ${ReportTechnologyID} === 'DS' || ${ReportTechnologyID} === 'SAC'}"
+											showHiddenVarColumn="true"
+											variablePath="{viewModel>/sReportVariablePath}"
+											reportId="{ReportID}"
+											reportTechnologyId="{ReportTechnologyID}"
+											allowModificationFlagChange="true"
+											visible="{= ${path: 'ReportDefinitionID', formatter: '._formatterStringFilled'} }"
+											editable="{= ${viewModel>/bEditable} === true}"
+											showPeriodVariableColumn="{EnforcePeriodVariable}"
+											allowPeriodVariableChange="true"
+											alwaysAllowModification="true"
+											busyStateChange="onReportTemplateBusyStateChange"/>
+
+					</VBox>
+				</FlexBox>
+
+				<c:Footer additionalText="{i18n>generalCopyrightText}  - {i18n>misVersion}">
+					<core:Item key="{i18n>generalObjectCounter}: " text="{AccessCount/AccessCounter}" />
+					<core:Item key="{i18n>generalLastChange}: " text="{path: 'ChangedAt', type: 'sap.ui.model.type.DateTime', formatOptions: {style:'short'}} · {ChangedByFirstName} {ChangedByLastName}" />
+				</c:Footer>
+
+			</ScrollContainer>
+
+		</FlexBox>
+	</FlexBox>
+
+</mvc:View>

@@ -1,0 +1,155 @@
+<mis:QuickEditTable
+	xmlns="sap.m"
+	xmlns:c="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:l="sap.ui.layout"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	id="indicatorsTable"
+	fixedLayout="false"
+	growing="true"
+	growingScrollToLoad="true"
+	growingThreshold="30"
+	defaultSorter="SubjectConcatenated"
+	showSortingIndicator="true"
+	defaultGrouping="Perspective"
+	pressNew="onCreateNewIndicator"
+	createButtonTooltip="{i18n>indicatorNewIndicatorTitle}"
+	enableEdit="{= ${ChangeProperties/CanEditIndicators} === true &amp;&amp; ${Locked} === false}"
+	enableCreate="{= ${ChangeProperties/CanCreateIndicators} === true  &amp;&amp; ${Locked} === false}"
+	pressSave="_removeErrorMessagesForQuickEditTable"
+	pressCancel="_removeErrorMessagesForQuickEditTable"
+	pressLink="onCreateLink"
+	allowEdit= "{= !${device>/misMobile}}"
+	allowCreate="{= !${device>/misMobile}}"
+
+	>
+	<mis:viewSettingsDialog>
+		<c:Fragment fragmentName="mis.features.partnerReports.IndicatorTableViewSettings" type="XML" />
+	</mis:viewSettingsDialog>
+	<mis:columns>
+		<Column width="20%" custom:sortKey="Perspective">
+			<Text text="{i18n>generalPerspective}" />
+		</Column>
+		<Column custom:sortKey="SubjectConcatenated">
+			<Text text="{i18n>generalTitle}" />
+		</Column>
+		<Column width="10%" hAlign="Center">
+			<Text text="" tooltip="{i18n>generalComments}" />
+		</Column>
+		<Column width="10%" hAlign="Center" custom:sortKey="OutcomeID">
+			<Text text="{i18n>generalOutcome}" />
+		</Column>
+		<Column width="10%" hAlign="Center" custom:sortKey="TrendID">
+			<Text text="{i18n>generalTrend}" />
+		</Column>
+	</mis:columns>
+	<mis:displayTemplate>
+		<ColumnListItem type="{= ${ChangeProperties/AuthOnlyTitleDisplay} === true ? 'Inactive' : 'Navigation'}" press="onIndicatorItemPress" class="sapUiSizeCompact">
+			<cells>
+				<Text text="{Perspective}" tooltip="{i18n>generalPerspective}" />
+
+				<mis:PrefixedLink
+					createdDate="{path: 'CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+					createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+					notificationProperties="{NotificationProperties}"
+					changeProperties="{ChangeProperties}"
+					prefix="{parts: [{path:'OrgID'}, {path:'OrgName'}], formatter:'._formatterSharedTextObjectIndicator'}"
+					class="sharedOrgUnitPrefixedLink"
+					prefixSeparator=""
+					linkText="{SubjectConcatenated}"
+					href="{parts: ['ID', 'MISSolutionID', 'PeriodID'], formatter:'._formatterUrlForIndicator'}"
+					tooltip="{i18n>generalTitle}"
+					wrapping="true"
+					postfixSeparator="{i18n>indicatorTargetPostfixSeparatorWithMargin}"
+					postfix="{IVTarget}" />
+
+				<Button icon="sap-icon://comment"
+						tooltip="{i18n>generalComments}"
+						text="{= (${Comments}.length === 0 ? '&#160;' : ${Comments}.length) }"
+						visible="{= ${periodsModel>/sSelectedPeriod} !== 'FUTURE' &amp;&amp; ${ChangeProperties/AuthOnlyTitleDisplay} === false }"
+						type="Transparent"
+						class="relatedObjectButton"
+						press="onShowIndicatorComments"/>
+
+				<VBox visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}">
+					<!-- Live -->
+					<c:Icon src="sap-icon://words/live" color="#FFFFFF" tooltip="{i18n>generalOutcome}"
+						class="misLiveIcon"
+						visible="{= ${PublishingMode} === '1' &amp;&amp; ${OutcomeTrendSetting} !== '3' }"/>
+
+					<!-- Not Live -->
+					<c:Icon src="{OutcomeIcon}" color="{OutcomeColor}" tooltip="{PublishingMessage} {i18n>generalOutcome}: {Outcome}"
+						visible="{= ${PublishingMode} !== '1' &amp;&amp; ${OutcomeTrendSetting} !== '3' }"/>
+				</VBox>
+
+				<VBox visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}">
+					<!-- Live -->
+					<c:Icon src="sap-icon://words/live" color="#FFFFFF" tooltip="{i18n>generalTrend}"
+						class="misLiveIcon"
+						visible="{= ${PublishingMode} === '1' &amp;&amp; ${OutcomeTrendSetting} !== '3' }"/>
+
+					<!-- Not Live -->
+					<c:Icon src="{TrendIcon}" color="{TrendColor}" tooltip="{i18n>generalTrend}: {Trend}"
+						visible="{= ${PublishingMode} !== '1' &amp;&amp; ${OutcomeTrendSetting} !== '3' }"/>
+				</VBox>
+			</cells>
+		</ColumnListItem>
+	</mis:displayTemplate>
+	<mis:editTemplate>
+		<ColumnListItem type="Inactive">
+			<cells>
+				<Text text="{Perspective}" />
+
+				<mis:PrefixedLink
+					createdDate="{path: 'CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+					createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+					notificationProperties="{NotificationProperties}"
+					changeProperties="{ChangeProperties}"
+					prefix="{parts: [{path:'OrgID'}, {path:'OrgName'}], formatter:'._formatterSharedTextObjectIndicator'}"
+					class="sharedOrgUnitPrefixedLink"
+					prefixSeparator=""
+					linkText="{SubjectConcatenated}"
+					href="{parts: ['ID', 'MISSolutionID', 'PeriodID'], formatter:'._formatterUrlForIndicator'}"
+					tooltip="{i18n>generalTitle}"
+					wrapping="true"
+					enabled="false"
+					postfixSeparator="{i18n>indicatorTargetPostfixSeparatorWithMargin}"
+					postfix="{IVTarget}" />
+
+				<Text text="" />
+
+				<VBox visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}">
+					<Select items="{path: 'vh>/OutcomeIndicatorVHSet', templateShareable: 'true'}" selectedKey="{OutcomeID}" forceSelection="false" width="100%"
+						visible="{= ${PublishingMode} !== '1' &amp;&amp; ${OutcomeTrendSetting} === '2' &amp;&amp; ${OutcomeTrendSetting} !== '3' }">
+						<c:Item key="{vh>OutcomeID}" text="{vh>Outcome}" />
+					</Select>
+
+					<!-- Live -->
+					<c:Icon src="sap-icon://words/live" color="#FFFFFF" tooltip="{i18n>generalOutcome}"
+						class="misLiveIcon"
+						visible="{= ${PublishingMode} === '1' &amp;&amp; ${OutcomeTrendSetting} !== '2' &amp;&amp; ${OutcomeTrendSetting} !== '3' }"/>
+
+					<!-- Not Live -->
+					<c:Icon src="{OutcomeIcon}" color="{OutcomeColor}" tooltip="{PublishingMessage} {i18n>generalOutcome}: {Outcome}"
+						visible="{= ${PublishingMode} !== '1' &amp;&amp; ${OutcomeTrendSetting} !== '2' &amp;&amp; ${OutcomeTrendSetting} !== '3' }"/>
+				</VBox>
+
+				<VBox visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}">
+					<Select items="{path: 'vh>/TrendVHSet', templateShareable: 'true'}" selectedKey="{TrendID}" forceSelection="false" width="100%"
+						visible="{= ${PublishingMode} !== '1' &amp;&amp; ${OutcomeTrendSetting} === '2' &amp;&amp; ${OutcomeTrendSetting} !== '3' }">
+						<c:Item key="{vh>TrendID}" text="{vh>Trend}" />
+					</Select>
+
+					<!-- Live -->
+					<c:Icon src="sap-icon://words/live" color="#FFFFFF" tooltip="{i18n>generalTrend}"
+						class="misLiveIcon"
+						visible="{= ${PublishingMode} === '1' &amp;&amp; ${OutcomeTrendSetting} !== '2' &amp;&amp; ${OutcomeTrendSetting} !== '3' }"/>
+
+					<!-- Not Live -->
+					<c:Icon src="{TrendIcon}" color="{TrendColor}" tooltip="{i18n>generalTrend}: {Trend}"
+						visible="{= ${PublishingMode} !== '1' &amp;&amp; ${OutcomeTrendSetting} !== '2' &amp;&amp; ${OutcomeTrendSetting} !== '3' }"/>
+				</VBox>
+			</cells>
+		</ColumnListItem>
+	</mis:editTemplate>
+</mis:QuickEditTable >

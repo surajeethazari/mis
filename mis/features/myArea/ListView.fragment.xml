@@ -1,0 +1,72 @@
+	<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<IconTabBar id="idTableViewIconTabBar" class="sapUiResponsiveContentPadding" expandable="false" select="onSubTabOneSelect" selectedKey="{viewModel>/sSelectedSubTabKey1}">
+				<items>
+
+					<IconTabFilter key="Actions" text="{i18n>generalActionsAndTasks} ({viewModel>/sCountActions})">
+						<core:Fragment fragmentName="mis.features.myArea.ActionTable" type="XML" />
+					</IconTabFilter>
+
+					<IconTabFilter key="Approvals" text="{i18n>generalApprovalsTabText} ({viewModel>/sCountApprovals})" visible="{= ${userContext>/AuthEditReportDefinitions} === true}">
+						<core:Fragment fragmentName="mis.features.myArea.ApprovalsTable" type="XML" />
+					</IconTabFilter>
+					
+					<IconTabFilter key="Risks" text="{i18n>generalRiskTitleMyArea} ({= ${viewModel>/sCountRisks} === '…' ? '…' : Math.floor(${viewModel>/sCountRisks})+Math.floor(${viewModel>/sCountRiskIssues})+Math.floor(${viewModel>/sCountTaskRisks}) })">						
+						<IconTabBar class="sapUiResponsiveContentPadding secondLevelTabBar secondLevelAssuranceTabBar" expandable="false" select="onSubTabTwoSelect" selectedKey="{viewModel>/sSelectedSubTabKey2}">
+							<items>
+								<IconTabFilter key="Risks" text="{i18n>generalRisksLabel} ({viewModel>/sCountRisks})">
+									<core:Fragment fragmentName="mis.features.myArea.RiskTable" type="XML" />
+								</IconTabFilter>
+
+								<IconTabFilter key="RiskIssues" text="{i18n>generalRiskIssuesLabel} ({viewModel>/sCountRiskIssues})">
+									<core:Fragment fragmentName="mis.features.myArea.RiskIssueTable" type="XML" />
+								</IconTabFilter>
+							
+								<IconTabFilter key="TaskRisks" text="{i18n>generalTaskRisksLabel} ({viewModel>/sCountTaskRisks})">
+									<core:Fragment fragmentName="mis.features.myArea.TaskRiskTable" type="XML" />
+								</IconTabFilter>
+							</items>
+						</IconTabBar>
+					</IconTabFilter>
+
+					<IconTabFilter key="Assurance" text="{i18n>assuranceTabTitle} ({= ${viewModel>/sCountActivities} === '…' ? '…' : Math.floor(${viewModel>/sCountActivities})+Math.floor(${viewModel>/sCountFinding}) })">
+						<IconTabBar class="sapUiResponsiveContentPadding secondLevelTabBar secondLevelAssuranceTabBar" expandable="false" select="onSubTabTwoSelect" selectedKey="{viewModel>/sSelectedSubTabKey2}">
+							<items>
+								<IconTabFilter key="Activities" text="{i18n>assuranceActivitiesTitle} ({viewModel>/sCountActivities})">
+									<core:Fragment fragmentName="mis.features.myArea.ActivitiesTable" type="XML" />
+								</IconTabFilter>
+
+								<IconTabFilter key="Findings" text="{i18n>assuranceFindingsTitle} ({viewModel>/sCountFinding})">
+									<core:Fragment fragmentName="mis.features.myArea.FindingsTable" type="XML" />
+								</IconTabFilter>
+							</items>
+						</IconTabBar>
+					</IconTabFilter>
+
+					<IconTabFilter key="Meetings" text="{i18n>meetingTabTitle} ({viewModel>/sCountMeetings})">
+						<core:Fragment fragmentName="mis.features.myArea.MeetingTable" type="XML" />
+					</IconTabFilter>
+
+					<IconTabFilter key="Links" text="{i18n>generalLinks}">
+						<core:Fragment fragmentName="mis.features.myArea.LinksTable" type="XML" />
+					</IconTabFilter>
+
+					<IconTabFilter key="Access" id="accessTabFilter" visible="{= !${device>/misMobile} || ${viewModel>/bForceShowAccessTab} }" text="{i18n>generalAccess}">
+						<IconTabBar id="testingID3rdLevelIconTabBar" class="sapUiResponsiveContentPadding secondLevelTabBar secondLevelAccessTabBar" expandable="false" select="onSubTabTwoSelect" selectedKey="{viewModel>/sSelectedSubTabKey2}">
+							<items>
+								<IconTabFilter key="AccessRoles" text="{i18n>accessRolesTabTitle}">
+									<core:Fragment fragmentName="mis.features.myArea.AccessRolesTable" type="XML" />
+								</IconTabFilter>
+
+								<IconTabFilter key="AccessObjects" text="{i18n>accessObjectsTabTitle}">
+									<core:Fragment fragmentName="mis.features.myArea.AccessObjectsTable" type="XML" />
+								</IconTabFilter>
+							</items>
+						</IconTabBar>
+					</IconTabFilter>
+
+				</items>
+			</IconTabBar>
+			</core:FragmentDefinition>

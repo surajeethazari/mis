@@ -1,0 +1,579 @@
+<core:FragmentDefinition xmlns="sap.m"
+	xmlns:core="sap.ui.core" xmlns:mis="mis.common.controls">
+	<HBox class="SapUiSmallMarginEnd">
+		<VBox width="60%">
+			<HBox>
+				<Label text="Strategic Pillars: " width="9rem"
+					class="assuranceCompReportLabel" />
+				<Text text="{viewModel>StrategicPillar}"
+					class="misExportTextValue" />
+			</HBox>
+
+			<HBox>
+				<Label text="Owner: " width="9rem"
+					class="assuranceCompReportLabel" />
+				<Text text="{viewModel>PersonOwner/FullName}"
+					class="misExportTextValue" />
+			</HBox>
+			<HBox>
+				<Label text="Responsible: " width="9rem"
+					class="assuranceCompReportLabel" />
+				<Text text="{viewModel>PersonResponsible/FullName}"
+					class="misExportTextValue sapUiLargeMarginEnd" />
+			</HBox>
+			<HBox>
+				<Label text="Contributors:" width="9rem"
+					class="assuranceCompReportLabel" />
+				<Text
+					text="{ path: 'viewModel>Contributors', formatter: '._formatterMultiplePeople' }"
+					class="misExportTextValue sapUiLargeMarginEnd" />
+			</HBox>
+			<HBox>
+				<Label text="Start date: " width="9rem"
+					class="assuranceCompReportLabel" />
+				<Text
+					text="{path: 'viewModel>StartDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'medium'}}"
+					class="misExportTextValue sapUiLargeMarginEnd" />
+			</HBox>
+			<HBox>
+				<Label text="End date: " width="9rem"
+					class="assuranceCompReportLabel" />
+				<Text
+					text="{path: 'viewModel>EndDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'medium'}}"
+					class="misExportTextValue sapUiLargeMarginEnd" />
+			</HBox>
+			<HBox>
+				<Label text="Due date for submit: " width="9rem"
+					class="assuranceCompReportLabel" />
+				<Text
+					text="{path: 'viewModel>DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'medium'}}"
+					class="misExportTextValue sapUiLargeMarginEnd" />
+			</HBox>
+			<HBox>
+				<Label text="Status: " width="9rem"
+					class="assuranceCompReportLabel" />
+				<Text text="{viewModel>Status/Text}"
+					class="misExportTextValue sapUiLargeMarginEnd" />
+			</HBox>
+			<HBox>
+				<Label text="Rating: " width="9rem"
+					class="assuranceCompReportLabel" />
+				<Text text="{viewModel>ActivityRating/Rating}"
+					class="misExportTextValue" />
+				<core:Icon src="{viewModel>ActivityRating/Icon}"
+					color="{viewModel>ActivityRating/Color}" />
+			</HBox>
+			<!-- <HBox>
+				<Label text="Process area: " width="9rem"
+					class="assuranceCompReportLabel" />
+				<Text
+					text="{path: 'viewModel>ProcessAreas/results', formatter:'.shortNameListFormatter'}"
+					class="misExportTextValue sapUiLargeMarginEnd" />
+			</HBox> -->
+			<HBox>
+				<Label text="Function area: " width="9rem"
+					class="assuranceCompReportLabel" />
+				<Text
+					text="{path: 'viewModel>FunctionAreas/results', formatter:'.shortNameListFormatter'}"
+					class="misExportTextValue sapUiLargeMarginEnd" />
+			</HBox>
+			<HBox>
+				<Label text="Risk category: " width="9rem"
+					class="assuranceCompReportLabel" />
+				<Text
+					text="{path: 'viewModel>RiskCategories/results', formatter:'.shortNameListFormatter'}"
+					class="misExportTextValue sapUiLargeMarginEnd" />
+			</HBox>
+		</VBox>
+
+		<VBox>
+			<HBox>
+				<Label text="Plant: " width="12rem"
+					class="assuranceCompReportLabel" />
+				<Text
+					text="{path: 'viewModel>ActivityPlantID/results', formatter:'.plantShortNameListFormatter'}"
+					class="misExportTextValue sapUiLargeMarginEnd" />
+			</HBox>
+			<HBox>
+				<Label text="Plant Description: " width="12rem"
+					class="assuranceCompReportLabel" />
+				<Text
+					text="{path: 'viewModel>ActivityPlantID/results', formatter:'.plantDescShortNameListFormatter'}"
+					class="misExportTextValue sapUiLargeMarginEnd" />
+			</HBox>
+			<HBox>
+				<Label text="Org Unit (In Scope): " width="12rem"
+					class="assuranceCompReportLabel" />
+				<Text
+					text="{ path: 'viewModel>OrgUnits/results', formatter: '._formatterOrgUnits' }"
+					class="misExportTextValue sapUiLargeMarginEnd" />
+			</HBox>
+			<HBox>
+				<Label text="Org Unit (Reported): " width="12rem"
+					class="assuranceCompReportLabel" />
+				<Text
+					text="{ path: 'viewModel>OrgUnitsReported/results', formatter: '._formatterOrgUnits' }"
+					class="misExportTextValue sapUiLargeMarginEnd" />
+			</HBox>
+			<HBox>
+				<Label text="Type: " width="12rem"
+					class="assuranceCompReportLabel" />
+				<Text text="{viewModel>ActivityType/Text}"
+					class="misExportTextValue assuranceCompReportType" />
+			</HBox>
+			<HBox>
+				<Label text="Company: " width="12rem"
+					class="assuranceCompReportLabel"
+					visible="{= ${viewModel>ActivityType/ID} === '6' ? true: false}" />
+				<Text
+					text="{= ${viewModel>ActivityType/ID} === '6' ? ${viewModel>Company} : ''}"
+					class="misExportTextValue"
+				/>
+			</HBox>
+			<HBox>
+				<Label text="Assurance provider: " width="12rem"
+					class="assuranceCompReportLabel"
+					visible="{= ${viewModel>ActivityType/ID} === '6' ? true: false}" />
+				<Text
+					text="{= ${viewModel>ActivityType/ID} === '6' ? ${viewModel>AssuranceProvider} : ''}"
+					class="misExportTextValue" />
+			</HBox>
+			<HBox>
+				<Label text="External Assurance Provider: " width="12rem"
+					class="assuranceCompReportLabel"
+					visible="{= ${viewModel>ActivityType/ID} === '9' ? true: false}" />
+				<Text
+					text="{= ${viewModel>ActivityType/ID} === '9' ? ${viewModel>ExternalAssuranceProvider} : ''}"
+					class="misExportTextValue" />
+			</HBox>
+			<HBox>
+				<Label text="Org. unit: " width="12rem"
+					class="assuranceCompReportLabel"
+					visible="{= ${viewModel>ActivityType/ID} === '5' ? true: false}" />
+				<Text
+					text="{= ${viewModel>ActivityType/ID} === '5' ? ${viewModel>OrgName} : ''}"
+					class="misExportTextValue" />
+			</HBox>
+
+
+			<HBox>
+				<Label text="Tag: " width="12rem"
+					class="assuranceCompReportLabel" />
+				<Text text="{viewModel>Grouping}"
+					class="misExportTextValue" />
+			</HBox>
+		</VBox>
+	</HBox>
+
+	<HBox class="sapUiMediumMarginTop">
+		<Label text="Related risks: " width="6rem"
+			class="assuranceCompReportLabel" />
+		<Text
+			text="{path: 'viewModel>RelatedRisks/results' , formatter: '._formatRelatedRisksSubject'}"
+			class="misExportTextValue" />
+	</HBox>
+	<VBox class="sapUiSmallMarginTop">
+		<Label text="Purpose: "
+			class="assuranceCompReportLabel assuranceCompReportType" />
+		<Text
+			text="{path: 'viewModel>Description', formatter: '.formatterSanitizeACRHTML'}"
+			class="misExportTextValue" />
+	</VBox>
+	<VBox class="sapUiSmallMarginTop">
+		<Label text="Executive summary: "
+			class="assuranceCompReportLabel assuranceCompReportType" />
+		<Text
+			text="{path: 'viewModel>ExecutiveSummary', formatter: '.formatterSanitizeACRHTML'}"
+			class="misExportTextValue" />
+	</VBox>
+	<VBox class="sapUiSmallMarginTop">
+		<Label text="Learning: "
+			class="assuranceCompReportLabel assuranceCompReportType" />
+		<Text
+			text="{path: 'viewModel>Learning', formatter: '.formatterSanitizeACRHTML'}"
+			class="misExportTextValue" />
+	</VBox>
+	<VBox class="sapUiSmallMarginTop">
+		<Label text="CAI Learning: "
+			class="assuranceCompReportLabel assuranceCompReportType" />
+		<Text
+			text="{path: 'viewModel>COALearning', formatter: '.formatterSanitizeACRHTML'}"
+			class="misExportTextValue" />
+	</VBox>
+
+
+	<VBox items="{viewModel>RelatedFindings/results}"
+		class="sapUiSmallMarginTop">
+		<VBox>
+			<Text
+				class="sapUiSmallMarginTop sapUiMediumMarginBottom assuranceCompReportHeader"
+				textAlign="Center"
+				text="Finding no {viewModel>ObjLinkToFinding/TocNumber}" />
+
+			<HBox>
+				<VBox width="35%" class="sapUiSmallMarginEnd">
+					<HBox>
+						<Label text="Title: " width="6rem"
+							class="assuranceCompReportLabel" />
+						<Text text="{viewModel>ObjLinkToFinding/Subject}"
+							class="misExportTextValue sapUiLargeMarginEnd" />
+					</HBox>
+					<HBox>
+						<Label text="Responsible: " width="6rem"
+							class="assuranceCompReportLabel" />
+						<Text
+							text="{ path: 'viewModel>ObjLinkToFinding/PersonResponsibles', formatter: '._formatterMultiplePeople' }"
+							class="misExportTextValue sapUiLargeMarginEnd" />
+					</HBox>
+					<HBox>
+						<Label text="Org. unit: " width="6rem"
+							class="assuranceCompReportLabel" />
+						<Text text="{viewModel>ObjLinkToFinding/OrgName}"
+							class="misExportTextValue sapUiLargeMarginEnd" />
+					</HBox>
+					<HBox>
+						<Label text="Start date: " width="6rem"
+							class="assuranceCompReportLabel" />
+						<Text
+							text="{path: 'viewModel>ObjLinkToFinding/StartDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'medium'}}"
+							class="misExportTextValue sapUiLargeMarginEnd" />
+					</HBox>
+					<HBox>
+						<Label text="End date: " width="6rem"
+							class="assuranceCompReportLabel" />
+						<Text
+							text="{path: 'viewModel>ObjLinkToFinding/EndDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'medium'}}"
+							class="misExportTextValue sapUiLargeMarginEnd" />
+					</HBox>
+				</VBox>
+
+				<VBox width="30%">
+					<HBox>
+						<Label text="" width="6rem" />
+						<Text />
+					</HBox>
+					<HBox>
+						<Label text="Status: " width="6rem"
+							class="assuranceCompReportLabel" />
+						<Text text="{viewModel>ObjLinkToFinding/Status/Text}"
+							class="misExportTextValue sapUiLargeMarginEnd" />
+					</HBox>
+					<HBox>
+						<Label text="Classification: " width="6rem"
+							class="assuranceCompReportLabel" />
+						<core:Icon
+							src="{viewModel>ObjLinkToFinding/AssuranceClassification/Icon}"
+							color="{viewModel>ObjLinkToFinding/AssuranceClassification/Color}"
+							class="sapUiLargeMarginEnd" />
+					</HBox>
+					<!-- <HBox>
+						<Label text="Process Area: " width="6rem"
+							class="assuranceCompReportLabel" />
+						<Text
+							text="{path: 'viewModel>ObjLinkToFinding/ProcessAreas/results', formatter:'.shortNameListFormatter'}"
+							class="misExportTextValue sapUiLargeMarginEnd" />
+					</HBox> -->
+					<HBox>
+						<Label text="Function Area: " width="6rem"
+							class="assuranceCompReportLabel" />
+						<Text
+							text="{path: 'viewModel>ObjLinkToFinding/FunctionAreas/results', formatter:'.shortNameListFormatter'}"
+							class="misExportTextValue sapUiLargeMarginEnd" />
+					</HBox>
+					<HBox>
+						<Label text="Risk Category: " width="6rem"
+							class="assuranceCompReportLabel" />
+						<Text
+							text="{path: 'viewModel>ObjLinkToFinding/RiskCategories/results', formatter:'.shortNameListFormatter'}"
+							class="misExportTextValue sapUiLargeMarginEnd" />
+					</HBox>
+				</VBox>
+
+				<VBox class="sapUiSmallMarginBegin ">
+					<HBox>
+						<Label text="" width="6rem" />
+						<Text />
+					</HBox>
+					<HBox>
+						<Label text="Performance standard: " width="10rem"
+							class="assuranceCompReportLabel" />
+						<Text
+							text="{path: 'viewModel>ObjLinkToFinding/PerformanceStandard/results', formatter: '._formatPerfStandard'}"
+							class=" misExportTextValue" />
+					</HBox>
+					<HBox>
+						<Label text="Tag: " width="10rem"
+							class="assuranceCompReportLabel" />
+						<Text text="{viewModel>ObjLinkToFinding/Grouping}"
+							class=" misExportTextValue"
+						/>
+
+					</HBox>
+
+				</VBox>
+			</HBox>
+
+			<VBox class="sapUiSmallMarginTop">
+				<Label text="Condition: "
+					class="assuranceCompReportLabel assuranceCompReportType" />
+				<Text
+					text="{viewModel>ObjLinkToFinding/Condition}"
+					class="misExportTextValue " />
+			</VBox>
+			<VBox class="sapUiSmallMarginTop">
+				<Label text="Criteria: "
+					class="assuranceCompReportLabel assuranceCompReportType" />
+				<Text
+					text="{viewModel>ObjLinkToFinding/Criteria}"
+					class="misExportTextValue " />
+			</VBox>
+			<VBox class="sapUiSmallMarginTop">
+				<Label text="Consequences: "
+					class="assuranceCompReportLabel assuranceCompReportType" />
+				<Text
+					text="{viewModel>ObjLinkToFinding/Consequence}"
+					class="misExportTextValue " />
+			</VBox>			
+			<VBox class="sapUiSmallMarginTop">
+				<Label text="Cause: "
+					class="assuranceCompReportLabel assuranceCompReportType" />
+				<Text
+					text="{viewModel>ObjLinkToFinding/Cause}"
+					class="misExportTextValue " />
+			</VBox>
+			<VBox class="sapUiSmallMarginTop">
+				<Label text="Recommendation: "
+					class="assuranceCompReportRecommendationLabel assuranceCompReportType" />
+				<Text
+					text="{viewModel>ObjLinkToFinding/Recommendations}"
+					class="misExportTextValue " />
+			</VBox>
+			<VBox class="sapUiSmallMarginTop">
+				<Label text="Closing Criteria: "
+					class="assuranceCompReportRecommendationLabel assuranceCompReportType" />
+				<Text
+					text="{viewModel>ObjLinkToFinding/ClosingCriteria}"
+					class="misExportTextValue " />
+			</VBox>
+			<VBox class="sapUiSmallMarginTop">
+				<Label text="Learnings: " width="6rem"
+					class="assuranceCompReportLabel assuranceCompReportType" />
+				<Text
+					text="{viewModel>ObjLinkToFinding/Learnings}"
+					class="misExportTextValue" />
+			</VBox>
+			<VBox class="sapUiSmallMarginTop">
+				<Label text="No action required: "
+					class="assuranceCompReportLabel sapUiSmallMarginEnd" />
+				<Text
+					text="{viewModel>ObjLinkToFinding/NoActionRequired}"
+					class="misExportTextValue" />
+			</VBox>
+
+			<VBox
+				items="{viewModel>ObjLinkToFinding/RelatedActions/results}"
+				class="sapUiSmallMarginTop ">
+				<VBox>
+					<Text
+						class="sapUiSmallMarginTop sapUiSmallMarginBottom assuranceCompReportHeader"
+						text="Action {viewModel>ObjLinkToAction/TocNumber} for finding {viewModel>ObjLinkToAction/TofNumber}"
+						textAlign="Center" />
+
+					<HBox>
+						<VBox width="30%" class="sapUiSmaillMarginEnd">
+							<HBox>
+								<Label text="Title: " width="6rem"
+									class="assuranceCompReportLabel" />
+								<Text text="{viewModel>ObjLinkToAction/Subject}"
+									class="misExportTextValue sapUiLargeMarginEnd" />
+							</HBox>
+							<HBox>
+								<Label text="Responsible: " width="6rem"
+									class="assuranceCompReportLabel" />
+								<Text
+									text="{ path: 'viewModel>ObjLinkToAction/PersonResponsibles', formatter: '._formatterMultiplePeople' }"
+									class="misExportTextValue sapUiLargeMarginEnd"
+								/>
+							</HBox>
+							<HBox>
+								<Label text="Org. unit: " width="6rem"
+									class="assuranceCompReportLabel" />
+								<Text text="{viewModel>ObjLinkToAction/OrgName}"
+									class="misExportTextValue sapUiLargeMarginEnd"
+								/>
+							</HBox>
+							<HBox>
+								<Label text="Start date: " width="6rem"
+									class="assuranceCompReportLabel" />
+								<Text
+									text="{path: 'viewModel>ObjLinkToAction/StartDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'medium'}}"
+									class="misExportTextValue sapUiLargeMarginEnd" />
+							</HBox>
+							<HBox>
+								<Label text="End date: " width="6rem"
+									class="assuranceCompReportLabel" />
+								<Text
+									text="{path: 'viewModel>ObjLinkToAction/EndDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'medium'}}"
+									class="misExportTextValue sapUiLargeMarginEnd" />
+							</HBox>
+							<HBox>
+								<Label text="Due date: " width="6rem"
+									class="assuranceCompReportLabel" />
+								<Text
+									text="{path: 'viewModel>ObjLinkToAction/DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'medium'}}"
+									class="misExportTextValue sapUiLargeMarginEnd" />
+							</HBox>
+						</VBox>						
+
+						<VBox width="30%">
+							<HBox>
+								<Label text="" width="8rem" />
+								<Text />
+							</HBox>
+							<HBox>
+								<Label text="Perspective: " width="8rem"
+									class="assuranceCompReportLabel" />
+								<Text
+									text="{viewModel>ObjLinkToAction/Perspective}"
+									class="misExportTextValue" />
+							</HBox>
+							<HBox>
+								<Label text="Strategic Pillars: " width="8rem"
+									class="assuranceCompReportLabel" />
+								<Text
+									text="{viewModel>ObjLinkToAction/StrategicPillar}"
+									class="misExportTextValue" />
+							</HBox>
+							<HBox>
+								<Label text="Status: " width="8rem"
+									class="assuranceCompReportLabel" />
+								<Text text="{viewModel>ObjLinkToAction/Status}"
+									class="misExportTextValue sapUiSmallMarginEnd" />
+							</HBox>
+							<HBox>
+								<Label text="Completion: " width="8rem"
+									class="assuranceCompReportLabel" />
+								<Text
+									text="{path: 'viewModel>ObjLinkToAction/CompletionRate', formatter: '.completionRateFormatter'}%"
+									class="misExportTextValue sapUiSmallMarginEnd" />
+							</HBox>
+							<HBox>
+								<Label text="Outcome: " width="8rem"
+									class="assuranceCompReportLabel" />
+								<Text text="{viewModel>ObjLinkToAction/Outcome}"
+									class="misExportTextValue" />
+							</HBox>
+							<HBox>
+								<Label text="Priority: " width="8rem"
+									class="assuranceCompReportLabel" />
+								<Text
+									text="{viewModel>ObjLinkToAction/Priority}"
+									class="misExportTextValue" />
+							</HBox>
+						</VBox>
+
+						<VBox class="sapUiLargeMarginBegin" width="26%">
+							<HBox>
+								<Label text="" width="6rem" />
+								<Text />
+							</HBox>
+							<HBox>
+								<Label text="Tag: " width="3rem"
+									class="assuranceCompReportLabel" />
+								<Text
+									text="{viewModel>ObjLinkToAction/Grouping}"
+									class=" misExportTextValue" />
+							</HBox>
+							<HBox>
+								<Label text="Comments: " width="3rem"
+									class="assuranceCompReportLabel" />
+								<Text
+									text="{viewModel>ObjLinkToAction/Comments}"
+									class=" misExportTextValue" />
+							</HBox>
+						</VBox>
+					</HBox>					
+					<VBox class="sapUiSmallMarginTop contentRichText">
+					<HBox>
+							<Label text="Purpose &amp; Desired Outcome: " class="assuranceCompReportLabel assuranceCompReportType" />
+							<Text
+								text="{viewModel>ObjLinkToAction/PurposeDesiredOutcome}"
+								class="misExportTextValue sapUiTinyMarginBegin" />
+						</HBox>
+						<HBox>
+							<Label text="Describe Action: " class="assuranceCompReportLabel assuranceCompReportType" />
+							<Text
+								text="{viewModel>ObjLinkToAction/DescribeAction}"
+								class="misExportTextValue sapUiTinyMarginBegin" />
+						</HBox>
+						<HBox >
+							<Label text="Comments: " class="assuranceCompReportLabel assuranceCompReportType" />
+							<Text text="{viewModel>ObjLinkToAction/Comments}"
+								class="misExportTextValue sapUiTinyMarginBegin" />
+						</HBox>
+					</VBox>
+					
+					<VBox class="sapUiSmallMarginTop contentRichText">
+						<Label text="Action Summary: "
+							class="assuranceCompReportLabel assuranceCompReportType" />
+						<core:HTML
+							content="{path: 'viewModel>ObjLinkToAction/Description', formatter: '.formatterSanitizeACRHTML'}"
+							class="misExportTextValue" />
+					</VBox>
+
+					<VBox items="{viewModel>ObjLinkToAction/Tasks/results}"
+						class="sapUiSmallMarginTop sapUiSmallMarginEnd">
+						<VBox>
+							<Text textAlign="Center"
+								class="sapUiSmallMarginTop sapUiSmallMarginBottom assuranceCompReportHeader"
+								text="Task {viewModel>TocNumber} for action {viewModel>ToaNumber}" />
+							<HBox>
+								<Label text="Title: " width="6rem"
+									class="assuranceCompReportLabel" />
+								<Text text="{viewModel>Subject}"
+									class="misExportTextValue sapUiLargeMarginEnd" />
+							</HBox>
+							<HBox>
+								<Label text="Responsible: " width="6rem"
+									class="assuranceCompReportLabel" />
+								<Text
+									text="{ path: 'viewModel>Responsibles', formatter: '._formatterMultiplePeople' }"
+									class="misExportTextValue sapUiLargeMarginEnd"
+								/>
+							</HBox>
+							<HBox>
+								<Label text="Due date: " width="6rem"
+									class="assuranceCompReportLabel" />
+								<Text
+									text="{path: 'viewModel>DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'medium'}}"
+									class="misExportTextValue sapUiLargeMarginEnd" />
+							</HBox>
+							<HBox>
+								<Label text="Status: " width="6rem"
+									class="assuranceCompReportLabel" />
+								<Text text="{viewModel>Status}"
+									class="misExportTextValue sapUiLargeMarginEnd"
+								/>
+							</HBox>
+							<HBox>
+								<Label text="Outcome: " width="6rem"
+									class="assuranceCompReportLabel" />
+								<Text text="{viewModel>Outcome}"
+									class="misExportTextValue sapUiLargeMarginEnd"
+								/>
+							</HBox>
+							<HBox>
+								<Label text="Comment: " width="6rem"
+									class="assuranceCompReportLabel" />
+								<Text text="{viewModel>TaskComment}"
+									class="misExportTextValue sapUiLargeMarginEnd sapUiLargeMarginBottom"
+								/>
+							</HBox>
+						</VBox>
+					</VBox>
+				</VBox>
+			</VBox>
+		</VBox>
+	</VBox>
+
+</core:FragmentDefinition>

@@ -1,0 +1,140 @@
+<!-- used on the textObject screens. the buttons on the right side of the screen  -->
+<VBox class="rightSideButtonToolbarOuterContainer"
+	visible="{viewModel>/bShowRightSideToolbar}"
+		xmlns="sap.m"
+		xmlns:core="sap.ui.core">
+	<layoutData>
+	   <FlexItemData growFactor="0"/>
+	</layoutData>
+	<VBox class="rightSideButtonToolbarInnerContainer">
+
+		<!-- Attachments -->
+		<Button icon="sap-icon://attachment"
+				visible="{viewModel>/bSupportsAttachments}"
+				tooltip="Attachments"
+				text="{= ${viewModel>/sAttachmentsCount} > 0 ? ${viewModel>/sAttachmentsCount} : '' }"
+				press="onShowAttachmentsPopover"
+				id="testingIDAttachments"
+				class="relatedObjectButton"
+				type="Transparent"/>
+
+		<Button icon="sap-icon://comment"
+				visible="{viewModel>/bSupportsComments}"
+				tooltip="Comments"
+				text="{= ${viewModel>/sCommentsCount} > 0 ? ${viewModel>/sCommentsCount} : '' }"
+				press="onShowComments"
+				id="testingIDComments"
+				class="relatedObjectButton"
+				type="Transparent"/>
+
+		<!-- External Links -->
+		<Button icon="sap-icon://globe"
+				visible="{viewModel>/bSupportsExternalLinks}"
+				tooltip="Links"
+				text="{= ${viewModel>/sExternalLinksCount} > 0 ? ${viewModel>/sExternalLinksCount} : '' }"
+				press="onShowExternalLinks"
+				id="testingIDExternalLinks"
+				class="relatedObjectButton"
+				type="Transparent"/>
+
+		<!-- Related Actions -->
+		<Button icon="sap-icon://complete"
+				visible="{viewModel>/bSupportsRelatedActions}"
+				tooltip="Related Actions"
+				text="{= ${viewModel>/sRelatedActionsCount} > 0 ? ${viewModel>/sRelatedActionsCount} : '' }"
+				press="onShowRelatedActions"
+				id="testingIDRelatedActions"
+				class="relatedObjectButton"
+				type="Transparent"/>
+
+		<!-- Related Risks / Risk Issues -->
+		<Button icon="sap-icon://compare-2"
+				visible="{= ${viewModel>/bSupportsRelatedRisks} &amp;&amp; !${viewModel>/bPRRiskAndPublished}}"
+				tooltip="Related Risks{= ${viewModel>/sMISSolution} === 'A2A' ? ' / Risk Issues / TRM Risks' : '' }"
+				text="{parts:[{path:'viewModel>/sRelatedRisksCount'}, {path:'viewModel>/sRelatedRiskIssuesCount'},  {path:'viewModel>/sRelatedTrmRisksCount'}], formatter:'._formatterCalculateSum'}"
+				press="onShowRelatedRisks"
+				id="testingIDRelatedRisk"
+				class="relatedObjectButton"
+				type="Transparent"/>
+
+		<!-- Related Indicators -->
+		<Button icon="sap-icon://vertical-bar-chart-2"
+				tooltip="Related Indicators"
+				text="{= ${viewModel>/sRelatedIndicatorsCount} > 0 ? ${viewModel>/sRelatedIndicatorsCount} : '' }"
+				visible="{= ${viewModel>/bSupportsRelatedIndicators} &amp;&amp; !${viewModel>/bPRRiskAndPublished}}"
+				press="onShowRelatedIndicators"
+				id="testingIDRelatedIndicator"
+				class="relatedObjectButton"
+				type="Transparent"/>
+
+		<!-- Related Strategic Objectives -->
+		<Button icon="sap-icon://goal"
+				tooltip="Related Strategic Objectives"
+				text="{= ${viewModel>/sRelatedStrategicObjectivesCount} > 0 ? ${viewModel>/sRelatedStrategicObjectivesCount} : '' }"
+				visible="{viewModel>/bSupportsRelatedStrategicObjectives}"
+				press="onShowRelatedStrategicObjectives"
+				id="testingIDRelatedStrategicObjective"
+				class="relatedObjectButton"
+				type="Transparent"/>
+
+		<!-- Assurance: Related Activities-->
+		<Button icon="sap-icon://shield"
+				tooltip="Related Assurance Activities"
+				text="{= ${viewModel>/sRelatedActivitiesCount} > 0 ? ${viewModel>/sRelatedActivitiesCount} : '' }"
+				visible="{viewModel>/bSupportsRelatedActivities}"
+				press="onShowRelatedActivities"
+				id="testingIDRelatedActivities"
+				class="relatedObjectButton"
+				type="Transparent"/>
+
+		<!-- Assurance: Related Findings-->
+		<Button icon="sap-icon://approvals"
+				tooltip="Related Findings"
+				text="{= ${viewModel>/sRelatedFindingsCount} > 0 ? ${viewModel>/sRelatedFindingsCount} : '' }"
+				visible="{viewModel>/bSupportsRelatedFindings}"
+				press="onShowRelatedFindings"
+				id="testingIDRelatedFindings"
+				class="relatedObjectButton"
+				type="Transparent"/>
+
+
+		<!-- Related Actions special case on Findings UI -->
+		<HBox alignItems="Center" justifyContent="Start">
+			<core:Icon src="sap-icon://warning"
+						id="onNotificationNoRelatedActions"
+						size="14px"
+						class="misNoAttachedActionNotificationIconBar"
+						visible="false"
+						tooltip="{i18n>textObjectNotificationRiskNoRelatedActionShortTooltip}"/>
+			<Button icon="sap-icon://complete"
+				visible="{viewModel>/bSupportsRelatedActionsForFindings}"
+				tooltip="Related Actions"
+				text="{= ${viewModel>/sRelatedActionsCount} > 0 ? ${viewModel>/sRelatedActionsCount} : '' }"
+				press="onShowRelatedActions"
+				id="testingIDRelatedActionsForFindings"
+				class="relatedObjectButton"
+				type="Transparent"/>
+		</HBox>
+		
+		<!-- Related Indicators - fixed count becaus an IV or PIV always has a report definition-->
+		<Button icon="sap-icon://education"
+				tooltip="Report Definition"
+				visible="{= ${viewModel>/bSupportsReportDefinition} &amp;&amp; !${device>/misMobile}}"
+				press="onShowReportDefinition"
+				id="testingIDReportDefinition"
+				class="relatedObjectButton"
+				type="Transparent"/>
+
+		<!-- Related Meeting-->
+		<Button icon="sap-icon://SAP-icons-TNT/start-timer-event"
+				visible="{viewModel>/bSupportsRelatedMeetings}"
+				text="{= ${viewModel>/sRelatedMeetingsCount} > 0 ? ${viewModel>/sRelatedMeetingsCount} : '' }"
+				tooltip="Related Meetings"
+				press = "onShowRelatedMeetings"
+				id="testingIDRelatedMeetings"
+				class="relatedObjectButton"
+				type="Transparent"/>
+
+		<!-- TODO add report definition thingens -->
+	</VBox>
+</VBox>

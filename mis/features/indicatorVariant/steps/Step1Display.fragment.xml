@@ -1,0 +1,91 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:core="sap.ui.core"
+	xmlns:c="mis.common.controls"
+	xmlns:mis="mis.common.controls">
+
+<f:SimpleForm
+	editable="true"
+	layout="ResponsiveGridLayout"
+	labelSpanL="3"
+	labelSpanM="3"
+	adjustLabelSpan="false"
+	emptySpanL="0"
+	emptySpanM="0"
+	columnsL="1"
+	columnsM="1"
+	title="{i18n>indicatorStep1SimpleFormTitle}">
+	<f:content>
+
+		<Link text="{i18n>indicatorStep1LinkText}" press="onReviewGoToStep1" visible="{= ${viewModel>/bCreateMode} === true}"/>
+
+		<core:Fragment fragmentName="mis.common.textObject.SecurityClassification" type="XML" />
+
+		<Label text="{i18n>generalSolutionAndOrganizationalUnit}"
+				visible="{= ${viewModel>/bCreateMode} === true}"/>
+		<Text text="{viewModel>/sMISSolution} / {viewModel>/sOrgUnitName}"
+				visible="{= ${viewModel>/bCreateMode} === true}"
+				/>
+
+		<Label text="{i18n>generalReportDefinition}"/>
+		<mis:ValueStateGrid vSpacing="0" hSpacing="0"
+							dummyStringPropForValueState="{= ${ReportDefinitionID}}">
+			<Link text="{ReportDefinition}" press="openReportDefinition" href="{path:'ReportDefinitionID', formatter: '.formatReportdefinitionLink'}"/>
+		</mis:ValueStateGrid>
+
+		<Label text="{i18n>generalDefOwner}"/>
+		<Text text="{DefinitionOwner}"/>
+
+		<Label text="{i18n>generalTitle}" visible="{= ${viewModel>/bCreateMode} === true}"/>
+		<mis:ValueStateGrid vSpacing="0" hSpacing="0"
+							dummyStringPropForValueState="{= ${Subject}}"
+							visible="{= ${viewModel>/bCreateMode} === true}">
+			<Text text="{Subject}" visible="{= ${viewModel>/bCreateMode} === true}"/>
+		</mis:ValueStateGrid>
+
+
+		<Label text="{i18n>indicatorS1CombinedTitleLabelText}" visible="{= ${viewModel>/bCreateMode} === true}" />
+		<Text text="{ReportDefinition} {Subject} " visible="{= ${viewModel>/bCreateMode} === true}"/>
+
+		<Label text="{i18n>generalPerspective}" visible="{viewModel>/bPerspectiveSelectVisible}"/>
+		<mis:ValueStateGrid vSpacing="0" hSpacing="0" visible="{viewModel>/bPerspectiveSelectVisible}"
+							dummyStringPropForValueState="{= ${PerspectiveID}}">
+			<Text text="{Perspective}"/>
+		</mis:ValueStateGrid>
+
+		<Label text="{i18n>generalStrategicPillars}" visible="{viewModel>/bStrategicPillarSelectVisible}"/>
+		<mis:ValueStateGrid vSpacing="0" hSpacing="0" visible="{viewModel>/bStrategicPillarSelectVisible}"
+							dummyStringPropForValueState="{= ${StrategicPillarID}}">
+			<Text text="{StrategicPillar}"/>
+		</mis:ValueStateGrid>
+
+		<Label text="{i18n>actionStartEndDateLabelText}"/>
+		<mis:ValueStateGrid vSpacing="0" hSpacing="0"
+							dummyObjectPropForValueState="{StartDate}"
+							dummyObject2PropForValueState="{EndDate}">
+			<HBox>
+			<Text text="{path: 'StartDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}} - {path: 'EndDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+					visible="{= ${viewModel>/bPIVMode} === false}"/>
+			<!-- ONLY for PIV show the IV Dates and not the PIV Dates-->
+			<Text text="{path: 'StartDateIV', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}} - {path: 'EndDateIV', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+					visible="{= ${viewModel>/bPIVMode} === true}"/>
+			</HBox>
+		</mis:ValueStateGrid>
+
+		<Label text="{i18n>actionPublishingPeriodFilterItemLabel}" visible="{= ${viewModel>/bCreateMode} === false}"/>
+		<Text text="{parts: ['viewModel>/bPIVMode','i18n>indicatorStep1PublishingPeriodIV','PeriodID'], formatter:'._formatterGetIVPeriodname'}" visible="{= ${viewModel>/bCreateMode} === false}" />
+
+		<Label text="{i18n>generalLastChange}" visible="{viewModel>/bStep1LastChangeVisible}"/>
+		<HBox visible="{viewModel>/bStep1LastChangeVisible}">
+			<Text text="{path: 'ChangedAt', type: 'sap.ui.model.type.DateTime', formatOptions: {style:'short'}} · {ChangedByFirstName} {ChangedByLastName}"/>
+			<Link text="{i18n>generalAll}"
+				  class="sapUiSmallMarginBegin allVersionsLink"
+				  press="onShowVersions"
+				  id="testingIDVersionLink"
+				  visible="{= ${viewModel>/bVersionVisible} === true &amp;&amp; ${viewModel>/bPIVMode} === false }"/>
+		</HBox>
+	</f:content>
+</f:SimpleForm>
+
+</core:FragmentDefinition>

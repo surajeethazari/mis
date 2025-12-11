@@ -1,0 +1,28 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns:core="sap.ui.core" >
+
+	<FlexBox direction="Column" class="misVariableVHMain">	
+		<Title text="{Description}" class="misConditionsContentSection" />
+			
+		<Panel id="includePanel" headerText="Include" expandable="true" expanded="true" class="misConditionsContentSection">
+			<headerToolbar>
+				<Toolbar>
+					<Label text="Include" />
+					<ToolbarSpacer />
+					<Button icon="sap-icon://add" press="onAddInclude" />
+				</Toolbar>
+			</headerToolbar>
+		</Panel>
+		<Panel id="excludePanel" headerText="Exclude" expandable="true" expanded="true" class="misConditionsContentSection">
+			<headerToolbar>
+				<Toolbar>
+					<Label text="Exclude" />
+					<ToolbarSpacer />
+					<Button icon="sap-icon://add" press="onAddExclude" />
+				</Toolbar>
+			</headerToolbar>
+		</Panel>
+	</FlexBox>
+</core:FragmentDefinition>

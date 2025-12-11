@@ -1,0 +1,40 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls">
+		<!-- Risk Respone Matrix Chart -->
+		<VBox>
+			<HBox alignItems="Center" justifyContent="Center" class="misRiskResponseChartHeader">
+				<Label text="{i18n>riskResponseMatrixChartLabel}"  class="misChartLabel"/>
+				<!-- <Button icon="sap-icon://share-2" tooltip="Export" type="Transparent" press="onExportRiskResponseMatrixChart" class="misContentButton misChartButton"/>				 -->
+			</HBox>
+			<HBox height="130px">
+			<mis:RiskResponseMatrixChart
+				busyIndicatorDelay="0"
+				width="165px"
+				height="110px"
+				bubbleSize="2"
+				bubbleColor="{= ${ShowColor} === '' ? '1':${ShowColor}}"
+				id="riskResponseMatrixChart"
+				class="sapUiSmallMarginTop misZoomableChart"
+				press="onShowRiskResponseMatrixChartInDialog"
+				showAxis="false">
+				<mis:items>
+					<mis:RiskMapChartItem
+						RiskID="{RiskID}"
+						EffectivenessOfAction="{EffRaaID}"
+						EffectivenessOfActivity="{EffAaID}"
+						ShowOnPlotChart="{ShowOnRiskResponseMatrixChartFlag}"
+						Subject="{Subject}"
+						PlottingTrendID="{TrendSortID}"
+						TrendID="{TrendID}"
+						TextObjectType="{TextObjectType}"
+						RelatedActions="{= ${RelatedActions} === undefined ? 0 : ${RelatedActions}.length }"
+						OffsetUpX="{path: 'ShowOnRiskResponseMatrixChart', formatter:'._formatters.formatterUpsideX'}"
+						OffsetUpY="{path: 'ShowOnRiskResponseMatrixChart', formatter:'._formatters.formatterUpsideY'}"
+					/>
+				</mis:items>
+			</mis:RiskResponseMatrixChart >
+			</HBox>
+		</VBox>
+</core:FragmentDefinition>

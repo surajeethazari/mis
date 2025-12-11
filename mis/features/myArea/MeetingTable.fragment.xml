@@ -1,0 +1,82 @@
+<mis:QuickEditTable
+	xmlns="sap.m"
+	xmlns:c="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:u="sap.ui.core.util"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	id="meetingsTable"
+	fixedLayout="false"
+	growing="true"
+	growingScrollToLoad="true"
+	growingThreshold="15"
+	defaultSorter="StartDate,Subject"
+	showSortingIndicator="true"
+	createButtonTooltip="{i18n>meetingNewMeetingQuickEditTableCreateButtonTooltip}"
+	pressNew="onCreateMeeting"
+	class="misMeetingsTable"
+	>
+	<mis:viewSettingsDialog>
+		<c:Fragment fragmentName="mis.features.myArea.MeetingTableViewSettings" type="XML" />
+	</mis:viewSettingsDialog>
+	<mis:columns>
+		<Column vAlign="Middle" width="10%" custom:sortKey="OrgName">
+			<Text text="{i18n>generalOrganizationalUnit}" wrapping="false" />
+		</Column>
+		<Column custom:sortKey="Subject">
+			<Text text="{i18n>generalTitle}" wrapping="false" />
+		</Column>
+		<Column width="8rem" custom:sortKey="StartDate">
+			<Text text="{i18n>generalDate}" wrapping="false" />
+		</Column>
+		<Column width="4rem" custom:sortKey="StartDate">
+			<Text text="{i18n>generalStartTime}" wrapping="false" />
+		</Column>
+		<Column width="15%">
+			<Text text="{i18n>generalOwner}" wrapping="false" />
+		</Column>
+		<Column width="20%">
+			<Text text="{i18n>generalParticipants}" wrapping="false" />
+		</Column>
+		<Column width="8rem" hAlign="Center">
+			<Text text="" />
+			<customData>
+				<c:CustomData key="tablettableautowidth" value="true" writeToDom="true"/>
+			</customData>
+		</Column>
+	</mis:columns>
+	<mis:displayTemplate>
+		<ColumnListItem type="{= ${ChangeProperties/AuthOnlyTitleDisplay} === true ? 'Inactive' : 'Navigation'}" press="onMeetingItemPress">
+			<cells>
+				<Text text="{OrgName}" tooltip="{i18n>generalOwningOrganizationalUnit}" />
+
+				<mis:PrefixedLink
+					createdDate="{path: 'CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+					dueDate="{path: 'StartDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+					createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+					dueDateTooltip="{i18n>textObjectNotificationMeetingDueTooltip}"
+					notificationProperties="{NotificationProperties}"
+					changeProperties="{ChangeProperties}"
+					class="sharedOrgUnitPrefixedLink"
+					linkText="{Subject}"
+					href="{parts: ['ID', 'PeriodID', 'MISSolutionID'], formatter:'._formatter.urlForMeeting'}"
+					tooltip="{i18n>generalTitle}"
+					wrapping="true" />
+
+				<Text text="{path: 'StartDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" tooltip="{i18n>generalDate}"
+						visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+
+				<Text text="{path: 'StartTime', type: 'mis.common.types.Time' }" tooltip="{i18n>generalTime}"
+						visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+
+				<Text text="{Owner/FirstName} {Owner/LastName}" tooltip="{i18n>generalOwner}"
+						visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+
+				<Text text="{ path: 'Organizers', formatter: '._formatterMultiplePeople' }" tooltip="{i18n>generalParticipants}"
+						visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+
+				<Button text="{i18n>meetingStartButtonText}" tooltip="{i18n>meetingStartButtonText}" enabled="{= !${state>/meeting/ID} }" press="onStartMeetingPressed" class="misAdditionalButton"
+						visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false &amp;&amp; !${device>/misMobile}}"/>
+			</cells>
+		</ColumnListItem>
+	</mis:displayTemplate>
+</mis:QuickEditTable >

@@ -1,0 +1,282 @@
+html[data-sap-ui-browser^="ie"] .misCardGroupContent,
+html[data-sap-ui-browser="ed12"] .misCardGroupContent,
+html[data-sap-ui-browser="ed13"] .misCardGroupContent,
+html[data-sap-ui-browser="ed14"] .misCardGroupContent,
+html[data-sap-ui-browser="ed15"] .misCardGroupContent,
+html[data-sap-ui-browser="ed16"] .misCardGroupContent {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+.misCardLayout {
+  min-height: calc(100vh - 150px);
+}
+.misCardLayout > .misLayoutControls {
+  position: absolute;
+  right: 1rem;
+  top: 0;
+  height: 2rem;
+  display: flex;
+}
+.misCardLayout > .misLayoutControls > .misBtnLayoutControl {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 1rem;
+  background-color: rgba(169, 169, 169, 0.8);
+  cursor: pointer;
+  font-family: SAP-icons;
+  font-size: 1rem;
+  line-height: 2rem;
+  margin-left: 0.6rem;
+  text-align: center;
+}
+.misCardLayout > .misCardTrash {
+  display: none;
+  box-sizing: border-box;
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  bottom: 46px;
+  right: 321px;
+  padding: 0.75rem 0 0 2rem;
+  background-color: #ff9999;
+  font-family: SAP-icons;
+  font-size: 2.5rem;
+  line-height: 4.5rem;
+  border-radius: 5rem 0 0 0;
+}
+.misCardLayout > .misCardLibrary {
+  width: 320px;
+  transition: right 0.5s ease;
+  height: calc(100vh - 150px - 2rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  position: absolute;
+  top: 2.3rem;
+  border-left: 1px solid #ccc;
+  background-color: #F6F6F6;
+}
+.misCardLayout > .misCardLibrary .misCardLibraryEntry {
+  border: 1px solid lightgray;
+  margin: 8px;
+  width: 142px;
+  height: 142px;
+  overflow: hidden;
+  background-color: white;
+}
+.misCardLayout > .misCardLibrary .misCardLibraryEntryName {
+  font-size: 0.875rem;
+  padding: 6px;
+  text-align: center;
+}
+.misCardLayout > .misCardLibrary .misCardLibraryEntryDescription {
+  padding: 6px;
+  font-size: 0.75rem;
+  height: calc(100% - 0.875rem - 24px);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+.misCardLayout .misCardGroupContainer {
+  transition: margin-right 0.5s ease;
+}
+.misCardLayout .misCardGroupContainer .misCardGroup {
+  display: block;
+  flex-grow: 2;
+}
+.misCardLayout .misCardGroupContainer .misCardGroup.misCardLayoutGroupEmpty {
+  display: none;
+}
+.misCardLayout .misCardGroupContainer .misCardGroupTitle {
+  display: block;
+  width: 100%;
+  color: #666;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  margin-top: 1.5rem;
+}
+.misCardLayout .misCardGroupContainer .misCardGroupContent {
+  min-height: 169px;
+  /* Allow drop into empty groups */
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 169px);
+  grid-gap: 1rem;
+}
+.misCardLayout.misEditMode .misCard {
+  outline: 1px dashed blue;
+}
+.misCardLayout.misEditMode .misCardGroupContainer {
+  margin-right: 336px;
+  /* see .misCardLibrary width  */
+}
+.misCardLayout.misEditMode .misCardGroupContainer .misCardGroup.misCardLayoutGroupEmpty {
+  display: block;
+}
+html[data-sap-ui-browser^="ie"] .misCard,
+html[data-sap-ui-browser="ed12"] .misCard,
+html[data-sap-ui-browser="ed13"] .misCard,
+html[data-sap-ui-browser="ed14"] .misCard,
+html[data-sap-ui-browser="ed15"] .misCard,
+html[data-sap-ui-browser="ed16"] .misCard {
+  margin: 0.5rem;
+}
+.misCard {
+  position: relative;
+  overflow: auto;
+  cursor: pointer;
+  box-sizing: border-box;
+  padding: 5px;
+  background-color: white;
+  border: 1px solid #bfbfbf;
+}
+.misCard .misError {
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #d00;
+  cursor: not-allowed;
+}
+.misCard > .misCardControls {
+  position: absolute;
+  top: 2px;
+  right: 1px;
+  height: 18px;
+  width: 18px;
+  border-radius: 9px;
+  background-color: #ffffff88;
+}
+.misCard > .misCardControls > .misCardButton {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  background-color: rgba(169, 169, 169, 0.8);
+  border-radius: 1rem;
+  font-family: SAP-icons;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  text-align: center;
+}
+.misCard > .misCardControls > .misCardButton.misCardButtonDelete {
+  position: absolute;
+  right: 2px;
+  top: 0;
+}
+.misCard > .misCardControls > .misCardButton.misCardButtonEdit {
+  position: absolute;
+  right: 22px;
+  top: 0;
+}
+.misStandardCard > .misCardTitleContainer {
+  height: 35px;
+  border-bottom: 0px solid #abdbd8;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  align-content: space-around;
+  justify-content: start;
+}
+.misStandardCard > .misCardTitleContainer > .sapMLabel {
+  width: 100%;
+  /* always use two lines */
+  color: black;
+  margin-right: 0.25em;
+  font-size: 1.2rem;
+  line-height: 1.25rem;
+}
+.misStandardCard > .misCardTitleContainer > .sapMText {
+  color: #888;
+  font-size: 0.875rem;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.misStandardCard > .misCardContentContainer {
+  margin-top: 3px;
+  height: calc(100% - 43px);
+}
+.misStandardCard.misCardW2 > .misCardTitleContainer > .sapMLabel,
+.misStandardCard.misCardW3 > .misCardTitleContainer > .sapMLabel,
+.misStandardCard.misCardW4 > .misCardTitleContainer > .sapMLabel,
+.misStandardCard.misCardW5 > .misCardTitleContainer > .sapMLabel {
+  font-size: 24px;
+  line-height: 32px;
+}
+.misRiskChartCard {
+  overflow: hidden;
+}
+.misRiskChartCard .misRiskMap,
+.misRiskChartCard .misRiskSSUMatrix,
+.misRiskChartCard .misRiskIssueRadar {
+  background-color: white;
+}
+.misIndicatorMicroChartCard .sapUiHLayout {
+  margin-top: 12px;
+}
+.misObjectListCard {
+  overflow: hidden;
+}
+.misObjectListCard .misListCardList .sapMCLI {
+  padding: 0;
+}
+.misObjectListCard .misListCardList .sapMLabel.misTitle {
+  font-size: 1.25rem;
+  padding-top: inherit;
+  text-transform: none;
+  color: #000000;
+}
+.misObjectCountCard > .misCardContentContainer > .sapMHBox {
+  padding-top: 3rem;
+  justify-content: flex-end;
+}
+.misObjectCountCard > .misCardContentContainer > .sapMHBox .sapUiIcon,
+.misObjectCountCard > .misCardContentContainer > .sapMHBox .sapMText {
+  padding-right: 1rem;
+  font-size: 2rem;
+}
+.misObjectCountCard > .misCardContentContainer > .sapMHBox .sapMText {
+  padding-top: 0.5rem;
+  min-width: 4rem;
+}
+.misGroupConfigurationDialog .sapMScrollContH {
+  margin: 0 auto;
+  border: 1px solid #ddd;
+  padding: 1rem;
+}
+.misGroupConfigurationDialog .misGroupEntry {
+  border-bottom: 1px solid #eee;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+.misGroupConfigurationDialog .misGroupEntry:last-of-type {
+  border-bottom: 0 solid #eee;
+}
+.misGroupConfigurationDialog .misGroupEntry .sapMText {
+  font-size: 1.25rem;
+  color: #444;
+  width: 16rem;
+  line-height: 2rem;
+}
+.misGroupConfigurationDialog .misGroupEntry .sapMBtn {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+}
+.misGroupConfigurationDialog .misGroupEntry .sapMBtn .sapMBtnInner {
+  width: 2rem;
+  height: 2rem;
+  min-width: 2rem;
+}
+.misGroupConfigurationDialog .misGroupEntry .sapMBtn .sapMBtnIcon {
+  font-size: 1rem;
+  line-height: 2rem;
+  width: 2rem;
+  max-height: 2rem;
+  color: #fff;
+}
+/* General Classes */
+.misNoMargin {
+  margin: 0;
+}
+/*# sourceMappingURL=webapp/mis/common/controls/cards/themes/mis_equinor/library.css.map */

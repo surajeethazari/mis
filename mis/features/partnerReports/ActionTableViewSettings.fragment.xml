@@ -1,0 +1,155 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<mis:QuickEditViewSettingsDialog
+		confirm="handleConfirm">
+		<mis:sortItems>
+			<ViewSettingsItem text="{i18n>generalPerspective}" key="Perspective" />
+			<ViewSettingsItem text="{i18n>generalTitle}" key="Subject" />
+			<ViewSettingsItem text="{i18n>generalDueDate}" key="DueDate" />
+			<ViewSettingsItem text="{i18n>generalStatus}" key="StatusID" />
+			<ViewSettingsItem text="{i18n>generalOutcome}" key="OutcomeID" />
+			<ViewSettingsItem text="{i18n>generalCompletionRate}" key="CompletionRate" custom:mobileVisibleCheck="true"/>
+			<ViewSettingsItem text="{i18n>generalPriority}" key="PriorityID" />
+			<ViewSettingsItem text="{i18n>generalTag}" key="Grouping" custom:mobileVisibleCheck="true"/>
+		</mis:sortItems>
+		<mis:filterItems>
+			<ViewSettingsFilterItem
+				text="{i18n>generalPerspective}"
+				key="PerspectiveID"
+				items="{
+					path: 'vh>/PerspectiveVHSet',
+					parameters: {
+						additionalElement: {
+							'Perspective': 'All',
+							'PerspectiveID': ' '
+						}
+					},
+					filters: [{
+						path: 'MISSolution',
+						operator: 'EQ',
+						value1: 'PR'
+					},
+					{path: 'PeriodID',
+						operator: 'EQ',
+						value1: 'CURRENT'}]
+				}"
+				multiSelect="false"
+				custom:mobileVisibleCheck="true">
+				<items>
+					<ViewSettingsItem text="{vh>Perspective}" key="PerspectiveID|{vh>PerspectiveID}" />
+				</items>
+			</ViewSettingsFilterItem>
+			<ViewSettingsCustomItem
+				text="{i18n>generalTitle}"
+				key="Subject">
+				<customControl>
+					<Input  />
+				</customControl>
+			</ViewSettingsCustomItem>
+			<ViewSettingsCustomItem
+				id="idTableSettingsResponsible"
+				text="{i18n>generalResponsible}"
+				key="PersonResp">
+				<customControl>
+					<MultiInput
+						showValueHelp="true"
+						valueHelpOnly="true"
+						valueHelpRequest="onValueHelpPersonMulti"
+						enableMultiLineMode="true"
+						 />
+				</customControl>
+			</ViewSettingsCustomItem>
+			<!-- TASK RESPONSIBLE PERSON FILTER -->
+			<ViewSettingsCustomItem
+				id="idTableSettingsTaskResponsible"
+				text="{i18n>generalTaskResponsiblePersonViewSettingsCustomItemText}"
+				key="TaskPersonRespFilter">
+				<customControl>
+					<MultiInput
+						showValueHelp="true"
+						valueHelpOnly="true"
+						valueHelpRequest="onValueHelpPersonMulti"
+						enableMultiLineMode="true"
+						 />
+				</customControl>
+			</ViewSettingsCustomItem>
+			<ViewSettingsCustomItem
+				text="{i18n>generalEndDate}"
+				key="EndDate">
+				<customControl>
+					<DateRangeSelection displayFormat="short"/>
+				</customControl>
+			</ViewSettingsCustomItem>
+			<ViewSettingsCustomItem
+				text="{i18n>generalDueDate}"
+				key="DueDate">
+				<customControl>
+					<DateRangeSelection displayFormat="short"/>
+				</customControl>
+			</ViewSettingsCustomItem>
+			<ViewSettingsFilterItem
+				text="{i18n>generalStatus}"
+				key="Status"
+				items="{vh>/StatusVHSet}"
+				multiSelect="true">
+				<items>
+					<ViewSettingsItem text="{vh>Status}" key="Status|{vh>Status}" />
+				</items>
+			</ViewSettingsFilterItem>
+			<ViewSettingsFilterItem
+				text="{i18n>generalOutcome}"
+				key="Outcome"
+				items="{vh>/OutcomeVHSet}"
+				multiSelect="true">
+				<items>
+					<ViewSettingsItem text="{vh>Outcome}" key="Outcome|{vh>Outcome}" />
+				</items>
+			</ViewSettingsFilterItem>
+			<ViewSettingsFilterItem
+				text="{i18n>generalCompletionRate}"
+				key="CompletionRate"
+				items="{vh>/CompletionRateVHSet}"
+				multiSelect="true"
+				custom:mobileVisibleCheck="true">
+				<items>
+					<ViewSettingsItem text="{vh>CompletionRate}%" key="CompletionRate|{vh>CompletionRateID}" />
+				</items>
+			</ViewSettingsFilterItem>
+			<ViewSettingsFilterItem
+				text="{i18n>generalPriority}"
+				key="PriorityID"
+				items="{
+					path:'vh>/PriorityVHSet'
+					}"
+				multiSelect="true"
+				custom:mobileVisibleCheck="true">
+				<items>
+					<ViewSettingsItem text="{vh>Priority}" key="PriorityID|{vh>PriorityID}" />
+				</items>
+			</ViewSettingsFilterItem>
+			<ViewSettingsCustomItem
+				text="{i18n>generalTag}"
+				key="Grouping"
+				custom:mobileVisibleCheck="true">
+				<customControl>
+					<Input />
+				</customControl>
+			</ViewSettingsCustomItem>
+			<ViewSettingsFilterItem
+				text="{i18n>generalNotifications}"
+				multiSelect="true"
+				key="NotificationProperties/IsNew@NotificationProperties/IsSoon@NotificationProperties/IsToday@NotificationProperties/IsOverdue"
+				>
+				<items>
+					<ViewSettingsItem custom:OrGroup="1" text="{i18n>accessRestrictionNotificationNew}" key="NotificationProperties/IsNew|true" />
+					<ViewSettingsItem custom:OrGroup="1" text="{i18n>accessRestrictionNotificationSoon}" key="NotificationProperties/IsSoon|true" />
+					<ViewSettingsItem custom:OrGroup="1" text="{i18n>accessRestrictionNotificationToday}" key="NotificationProperties/IsToday|true" />
+					<ViewSettingsItem custom:OrGroup="1" text="{i18n>accessRestrictionNotificationOverdue}" key="NotificationProperties/IsOverdue|true" />
+				</items>
+			</ViewSettingsFilterItem>
+		</mis:filterItems>
+	</mis:QuickEditViewSettingsDialog>
+</core:FragmentDefinition>

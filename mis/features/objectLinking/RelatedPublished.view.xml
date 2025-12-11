@@ -1,0 +1,18 @@
+<mvc:View
+	xmlns:l="sap.ui.layout"
+	xmlns:core="sap.ui.core"
+	xmlns:mvc="sap.ui.core.mvc"
+	controllerName="mis.features.objectLinking.RelatedPublished"
+	xmlns="sap.m">
+	<Toolbar design="Transparent" class="sapMListHdrTBar">
+		<Title text="{i18n>navigationFindOrgUnitAdvancedNavListItemText}" />
+	</Toolbar>
+	<List id="relatedRisksList"
+		growing="true"
+		growingThreshold="7"
+		growingScrollToLoad="false"
+		busyIndicatorDelay="0"
+		noDataText="{i18n>textObjectPublishedObjectListNoDataText}"
+		mode="None">
+	</List>
+</mvc:View>

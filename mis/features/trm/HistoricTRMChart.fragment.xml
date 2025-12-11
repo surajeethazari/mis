@@ -1,0 +1,35 @@
+<mis:SimpleFlex
+	vertical="true"
+	id="riskDialogChart"
+	xmlns:layout="sap.ui.layout"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:c="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns="sap.m"
+	class="misDialogChartlayout"
+	>
+	<mis:TRMChart
+		id="riskTRMChart"
+		editMode="false"
+		showUpsideDownsideLink="true"
+		TRMitems="{viewModel>/versions}"
+		height="calc(100% - 5rem)">
+		<mis:TRMitems>
+			<mis:RiskMapChartItem
+				ID="{viewModel>ID}"
+				RiskID="{= ${viewModel>isHistoric} ? ${viewModel>PeriodName} : ${viewModel>RiskID}}"
+				Opacity="{= ${viewModel>isHistoric} ? 0.4 : 1 }"
+				UpsideProbability="{viewModel>UpsideProbability}"
+				DownsideProbability="{viewModel>DownsideProbability}"
+				BackgroundKnowledgeID="{viewModel>BackgroundKnowledgeID}"
+				BackgroundKnowledge="{viewModel>BackgroundKnowledge}"
+				UpsideImpact="{viewModel>UpsideImpact}"
+				DownsideImpact="{viewModel>DownsideImpact}"
+				ShowOnPlotChart="true"
+				Subject="{viewModel>Subject}"
+				RelatedActions="{= ${viewModel>RelatedActions}.length === 0 ? '&#160;' : ${viewModel>RelatedActions}.length }"
+				/>
+		</mis:TRMitems>
+	</mis:TRMChart>
+	<mis:RangeSlider id="timeSlider" visible="{viewModel>/bShowVersions}" />
+</mis:SimpleFlex>

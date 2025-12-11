@@ -1,0 +1,101 @@
+<Panel headerText="{i18n>assuranceRelatedActions}" expandable="true" expanded="true" id="relatedActionsPanel" class="sapUiNoContentPadding misActionDetailRelatedActionsPanel" xmlns="sap.m" xmlns:mis="mis.common.controls">
+	<!-- TODO: change class: misActionDetailRelatedActionsPanel -->
+	<headerToolbar>
+		<Toolbar class="misRelatedActionToolbar">
+			<Text id="relatedActionsTitle" class="misRelatedActionTitle" text="{i18n>assuranceRelatedActions}" />
+			<ToolbarSpacer/>
+			<Button
+				text="{i18n>generalNewButtonText}"
+				tooltip="{i18n>assuranceNewRelatedActionButtonTooltip}"
+				press="onNewRelatedAction"
+				enabled="{= ${viewModel>/bEditable} === false &amp;&amp; ${ChangeProperties/CanCreateRelatedAction}}"/>
+			<Button
+				icon="sap-icon://add"
+				press="onAddRelatedAction"
+				tooltip="{i18n>relateObjectDialogTitleAction}"
+				enabled="{= ${viewModel>/bEditable} === false &amp;&amp; ${ChangeProperties/CanAddRelatedAction}}"/>
+		</Toolbar>
+	</headerToolbar>
+	<!-- TODO: change class: misActionDetailActionsTable -->
+	<Table id="relatedActionsTable" class="misActionDetailActionsTable" fixedLayout="true" growing="false">
+		<columns>
+			<Column vAlign="Middle">
+				<Text text="{i18n>generalAction}" wrapping="false" />
+			</Column>
+			<Column vAlign="Middle" width="8rem">
+				<Text text="{i18n>generalResponsible}" wrapping="false" />
+			</Column>
+			<Column vAlign="Middle" hAlign="Begin" width="6rem">
+				<Text text="{i18n>generalDueDate}" wrapping="false" />
+			</Column>
+			<Column vAlign="Middle" width="14rem">
+				<Text text="{i18n>generalOrgUnit}" wrapping="false" />
+			</Column>			
+			<Column vAlign="Middle" width="5rem">
+				<Text text="{i18n>generalStatus}" wrapping="false" />
+			</Column>
+			<Column vAlign="Middle" width="5rem">
+				<Text text="{i18n>generalOutcome}" wrapping="false" />
+			</Column>
+			<Column vAlign="Middle" width="6.8rem">
+				<Text text="{i18n>generalCompletion}" wrapping="false" />
+			</Column>
+			<Column vAlign="Middle" width="5.4rem">
+				<Text text="{i18n>generalPriority}" wrapping="false" />
+			</Column>
+			<Column vAlign="Middle" width="4rem">
+				<Text text="" wrapping="false" /> <!-- Action Buttons -->
+			</Column>
+		</columns>
+		<items>
+			<ColumnListItem type="Inactive" press="onActionItemPress">
+				<cells>
+					<mis:PrefixedLink 
+						createdDate="{path: 'ObjLinkToAction/CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" 
+						dueDate="{path: 'ObjLinkToAction/DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" 
+						createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}" 
+						dueDateTooltip="{i18n>textObjectNotificationDueTooltip}" 
+						notificationProperties="{ObjLinkToAction/NotificationProperties}" 
+						changeProperties="{ObjLinkToAction/ChangeProperties}" 
+						prefix="{parts: ['ObjLinkToAction/OrgID', 'ObjLinkToAction/SharedOrgID', 'ObjLinkToAction/OrgName'], formatter:'._formatters.sharedText'}" 
+						prefixSeparator="" class="sharedOrgUnitPrefixedLink" 
+						linkText="{ObjLinkToAction/Subject}" 
+						href="{parts: ['ObjLinkToAction/ID', 'ObjLinkToAction/MISSolutionID', 'ObjLinkToAction/PeriodID'], formatter:'._formatterUrlForAction'}"
+						press="onPressrelatedAction" 
+						tooltip="{i18n>generalTitle}" 
+						wrapping="true" />
+
+					<Text text="{ path: 'ObjLinkToAction/PersonResponsibles', formatter: '._formatterMultiplePeople' }" tooltip="{i18n>generalResponsible}" visible="{= ${ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }" />
+
+					<Text text="{path: 'ObjLinkToAction/DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" tooltip="{i18n>generalDueDate}" visible="{= ${ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }" />
+					
+					<Text text="{ObjLinkToAction/SharedOrgName}" tooltip="{i18n>generalOrgUnit}" visible="{= ${ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }" />
+
+					<Text text="{ObjLinkToAction/Status}" tooltip="{i18n>generalStatus}" visible="{= ${ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }" />
+
+					<HBox fitContainer="true" alignItems="Center" justifyContent="Center" visible="{= ${ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }">
+						<mis:Info tooltip="{ObjLinkToAction/Outcome}" icon="{ObjLinkToAction/OutcomeIcon}" color="{ObjLinkToAction/OutcomeColor}" />
+					</HBox>
+
+					<ProgressIndicator 
+						visible="{= ${ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }" 
+						height="20px" 
+						percentValue="{path: 'ObjLinkToAction/CompletionRate', formatter: '._formatters.completionRate'}" 
+						displayValue="{path: 'ObjLinkToAction/CompletionRate', formatter: '._formatters.completionRate'}%" 
+						tooltip="{i18n>generalCompletion}" 
+						showValue="true" 
+						state="{ path: 'ObjLinkToAction/CompletionRate', formatter: '._formatters._formatterPercent2ValueState' }" />
+
+					<Text text="{ObjLinkToAction/Priority}" tooltip="{i18n>generalPriority}" visible="{= ${ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay} === false }" />
+
+					<mis:RemoveConfirmationButton 
+						delete="onDeleteRelatedActionPressed"
+						message="{i18n>generalRemoveRelatedConfirmation}"
+						enabled="{viewModel>/bCanDeleteRelatedAction}"
+						tooltip="{i18n>assuranceRemoveRelatedAction}"
+						visible="{= !${viewModel>/bEditable} &amp;&amp; !${ObjLinkToAction/ChangeProperties/AuthOnlyTitleDisplay}}"/>
+				</cells>
+			</ColumnListItem>
+		</items>
+	</Table>
+</Panel>

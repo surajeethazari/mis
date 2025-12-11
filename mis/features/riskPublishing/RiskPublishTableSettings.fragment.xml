@@ -1,0 +1,56 @@
+<mis:TableSettingsDialog
+	xmlns="sap.m"
+	xmlns:mis="mis.common.controls"
+	xmlns:core="sap.ui.core"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	confirm="handleConfirm">
+	<mis:sortItems>
+		<!-- Sorter for Risk -->
+		<ViewSettingsItem text="{i18n>generalRiskTitle}" key="Subject" />
+		<ViewSettingsItem text="{i18n>generalPublished}" key="Published" />
+		<ViewSettingsItem text="{i18n>generalLastChangedLabelText}" key="ChangedAt" />
+		<ViewSettingsItem text="{i18n>generalLastPublished}" key="PublishDate"/>
+		<ViewSettingsItem text="{i18n>generalDelimitDate}" key="DelimitDate"/>
+	</mis:sortItems>
+
+	<mis:filterItems>
+		<!-- Risk Subject -->
+		<ViewSettingsCustomItem
+			text="{i18n>generalRiskTitle}"
+			key="Subject">
+			<customControl>
+				<Input />
+			</customControl>
+		</ViewSettingsCustomItem>
+		<!-- Action Subject -->
+		<ViewSettingsCustomItem
+			text="{i18n>generalActionTitle}"
+			key="ActionTitleFilter">
+			<customControl>
+				<Input />
+			</customControl>
+		</ViewSettingsCustomItem>
+		<!-- Risk Published -->
+		<ViewSettingsFilterItem
+			text="{i18n>generalPublished}"
+			key="Published"
+			multiSelect="true">
+			<items>
+				<ViewSettingsItem text="{i18n>generalYes}" key="Published|true" />
+				<ViewSettingsItem text="{i18n>generalNo}" key="Published|false" />
+			</items>
+		</ViewSettingsFilterItem>
+		<!-- Risk Notification -->
+		<ViewSettingsFilterItem
+			text="{i18n>generalNotifications}"
+			multiSelect="true"
+			key="NotificationProperties/IsNew@NotificationProperties/IsSoon@NotificationProperties/IsToday@NotificationProperties/IsOverdue"
+			>
+			<items>
+				<ViewSettingsItem custom:OrGroup="1" text="{i18n>accessRestrictionNotificationDelimited}" key="NotificationProperties/IsDelimited|true" />
+				<ViewSettingsItem custom:OrGroup="1" text="{i18n>accessRestrictionNotificationOutdated}" key="NotificationProperties/IsOutDated|true" />
+			</items>
+		</ViewSettingsFilterItem>
+
+	</mis:filterItems>
+</mis:TableSettingsDialog>

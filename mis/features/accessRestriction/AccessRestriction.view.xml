@@ -1,0 +1,117 @@
+<mvc:View
+	controllerName="mis.features.accessRestriction.AccessRestriction"
+	xmlns:l="sap.ui.layout"
+	xmlns:core="sap.ui.core"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns="sap.m"
+	width="100%"
+	height="100%"
+	class="misAccessRestriction">
+	<Panel width="auto" class="sapUiResponsiveMargin">
+		<headerToolbar>
+			<Toolbar >
+				<Title text="{i18n>generalAccess}"/>
+			</Toolbar>
+		</headerToolbar>
+		<content>
+		<HBox>
+			<Title text="{i18n>accessRestrictionClassificationTitleText}" />
+		</HBox>
+			<VBox width="100%">
+				<RadioButtonGroup
+					enabled="{= ${userModel>/bReadOnly} !== true}"
+					columns="1"
+					id="RB-Group1"
+					width="100%"
+					select="onRestrictionSelected">
+					<buttons>
+						<RadioButton
+							id="RB-1"
+							custom:key="0"
+							text="{i18n>accessRestrictionInternalRadioButtonLabel}"
+							tooltip="{i18n>accessRestrictionInternalRadioButtonLabel}"
+							selected="{= ${userModel>/d/RestrictionType} === '0'}"
+							enabled="{userModel>/d/ChangeProperties/RestrictionTypeInternalAllowed}"
+							/>
+						<RadioButton
+							id="RB-2"
+							custom:key="1"
+							enabled="{userModel>/d/ChangeProperties/RestrictionType1Allowed}"
+							selected="{= ${userModel>/d/RestrictionType} === '1'}"
+							text="{i18n>generalSecurityClassificationLongTextLevel1}"
+							tooltip="{i18n>generalSecurityClassificationLongTextLevel1}" />
+						<RadioButton
+							id="RB-3"
+							custom:key="2"
+							enabled="{userModel>/d/ChangeProperties/RestrictionType2Allowed}"
+							selected="{= ${userModel>/d/RestrictionType} === '2'}"
+							text="{i18n>generalSecurityClassificationLongTextLevel2}"
+							tooltip="{i18n>generalSecurityClassificationLongTextLevel2}" />
+						<RadioButton
+							id="RB-4"
+							custom:key="3"
+							enabled="{userModel>/d/ChangeProperties/RestrictionType3Allowed}"
+							selected="{= ${userModel>/d/RestrictionType} === '3'}"
+							text="{i18n>generalSecurityClassificationLongTextLevel3}"
+							tooltip="{i18n>generalSecurityClassificationLongTextLevel3}"
+							select="onUserRestrictionSelected"/>
+					</buttons>
+				</RadioButtonGroup>
+			</VBox>
+
+			<CheckBox text="{i18n>accessRestrictionOnlyTitleDisplayTitle}"
+						enabled="{= ${userModel>/bReadOnly} !== true}"
+						selected="{userModel>/d/RestrictionOnlyTitleDisplay}"
+						class="sapUiSmallMarginTop sapUiSmallMarginBottom"/>
+
+			<Table id="accessRestrictionTable"
+					items="{userModel>/d/RestrictionUser/results}"
+					>
+				<headerToolbar>
+					<Toolbar enabled="{= ${userModel>/bReadOnly} !== true}">
+						<Title text="{i18n>accessRestrictionSpecUserTitleText}"/>
+						<ToolbarSpacer/>
+						<Button
+							text="{i18n>accessRestrictionAddButtonText}"
+							tooltip="{i18n>accessRestrictionAddUserButtonTooltip}"
+							press="onAddUser"/>
+					</Toolbar>
+				</headerToolbar>
+				<columns>
+					<Column>
+						<Text text="{i18n>accessRestrictionNameTextText}" />
+					</Column>
+					<Column>
+						<Text text="{i18n>accessRestrictionReadAccessTextText}" />
+					</Column>
+					<Column>
+						<Text text="{i18n>accessRestrictionWriteAccessTextText}" />
+					</Column>
+					<Column hAlign="End" width="2rem">
+
+					</Column>
+				</columns>
+				<ColumnListItem id="restrictionUserListItem" >
+					<cells>
+						<Text text="{parts: [{path:'userModel>UserDetails/FirstName'}, {path:'userModel>UserDetails/LastName'}]}"/>
+						<CheckBox selected="true"
+								  enabled="false"/>
+						<CheckBox selected="{path: 'userModel>WriteAccess'}"
+								  enabled="{= ${userModel>/bReadOnly} !== true &amp;&amp; !${userModel>AutoAdded} &amp;&amp; ${userModel>/bAssurance} !== true}"
+								  tooltip="{= ${userModel>AutoAdded} ? ${i18n>accessRestrictionAutoAddedUserWriteAccessTooltip} : '' }" />
+						<Button
+							icon="sap-icon://sys-cancel"
+							type="Transparent"
+							press="onDeleteUser"
+							enabled="{= ${userModel>/bReadOnly} !== true &amp;&amp; !${userModel>AutoAdded} }"
+							tooltip="{= ${userModel>AutoAdded} ? ${i18n>accessRestrictionAutoAddedUserDeleteTooltip} : '' }" />
+					</cells>
+				</ColumnListItem>
+			</Table>
+
+		</content>
+
+	</Panel>
+
+</mvc:View>

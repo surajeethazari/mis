@@ -1,0 +1,226 @@
+.sapMDialog .misDetailsLayout {
+	padding: 0 0 0 1rem; // TODO: Style in Application theme
+}
+
+@media (max-width: 1024px) {
+	.misDetailsLayout {
+		padding-right: 1rem;
+
+		.misDetailsLayoutContent {
+			grid-template-areas:
+				"l"
+				"r"
+				"fl"
+				"ft";
+			grid-template-columns: 100%;
+			grid-template-rows: max-content max-content max-content auto;
+
+			> .misDetailsLeft,
+			> .misDetailsRight,
+			> .misDetailsFull {
+				display: flex;
+				flex-direction: column;
+				align-items: stretch;
+
+				> * {
+					margin-top: 0.5rem
+				}
+			}
+		}
+	}
+}
+
+@media (min-width: 1024px) {
+	.misDetailsLayout {
+
+		.misDetailsLayoutContent {
+			grid-template-areas:
+				"l r"
+				"fl fl"
+				"ft ft";
+			grid-template-columns: 1fr 1fr;
+			grid-template-rows: max-content max-content auto;
+
+			> .misDetailsLeft,
+			> .misDetailsRight,
+			> .misDetailsFull {
+				display: grid;
+				align-content: start;
+				align-items: start;
+
+				> * {
+					min-width: 0;
+					min-height: 0;
+					overflow: visible;
+				}
+			}
+		}
+	}
+}
+
+
+.misDetailsLayout {
+	display: flex;
+	box-sizing: border-box;
+	width: 100%;
+	flex-direction: column;
+	height: calc(100%);
+
+
+
+	.misPerson, .misPersonMulti {
+		font-size: .875rem;
+		line-height: 1rem;
+	}
+
+	.misDetailsHeader {
+		.textObject-header-periodSelector {
+			margin-right: 0.5rem; // TODO: Style in Application theme
+		}
+	}
+
+	.misDetailsLeft, .misDetailsRight, .misDetailsFull {
+		grid-gap: 0.85rem;
+		min-width: 0;
+		min-height: 0;
+		overflow: hidden;
+	}
+
+	&.misEditMode .misDetailsLayoutContent {
+		.misDetailsLeft, .misDetailsRight, .misDetailsFull {
+			grid-gap: 0.5rem;
+		}
+	}
+
+	.misDetailsLayoutContent {
+		display: grid;
+		grid-gap: 0.5rem;
+		box-sizing: border-box;
+		padding-right: 2.25rem; // Space for related buttons
+		padding-top: 1.25rem;
+		padding-left: 1rem;
+		overflow-x: hidden;
+		overflow-y: auto;
+
+
+
+		> .misDetailsLeft {
+			grid-area: l;
+			grid-template-columns: 23% auto;
+		}
+
+		> .misDetailsRight {
+			grid-area: r;
+			grid-template-columns: 23% auto;
+		}
+
+		> .misDetailsFull {
+			grid-area: fl;
+			grid-template-columns: 100%;
+			grid-gap: 0;
+
+			.misLabel {
+				margin-top: 1rem;
+				text-align: start;
+			}
+		}
+
+		> .misDetailsFooter {
+			grid-area: ft;
+			grid-template-columns: 100%;
+		}
+
+		// TODO: Can the following be solved in the layout?
+		.misEditMode {
+			.sapMInputBase, .sapMSlt {
+				margin-top: -5px;
+			}
+			.sapMText {
+				vertical-align: middle;
+				margin-top: -2px;
+			}
+		}
+	}
+
+	&:not(.misEditMode) .misText > .sapMInputBaseDisabled.sapMInputBaseReadonly {
+		opacity: 1;
+
+		 .sapMInputBaseContentWrapper {
+			background-color: aliceblue;
+			background: transparent;
+		 }
+	}
+
+	.misText {
+		width: 100%;
+		.sapMTextArea.sapMInputBaseReadonly .sapMInputBaseContentWrapper.sapMInputBaseReadonlyWrapper {
+			background-color: transparent;
+		}
+	}
+
+	.misDetailsLeft,
+	.misDetailsRight,
+	.misDetailsFull {
+		> .misLabel {
+			line-height: 1rem;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			text-transform: uppercase;
+			text-align: end;
+			align-self: start;
+			font-size: 0.85rem;
+			color: #666666; // TODO: Style in Application theme
+
+			&.misMandatory::before{
+				content: "*";
+				position: relative;
+				vertical-align: middle;
+				font-size: 1rem;
+				color: #FF033D;
+				font-weight: bold;
+				line-height: 0;
+				top: 1px;
+			}
+		}
+	}
+
+	.misLastChange {
+		font-size: 0.875rem;
+	}
+
+	.misAccess {
+		font-size: 0.875rem;
+
+		.sapMCb {
+			.sapMCbBg {
+				left: 0;
+				top: 0.54rem;
+			}
+			padding-left: 1.5rem;
+		}
+	}
+
+	.misLastChange .sapMLnk { // :not(.misPrefixedLinkLink)
+		display: inline;
+	}
+
+	.misDoubleDate.misEditMode {
+		display: grid;
+		grid-template-columns: 1fr 2rem 1fr;
+		text-align: center;
+	}
+}
+
+
+// Mobile/iPad
+.sapUiSizeCozy .misDetailsLayout {
+	grid-template-rows: 9.5rem calc(100% - 10rem); // TODO: Where do the 0.5rem come from?
+
+	.misAccess .sapMCb {
+		padding-left: 2rem;
+
+		.sapMCbBg {
+			top: 0.6rem;
+		}
+	}
+}

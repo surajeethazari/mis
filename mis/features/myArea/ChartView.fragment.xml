@@ -1,0 +1,213 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:c="mis.common.controls"
+	xmlns:core="sap.ui.core"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<Toolbar class="misChartviewToolbar sapUiSmallMarginBottom" >
+		<content>
+			<ToolbarSpacer/>
+			<Button id="idMyAreaGlobalFilter"
+				 icon="sap-icon://filter"
+				text="{i18n>globalFilters}" 
+				class="misMyAreaFilterButton"
+				tooltip="{i18n>globalFilters}" 
+				press="onPressGlobalFilters"/>
+			<c:MenuButton class="misMyAreaAddMenuButton" icon="sap-icon://add" enabled="{overviewRoot>ChangeProperties/CanEditA2A}"
+				visible="{viewModel>/bShowMenuButton}">
+				<Menu id="myAreaAddMenu" class="misMyAreaAddMenu" itemSelected="onAddTextObject">	
+					<MenuItem text="{i18n>generalRisk}" icon="sap-icon://compare-2"  custom:type="R" enabled="{userContext>/AuthEditRisks}"/>
+					<MenuItem text="{i18n>generalRiskIssue}" icon="sap-icon://compare-2" custom:type="RI" enabled="{userContext>/AuthEditRiskIssues}"/>
+					<MenuItem text="{i18n>generalTaskRisksLabel}" icon="sap-icon://compare-2"  custom:type="TR" enabled="true"/>
+					<MenuItem text="{i18n>generalAction}" icon="sap-icon://complete" custom:type="A" enabled="{userContext>/AuthEditActions}"/>	
+					<MenuItem text="{i18n>riskAssuranceActivity}" icon="sap-icon://shield" custom:type="AC" enabled="{userContext>/AuthEditActivities}"/>
+					<MenuItem text="{i18n>generalMeeting}" icon="sap-icon://SAP-icons-TNT/start-timer-event" custom:type="ME" enabled="{userContext>/AuthEditMeetings}"/>	
+				</Menu>
+			</c:MenuButton>	
+		</content>
+	</Toolbar>
+	<!-- Action Tile -->
+	<GenericTile id="idActionsTile" press="onTilePress" busyIndicatorDelay="0"
+		class="misGenericTile sapUiTinyMarginBegin sapUiTinyMarginBottom" >
+		<TileContent>
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="{i18n>myActionTileTitle}" class="sapUiTinyMarginTop"/>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button id="idActionFilterButton" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://filter" press="onTileFilter" />
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" />
+					</HBox>
+				</HBox>
+				<VBox>
+					<VBox id="actionNoDataSection" class="misA2AChartNoDataSection" visible="false" justifyContent="Center" alignItems="Center">
+						<Title text="No Data"/>
+					</VBox>
+					<VBox id="actionChartSection"  visible="false">
+						<core:Fragment fragmentName="mis.features.dashboards.Dependencies.MyActionsChart" type="XML" />
+					</VBox>
+				</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+	<!-- Task Tile -->
+	<GenericTile id="idMyTasksTile" press="onTilePress" class="misGenericTile sapUiTinyMarginBegin" busyIndicatorDelay="0">
+		<TileContent >
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="{i18n>myAreaTaskTileTitle}" class="sapUiTinyMarginTop"/>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button id="idTaskFilterButton" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://filter" press="onTileFilter" />
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" />
+					</HBox>
+				</HBox>
+				<VBox>
+					<VBox id="taskNoDataSection" class="misA2AChartNoDataSection" visible="false" justifyContent="Center" alignItems="Center">
+						<Title text="No Data"/>
+					</VBox>
+					<VBox id="taskChartSection"  visible="false">
+						<core:Fragment fragmentName="mis.features.dashboards.Dependencies.MyTasksChart" type="XML" />
+					</VBox>
+				</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+	<!-- Risk Tile -->
+	<GenericTile id="idMyRisksTile" press="onTilePress" class="misGenericTile sapUiTinyMarginBegin" busyIndicatorDelay="0">
+		<TileContent >
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="{i18n>myAreaRiskTileTitle}" class="sapUiTinyMarginTop"/>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button id="idRiskFilterButton" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://filter" press="onTileFilter" />
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" />
+					</HBox>
+				</HBox>
+				<VBox>
+					<VBox id="riskNoDataSection" class="misA2AChartNoDataSection" visible="false" justifyContent="Center" alignItems="Center">
+						<Title text="No Data"/>
+					</VBox>
+					<VBox id="riskChartSection"  visible="false">
+						<core:Fragment fragmentName="mis.features.dashboards.Dependencies.MyRisksChart" type="XML" />
+					</VBox>
+				</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+	<!-- Risk Issue Tile -->
+	<GenericTile id="idMyRiskIssuesTile" press="onTilePress" class="misGenericTile sapUiTinyMarginBegin" busyIndicatorDelay="0">
+		<TileContent >
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="{i18n>myAreaRiskIssueTileTitle}" class="sapUiTinyMarginTop"/>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button id="idRiskIssueFilterButton" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://filter" press="onTileFilter" />
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" />
+					</HBox>
+				</HBox>
+				<VBox>
+					<VBox id="riskIssueNoDataSection" class="misA2AChartNoDataSection" visible="false" justifyContent="Center" alignItems="Center">
+						<Title text="No Data"/>
+					</VBox>
+					<VBox id="riskIssueChartSection"  visible="false">
+						<core:Fragment fragmentName="mis.features.dashboards.Dependencies.MyRiskIssuesChart" type="XML" />
+					</VBox>
+				</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+	<!-- Task Risk Tile -->
+	<GenericTile id="idMyTaskRiskTile" press="onTilePress" class="misGenericTile sapUiTinyMarginBegin" busyIndicatorDelay="0">
+		<TileContent >
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="{i18n>myAreaTaskRiskTileTitle}" class="sapUiTinyMarginTop"/>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button id="idTaskRiskFilterButton" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://filter" press="onTileFilter" />
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" />
+					</HBox>
+				</HBox>
+				<VBox>
+					<VBox id="taskRiskNoDataSection" class="misA2AChartNoDataSection" visible="false" justifyContent="Center" alignItems="Center">
+						<Title text="No Data"/>
+					</VBox>
+					<VBox id="taskRiskChartSection"  visible="false">
+						<core:Fragment fragmentName="mis.features.dashboards.Dependencies.MyTaskRisksChart" type="XML" />
+					</VBox>
+				</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+	<!-- Assurance Activities Tile -->
+	<GenericTile id="idAssuranceActivitiesTile" press="onTilePress"
+		class="misAssActivityTile sapUiTinyMarginBegin sapUiTinyMarginBottom" busyIndicatorDelay="0">
+		<TileContent>
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="{i18n>myAssuranceActivitiesTileTitle}" class="sapUiTinyMarginTop"/>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button id="idAssuranceActivityFilterButton" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://filter" press="onTileFilter" />
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" />
+					</HBox>
+				</HBox>
+				<VBox>
+					<VBox id="activityNoDataSection" class="misAssActivityTile" visible="false" justifyContent="Center" alignItems="Center">
+						<Title text="No Data"/>
+					</VBox>
+					<VBox id="activityChartSection"  visible="false">
+						<core:Fragment fragmentName="mis.features.dashboards.Dependencies.MyAssuranceActivitiesChart" type="XML" />
+					</VBox>
+				</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+	<!-- Assurance Finding Tile -->
+	<GenericTile id="idMyAssurancFindingsTile" press="onTilePress" class="misGenericTile sapUiTinyMarginBegin sapUiTinyMarginBottom" busyIndicatorDelay="0">
+		<TileContent >
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="{i18n>myAreaAssuranceFindingTileTitle}" class="sapUiTinyMarginTop"/>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button id="idAssuranceFindingFilterButton" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://filter" press="onTileFilter" />
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" />
+					</HBox>
+				</HBox>
+				<VBox>
+					<VBox id="findingNoDataSection" class="misA2AChartNoDataSection" visible="false" justifyContent="Center" alignItems="Center">
+						<Title text="No Data"/>
+					</VBox>
+					<VBox id="findingChartSection"  visible="false">
+						<core:Fragment fragmentName="mis.features.dashboards.Dependencies.MyAssuranceFindingChart" type="XML" />
+					</VBox>
+				</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+	<!-- Assurance Action Tile -->
+	<GenericTile id="idAssuranceActionsTile" press="onTilePress" busyIndicatorDelay="0"
+		class="misGenericTile sapUiTinyMarginBegin sapUiTinyMarginBottom">
+		<TileContent>
+			<VBox>
+				<HBox alignItems='Center' justifyContent="SpaceBetween">
+					<Label design="Bold" text="{i18n>myAssuranceActionsTileTitle}" class="sapUiTinyMarginTop"/>
+					<HBox alignItems="Center" justifyContent="SpaceBetween">
+						<Button id="idAssuranceActionFilterButton" class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://filter" press="onTileFilter" />
+						<Button class="misChartViewExpandButton sapUiTinyMarginBegin" icon="sap-icon://full-screen" />
+					</HBox>
+				</HBox>
+				<VBox>
+					<VBox id="assuranceActionNoDataSection" class="misA2AChartNoDataSection" visible="false" justifyContent="Center" alignItems="Center">
+						<Title text="No Data"/>
+					</VBox>
+					<VBox id="assuranceActionChartSection"  visible="false">
+						<core:Fragment fragmentName="mis.features.dashboards.Dependencies.MyAssuranceActionsChart" type="XML" />
+					</VBox>	
+				</VBox>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+	<core:Fragment fragmentName="mis.features.dashboards.Dependencies.MyMeetingsTile" type="XML" />	
+	<core:Fragment fragmentName="mis.features.dashboards.Dependencies.MyFocusTile" type="XML" />	
+	<core:Fragment fragmentName="mis.features.dashboards.Dependencies.MyBookmarksTile" type="XML" />
+	<core:Fragment fragmentName="mis.features.dashboards.Dependencies.MyFavoritesTile" type="XML" />	
+	<core:Fragment fragmentName="mis.features.dashboards.Dependencies.MyRolesTile" type="XML" />
+</core:FragmentDefinition>
+	

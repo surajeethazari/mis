@@ -1,0 +1,5 @@
+<Footer additionalText="{i18n>generalCopyrightText}  - {i18n>misVersion}" xmlns:core="sap.ui.core" xmlns="mis.common.controls">
+	<core:Item text="{SecurityClassification}" />
+	<core:Item key="{i18n>generalObjectCounter}: " text="{AccessCount/AccessCounter}" />
+	<core:Item key="{i18n>generalLastChange}: " text="{ parts: ['ChangedAtSubVersion', 'ChangedAt'], formatter: '._formatter.showFirstFilledDateTime' } · {ChangedByFirstName} {ChangedByLastName}" />
+</Footer>

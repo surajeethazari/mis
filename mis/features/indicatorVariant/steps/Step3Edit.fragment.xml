@@ -1,0 +1,202 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:core="sap.ui.core"
+	xmlns:c="mis.common.controls"
+	xmlns:l="sap.ui.layout"
+	xmlns:mis="mis.common.controls"
+	xmlns:rv="mis.common.controls.reportvariables"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+
+<f:SimpleForm 
+	editable="true"
+	layout="ResponsiveGridLayout"
+	labelSpanL="3"
+	labelSpanM="3"
+	adjustLabelSpan="false"
+	emptySpanL="0"
+	emptySpanM="0"
+	columnsL="1"
+	columnsM="1"
+	title="{= ${viewModel>/bCreateMode} &amp;&amp; !${viewModel>/bCopyMode} ? '' : '3. Drilldown'}">
+	<f:content>
+
+<!-- NO TEMPLATE AVAILABLE INFO -->
+
+		<Label text="" visible="{= ${viewModel>/bStep3NoDrillDownTemplateAvailableVisible} === true}"/>
+		<Text text="{i18n>indicatorNoDrilldownTemplateAvailableText}" 
+				visible="{= ${viewModel>/bStep3NoDrillDownTemplateAvailableVisible} === true}"/>
+
+<!-- ENABLE DRILLDOWN CHECKBOX -->
+
+		<Label text=""/>
+		<CheckBox text="{i18n>indicatorEnableDrilldownCheckBoxText}" 
+				selected="{DisplayDrilldown}" 
+				enabled="{viewModel>/bStep3DisplayDrilldownEnabled}"
+				select="onReportTemplateDrilldownEnabledSelected"/>
+				
+<!-- INITIAL TAB CHECKBOX -->
+
+		<Label text=""/>
+		<CheckBox text="{i18n>indicatorOpenAsInitialTabLabelText}" 
+				selected="{DrilldownInitialTab}" 
+				visible="{= ${DisplayDrilldown} === true}"
+				select="onInitialTabSelected"
+				custom:step="3"/>
+
+<!-- GENERATING METHOD RADIOBUTTONS -->
+
+		<Label text="{i18n>indicatorGenerateStep2LabelText}" visible="{= ${DisplayDrilldown} === true}"/>
+		<mis:ValueStateGrid vSpacing="0" hSpacing="0" visible="{= ${DisplayDrilldown} === true}"
+							dummyStringPropForValueState="{DrilldownGeneratingMethod}">
+			<RadioButtonGroup columns="3" 
+								selectedIndex="{path: 'DrilldownGeneratingMethod', type: 'mis.common.types.RadioButtonGroupIndex'}"
+								select="onStep3GeneratingMethodSelected"
+								>
+				<layoutData>
+					<l:GridData span="L12 M12 S12"/>
+				</layoutData>
+				<buttons>
+					<RadioButton text="DUMMY FOR OFFSET" visible="false"/>
+					<RadioButton text="{i18n>indicatorManualRadioButtonText}" enabled="{viewModel>/bStep3GeneratingMethodManualEnabled}"/>
+					<RadioButton text="{i18n>indicatorAutomaticRadioButtonText}" enabled="{= ${viewModel>/bStep3NoDrillDownTemplateAvailableVisible} === false}"/>
+					<RadioButton text="{i18n>generalExternalReference}" enabled="{viewModel>/bStep3GeneratingMethodExternalReferenceEnabled}"/>
+				</buttons>
+			</RadioButtonGroup>
+		</mis:ValueStateGrid>
+
+<!-- EXTERNAL REFERENCE URL -->
+
+		<Label text="{i18n>generalURL}" 
+			visible="{= ${DisplayDrilldown} === true &amp;&amp; ${viewModel>/bStep3ExternalReferenceURLVisible} === true}"
+			required="true"/>
+		<Input value="{DrilldownExternalReferenceURL}" 
+			width="20rem" 
+			visible="{= ${DisplayDrilldown} === true &amp;&amp; ${viewModel>/bStep3ExternalReferenceURLVisible} === true}"/>
+			
+<!-- FAKE ALWAYS LIVE MODE RADIOBUTTONS FOR EXTERNAL REFERENCE URL ONLY TO DISPLAY TO THE USER THAT THIS IS LIVE -->
+		<Label text="" visible="{viewModel>/bStep3ExternalReferenceURLVisible}"/>
+		<RadioButtonGroup columns="2" 
+						selectedIndex="1" 
+						enabled="false"
+						visible="{viewModel>/bStep3ExternalReferenceURLVisible}">
+			<buttons>
+				<RadioButton text="DUMMY FOR OFFSET" visible="false"/>
+				<RadioButton text="{i18n>generalLive}"/>
+				<RadioButton text="{i18n>generalPublished}"/>
+			</buttons>
+		</RadioButtonGroup>	
+		
+<!-- STEP3 REPORTTEMPLATE VALUEHELP -->
+
+		<Label text="{i18n>reportTemplateGeneralLabel}" required="true" 
+			visible="{= ${DisplayDrilldown} === true &amp;&amp; ${viewModel>/bStep3ReportTemplateVisible} === true}"/>
+		<mis:ValueStateGrid vSpacing="0" hSpacing="0" width="24rem"
+						dummyStringPropForValueState="{= ${DrilldownTemplateID}}"
+						visible="{= ${DisplayDrilldown} === true &amp;&amp; ${viewModel>/bStep3ReportTemplateVisible} === true}">
+			<Input value="{DrilldownTemplate}"
+					showValueHelp="true" 
+					valueHelpRequest="onReportTemplateDrilldownValueHelp" 
+					valueHelpOnly="true"
+					>
+					<layoutData>
+						<l:GridData indent="L0 M0 S0" span="L10 M10 S10" />
+					</layoutData>
+			</Input>
+			<Link text="{i18n>indicatorS1OpenLinkText}" press="openDrillDownReportTemplate" class="sapUiSmallMarginBegin" visible="{viewModel>/bStep3OpenReportLinkVisible}">
+				<layoutData>
+					<l:GridData indent="L0 M0 S0" span="L2 M2 S2" />
+				</layoutData>
+			</Link>
+		</mis:ValueStateGrid>
+		
+<!-- Syntax for SCA-->
+		<Label text="{i18n>reportTechnologyRadioLabel}" visible="{= ${DisplayDrilldown} === true &amp;&amp; ${viewModel>/sStep3TemplateVariableReportTechnologyID} === 'SAC'}"/>
+		<RadioButtonGroup columns="3"
+						selectedIndex="{path: 'DrilldownSyntax',type: 'mis.common.types.RadioButtonGroupIndex'}"
+						enabled="false"
+						visible="{= ${DisplayDrilldown} === true &amp;&amp; ${viewModel>/sStep3TemplateVariableReportTechnologyID} === 'SAC'}">
+			<buttons>
+				<RadioButton text="DUMMY FOR OFFSET" visible="false" />
+				<RadioButton text="{i18n>reportTechnologySACRadio1}" />
+				<RadioButton text="{i18n>reportTechnologySACRadio2}"/>
+				<RadioButton text="{i18n>reportTechnologySACRadio3}"/>
+			</buttons>
+		</RadioButtonGroup>	
+		
+<!-- INVOKEBY RADIOBUTTONS for DS -->
+		<Label text="{i18n>reportInvokeByLabelText}" 
+				visible="{= ${viewModel>/bStep3DSInvokeByVisible} === true}" 
+				required="true"/>
+		<!-- INFO the order of the radio buttons is important -->
+		<mis:ValueStateGrid vSpacing="0" hSpacing="0" 
+							dummyStringPropForValueState="{InvokeByDrilldown}"
+							visible="{= ${viewModel>/bStep3DSInvokeByVisible} === true}">
+			<RadioButtonGroup columns="2" 
+								selectedIndex="{path: 'InvokeByDrilldown', type: 'mis.common.types.RadioButtonGroupIndex'}" 
+								select="onStep3InvokeBySelected">
+				<layoutData>
+					<l:GridData span="L12 M12 S12"/>
+				</layoutData>
+				<buttons>
+					<RadioButton text="DUMMY FOR OFFSET" visible="false"/>
+					<RadioButton text="{i18n>reportInvokeByQueryLabelText}"/>
+					<RadioButton text="{i18n>reportInvokeByBookmarkLabelText}"/>
+				</buttons>
+			</RadioButtonGroup>
+		</mis:ValueStateGrid>
+		
+<!-- DS BOOKMARK -->
+		
+		<Label text="{i18n>reportBookmarkLabelText}" visible="{viewModel>/bStep3DSBookmarkVisible}" required="true"/>
+		<VBox visible="{= ${viewModel>/bStep3DSBookmarkVisible} === true}">
+			<Input value="{DrilldownBookmarkID}" 
+					visible="{viewModel>/bStep3DSBookmarkVisible}"
+					width="20rem">
+			</Input>
+			<Button text="{i18n>reportTemplateTestReportButtonText}" 
+					press="onTestStep3ReportPressed" 
+					class="testReport"
+					/>
+		</VBox>
+
+<!-- DISPLAY MODE for SCA-->
+		<Label text="{i18n>indicatorDisplayModeLabelText}" visible="{= ${DisplayDrilldown} === true &amp;&amp; ${viewModel>/sStep3TemplateVariableReportTechnologyID} === 'SAC'}"/>
+		<RadioButtonGroup columns="2"
+						selectedIndex="{path: 'DrilldownPresentationmode', type: 'mis.common.types.RadioButtonGroupIndex'}"
+						enabled="true"
+						visible="{= ${DisplayDrilldown} === true &amp;&amp; ${viewModel>/sStep3TemplateVariableReportTechnologyID} === 'SAC'}"
+						select="onDisplayModeSelected">
+			<buttons>
+				<RadioButton text="DUMMY FOR OFFSET" visible="false" />
+				<RadioButton text="{i18n>indicatorDisplayModeEmbedRadioText}" selected="true"/>
+				<RadioButton text="{i18n>indicatorDisplayModePresentRadioText}"/>
+			</buttons>
+		</RadioButtonGroup>
+
+<!-- VARIABLES -->
+		<Label text="{i18n>indicatorVariableLabelText}" 
+				visible="{= ${DisplayDrilldown} === true &amp;&amp; ${viewModel>/bStep3VariablesVisible} === true}"/>
+		<VBox>
+			<Button text="{i18n>reportTemplateTestReportButtonText}" 
+					press="onTestStep3ReportPressed" 
+					visible="{= ${DisplayDrilldown} === true &amp;&amp; ${viewModel>/bStep3VariablesVisible} === true}"
+					class="testReport"/>
+			<rv:ReportVariables id="idStep3ReportTemplateVariable"
+								variablePath="{viewModel>/sStep3TemplateVariablePath}"  
+								reportId="{viewModel>/sStep3TemplateVariableReportID}" 
+								reportTechnologyId="{viewModel>/sStep3TemplateVariableReportTechnologyID}"
+								visible="{= ${DisplayDrilldown} === true &amp;&amp; ${viewModel>/bStep3VariablesVisible} === true}"
+								showPeriodVariableColumn="{EnforceDrilldownPeriodVar}"
+								allowPeriodVariableChange="false"
+								allowModificationFlagChange="false"
+								allowManualVariableChange="false"
+								columnValueName="{i18n>indicatorReportVariablesValueColumnLabelText}"
+								columnValueTooltip="{i18n>indicatorReportVariablesValueColumnLabelText}"
+								editable="true"/>
+		</VBox>
+		
+	</f:content>
+</f:SimpleForm>
+
+</core:FragmentDefinition>

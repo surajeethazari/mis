@@ -1,0 +1,455 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns:c="mis.common.controls"
+	xmlns:l="sap.ui.layout" controllerName="mis.features.a2a.main.A2AMain" displayBlock="true"
+	xmlns="sap.m" busyIndicatorDelay="0">
+
+	<ScrollContainer id="mainScrollContainer" height="100%" width="100%" vertical="true" horizontal="false" focusable="false">
+		<VBox>
+			<FlexBox direction="Row" width="100%">
+				<c:CustomBreadcrumbs links="{Breadcrumbs}" currentLocationText="{OrgName}" ignoreLastLink="true" id="OverviewBreadcrumbs">
+					<c:layoutData>
+						<FlexItemData growFactor="1" minWidth="0"/>
+					</c:layoutData>
+					<Link text="{Description}" href="{parts:['ObjectID', 'viewModel>/sQuery'], formatter:'._formatterUrlForOrgUnit'}" />
+				</c:CustomBreadcrumbs>
+
+				<c:StyledSelect items="{periodsModel>/aPeriods}" selectedKey="{periodsModel>/sSelectedPeriod}" change="onPeriodChanged" id="testingIdPeriodSelector">
+					<c:layoutData>
+						<FlexItemData growFactor="0" />
+					</c:layoutData>
+					<core:Item id="idPeriodTemplate" text="{periodsModel>PeriodName}" key="{periodsModel>PeriodID}"/>
+				</c:StyledSelect>
+			</FlexBox>
+
+			<HBox class="overview-header">
+				<l:HorizontalLayout>
+					<Title text="{OrgName}" class="sapUiTinyMarginTop overview-title" id="testingIDTitle"/>
+					<core:Icon app:favorite="{SingleFavorite}" press="onSetUnsetFavorite" src="{path:'SingleFavorite', formatter:'.formatterFavToIcon'}" tooltip="{path:'SingleFavorite', formatter:'.formatterFavToTooltip'}" class="favoriteIndicator">
+						<core:customData>
+							<core:CustomData key="is-favorite" value="{path:'SingleFavorite', formatter:'.formatterFavToCustomData'}" writeToDom="true" />
+						</core:customData>
+					</core:Icon>
+					<l:layoutData>
+						<FlexItemData growFactor="1" />
+					</l:layoutData>
+				</l:HorizontalLayout>
+				<Button press="onPressStrategicObjectives" text="{i18n>generalStrategicObjectives}" tooltip="{i18n>generalStrategicObjectives}" class="misButtonExport sapUiTinyMarginEnd"/>
+				<MenuButton class="misButtonExport sapUiTinyMarginEnd" text="{i18n>dashboards}" enabled="{overviewRoot>ChangeProperties/CanEditA2A}">
+					<Menu class="misOverViewQuickAddMenu" itemSelected="onDashboardClick">
+						<MenuItem text="{i18n>myAreaDashboard}" app:type="MAD" />
+						<MenuItem text="{i18n>a2aFullDashboard}" app:type="AFD"/>
+						<MenuItem text="{i18n>a2aAttentionDashboard}" app:type="AAD"/>
+						<MenuItem text="{i18n>indicatorDashboard}" app:type="ID" />
+						<MenuItem text="{i18n>riskLive}" app:type="RL" />
+						<MenuItem text="{i18n>assurancehistorical}" app:type="AH" />
+						<MenuItem text="{i18n>assuranceLive}" app:type="AL" />
+						<MenuItem text="{i18n>actionLive}" app:type="A" />
+					</Menu>
+				</MenuButton>
+				<Button press="onExport" text="{i18n>a2aGlobalReportText}" tooltip="{i18n>a2aGlobalReportTooltip}" id="testingIDExport" class="misButtonExport"/>
+				<Button press="onShowInformationLink" text="{i18n>a2aHelpText}" tooltip="{i18n>meetingInformationItemText}" id="idInformation" class="misButtonInfo"/>
+			</HBox>
+
+			<IconTabBar id="testingID2ndLevelIconTabBar" class="sapUiResponsiveContentPadding" expandable="false" select="onTabSelect" selectedKey="{viewModel>/sSelectedTabKey}">
+				<items>
+					<!-- HOME VIEW -->
+					<IconTabFilter key="Home" text="Home">
+						<core:Fragment fragmentName="mis.features.a2a.main.Home" type="XML" />
+					</IconTabFilter>
+					<!-- AMBITION TO ACTION AKA SCORECARD -->
+					<IconTabFilter key="Overview" text="{i18n>generalOverview}">
+						<IconTabBar class="secondLevelTabBar secondLevelRiskTabBar" expandable="false" select="onSubTabSelect" selectedKey="{viewModel>/sSelectedSubTabKey}">
+							<items>
+								<!-- Perspectives -->
+								<IconTabFilter key="Perspectives" text="{i18n>generalPerspective}">
+									<Overview xmlns="mis.features.overview" id="overview" class="sapUiTinyMarginBottom" maxActions="{overviewSettings>/solutions/A2A/maxActions}" maxStrategicObjectives="{overviewSettings>/solutions/A2A/maxStrategicObjectives}" maxIndicators="{overviewSettings>/solutions/A2A/maxIndicators}" maxRiskRiskIssues="{overviewSettings>/solutions/A2A/maxRiskRiskIssues}" modelName="" showCallouts="true" hiddenDataMessage="{= ${viewModel>/bHasHiddenData} === true ? ${i18n>appHiddenDataForOverviewMessage} : '' }" />
+								</IconTabFilter>
+								<!-- Strategic Pillars -->
+								<IconTabFilter key="StrategicPillars" text="{i18n>generalStrategicPillars}">
+									<StrategicPillars xmlns="mis.features.strategicPillars" id="strategicPillars" class="sapUiTinyMarginBottom" maxActions="{overviewSettings>/solutions/A2A/maxActions}" maxStrategicObjectives="{overviewSettings>/solutions/A2A/maxStrategicObjectives}" maxIndicators="{overviewSettings>/solutions/A2A/maxIndicators}" maxRiskRiskIssues="{overviewSettings>/solutions/A2A/maxRiskRiskIssues}" modelName="" showCallouts="true" hiddenDataMessage="{= ${viewModel>/bHasHiddenData} === true ? ${i18n>appHiddenDataForOverviewMessage} : '' }"/>
+								</IconTabFilter>
+							</items>
+						</IconTabBar>
+					</IconTabFilter>
+
+					<!-- Cards Overview Page -->
+					<IconTabFilter key="Cards" text="{i18n>generalCards}" id="tmpCardsOverview" visible="{= ${viewModel>/bEnableCards} &amp;&amp; ${userContext>/CanProcessDeletedItems} === true }">
+						<!--
+							As long as this is a prototype, we load it only when the flag is set in the controller.
+							<core:Fragment fragmentName="mis.features.a2a.main.CardsOverview" type="XML" />
+						-->
+					</IconTabFilter>
+
+					<!-- CHART VIEW -->
+					<IconTabFilter key="Dashboard" text="{i18n>a2aChartViewTitle}" visible="{viewModel>/bVisibleChartView}">
+						<IconTabBar id="IdDashboardIconTabBar" class="secondLevelTabBar secondLevelRiskTabBar" expandable="false" select="onSubTabSelect" selectedKey="{viewModel>/sSelectedSubTabKey}">
+							<items>
+								<IconTabFilter key="Attention" text="{i18n>dashboardAttentionTabSubTitle}">
+									<Toolbar class="misChartviewToolbar sapUiSmallMarginBottom">
+										<content>
+											<Label text="{i18n>tileMissingNotification}" class="sapUiSmallMarginBegin"/>
+											<ToolbarSpacer/>
+												<Button 
+													class="misQuickEditToolbarRefreshButton misRefreshButton" 
+													icon="sap-icon://synchronize" 
+													tooltip="{i18n>generalReloadData}" 
+													visible="{viewModel>/bAttentionChartViewRefreshBtnVisible}"
+													press="onRefreshAttentionCharts"/>
+												<c:ActionButton icon="sap-icon://chain-link"
+													press="onPressGlobalGetLink"
+													text="{i18n>generalGetLink}"
+													class="misLiveReportsGetLinkButton"
+													tooltip="{i18n>generalGetLink}"/>
+												<Button id="idAttentionGlobalFilter"
+													icon="sap-icon://filter"
+													text="{i18n>globalFilters}" 
+													class="misLiveReportsFilterButtons"
+													tooltip="{i18n>globalFilters}" 
+													press="onPressFilters"/>
+												<ToggleButton
+													visible="{viewModel>/bAttentionDashboardMyObjectsBtnVisible}"
+													text="{i18n>attentiondashboardMyObjectsText}" 
+													class="misChartviewToggleButton"
+													pressed="{viewModel>/bAttentionMyObjectsPressed}" 
+													tooltip="{i18n>attentiondashboardMyObjectsText}" 
+													press="onPressMyObjects"/>	
+												<ToggleButton
+													visible="{viewModel>/bAttentionViewIncludeSubLevelBtnVisible}"
+													text="{i18n>actionExcludeSharingLabel}" 
+													class="misChartviewToggleButton"
+													pressed="{viewModel>/bAttentionExcludeSharingBtnPressed}" 
+													tooltip="{i18n>actionExcludeSharingSwitchTooltip}" 
+													press="onPressAttentionExcludeSharing"/>	
+												<ToggleButton
+													visible="{viewModel>/bAttentionViewIncludeSubLevelBtnVisible}"
+													text="{i18n>actionIncSubLevelFilterItemLabel}" 
+													class="misChartviewToggleButton"
+													pressed="{viewModel>/bAttentionSubLevelBtnPressed}" 
+													tooltip="{i18n>actionIncSubLevelSwitchTooltip}" 
+													press="onPressAttentionSubLevel"/>
+										</content>
+									</Toolbar>
+									<core:Fragment fragmentName="mis.features.dashboards.A2A.AttentionDashboard" type="XML" />
+								</IconTabFilter>
+
+								<IconTabFilter key="Full" text="{i18n>dashboardFullTabSubTitle}">
+									<Toolbar class="misChartviewToolbar sapUiSmallMarginBottom">
+										<content>
+											<ToolbarSpacer/>
+											<Button 
+													class="misQuickEditToolbarRefreshButton misRefreshButton" 
+													icon="sap-icon://synchronize" 
+													tooltip="{i18n>generalReloadData}" 
+													visible="{viewModel>/bChartViewRefreshBtnVisible}"
+													press="onRefreshCharts"/>
+												<c:ActionButton icon="sap-icon://chain-link"
+													press="onPressGlobalGetLink"
+													text="{i18n>generalGetLink}"
+													class="misLiveReportsGetLinkButton"
+													tooltip="{i18n>generalGetLink}"/>
+												<Button id="idGlobalFilter"
+													icon="sap-icon://filter"
+													text="{i18n>globalFilters}" 
+													class="misLiveReportsFilterButtons"
+													tooltip="{i18n>globalFilters}" 
+													press="onPressFilters"/>
+												<ToggleButton
+													visible="{viewModel>/bHideRiskCharts}"
+													text="{i18n>hideRiskChartLabel}" 
+													class="misChartviewToggleButton"
+													pressed="{viewModel>/bHideRiskChartsPressed}" 
+													tooltip="{i18n>hideRiskChartToolTip}" 
+													press="onPressHideRiskCharts"/>	
+												<ToggleButton
+													visible="{viewModel>/bChartViewIncludeSubLevelBtnVisible}"
+													text="{i18n>actionExcludeSharingLabel}" 
+													class="misChartviewToggleButton"
+													pressed="{viewModel>/bExcludeSharingBtnPressed}" 
+													tooltip="{i18n>actionExcludeSharingSwitchTooltip}" 
+													press="onPressExcludeSharing"/>	
+												<ToggleButton
+													visible="{viewModel>/bChartViewIncludeSubLevelBtnVisible}"
+													text="{i18n>actionIncSubLevelFilterItemLabel}" 
+													class="misChartviewToggleButton"
+													pressed="{viewModel>/bSubLevelBtnPressed}" 
+													tooltip="{i18n>actionIncSubLevelSwitchTooltip}" 
+													press="onPressSubLevel"/>
+										</content>
+									</Toolbar>
+									<core:Fragment fragmentName="mis.features.dashboards.A2A.FullDashboard" type="XML" />
+								</IconTabFilter>
+							</items>
+						</IconTabBar>
+					</IconTabFilter>
+
+					<!-- RISKS -->
+					<IconTabFilter key="Risks" text="{i18n>riskTabTitle}" visible="{= ${ChangeProperties/AuthDispRisks} || ${ChangeProperties/AuthDispRiskIssues}}">
+
+						<IconTabBar id="testingIDRiskIconTabBar" class="secondLevelTabBar secondLevelRiskTabBar" expandable="false" select="onSubTabSelect" selectedKey="{viewModel>/sSelectedSubTabKey}">
+							<items>
+								<!-- RISKS -->
+								<IconTabFilter key="Risks" text="{i18n>riskTabSubTitle}" visible="{ChangeProperties/AuthDispRisks}">
+
+									<VBox alignItems="Center" visible="{viewModel>/bshowRiskChart}">
+										<core:Fragment fragmentName="mis.features.a2a.risk.RiskCharts" type="XML" />
+									</VBox>
+
+									<core:Fragment fragmentName="mis.features.a2a.risk.RiskTable" type="XML" />
+								</IconTabFilter>
+
+								<!-- ACTIONS WITH RISKS -->
+								<IconTabFilter key="RiskActions" text="{i18n>riskActionsTabSubTitle}" visible="{= ${ChangeProperties/AuthDispRisks} &amp;&amp; ${ChangeProperties/AuthDispActions} }">
+
+									<VBox alignItems="Center" visible="{viewModel>/bshowRiskActionsChart}">
+										<core:Fragment fragmentName="mis.features.a2a.risk.RiskActionsCharts" type="XML" />
+									</VBox>
+
+									<core:Fragment fragmentName="mis.features.a2a.risk.RiskActionsTable" type="XML" />
+
+									<customData>
+										<core:CustomData key="separator" value="true" writeToDom="true" />
+									</customData>
+								</IconTabFilter>
+
+								<!-- ASSURANCE ACTIVITY LIST -->
+								<IconTabFilter key="RiskAssurance" text="{i18n>riskAssuranceTabSubTitle}" visible="{ChangeProperties/AuthDispRisks}">
+
+									<VBox alignItems="Center" visible="{viewModel>/bshowAssuranceChart}">
+										<core:Fragment fragmentName="mis.features.a2a.risk.RiskAssuranceCharts" type="XML" />
+									</VBox>
+
+									<core:Fragment fragmentName="mis.features.a2a.risk.RiskAssuranceTable" type="XML" />
+
+									<customData>
+										<core:CustomData key="separator" value="true" writeToDom="true" />
+									</customData>
+								</IconTabFilter>
+
+								<!-- PARTNER REPORTING -->
+								<IconTabFilter key="RiskPublishing" text="{i18n>riskPartnerReportingTabSubTitle}" visible="{ChangeProperties/AuthPublish}">
+
+									<Button text="{i18n>generalPRRiskRegister}" icon="sap-icon://shortcut" press="onNavigateToPRRiskInNewTab" type="Transparent" class="misContentButton misPRRiskRegisterButton"/>
+									<RiskPublishTable xmlns="mis.features.riskPublishing" id="riskPublishingTable" />
+
+									<customData>
+										<core:CustomData key="separator" value="true" writeToDom="true" />
+									</customData>
+								</IconTabFilter>
+
+								<!-- RISK Issues -->
+								<IconTabFilter key="RiskIssues" visible="{ChangeProperties/AuthDispRiskIssues}" text="{i18n>riskIssueTabSubTitle}">
+
+									<VBox alignItems="Center" visible="{viewModel>/bshowRiskIssueChart}">
+										<core:Fragment fragmentName="mis.features.a2a.riskissue.RiskIssueCharts" type="XML" />
+									</VBox>
+									<core:Fragment fragmentName="mis.features.a2a.riskissue.RiskIssueTable" type="XML" />
+									<customData>
+										<core:CustomData key="spacer" value="true" writeToDom="true" />
+									</customData>
+								</IconTabFilter>
+
+								<!-- ACTIONS WITH RISKISSUES -->
+								<IconTabFilter key="RiskIssueActions" text="{i18n>riskIssueActionsTabSubTitle}" visible="{= ${ChangeProperties/AuthDispRiskIssues} &amp;&amp; ${ChangeProperties/AuthDispActions} }">
+
+									<VBox alignItems="Center" visible="{viewModel>/bshowRiskIssueActionsChart}">
+										<core:Fragment fragmentName="mis.features.a2a.riskissue.RiskIssueActionsCharts" type="XML" />
+									</VBox>
+									<core:Fragment fragmentName="mis.features.a2a.riskissue.RiskIssueActionsTable" type="XML" />
+
+									<customData>
+										<core:CustomData key="separator" value="true" writeToDom="true" />
+									</customData>
+								</IconTabFilter>
+
+								<!-- ASSURANCE ACTIVITY LIST WITH RISK ISSUES-->
+								<IconTabFilter key="RiskIssueAssurance" text="{i18n>riskAssuranceTabSubTitle}" visible="{ChangeProperties/AuthDispRisks}">
+
+									<VBox alignItems="Center" visible="{viewModel>/bshowIssueAssChart}">
+										<core:Fragment fragmentName="mis.features.a2a.riskissue.RiskIssueAssuranceCharts" type="XML" />
+									</VBox>
+
+									<core:Fragment fragmentName="mis.features.a2a.riskissue.RiskIssueAssuranceTable" type="XML" />
+
+									<customData>
+										<core:CustomData key="separator" value="true" writeToDom="true" />
+									</customData>
+								</IconTabFilter>
+
+								<!-- Risk Response -->
+								<IconTabFilter key="RiskResponse" visible="true" text="Risk Response">
+									<IconTabBar class="thirdLevelRiskResponseTabBar" expandable="false" select="onSubViewTabSelect" selectedKey="{viewModel>/sSelectedViewTabKey}">
+										<items>
+											<IconTabFilter key="R" text="Risk">
+												<VBox alignItems="Center" visible="{viewModel>/bshowResponseChart}">
+													<core:Fragment fragmentName="mis.features.a2a.riskResponse.RiskResponseCharts" type="XML" />
+												</VBox>
+
+												<core:Fragment fragmentName="mis.features.a2a.riskResponse.RiskResponseTable" type="XML" />
+												<customData>
+													<core:CustomData key="separator" value="true" writeToDom="true" />
+												</customData>
+											</IconTabFilter>
+											<IconTabFilter key="RI" text="Risk Issue">
+												<VBox alignItems="Center" visible="{viewModel>/bshowIssueResponseChart}">
+													<core:Fragment fragmentName="mis.features.a2a.riskResponse.RiskIssueResponseCharts" type="XML" />
+												</VBox>
+
+												<core:Fragment fragmentName="mis.features.a2a.riskResponse.RiskIssueResponseTable" type="XML" />
+												<customData>
+													<core:CustomData key="separator" value="true" writeToDom="true" />
+												</customData>
+											</IconTabFilter>
+											<IconTabFilter key="RRM" text="Risk Response Matrix">
+												<VBox alignItems="Center" visible="{viewModel>/bshowRiskResponseMatrixChart}">
+													<core:Fragment fragmentName="mis.features.a2a.riskResponse.RiskResponseMatrixChart" type="XML" />
+												</VBox>
+												<core:Fragment fragmentName="mis.features.a2a.riskResponse.RiskResponseMatrixTable" type="XML" />
+											</IconTabFilter>
+										</items>
+									</IconTabBar>
+									<customData>
+										<core:CustomData key="spacer" value="true" writeToDom="true" />
+									</customData>
+								</IconTabFilter>
+
+								<!-- Risk Live Reports -->
+								<IconTabFilter visible="{= ${ChangeProperties/AuthDispRisks} &amp;&amp; ${ChangeProperties/AuthDispActions} &amp;&amp; ${viewModel>/bVisibleRiskLiveReports}}" key="RiskLiveReports" text="{i18n>a2aRiskReportViewTitle}">
+									<Reports xmlns="mis.features.dashboards.Risks" id="riskLiveReports"/>
+									<customData>
+										<core:CustomData key="spacer" value="true" writeToDom="true" />
+									</customData>
+								</IconTabFilter>
+
+								<!-- Task Risk Management -->
+								<IconTabFilter key="TaskRiskManagement" visible="true" text="{i18n>trmTabSubTitle}">
+
+									<VBox alignItems="Center" visible="{viewModel>/bshowTrmChart}">
+										<core:Fragment fragmentName="mis.features.a2a.trm.TaskRiskManagementCharts" type="XML" />
+									</VBox>
+									<core:Fragment fragmentName="mis.features.a2a.trm.TaskRiskManagementTable" type="XML" />
+									<customData>
+										<core:CustomData key="spacer" value="true" writeToDom="true" />
+									</customData>
+								</IconTabFilter>
+
+
+								<!-- ACTIONS WITH TASK RISKS -->
+								<IconTabFilter key="TaskRiskActions" text="{i18n>riskActionsTabSubTitle}" visible="{= ${ChangeProperties/AuthDispRisks} &amp;&amp; ${ChangeProperties/AuthDispActions} }">
+
+									<VBox alignItems="Center" visible="{viewModel>/bshowTrmActionChart}">
+										<core:Fragment fragmentName="mis.features.a2a.trm.TaskRiskActionsCharts" type="XML" />
+									</VBox>
+
+									<core:Fragment fragmentName="mis.features.a2a.trm.TaskRiskActionsTable" type="XML" />
+
+									<customData>
+										<core:CustomData key="separator" value="true" writeToDom="true" />
+									</customData>
+								</IconTabFilter>
+							</items>
+						</IconTabBar>
+
+					</IconTabFilter>
+
+					<!-- ACTIONS Table -->
+					<IconTabFilter key="Actions" text="{i18n>generalActions}" visible="{ChangeProperties/AuthDispActions}">
+						<IconTabBar id="IDActionIconTabBar" class="secondLevelTabBar secondLevelRiskTabBar" expandable="false" select="onSubTabSelect" selectedKey="{viewModel>/sSelectedSubTabKey}">
+							<items>
+								<!-- ACTION REGISTER -->
+								<IconTabFilter key="ActionRegister" text="{i18n>actionTabSubTitle}" visible="{ChangeProperties/AuthDispActions}">
+									<core:Fragment fragmentName="mis.features.a2a.main.ActionTable" type="XML" />
+								</IconTabFilter>
+								<!-- Action Live Reports -->
+								<IconTabFilter visible="{= ${ChangeProperties/AuthDispActions} &amp;&amp; ${viewModel>/bVisibleActionLiveReports}}" key="ActionLiveReports" text="{i18n>a2aActionReportViewTitle}">
+									<Reports xmlns="mis.features.dashboards.Actions" id="actionLiveReports"/>
+									<customData>
+										<core:CustomData key="spacer" value="true" writeToDom="true" />
+									</customData>
+								</IconTabFilter>
+							</items>
+						</IconTabBar>
+					</IconTabFilter>
+
+					<!-- INDICATORS -->
+					<!-- <IconTabFilter key="Indicators" text="{i18n>generalIndicators}" visible="{ChangeProperties/AuthDispIndicators}">
+						<core:Fragment fragmentName="mis.features.a2a.main.IndicatorTable" type="XML" />
+					</IconTabFilter> -->
+					<IconTabFilter key="Indicators" text="{i18n>generalIndicators}" visible="{ChangeProperties/AuthDispIndicators}">
+						<IconTabBar class="secondLevelTabBar secondLevelAssuranceTabBar" expandable="false" select="onSubTabSelect" selectedKey="{viewModel>/sSelectedSubTabKey}">
+							<items>
+								<IconTabFilter key="IndicatorList" text="{i18n>indicatorListTitle}">
+									<core:Fragment fragmentName="mis.features.a2a.main.IndicatorTable" type="XML"/>
+								</IconTabFilter>
+								<IconTabFilter key="IndicatorPerformance" text="{i18n>indicatorPerformanceDashboardTitle}" visible="{viewModel>/bIndDashboardPerfTab}">
+									<VBox>
+										<core:Fragment fragmentName="mis.features.dashboards.Indicators.templates.IndChart" type="XML"/>
+										<IndicatorDashboard xmlns="mis.features.dashboards.Indicators" id="indicatorDashboard" class="sapUiTinyMarginBottom" maxIndicators="{overviewSettings>/solutions/A2A/maxIndicators}" modelName="" showCallouts="true" hiddenDataMessage="{= ${viewModel>/bHasHiddenData} === true ? ${i18n>appHiddenDataForOverviewMessage} : '' }"/>
+										<!-- <core:Fragment fragmentName="mis.features.a2a.indicators.templates.Main" type="XML"/> -->
+									</VBox>
+								</IconTabFilter>
+							</items>
+						</IconTabBar>
+					</IconTabFilter>
+
+					<!-- TODO: Remove later : MONITORING REPORTS -->
+					<!--IconTabFilter key="MonitoringReports" text="{i18n>monitoringReportTabText}" visible="{ChangeProperties/AuthDispIndicators}">
+						<core:Fragment fragmentName="mis.features.a2a.main.MonitoringReportsTable" type="XML" />
+					</IconTabFilter-->
+
+					<!-- ASSURANCE -->
+					<IconTabFilter key="Assurance" text="{i18n>assuranceTabTitle}">
+						<IconTabBar class="secondLevelTabBar secondLevelAssuranceTabBar" expandable="false" select="onSubTabSelect" selectedKey="{viewModel>/sSelectedSubTabKey}">
+							<items>
+								<!-- Assurance Activities -->
+								<IconTabFilter key="Activities" text="{i18n>assuranceActivitiesTitle}">
+									<core:Fragment fragmentName="mis.features.a2a.assurance.ActivitiesTable" type="XML" />
+								</IconTabFilter>
+
+								<!-- Assurance Findings -->
+								<IconTabFilter key="Findings" text="{i18n>assuranceFindingsTitle}">
+									<core:Fragment fragmentName="mis.features.a2a.assurance.FindingsTable" type="XML" />
+								</IconTabFilter>
+
+								<!-- Assurance Actions -->
+								<IconTabFilter key="Actions" text="{i18n>assuranceActionsTitle}">
+									<core:Fragment fragmentName="mis.features.a2a.assurance.ActionsTable" type="XML" />
+								</IconTabFilter>
+
+								<!-- Assurance Relation -->
+								<IconTabFilter key="Relations" text="{i18n>assuranceRelations}">
+									<core:Fragment fragmentName="mis.features.a2a.assurance.RelationsTable" type="XML" />
+								</IconTabFilter>
+
+								<!-- Assurance Historical Reports -->
+								<IconTabFilter visible="{viewModel>/bVisibleAssuranceHistoricalReports}" key="HistoricalReports" text="{i18n>assuranceHistoricalReports}">
+									<Reports xmlns="mis.features.dashboards.Assurances.Historical" id="historicalReports"/>
+								</IconTabFilter>
+
+								<!-- Assurance Live Reports -->
+								<IconTabFilter visible="{viewModel>/bVisibleAssuranceLiveReports}" key="LiveReports" text="{i18n>assuranceLiveReports}">
+									<Reports xmlns="mis.features.dashboards.Assurances.Live" id="liveReports"/>
+								</IconTabFilter>
+
+							</items>
+						</IconTabBar>
+					</IconTabFilter>
+
+					<!-- MEETINGS -->
+					<IconTabFilter key="Meetings" text="{i18n>meetingTabTitle}" visible="{ChangeProperties/AuthDispMeetings}">
+						<core:Fragment fragmentName="mis.features.a2a.main.MeetingTable" type="XML" />
+					</IconTabFilter>
+
+				</items>
+			</IconTabBar>
+		</VBox>
+
+		<c:Footer additionalText="{i18n>generalCopyrightText}  - {i18n>misVersion}">
+			<core:Item text="{path: 'RestrictionType', formatter: '._restrictionLevelToText'}" />
+			<core:Item key="{i18n>generalObjectCounter}: " text="{AccessCount/AccessCounter}" />
+		</c:Footer>
+
+	</ScrollContainer>
+
+</mvc:View>

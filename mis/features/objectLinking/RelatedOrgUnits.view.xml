@@ -1,0 +1,45 @@
+<mvc:View 
+	xmlns:l="sap.ui.layout"
+	xmlns:core="sap.ui.core"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:c="mis.common.controls"
+	controllerName="mis.features.objectLinking.RelatedOrgUnits"
+	xmlns="sap.m">
+	<Toolbar design="Transparent" class="sapMListHdrTBar">
+		<Title text="{i18n>actionRelatedOrgUnitsTitleText}" />
+		<ToolbarSpacer />
+		<Button icon="sap-icon://add" 
+				press="onAddPressed" 
+				type="Transparent" 
+				tooltip="{i18n>actionAddRelatedOrgUnitButtonTooltip}" 
+				id="addRelatedActionButton" 
+				enabled="{viewModel>/bCanAddRelated}" 
+				visible="{viewModel>/bAuthEdit}"/>
+	</Toolbar>
+	<List id="relatedOrgUnitsList"
+		growing="true" 
+		growingThreshold="7" 
+		growingScrollToLoad="true" 
+		noDataText="{i18n>actionNoRelatedOrgUnitListNoDataText}" 
+		mode="None">
+		<CustomListItem xmlns= "sap.m" xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc">
+			<FlexBox alignItems="Center" justifyContent="Start">
+				<items>
+					<VBox width="270px" class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom sapUiSmallMarginEnd">
+						<layoutData>
+							<FlexItemData growFactor="1" />
+						</layoutData>
+						<Link text="{OrgName}"
+							href="{ parts: ['OrgID', 'ObjectMISSolutionID'], formatter: '._formatterUrlForOrgUnit' }"
+							wrapping="true" />
+					</VBox>
+					<c:RemoveConfirmationButton 
+						delete="onDeletePressed"
+						message="{i18n>generalRemoveRelatedConfirmation}"
+						enabled="{viewModel>/bEditAllowed}"
+						visible="{viewModel>/bAuthEdit}"/>
+				</items>
+			</FlexBox>
+		</CustomListItem>
+	</List>
+</mvc:View>

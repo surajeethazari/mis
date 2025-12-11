@@ -1,0 +1,86 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" >
+	<Text class="level4Title level4Absolute" 
+		text="{
+			parts: [
+				{path: 'viewModel>TocNumber'},
+				{path: 'viewModel>textObject'},
+				{path: 'viewModel>orgName'}
+			],
+			formatter: '._formatter.assuranceListExportTitle'
+		}"/>
+	<Table items="{viewModel>list}" showNoData="false" showSeparators="None" class="">
+		<columns>
+			<Column vAlign="Middle">
+			<Text text="{i18n>assuranceTitle}" wrapping="false" />
+			</Column>
+			<Column vAlign="Middle" width="8rem">
+				<Text text="{i18n>assuranceRiskCategory}" wrapping="false" />
+			</Column>
+			<Column vAlign="Middle" width="8rem">
+				<Text text="{i18n>assuranceType}" wrapping="false" />
+			</Column>
+			<Column vAlign="Middle" width="5rem">
+				<Text text="{i18n>assuranceStatus}" wrapping="false" />
+			</Column>
+			<Column vAlign="Middle" width="8rem">
+				<Text text="{i18n>assuranceOwner}" wrapping="false" />
+			</Column>
+			<Column vAlign="Middle" width="8rem">
+				<Text text="{i18n>assuranceResponsible}" wrapping="false" />
+			</Column>
+			<Column vAlign="Middle" width="5rem">
+				<Text text="{i18n>assuranceStartDate}" wrapping="false" />
+			</Column>
+			<Column vAlign="Middle" width="5rem">
+				<Text text="{i18n>assuranceDueDate}" wrapping="false" />
+			</Column>
+			<Column vAlign="Middle" width="4rem">
+				<Text text="" wrapping="false" />
+			</Column>
+			<Column vAlign="Middle">
+				<Text text="{i18n>assuranceTag}" wrapping="false" />
+			</Column>
+		</columns>
+		<items>
+			<ColumnListItem type="Active" class="misMobileEnabledTableItem">
+				<cells>
+					<Text text="{viewModel>Subject}"
+						class="sharedOrgUnitPrefixedLink"
+						tooltip="{i18n>assuranceTitle}" />
+					<Text text="{ path: 'viewModel>RiskCategories', formatter: '._formatter.formatterMultipleRiskCategories' }" tooltip="{i18n>assuranceRiskCategory}" />
+					<Text text="{viewModel>ActivityType/Text}" tooltip="{i18n>assuranceType}" />
+					<Text text="{viewModel>Status/Text}" tooltip="{i18n>assuranceStatus}" />
+					<Text text="{viewModel>PersonOwner/FirstName} {viewModel>PersonOwner/LastName}" tooltip="{i18n>generalOwner}" />
+					<Text text="{viewModel>PersonResponsible/FirstName} {viewModel>PersonResponsible/LastName}" tooltip="{i18n>generalResponsible}" />
+					<Text text="{path: 'viewModel>StartDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" tooltip="{i18n>assuranceStartDate}" />
+					<Text text="{path: 'viewModel>DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" tooltip="{i18n>assuranceDueDate}" />
+					<HBox justifyContent="SpaceAround">
+						<Button icon="sap-icon://compare-2"
+							tooltip="{i18n>a2aAssuranceRelatedRisks}"
+							text="{
+								parts: [
+									'viewModel>RelatedRisks',
+									'viewModel>RelatedRiskIssues',
+									'viewModel>RelatedRiskTrm'
+								],
+								formatter: '._formatterCounter'
+							}"
+							type="Transparent"
+							class="relatedObjectButton sapUiTinyMarginRight"/>
+						<Button icon="sap-icon://approvals"
+							tooltip="{i18n>assuranceRelatedFindings}"
+							text="{
+								parts: [
+									'viewModel>RelatedFindings'
+								],
+								formatter: '._formatterCounter'
+							}"
+							type="Transparent"
+							class="relatedObjectButton sapUiTinyMarginRight"/>
+					</HBox>
+					<Text text="{viewModel>Grouping}" tooltip="{i18n>assuranceTag}" />
+				</cells>
+			</ColumnListItem>
+		</items>
+	</Table>
+</core:FragmentDefinition>

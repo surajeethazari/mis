@@ -1,0 +1,5 @@
+/* Shared CSS between all mobile app versions */
+
+body {
+	overflow: hidden; /* TODO: Why is this needed? */
+}

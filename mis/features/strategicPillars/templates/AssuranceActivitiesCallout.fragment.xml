@@ -1,0 +1,47 @@
+<core:FragmentDefinition xmlns="sap.m"
+	xmlns:mis="mis.common.controls"
+	xmlns:l="sap.ui.layout"
+	xmlns:core="sap.ui.core"
+	xmlns:c="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<mis:Callout class="misCallout misRiskRiskIssueCallout" openDelay="1000" beforeOpen="onBeforeCalloutOpen" visible="{display>/bShowCallouts}">
+		<mis:content>			
+			<l:VerticalLayout class="sapUiSmallMargin">		
+				<HBox class="sapUiSmallMarginBottom">
+					<mis:Notifications notificationProperties="{strategicPillarsOverview>NotificationProperties}" />
+					<Text text="{strategicPillarsOverview>ActivityType/Text}" class="sapUiTinyMarginEnd" />					
+					<Text text="{strategicPillarsOverview>Status/Text}" class="sapUiTinyMarginEnd" />											
+				</HBox>		
+
+				<Text text="{strategicPillarsOverview>OwnerName}" class="sapUiTinyMarginBottom" />
+
+                <HBox class="misRelatedActionsHeading">
+					<HBox visible="{= ${strategicPillarsOverview>RelatedFindings}.length === 0}" alignItems="Center">
+						<core:Icon src="sap-icon://warning"	class="misNoAttachedActionNotificationIcon sapUiTinyMarginEnd"/>
+							<Text text="{i18n>assuranceNoRelatedFindingsListNoDataText}"/>
+						</HBox>
+						<Text text="{i18n>assuranceRelatedFindings}" visible="{= ${strategicPillarsOverview>RelatedFindings}.length > 0}" />
+						<Text text="({= ${strategicPillarsOverview>RelatedFindings}.length })" visible="{= ${strategicPillarsOverview>RelatedFindings}.length &lt;= 5 &amp;&amp; ${strategicPillarsOverview>RelatedFindings}.length > 0 }" class="misCount" />
+						<Text text="({= ${strategicPillarsOverview>RelatedFindings}.length > 5 ? '5' : ${strategicPillarsOverview>RelatedFindings}.length }/{= ${strategicPillarsOverview>RelatedFindings}.length })" visible="{= ${strategicPillarsOverview>RelatedFindings}.length > 5}" class="misCount" />
+					</HBox>					
+					<VBox items="{ path: 'strategicPillarsOverview>RelatedFindings'}" class="misRelatedActionsList">
+						<HBox>	
+							<Text text="{strategicPillarsOverview>ObjLinkToFinding/Status/Text}" class="misRelatedFindingsList"/>					
+							<mis:Info
+								icon="{strategicPillarsOverview>ObjLinkToFinding/AssuranceClassification/Icon}"
+								text="{strategicPillarsOverview>ObjLinkToFinding/AssuranceClassification/Classification}"
+								color="{strategicPillarsOverview>ObjLinkToFinding/AssuranceClassification/Color}" class="misRelatedFindingsList"/>								
+							<mis:PrefixedLink
+								linkText="{strategicPillarsOverview>ObjLinkToFinding/Subject}"
+								changeProperties="{strategicPillarsOverview>ObjLinkToFinding/ChangeProperties}"
+								prefix="{parts: ['strategicPillarsOverview>ObjLinkToFinding/OrgID', 'strategicPillarsOverview>ObjLinkToFinding/SharedOrgID', 'strategicPillarsOverview>ObjLinkToFinding/OrgName'], formatter:'._formatter.sharedText' }"
+								prefixSeparator=""
+								class="sharedOrgUnitPrefixedLink"
+								tooltip="{i18n>assuranceTitle}" 
+								press="onFindingItemPress"
+								href="{parts: ['strategicPillarsOverview>ObjLinkToFinding/ID', 'strategicPillarsOverview>ObjLinkToFinding/MISSolutionID', 'strategicPillarsOverview>ObjLinkToFinding/PeriodID'], formatter:'._formatterUrlForFinding'}"/>		
+						</HBox>
+					</VBox>																		
+			</l:VerticalLayout>
+		</mis:content>
+	</mis:Callout>
+</core:FragmentDefinition>

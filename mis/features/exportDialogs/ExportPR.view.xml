@@ -1,0 +1,262 @@
+<mvc:View
+	controllerName="mis.features.exportDialogs.ExportPR"
+	xmlns:l="sap.ui.layout"
+	xmlns:core="sap.ui.core"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:c="mis.common.controls"
+	xmlns:table="sap.ui.table"
+	xmlns="sap.m"
+	width="100%"
+	height="100%">
+
+
+	<IconTabBar  expandable="false"
+				 stretchContentHeight="true"
+				 applyContentPadding="true"
+				 select="onTabSelected"
+				 >
+		<items>
+
+
+			<IconTabFilter
+				key="commentsTable"
+				text="{i18n>generalComments}">
+				<l:FixFlex vertical="true" fixFirst="false">
+					<l:flexContent>
+						<table:Table
+								id="commentTable"
+								selectionMode="MultiToggle"
+								threshold="100000"
+								busyIndicatorDelay="0"
+								enableBusyIndicator="true"
+								visibleRowCountMode="Auto"
+								>
+								<table:columns>
+									<table:Column
+										sortProperty="Summary"
+										filterProperty="Summary">
+										<Label text="{i18n>commentsSummaryLabelText}" />
+										<table:template>
+											<HBox>
+													<Text text="{Summary}" wrapping="false" />
+											</HBox>
+										</table:template>
+									</table:Column>
+									<table:Column
+										sortProperty="ChangedByLastName"
+										filterProperty="ChangedByLastName">
+										<Label text="{i18n>commentsAuthorLabelText}" />
+										<table:template>
+											<HBox>
+													<Text text="{ChangedByFirstName} {ChangedByLastName}" wrapping="false" />
+											</HBox>
+										</table:template>
+									</table:Column>
+									<table:Column
+										sortProperty="ChangedAt"
+										filterProperty="ChangedAt">
+										<Label text="{i18n>generalLastChange}" />
+										<table:template>
+											<Text text="{path: 'ChangedAt', type: 'sap.ui.model.type.DateTime', formatOptions: {style:'short'}}"/>
+										</table:template>
+									</table:Column>
+								</table:columns>
+							</table:Table>
+					</l:flexContent>
+					<l:fixContent>
+						<VBox class="sapUiSmallMarginBegin">
+							<HBox alignItems="Center">
+								<Switch state="{viewModel>/bIncludeDescription4HeaderComment}"/>
+								<Text class="sapUiSmallMarginBegin" text="{i18n>commentsExportIncludeTextText}"/>
+							</HBox>
+							<HBox alignItems="Center" class="sapUiTinyMarginTop">
+								<Button
+									class="misAdditionalButton"
+									text="{i18n>appDownloadAllAttachmentsButtonText}"
+									visible="{viewModel>/bShowDownloadAttachmentsButton}"
+									enabled="{viewModel>/bReadyToExport}"
+									press="_onDownloadAttachments"
+								/>
+								<Text class="sapUiSmallMarginBegin" text="{i18n>appExportPROverviewDialogDownloadDescription}" />
+							</HBox>
+						</VBox>
+					</l:fixContent>
+				</l:FixFlex>
+
+			</IconTabFilter>
+
+			<IconTabFilter
+				key="riskTable"
+				text="{i18n>generalRisksLabel}">
+				<l:FixFlex vertical="true" fixFirst="false">
+					<l:flexContent>
+						<table:Table
+							id="riskTable"
+							threshold="100000"
+							busyIndicatorDelay="0"
+							enableBusyIndicator="true"
+							selectionMode="MultiToggle"
+							>
+							<table:columns>
+								<table:Column
+									sortProperty="Subject"
+									filterProperty="Subject">
+									<Label text="{i18n>generalTitle}" />
+									<table:template>
+										<HBox>
+											<l:VerticalLayout class="linkWithTextPrefix">
+												<Text text="{parts: [{path:'OrgID'}, {path:'OrgName'}], formatter:'._formatterSharedTextObjectIndicator'}"
+													class="sharedOrgUnit" />
+												<Text text="{Subject}" wrapping="false"/>
+											</l:VerticalLayout>
+										</HBox>
+									</table:template>
+								</table:Column>
+								<table:Column width="8rem">
+									<Label text="{i18n>riskPRChartColumnLabel}" />
+									<table:template>
+										<HBox alignItems="Center" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+											<CheckBox enabled="false" tooltip="{i18n>riskChartICheckBoxTooltip}" selected="{ShowOnPlotChartFlag}"/>
+											<Text text="/"/>
+											<CheckBox enabled="false" tooltip="{i18n>riskChartIICheckBoxTooltip}" selected="{ShowOnMatrixChartFlag}"/>
+										</HBox>
+									</table:template>
+								</table:Column>
+							</table:columns>
+						</table:Table>
+					</l:flexContent>
+					<l:fixContent>
+						<VBox class="sapUiSmallMarginBegin">
+							<HBox alignItems="Center">
+								<Switch state="{viewModel>/bIncludeRiskMap}"/>
+								<Text class="sapUiSmallMarginBegin" text="{i18n>appExportRiskIncludeRiskMap}"/>
+							</HBox>
+							<HBox alignItems="Center">
+								<Switch state="{viewModel>/bIncludeRiskSSU}"/>
+								<Text class="sapUiSmallMarginBegin" text="{i18n>appExportRiskIncludeSSUChart}"/>
+							</HBox>
+						</VBox>
+					</l:fixContent>
+				</l:FixFlex>
+
+			</IconTabFilter>
+
+			<IconTabFilter
+				key="actionsTable"
+				text="{i18n>generalActions}">
+				<l:FixFlex vertical="true" fixFirst="false">
+					<l:flexContent>
+						<table:Table
+								id="actionTable"
+								selectionMode="MultiToggle"
+								threshold="100000"
+								busyIndicatorDelay="0"
+								enableBusyIndicator="true"
+								>
+								<table:columns>
+									<table:Column
+										sortProperty="Perspective"
+										filterProperty="Perspective">
+										<Label text="{i18n>generalPerspective}" />
+										<table:template>
+											<Text text="{Perspective}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+										</table:template>
+									</table:Column>
+									<table:Column
+										sortProperty="Subject"
+										filterProperty="Subject">
+										<Label text="{i18n>generalTitle}" />
+										<table:template>
+											<HBox>
+												<l:VerticalLayout class="linkWithTextPrefix">
+													<Text text="{parts: [{path:'OrgID'}, {path:'OrgName'}], formatter:'._formatterSharedTextObjectIndicator'}"
+														class="sharedOrgUnit" />
+													<Text text="{Subject}" wrapping="false" />
+												</l:VerticalLayout>
+											</HBox>
+										</table:template>
+									</table:Column>
+								</table:columns>
+							</table:Table>
+					</l:flexContent>
+					<l:fixContent>
+						<VBox class="sapUiSmallMarginBegin">
+							<HBox alignItems="Center">
+								<Switch state="{viewModel>/bIncludeDescription4Action}"/>
+								<Text class="sapUiSmallMarginBegin" text="{i18n>actionIncludeLonTextActionSummary}"/>
+							</HBox>
+							<HBox alignItems="Center">
+								<Switch state="{viewModel>/bIncludeTasks4Action}"/>
+								<Text class="sapUiSmallMarginBegin" text="{i18n>actionIncludeTasksText}"/>
+							</HBox>
+						</VBox>
+					</l:fixContent>
+				</l:FixFlex>
+
+			</IconTabFilter>
+
+
+			<IconTabFilter
+				key="indicatorTable"
+				text="{i18n>generalIndicators}">
+				<l:FixFlex vertical="true" fixFirst="false">
+					<l:flexContent>
+						<table:Table
+							id="indicatorTable"
+							threshold="100000"
+							busyIndicatorDelay="0"
+							enableBusyIndicator="true"
+							selectionMode="MultiToggle"
+							>
+							<table:columns>
+								<table:Column
+									sortProperty="Perspective"
+									filterProperty="Perspective">
+									<Label text="{i18n>generalPerspective}" />
+									<table:template>
+										<Text text="{Perspective}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+									</table:template>
+								</table:Column>
+								<table:Column
+									sortProperty="SubjectConcatenated"
+									filterProperty="SubjectConcatenated">
+									<Label text="{i18n>generalTitle}" />
+									<table:template>
+										<HBox>
+											<l:VerticalLayout class="linkWithTextPrefix">
+												<Text text="{parts: [{path:'OrgID'}, {path:'OrgName'}], formatter:'._formatterSharedTextObjectIndicator'}"
+													class="sharedOrgUnit" />
+												<Text text="{SubjectConcatenated}" wrapping="false"/>
+											</l:VerticalLayout>
+										</HBox>
+									</table:template>
+								</table:Column>
+							</table:columns>
+						</table:Table>
+					</l:flexContent>
+					<l:fixContent>
+						<VBox class="sapUiSmallMarginBegin">
+							<HBox alignItems="Center">
+								<Switch state="{viewModel>/bIncludeIndicatorOverview}"/>
+								<Text class="sapUiSmallMarginBegin" text="{i18n>generalExportIncludeIndicatorOverview}"/>
+							</HBox>
+							<HBox alignItems="Center">
+								<Switch state="{viewModel>/bIncludeComment4Indicator}"/>
+								<Text class="sapUiSmallMarginBegin" text="{i18n>generalExportRelatedComments}"/>
+							</HBox>
+							<HBox alignItems="Center">
+								<Switch state="{viewModel>/bIncludeDescription4IndicatorComment}"/>
+								<Text class="sapUiSmallMarginBegin" text="{i18n>indicatorExportIncludeTextText}"/>
+							</HBox>
+						</VBox>
+					</l:fixContent>
+				</l:FixFlex>
+
+
+			</IconTabFilter>
+
+		</items>
+	</IconTabBar>
+
+
+</mvc:View>

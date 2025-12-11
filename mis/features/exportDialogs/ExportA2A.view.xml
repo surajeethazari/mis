@@ -1,0 +1,419 @@
+<mvc:View controllerName="mis.features.exportDialogs.ExportA2A"
+	xmlns:l="sap.ui.layout"
+	xmlns:core="sap.ui.core"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:c="mis.common.controls"
+	xmlns:table="sap.ui.table"
+	xmlns="sap.m" width="100%" height="100%">
+	<IconTabBar expandable="false" stretchContentHeight="true" applyContentPadding="true" select="onTabSelected">
+		<items>
+			<IconTabFilter key="strategicObjectiveTable" text="{i18n>generalStrategicObjectives}">
+				<l:FixFlex vertical="true" fixFirst="false">
+					<l:flexContent>
+						<table:Table id="strategicObjectiveTable"  rowSelectionChange="onRowSelect1" threshold="100000" busyIndicatorDelay="0" enableBusyIndicator="true" selectionMode="MultiToggle" visibleRowCountMode="Auto">
+							<table:columns>
+								<table:Column sortProperty="Perspective" filterProperty="Perspective">
+									<Label text="{i18n>generalPerspective}" />
+									<table:template>
+										<Text text="{Perspective}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+									</table:template>
+								</table:Column>
+								<table:Column sortProperty="Subject" filterProperty="Subject">
+									<Label text="{i18n>generalTitle}" />
+									<table:template>
+										<HBox>
+											<l:VerticalLayout class="linkWithTextPrefix">
+												<Text text="{parts: [{path:'OrgID'}, {path:'OrgName'}], formatter:'._formatterSharedTextObjectIndicator'}" class="sharedOrgUnit" />
+												<Text text="{Subject}" wrapping="false"/>
+											</l:VerticalLayout>
+										</HBox>
+									</table:template>
+								</table:Column>
+							</table:columns>
+						</table:Table>
+					</l:flexContent>
+					<l:fixContent>
+						<VBox class="sapUiSmallMarginBegin">
+							<HBox alignItems="Center">
+								<Switch state="{viewModel>/bIncludeOverview}"/>
+								<Text class="sapUiMediumMarginBegin" text="{i18n>appExportOverview}"/>
+							</HBox>
+							<HBox alignItems="Center">
+								<Switch state="{viewModel>/bIncludeStrategicPillar}"/>
+								<Text class="sapUiMediumMarginBegin" text="{i18n>appExportStrategicPillar}"/>
+							</HBox>
+						</VBox>
+					</l:fixContent>
+				</l:FixFlex>
+			</IconTabFilter>
+
+			<IconTabFilter key="riskTable" text="{i18n>generalRisksLabel}">
+				<l:FixFlex vertical="true" fixFirst="false">
+					<l:flexContent>
+						<table:Table id="riskTable" threshold="100000"  rowSelectionChange="onRowSelect1" busyIndicatorDelay="0" enableBusyIndicator="true" selectionMode="MultiToggle">
+							<table:columns>
+								<table:Column width="16rem" sortProperty="Perspective" filterProperty="Perspective">
+									<Label text="{i18n>generalPerspective}" />
+									<table:template>
+										<Text text="{Perspective}"/>
+									</table:template>
+								</table:Column>
+								<table:Column sortProperty="Subject" filterProperty="Subject">
+									<Label text="{i18n>generalTitle}" />
+									<table:template>
+										<HBox>
+											<l:VerticalLayout class="linkWithTextPrefix">
+												<Text text="{parts: [{path:'OrgID'}, {path:'OrgName'}], formatter:'._formatterSharedTextObjectIndicator'}" class="sharedOrgUnit" />
+												<Text text="{Subject}" wrapping="false"/>
+											</l:VerticalLayout>
+										</HBox>
+									</table:template>
+								</table:Column>
+								<table:Column width="8rem">
+									<Label text="{i18n>riskChartColumnLabel}" wrapping="true"/>
+									<table:template>
+										<HBox alignItems="Center" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+											<CheckBox enabled="false" tooltip="{i18n>riskChartICheckBoxTooltip}" selected="{ShowOnPlotChartFlag}"/>
+											<Text text="/"/>
+											<CheckBox enabled="false" tooltip="{i18n>riskChartIICheckBoxTooltip}" selected="{ShowOnMatrixChartFlag}"/>
+										</HBox>
+									</table:template>
+								</table:Column>
+							</table:columns>
+						</table:Table>
+					</l:flexContent>
+					<l:fixContent>
+					<HBox>
+						<VBox class="sapUiSmallMarginBegin sapUiLargeMarginEnd">
+							<HBox alignItems="Center">
+								<Switch class="sapUiSmallMarginEnd" state="{viewModel>/bIncludeOverview}"/>
+								<Text class="sapUiMediumMarginBegin" text="{i18n>appExportOverview}"/>
+							</HBox>
+							<HBox alignItems="Center">
+								<Switch class="sapUiSmallMarginEnd" state="{viewModel>/bIncludeStrategicPillar}"/>
+								<Text class="sapUiMediumMarginBegin" text="{i18n>appExportStrategicPillar}"/>
+							</HBox>
+						</VBox>
+						<VBox class="sapUiLargeMarginBegin sapUiLargeMarginEnd">
+							<HBox alignItems="Center">
+								<Switch class="sapUiSmallMarginEnd" state="{viewModel>/bIncludeRiskMap}"/>
+								<Text class="sapUiMediumMarginBegin" text="{i18n>appExportRiskIncludeRiskMap}"/>
+							</HBox>
+							<HBox alignItems="Center">
+								<Switch class="sapUiSmallMarginEnd" state="{viewModel>/bIncludeRiskSSU}"/>
+								<Text class="sapUiMediumMarginBegin" text="{i18n>appExportRiskIncludeSSUChart}"/>
+							</HBox>							
+						</VBox>
+						<VBox class="sapUiLargeMarginBegin">
+							<HBox alignItems="Center">
+								<Switch class="sapUiSmallMarginEnd" state="{viewModel>/bIncludeRiskBI}"/>
+								<Text class="sapUiMediumMarginBegin" text="{i18n>appExportRiskIncludeBIChart}"/>
+							</HBox>
+						</VBox>
+						</HBox>
+					</l:fixContent>
+				</l:FixFlex>
+			</IconTabFilter>
+
+			<IconTabFilter key="riskIssueTable" text="{i18n>generalExportRiskIssuesTabText}">
+				<l:FixFlex vertical="true" fixFirst="false">
+					<l:flexContent>
+						<table:Table id="riskIssueTable" selectionMode="MultiToggle" rowSelectionChange="onRowSelect1" threshold="100000" busyIndicatorDelay="0" enableBusyIndicator="true">
+							<table:columns>
+								<table:Column sortProperty="Perspective" filterProperty="Perspective">
+									<Label text="{i18n>generalPerspective}" />
+									<table:template>
+										<Text text="{Perspective}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+									</table:template>
+								</table:Column>
+								<table:Column sortProperty="Subject" filterProperty="Subject">
+									<Label text="{i18n>generalTitle}" />
+									<table:template>
+										<HBox>
+											<l:VerticalLayout class="linkWithTextPrefix">
+												<Text text="{parts: [{path:'OrgID'}, {path:'OrgName'}], formatter:'._formatterSharedTextObjectIndicator'}" class="sharedOrgUnit" />
+												<Text text="{Subject}" wrapping="false" />
+											</l:VerticalLayout>
+										</HBox>
+									</table:template>
+								</table:Column>
+							</table:columns>
+						</table:Table>
+					</l:flexContent>
+					<l:fixContent>
+					<HBox>
+						<VBox class="sapUiSmallMarginBegin sapUiLargeMarginEnd">
+							<HBox alignItems="Center">
+								<Switch state="{viewModel>/bIncludeOverview}"/>
+								<Text class="sapUiMediumMarginBegin" text="{i18n>appExportOverview}"/>
+							</HBox>
+							<HBox alignItems="Center">
+								<Switch state="{viewModel>/bIncludeStrategicPillar}"/>
+								<Text class="sapUiMediumMarginBegin" text="{i18n>appExportStrategicPillar}"/>
+							</HBox>
+						</VBox>
+						<VBox class="sapUiLargeMarginBegin">							
+							<HBox alignItems="Center">
+								<Switch state="{viewModel>/bIncludeRiskIssueRadar}"/>
+								<Text class="sapUiMediumMarginBegin" text="{i18n>appExportRiskIncludeRiskRadar}"/>
+							</HBox>
+						</VBox>
+						</HBox>
+					</l:fixContent>
+				</l:FixFlex>
+			</IconTabFilter>
+			
+			<IconTabFilter key="riskTrmTable" text="{i18n>trmTabSubTitle}">
+				<l:FixFlex vertical="true" fixFirst="false">
+					<l:flexContent>
+						<table:Table id="riskTrmTable" selectionMode="MultiToggle" rowSelectionChange="onRowSelect1" threshold="100000" busyIndicatorDelay="0" enableBusyIndicator="true">
+							<table:columns>
+								<table:Column sortProperty="Perspective" filterProperty="Perspective">
+									<Label text="{i18n>generalPerspective}" />
+									<table:template>
+										<Text text="{Perspective}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+									</table:template>
+								</table:Column>
+								<table:Column sortProperty="Subject" filterProperty="Subject">
+									<Label text="{i18n>generalTitle}" />
+									<table:template>
+										<HBox>
+											<l:VerticalLayout class="linkWithTextPrefix">
+												<Text text="{parts: [{path:'OrgID'}, {path:'OrgName'}], formatter:'._formatterSharedTextObjectIndicator'}" class="sharedOrgUnit" />
+												<Text text="{Subject}" wrapping="false" />
+											</l:VerticalLayout>
+										</HBox>
+									</table:template>
+								</table:Column>
+							</table:columns>
+						</table:Table>
+					</l:flexContent>
+					<l:fixContent>
+					<HBox>
+						<VBox class="sapUiSmallMarginBegin sapUiLargeMarginEnd">						
+							<HBox alignItems="Center">
+								<Switch state="{viewModel>/bIncludeOverview}"/>
+								<Text class="sapUiMediumMarginBegin" text="{i18n>appExportOverview}"/>
+							</HBox>
+							<HBox alignItems="Center">
+								<Switch state="{viewModel>/bIncludeStrategicPillar}"/>
+								<Text class="sapUiMediumMarginBegin" text="{i18n>appExportStrategicPillar}"/>
+							</HBox>
+							</VBox>
+							<VBox class="sapUiLargeMarginBegin sapUiLargeMarginEnd">	
+							<HBox alignItems="Center">
+								<Switch state="{viewModel>/bIncludeRiskTrm}"/>
+								<Text class="sapUiMediumMarginBegin" text="{i18n>appExportRiskIncludeRiskTrm}"/>
+							</HBox>
+						</VBox>
+						</HBox>
+					</l:fixContent>
+				</l:FixFlex>
+			</IconTabFilter>
+
+			<IconTabFilter key="actionsTable" text="{i18n>generalActions}">
+				<l:FixFlex vertical="true" fixFirst="false">
+					<l:flexContent>
+						<table:Table id="actionsTable" selectionMode="MultiToggle"  rowSelectionChange="onRowSelect1" threshold="100000" busyIndicatorDelay="0" enableBusyIndicator="true">
+							<table:columns>
+								<table:Column sortProperty="Perspective" filterProperty="Perspective">
+									<Label text="{i18n>generalPerspective}" />
+									<table:template>
+										<Text text="{Perspective}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+									</table:template>
+								</table:Column>
+								<table:Column sortProperty="Subject" filterProperty="Subject">
+									<Label text="{i18n>generalTitle}" />
+									<table:template>
+										<HBox>
+											<l:VerticalLayout class="linkWithTextPrefix">
+												<Text text="{parts: [{path:'OrgID'}, {path:'OrgName'}], formatter:'._formatterSharedTextObjectIndicator'}" class="sharedOrgUnit" />
+												<Text text="{Subject}" wrapping="false" />
+											</l:VerticalLayout>
+										</HBox>
+									</table:template>
+								</table:Column>
+							</table:columns>
+						</table:Table>
+					</l:flexContent>
+					<l:fixContent>
+					<HBox>
+						<VBox class="sapUiSmallMarginBegin sapUiLargeMarginEnd">	
+							<HBox alignItems="Center">
+								<Switch state="{viewModel>/bIncludeOverview}"/>
+								<Text class="sapUiMediumMarginBegin" text="{i18n>appExportOverview}"/>
+							</HBox>
+							<HBox alignItems="Center">
+								<Switch state="{viewModel>/bIncludeStrategicPillar}"/>
+								<Text class="sapUiMediumMarginBegin" text="{i18n>appExportStrategicPillar}"/>
+							</HBox>
+							</VBox>
+							<VBox class="sapUiLargeMarginBegin sapUiLargeMarginEnd">
+								<HBox alignItems="Center">
+								<Switch state="{viewModel>/bIncludeDescription4Action}"/>
+								<Text class="sapUiMediumMarginBegin" text="{i18n>actionIncludeLonTextActionSummary}"/>
+							</HBox>
+							<HBox alignItems="Center">
+								<Switch state="{viewModel>/bIncludePurpose4Action}"/>
+								<Text class="sapUiMediumMarginBegin" text="{i18n>actionIncludePurposeDesired}"/>
+							</HBox>
+							</VBox>
+							<VBox class="sapUiLargeMarginBegin sapUiLargeMarginEnd">	
+							<HBox alignItems="Center">
+								<Switch state="{viewModel>/bIncludeDescribe4Action}"/>
+								<Text class="sapUiMediumMarginBegin" text="{i18n>actionIncludeDescribeAction}"/>
+							</HBox>
+							<HBox alignItems="Center">
+								<Switch state="{viewModel>/bIncludeTasks4Action}"/>
+								<Text class="sapUiMediumMarginBegin" text="{i18n>actionIncludeTasksText}"/>
+							</HBox>
+						</VBox>
+						</HBox>
+					</l:fixContent>
+				</l:FixFlex>
+			</IconTabFilter>
+
+			<IconTabFilter key="indicatorTable" text="{i18n>generalIndicators}">
+				<l:FixFlex vertical="true" fixFirst="false">
+					<l:flexContent>
+						<table:Table id="indicatorTable" threshold="100000" busyIndicatorDelay="0"  rowSelectionChange="onRowSelect1" enableBusyIndicator="true" selectionMode="MultiToggle">
+							<table:columns>
+								<table:Column sortProperty="Perspective" filterProperty="Perspective">
+									<Label text="{i18n>generalPerspective}" />
+									<table:template>
+										<Text text="{Perspective}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+									</table:template>
+								</table:Column>
+								<table:Column sortProperty="SubjectConcatenated" filterProperty="SubjectConcatenated">
+									<Label text="{i18n>generalTitle}" />
+									<table:template>
+										<HBox>
+											<l:VerticalLayout class="linkWithTextPrefix">
+												<Text text="{parts: [{path:'OrgID'}, {path:'OrgName'}], formatter:'._formatterSharedTextObjectIndicator'}" class="sharedOrgUnit" />
+												<Text text="{SubjectConcatenated}" wrapping="false"/>
+											</l:VerticalLayout>
+										</HBox>
+									</table:template>
+								</table:Column>
+							</table:columns>
+						</table:Table>
+					</l:flexContent>
+					<l:fixContent>
+					<HBox>
+						<VBox class="sapUiSmallMarginBegin sapUiLargeMarginEnd">							
+							<HBox alignItems="Center">
+								<Switch state="{viewModel>/bIncludeOverview}"/>
+								<Text class="sapUiMediumMarginBegin" text="{i18n>appExportOverview}"/>
+							</HBox>
+							<HBox alignItems="Center">
+								<Switch state="{viewModel>/bIncludeStrategicPillar}"/>
+								<Text class="sapUiMediumMarginBegin" text="{i18n>appExportStrategicPillar}"/>
+							</HBox>
+							</VBox>
+							<VBox class="sapUiLargeMarginBegin sapUiLargeMarginEnd">	
+							<HBox alignItems="Center">
+								<Switch state="{viewModel>/bIncludeComment4Indicator}"/>
+								<Text class="sapUiMediumMarginBegin" text="{i18n>generalExportRelatedComments}"/>
+							</HBox>
+							<HBox alignItems="Center">
+								<Switch state="{viewModel>/bIncludeDescription4IndicatorComment}"/>
+								<Text class="sapUiMediumMarginBegin" text="{i18n>indicatorExportIncludeTextText}"/>
+							</HBox>
+						</VBox>
+						</HBox>
+					</l:fixContent>
+				</l:FixFlex>
+			</IconTabFilter>
+			<IconTabFilter key="Activities" text="{i18n>generalExportActivityTabText}">
+				<l:FixFlex vertical="true" fixFirst="false">
+					<l:flexContent>
+						<table:Table id="activityTable" threshold="100000" busyIndicatorDelay="0"  rowSelectionChange="onRowSelect1" enableBusyIndicator="true" selectionMode="MultiToggle">
+							<table:columns>
+								<table:Column sortProperty="StrategicPillar" filterProperty="StrategicPillar">
+									<Label text="{i18n>generalStrategicPillars}" />
+									<table:template>
+										<Text text="{StrategicPillar}"/>
+									</table:template>
+								</table:Column>
+								<table:Column >
+									<Label text="{i18n>generalTitle}" />
+									<table:template>
+										<Text text="{Subject}"/>
+									</table:template>
+								</table:Column>
+							</table:columns>
+						</table:Table>
+					</l:flexContent>
+					<l:fixContent>
+						<VBox class="sapUiSmallMarginBegin">
+							<HBox alignItems="Center">
+								<Switch state="{viewModel>/bIncludeOverview}"/>
+								<Text class="sapUiMediumMarginBegin" text="{i18n>appExportOverview}"/>
+							</HBox>
+							<HBox alignItems="Center">
+								<Switch state="{viewModel>/bIncludeStrategicPillar}"/>
+								<Text class="sapUiMediumMarginBegin" text="{i18n>appExportStrategicPillar}"/>
+							</HBox>
+						</VBox>
+					</l:fixContent>
+				</l:FixFlex>
+			</IconTabFilter>
+			<IconTabFilter key="Finding" text="{i18n>generalExportFindingTabText}">
+				<l:FixFlex vertical="true" fixFirst="false">
+					<l:flexContent>
+						<table:Table id="findingTable" threshold="100000" busyIndicatorDelay="0"  rowSelectionChange="onRowSelect1" enableBusyIndicator="true" selectionMode="MultiToggle">
+							<table:columns>
+								<table:Column sortProperty="OrgName" filterProperty="OrgName">
+									<Label text="{i18n>generalOrganizationalUnit}" />
+									<table:template>
+										<Text text="{SharedOrgName}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+									</table:template>
+								</table:Column>
+								<table:Column sortProperty="Subject" filterProperty="Subject">
+									<Label text="{i18n>generalTitle}" />
+									<table:template>
+										<HBox>
+											<l:VerticalLayout class="linkWithTextPrefix">
+												<Text text="{parts: ['OrgID', 'SharedOrgID', 'OrgName'], formatter:'._formatter.sharedText'}" class="sharedOrgUnit" />
+												<Text text="{Subject}" wrapping="false"/>
+											</l:VerticalLayout>
+										</HBox>
+									</table:template>
+								</table:Column>
+							</table:columns>
+						</table:Table>
+					</l:flexContent>
+					<l:fixContent>
+						<VBox class="sapUiSmallMarginBegin">
+							<HBox alignItems="Center">
+								<Switch state="{viewModel>/bIncludeOverview}"/>
+								<Text class="sapUiMediumMarginBegin" text="{i18n>appExportOverview}"/>
+							</HBox>
+							<HBox alignItems="Center">
+								<Switch state="{viewModel>/bIncludeStrategicPillar}"/>
+								<Text class="sapUiMediumMarginBegin" text="{i18n>appExportStrategicPillar}"/>
+							</HBox>
+						</VBox>
+					</l:fixContent>
+				</l:FixFlex>
+			</IconTabFilter>		
+			<IconTabFilter key="ActivitiesComplete" text="{i18n>generalExportAssuranceCompleteTabText}">
+				<l:FixFlex vertical="true" fixFirst="false">
+					<l:flexContent>
+						<table:Table id="activityCTable" threshold="100000" busyIndicatorDelay="0" enableBusyIndicator="true" selectionMode="Single"
+								rowSelectionChange="onRowSelect">
+							<table:columns>
+								<table:Column sortProperty="Subject" filterProperty="Subject">
+									<Label text="{i18n>generalTitle}" />
+									<table:template>
+										<Text text="{Subject}"/>
+									</table:template>
+								</table:Column>
+							</table:columns>
+						</table:Table>
+					</l:flexContent>					
+				</l:FixFlex>
+			</IconTabFilter>			
+		</items>
+	</IconTabBar>
+</mvc:View>

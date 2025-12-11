@@ -1,0 +1,30 @@
+<CustomListItem xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:c="mis.common.controls">
+	<HBox>
+
+	<core:Icon width="1em"
+			src="{path: 'overview>TrendID', formatter: '._formatterRiskTrendIDToIcon'}"
+			color="{path: 'overview>TrendID', formatter: '._formatRiskTrendIDToIconColor'}"
+			class="misRiskTrendIconOverview sapUiTinyMarginEnd"
+			visible="{= ${overview>TrendID} > 0  }"
+			tooltip="{overview>Trend}"
+			/>
+
+	<c:PrefixedLink
+		createdDate="{path: 'overview>CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+		createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+		changedTooltip="{i18n>textObjectNotificationRiskRiskIssueChangedTooltip}"
+		notificationProperties="{overview>NotificationProperties}"
+		changeProperties="{overview>ChangeProperties}"
+		width="100%"
+		prefix="{parts: [{path:'overview>OrgID'}, {path:'overview>OrgName'}, {path:'overview>SharedOrgID'}], formatter:'._formatterSharedTextObjectIndicator'}"
+		class="sharedOrgUnitPrefixedLink"
+		prefixSeparator=" "
+		linkText="{overview>Subject}"
+		href="{parts: ['overview>ID', 'overview>RiskType', 'overview>PeriodID'], formatter:'._formatterUrlForRiskRiskIssue'}"
+		wrapping="true">
+		<c:tooltip>
+			<core:Fragment fragmentName="mis.features.overview.templates.RiskRiskIssueCallout" type="XML" />
+		</c:tooltip>
+	</c:PrefixedLink>
+	</HBox>
+</CustomListItem>

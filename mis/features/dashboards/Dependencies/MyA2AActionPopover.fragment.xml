@@ -1,0 +1,55 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:viz="sap.viz.ui5.controls" xmlns:ui="sap.ui.table" xmlns:c="mis.common.controls">
+	<VBox>
+		 <Toolbar design="Transparent" class="sapMListHdrTBar">
+			<Title text="{i18n>myAssuuranceActions}" />
+		</Toolbar> 
+		<List 
+			growing="false"
+			busyIndicatorDelay="0"
+			noDataText=" "
+			mode="None" items="{path: '/'}">
+			<CustomListItem >
+				<FlexBox alignItems="Center" justifyContent="Start">
+					<items>
+						<VBox width="270px" class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom sapUiSmallMarginEnd">
+							<layoutData>
+								<FlexItemData growFactor="1" />
+							</layoutData>
+
+							<!-- Show a Link (including notifications), but do not react on clicking for published actions -->
+							<c:PopoverTitleLink
+								createdDate="{path: 'CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+								dueDate="{path: 'DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+								createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+								dueDateTooltip="{i18n>textObjectNotificationDueTooltip}"
+								notificationProperties="{NotificationProperties}"
+								changeProperties="{ChangeProperties}"
+								class="sharedOrgUnitPrefixedLink"
+								linkText="{Subject}"
+								href="{parts: [ 'ID', 'MISSolutionID', 'PeriodID'], formatter:'._formatterUrlForAction'}"
+								tooltip="{i18n>generalTitle}"
+								wrapping="true"
+								press="onActionTitlePressed"/>
+
+							<HBox visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+								<Text text="{Status}" tooltip="{i18n>generalStatus}" />
+								<Text text="/" class="sapUiTinyMarginBegin sapUiTinyMarginEnd" />
+								<c:Info text="{Outcome}" icon="{OutcomeIcon}" color="{OutcomeColor}" tooltip="{i18n>generalOutcome}" />
+							</HBox>
+
+							<Text text="{path: 'DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true}}" tooltip="{i18n>generalDueDate}"
+									visible="{= ${DueDate} !== null &amp;&amp; ${ChangeProperties/AuthOnlyTitleDisplay} === false}"/>
+
+							<HBox visible="{=  ${ChangeProperties/AuthOnlyTitleDisplay} === false}">
+								<Text text="{ path: 'PersonResponsibles/results', formatter: '._formatterMultiplePeople' }" tooltip="{i18n>generalResponsible}" />
+								<Text text="/" class="sapUiTinyMarginBegin sapUiTinyMarginEnd" />
+								<Text text="{OrgName}" tooltip="{i18n>generalOrganizationalUnit}" />
+							</HBox>
+							<Text text="{i18n>generalLastChange}: {path: 'ChangedAt', type: 'sap.ui.model.type.DateTime', formatOptions: {style:'short'}} · {ChangedByFirstName} {ChangedByLastName}" />
+						</VBox>
+					</items>
+				</FlexBox>
+			</CustomListItem>
+		</List>
+	</VBox>
+</core:FragmentDefinition>

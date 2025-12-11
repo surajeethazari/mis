@@ -1,0 +1,129 @@
+<core:FragmentDefinition xmlns="sap.m"
+	xmlns:mis="mis.common.controls"
+	xmlns:l="sap.ui.layout"
+	xmlns:core="sap.ui.core"
+	xmlns:c="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<mis:Callout class="misCallout misRiskRiskIssueCallout" openDelay="1000" beforeOpen="onBeforeCalloutOpen" visible="{display>/bShowCallouts}">
+		<mis:content>
+			<l:VerticalLayout>
+				<l:VerticalLayout class="sapUiSmallMargin" visible="{= ${overview>RiskType} === 'RI'}">
+					<Text text="{i18n>riskIssueCalloutTitle}" class="sapUiTinyMarginBottom" />
+					<Text text="Status: {overview>Status}" class="sapUiTinyMarginBottom"/>
+					<core:HTML content="&lt;div class=&quot;misRiskIssueChartPopupDesc&quot;&gt;{overview>Description}&lt;/div&gt;" />
+					<HBox class="misRelatedActionsHeading" alignItems="Center">
+						<core:Icon src="sap-icon://warning"
+								class="misNoAttachedActionNotificationIcon sapUiTinyMarginEnd"
+								visible="{= ${overview>RelatedActions}.length === 0}"
+								/>
+						<Text text="{i18n>textObjectNotificationRiskNoRelatedActionShortTooltip}" visible="{= ${overview>RelatedActions}.length === 0}" />
+						<Text text="{i18n>generalRelatedActions}" visible="{= ${overview>RelatedActions}.length > 0}" />
+						<Text text="({= ${overview>RelatedActions}.length })" visible="{= ${overview>RelatedActions}.length &lt;= 5 &amp;&amp; ${overview>RelatedActions}.length > 0 }" class="misCount" />
+						<Text text="({= ${overview>RelatedActions}.length > 5 ? '5' : ${overview>RelatedActions}.length }/{= ${overview>RelatedActions}.length })" visible="{= ${overview>RelatedActions}.length > 5}" class="misCount" />
+					</HBox>
+					<VBox items="{ path: 'overview>RelatedActions', length: 5 }" class="misRelatedActionsList">
+
+						<mis:PrefixedLink
+							createdDate="{path: 'overview>ObjLinkToAction/CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+							dueDate="{path: 'overview>ObjLinkToAction/DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+							createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+							dueDateTooltip="{i18n>textObjectNotificationDueTooltip}"
+							notificationProperties="{overview>ObjLinkToAction/NotificationProperties}"
+							changeProperties="{overview>ObjLinkToAction/ChangeProperties}"
+							class="sharedOrgUnitPrefixedLink"
+							linkText="{overview>ObjLinkToAction/Subject}"
+							href="{path: 'overview>ObjLinkToAction/ID', formatter:'._formatterUrlForAction'}"
+							target="_blank"
+							wrapping="true" />
+					</VBox>
+				</l:VerticalLayout>
+
+
+
+
+				<l:VerticalLayout class="sapUiSmallMargin" visible="{= ${overview>RiskType} === 'R'}">
+					<Text text="{i18n>riskCalloutTitle}" />
+					<Text text="Status: {overview>Status}" class="sapUiTinyMarginBottom"/>
+					<mis:RiskImpactTable risk="{overview>}" />
+
+					<HBox class="misRelatedActionsHeading">
+						<HBox visible="{= ${overview>RelatedActions}.length === 0}" alignItems="Center">
+							<core:Icon src="sap-icon://warning"
+								class="misNoAttachedActionNotificationIcon sapUiTinyMarginEnd"
+								/>
+							<Text text="{i18n>textObjectNotificationRiskNoRelatedActionShortTooltip}"/>
+						</HBox>
+						<Text text="{i18n>generalRelatedActions}" visible="{= ${overview>RelatedActions}.length > 0}" />
+						<Text text="({= ${overview>RelatedActions}.length })" visible="{= ${overview>RelatedActions}.length &lt;= 5 &amp;&amp; ${overview>RelatedActions}.length > 0 }" class="misCount" />
+						<Text text="({= ${overview>RelatedActions}.length > 5 ? '5' : ${overview>RelatedActions}.length }/{= ${overview>RelatedActions}.length })" visible="{= ${overview>RelatedActions}.length > 5}" class="misCount" />
+					</HBox>
+					<VBox items="{ path: 'overview>RelatedActions', length: 5 }" class="misRelatedActionsList">
+
+						<!-- <Link href="{path: 'overview>ObjLinkToAction/ID', formatter:'._formatterUrlForAction'}"
+							text="{overview>ObjLinkToAction/Subject}"
+							target="_blank"
+							textAlign="Begin"
+							wrapping="true" /> -->
+
+						<mis:PrefixedLink
+							createdDate="{path: 'overview>ObjLinkToAction/CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+							dueDate="{path: 'overview>ObjLinkToAction/DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+							createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+							dueDateTooltip="{i18n>textObjectNotificationDueTooltip}"
+							notificationProperties="{overview>ObjLinkToAction/NotificationProperties}"
+							changeProperties="{overview>ObjLinkToAction/ChangeProperties}"
+							class="sharedOrgUnitPrefixedLink"
+							linkText="{overview>ObjLinkToAction/Subject}"
+							href="{path: 'overview>ObjLinkToAction/ID', formatter:'._formatterUrlForAction'}"
+							target="_blank"
+							wrapping="true" />
+
+						<!-- href target -->
+					</VBox>
+
+				</l:VerticalLayout>
+				
+				<l:VerticalLayout class="sapUiSmallMargin" visible="{= ${overview>RiskType} === 'TR'}">
+					<Text text="{i18n>riskTRMCalloutTitle}" />
+					<Text text="Status: {overview>Status}" class="sapUiTinyMarginBottom"/>
+					<mis:TrmImpactTable risk="{overview>}" />
+
+					<HBox class="misRelatedActionsHeading">
+						<HBox visible="{= ${overview>RelatedActions}.length === 0}" alignItems="Center">
+							<core:Icon src="sap-icon://warning"
+								class="misNoAttachedActionNotificationIcon sapUiTinyMarginEnd"
+								/>
+							<Text text="{i18n>textObjectNotificationRiskNoRelatedActionShortTooltip}"/>
+						</HBox>
+						<Text text="{i18n>generalRelatedActions}" visible="{= ${overview>RelatedActions}.length > 0}" />
+						<Text text="({= ${overview>RelatedActions}.length })" visible="{= ${overview>RelatedActions}.length &lt;= 5 &amp;&amp; ${overview>RelatedActions}.length > 0 }" class="misCount" />
+						<Text text="({= ${overview>RelatedActions}.length > 5 ? '5' : ${overview>RelatedActions}.length }/{= ${overview>RelatedActions}.length })" visible="{= ${overview>RelatedActions}.length > 5}" class="misCount" />
+					</HBox>
+					<VBox items="{ path: 'overview>RelatedActions', length: 5 }" class="misRelatedActionsList">
+
+						<!-- <Link href="{path: 'overview>ObjLinkToAction/ID', formatter:'._formatterUrlForAction'}"
+							text="{overview>ObjLinkToAction/Subject}"
+							target="_blank"
+							textAlign="Begin"
+							wrapping="true" /> -->
+
+						<mis:PrefixedLink
+							createdDate="{path: 'overview>ObjLinkToAction/CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+							dueDate="{path: 'overview>ObjLinkToAction/DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+							createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+							dueDateTooltip="{i18n>textObjectNotificationDueTooltip}"
+							notificationProperties="{overview>ObjLinkToAction/NotificationProperties}"
+							changeProperties="{overview>ObjLinkToAction/ChangeProperties}"
+							class="sharedOrgUnitPrefixedLink"
+							linkText="{overview>ObjLinkToAction/Subject}"
+							href="{path: 'overview>ObjLinkToAction/ID', formatter:'._formatterUrlForAction'}"
+							target="_blank"
+							wrapping="true" />
+
+						<!-- href target -->
+					</VBox>
+
+				</l:VerticalLayout>
+			</l:VerticalLayout>
+		</mis:content>
+	</mis:Callout>
+</core:FragmentDefinition>

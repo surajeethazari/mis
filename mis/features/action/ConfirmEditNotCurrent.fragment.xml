@@ -1,0 +1,8 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<VBox justifyContent="SpaceBetween">
+		<Text width="100%" text="{i18n>actionConfirmEditOldVersionText}" />
+		<HBox justifyContent="End">
+			<Link text="{i18n>actionConfirmEditOldVersionLink}" href="{ path: 'i18n>dummy', formatter: '.getLatestVersionLink' }" target="_blank" class="misLink" />
+		</HBox>
+	</VBox>
+</core:FragmentDefinition>

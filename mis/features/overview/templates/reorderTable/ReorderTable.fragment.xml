@@ -1,0 +1,20 @@
+<mis:DragAndDropTable
+	xmlns="sap.m"
+	xmlns:mis="mis.common.controls"
+	xmlns:core="sap.ui.core"
+	reorder="onReorderDialogDragDrop">
+	<mis:columns>
+		<Column>
+			<!-- TODO: i18n -->
+			<Text text="Title" />
+		</Column>
+		<Column width="3rem">
+			<!-- TODO: i18n -->
+			<Text text="Visible" />
+		</Column>
+		<Column width="8rem" hAlign="End">
+			<!-- TODO: i18n -->
+			<Text text="Overview" />
+		</Column>
+	</mis:columns>
+</mis:DragAndDropTable>

@@ -1,0 +1,128 @@
+<mis:QuickEditTable xmlns="sap.m"
+	xmlns:c="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:l="sap.ui.layout"
+	xmlns:u="sap.ui.core.util"
+	xmlns:core="sap.ui.core"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" id="assuranceRelationsTable" class="misRelationTable" allowCreate="false" enableCreate="false" allowEdit="false" enableEdit="false" fixedLayout="true" showSortingIndicator="true" defaultSorter="Subject" growing="true" growingScrollToLoad="true" growingThreshold="30" busyIndicatorDelay="0" optimizations="1" pressLink="onCreateLink" allowHTMLExport="true" pressHTMLExport="onHtmlAssuExport">
+	<mis:viewSettingsDialog>
+		<core:Fragment fragmentName="mis.features.a2a.assurance.RelationsTableViewSettings" type="XML" />
+	</mis:viewSettingsDialog>
+	<mis:columns>
+		<Column hAlign="Left" width="6rem" custom:sortKey="Subject">
+			<Text text="{i18n>assuranceRelationActivityTitle}" tooltip="{i18n>assuranceRelationActivityTitle}" wrapping="true" class="misColumnRequired" />
+		</Column>
+		<Column hAlign="Left" width="4rem" custom:sortKey="Status/ID">
+			<Text text="{i18n>activityRelationStatus}" tooltip="{i18n>activityRelationStatus}" />
+		</Column>
+		<Column id="relationSharedTo" hAlign="Begin" width="4rem">
+			<Text text="{i18n>generalSharedTo}" tooltip="{i18n>generalSharedTo}" wrapping="true"/>
+		</Column>
+		<Column hAlign="Left" width="5rem">
+			<Text text="{i18n>findingRelationOrgUnit}" tooltip="{i18n>findingRelationOrgUnit}" />
+		</Column>
+		<Column hAlign="Left" width="5rem">
+			<Text text="{i18n>assuranceFindingPersonResponsible}" tooltip="{i18n>assuranceFindingPersonResponsible}" />
+		</Column>
+		<Column hAlign="Left" width="7rem">
+			<Text text="{i18n>relationFinidngTitle}" tooltip="{i18n>relationFinidngTitle}" wrapping="true" />
+		</Column>
+		<Column hAlign="Left" width="4rem">
+			<Text text="{i18n>assuranceActionsClassification}" tooltip="{i18n>assuranceActionsClassification}" wrapping="true" />
+		</Column>
+		<Column hAlign="Left" width="4rem">
+			<Text text="{i18n>assuranceFindingStatus}" tooltip="{i18n>assuranceFindingStatus}" />
+		</Column>
+		<Column hAlign="Left" width="4rem">
+			<Text text="{i18n>navigationAssuranceActionsTitle}" tooltip="{i18n>navigationAssuranceActionsTitle}" wrapping="true" />
+		</Column>
+	</mis:columns>
+	<mis:displayTemplate>
+		<ColumnListItem class="sapUiSizeCompact">
+			<cells>
+
+				<mis:PrefixedLink linkText="{Subject}" changeProperties="{ChangeProperties}" notificationProperties="{NotificationProperties}" createdDate="{path: 'CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" dueDate="{path: 'DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}" dueDateTooltip="{i18n>textObjectNotificationDueTooltip}" changedTooltip="" prefix="{parts: ['OrgID', 'SharedOrgID', 'OrgName'], formatter:'._formatter.sharedText' }" prefixSeparator="" href="{path:'ID', formatter:'._formatterUrlForActvity'}" class="sharedOrgUnitPrefixedLink" wrapping="true" tooltip="{i18n>assuranceTitle}" />
+
+				<Text text="{Status/Text}" tooltip="{Status/Text}" />
+
+				<!--Shared To button-->
+				<Button icon="sap-icon://share-2" tooltip="{i18n>generalSharedTo}" text="{= ${Shares}.length === 0 ? '&#160;' : ${Shares}.length }" type="Transparent" class="relatedObjectButton sapUiTinyMarginRight" press="onShowSharedToOrgUnit"/>
+
+				<!-- Assurance Finding -->
+				<VBox items="{path: 'RelatedFindings', templateShareable: false}" class="misAssuranceRelation">
+					<FlexBox direction="Row" alignItems="Start" justifyContent="Start" class="">
+
+						<FlexBox direction="Column" class="sapUiTinyMarginEnd  textObject-assuranceActionsLayout">
+							<layoutData>
+								<FlexItemData growFactor="1" minWidth="0"/>
+							</layoutData>
+							<Text text="{ObjLinkToFinding/OrgName}" tooltip="{i18n>generalOrganizationalUnit}" />
+						</FlexBox>
+					</FlexBox>
+				</VBox>
+
+				<VBox items="{path: 'RelatedFindings', templateShareable: false}" class="misAssuranceRelation">
+					<FlexBox direction="Row" alignItems="Start" justifyContent="Start" class="">
+
+						<FlexBox direction="Column" class="sapUiTinyMarginEnd  textObject-assuranceActionsLayout">
+							<layoutData>
+								<FlexItemData growFactor="1" minWidth="0"/>
+							</layoutData>
+							<Text text="{path: 'ObjLinkToFinding/PersonResponsibles', formatter: '._formatterMultiplePeople'}" tooltip="{path: 'ObjLinkToFinding/PersonResponsibles', formatter: '._formatterMultiplePeople'}" wrapping="false" />
+						</FlexBox>
+					</FlexBox>
+				</VBox>
+
+				<VBox items="{path: 'RelatedFindings', templateShareable: false}" class="misAssuranceRelation">
+					<FlexBox direction="Row" alignItems="Start" justifyContent="Start" class="">
+
+						<FlexBox direction="Column" class="sapUiTinyMarginEnd  textObject-assuranceActionsLayout">
+							<layoutData>
+								<FlexItemData growFactor="1" minWidth="0"/>
+							</layoutData>
+							<mis:PrefixedLink linkText="{ObjLinkToFinding/Subject}" createdDate="{path: 'ObjLinkToFinding/CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" dueDate="{path: 'ObjLinkToFinding/DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}" dueDateTooltip="{i18n>textObjectNotificationDueTooltip}" changedTooltip="" notificationProperties="{ObjLinkToFinding/NotificationProperties}" changeProperties="{ObjLinkToFinding/ChangeProperties}" prefix="{parts: ['ObjLinkToFinding/OrgID', 'ObjLinkToFinding/SharedOrgID', 'ObjLinkToFinding/OrgName'], formatter:'._formatter.sharedText' }" prefixSeparator="" href="{parts: ['ObjLinkToFinding/ID', 'ObjLinkToFinding/MISSolutionID', 'ObjLinkToFinding/PeriodID'], formatter:'._formatterUrlForFindingFromAssurance'}" class="sharedOrgUnitPrefixedLink" wrapping="true" tooltip="{i18n>relationFinidngTitle}" />
+						</FlexBox>
+					</FlexBox>
+				</VBox>
+
+				<VBox items="{path: 'RelatedFindings', templateShareable: false}" class="misAssuranceRelation">
+					<FlexBox direction="Row" alignItems="Start" justifyContent="Start" class="">
+
+						<FlexBox direction="Column" class="sapUiTinyMarginEnd  textObject-assuranceActionsLayout">
+							<layoutData>
+								<FlexItemData growFactor="1" minWidth="0"/>
+							</layoutData>
+							<mis:Info icon="{ObjLinkToFinding/AssuranceClassification/Icon}" text="{ObjLinkToFinding/AssuranceClassification/Classification}" tooltip="{i18n>assuranceClassification}" color="{ObjLinkToFinding/AssuranceClassification/Color}" />
+						</FlexBox>
+					</FlexBox>
+				</VBox>
+
+				<VBox items="{path: 'RelatedFindings', templateShareable: false}" class="misAssuranceRelation">
+					<FlexBox direction="Row" alignItems="Start" justifyContent="Start" class="">
+
+						<FlexBox direction="Column" class="sapUiTinyMarginEnd  textObject-assuranceActionsLayout">
+							<layoutData>
+								<FlexItemData growFactor="1" minWidth="0"/>
+							</layoutData>
+							<Text text="{ObjLinkToFinding/Status/Text}" tooltip="{ObjLinkToFinding/Status/Text}"/>
+						</FlexBox>
+					</FlexBox>
+				</VBox>
+
+				<VBox items="{path: 'RelatedFindings', templateShareable: false}" class="misAssuranceRelation">
+					<FlexBox direction="Row" alignItems="Start" justifyContent="Start" class="">
+						<FlexBox direction="Column" class="textObject-assuranceActionsLayout">
+							<layoutData>
+								<FlexItemData growFactor="1" minWidth="0"/>
+							</layoutData>
+							<HBox width="4rem" alignItems="Center" justifyContent="Start" class="sapUiSizeCompact" visible="{= ${ObjLinkToFinding/ChangeProperties/AuthOnlyTitleDisplay} === false}">
+								<core:Icon src="sap-icon://warning" size="14px" class="misNoAttachedActionNotificationIcon" visible="{ObjLinkToFinding/NotificationProperties/IsWithoutAction}" tooltip="{i18n>textObjectNotificationRiskNoRelatedActionShortTooltip}"/>
+								<Button icon="sap-icon://complete" visible="{= ${ObjLinkToFinding/ChangeProperties/AuthOnlyTitleDisplay} === false}" tooltip="{i18n>generalRelatedActions}" text="{= ${ObjLinkToFinding/RelatedActions}.length === 0 ? ' ' : ${ObjLinkToFinding/RelatedActions}.length }" type="{= ${ObjLinkToFinding/RelatedActionCompleted} === true ? 'Accept':'Transparent'}" class="relatedObjectButton sapUiTinyMarginRight" press="onShowRelatedActionsPopoverForRelations"/>
+							</HBox>
+						</FlexBox>
+					</FlexBox>
+				</VBox>
+			</cells>
+		</ColumnListItem>
+	</mis:displayTemplate>
+</mis:QuickEditTable>

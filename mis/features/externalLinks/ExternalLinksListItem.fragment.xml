@@ -1,0 +1,14 @@
+<CustomListItem xmlns= "sap.m" xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns:c="mis.common.controls">
+	<FlexBox alignItems="Center" justifyContent="Start">
+		<items>
+			<VBox width="270px" class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom sapUiSmallMarginEnd">
+				<Link text="{parts: ['Description', 'Link'], formatter: '._formatterLink' }" href="{Link}" wrapping="true" target="_blank" />
+			</VBox>
+			<c:RemoveConfirmationButton 
+				delete="onDeleteLink"
+				message="{i18n>generalRemoveRelatedConfirmation}"
+				enabled="{viewModel>/bEditAllowed}"
+				visible="{viewModel>/bAuthEdit}"/>
+		</items>
+	</FlexBox>
+</CustomListItem>

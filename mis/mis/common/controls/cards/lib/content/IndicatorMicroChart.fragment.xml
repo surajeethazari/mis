@@ -1,0 +1,72 @@
+<core:FragmentDefinition xmlns="sap.m"
+	xmlns:c="mis.common.controls"
+	xmlns:l="sap.ui.layout"
+	xmlns:mc="sap.suite.ui.microchart"
+	xmlns:core="sap.ui.core">
+	<l:HorizontalLayout class="misNoMargin">
+		<mc:BulletMicroChart size="L"
+			class="misIndicatorMicroChart"
+			targetValue="{= ${DisplayListTarget} === true ? ${path:'Target', type: 'sap.ui.model.odata.type.Decimal'} : undefined}"
+			targetValueLabel="T"
+			showValueMarker="true"
+			forecastValue="{= ${DisplayListForecast} === true ? ${path:'Forecast', type: 'sap.ui.model.odata.type.Decimal'} : undefined}"
+			actualValueLabel="A">
+			<mc:actual>
+				<mc:BulletMicroChartData
+					value="{path:'Actual', type: 'sap.ui.model.odata.type.Decimal'}" />
+			</mc:actual>
+			<mc:thresholds>
+				<mc:BulletMicroChartData value="0" />
+				<!-- TODO: Use formatter and Display flags for size calculation -->
+				<mc:BulletMicroChartData
+					value="{= Math.max(${path:'Actual', type: 'sap.ui.model.odata.type.Decimal'}, ${path:'Forecast', type: 'sap.ui.model.odata.type.Decimal'}, ${path:'Target', type: 'sap.ui.model.odata.type.Decimal'} * 2)}" />
+			</mc:thresholds>
+		</mc:BulletMicroChart>
+
+		<l:Grid vSpacing="0" hSpacing="0" width="160px" class="sapUiTinyMarginTop">
+			<Text text="{= ${ActualNull} !== true ? ${Actual} : ''}" visible="{DisplayListAAA}" textAlign="End" width="100%">
+				<layoutData>
+					<l:GridData span="L7 M7 S7" />
+				</layoutData>
+			</Text>
+			<Label text="{i18n>indicatorActualTextText}" visible="{DisplayListAAA}" class="sapUiTinyMarginBegin">
+				<layoutData>
+					<l:GridData span="L5 M5 S5" />
+				</layoutData>
+			</Label>
+
+			<Text text="{= ${ForecastNull} !== true ? ${Forecast} : ''}" visible="{DisplayListForecast}" textAlign="End" width="100%">
+				<layoutData>
+					<l:GridData span="L7 M7 S7" />
+				</layoutData>
+			</Text>
+			<Label text="{i18n>indicatorForecastTextText}" visible="{DisplayListForecast}" class="sapUiTinyMarginBegin">
+				<layoutData>
+					<l:GridData span="L5 M5 S5" />
+				</layoutData>
+			</Label>
+
+			<Text text="{= ${TargetNull} !== true ? ${Target} : ''}" visible="{DisplayListTarget}" textAlign="End" width="100%">
+				<layoutData>
+					<l:GridData span="L7 M7 S7" />
+				</layoutData>
+			</Text>
+			<Label text="{i18n>indicatorTargetTextText}" visible="{DisplayListTarget}" class="sapUiTinyMarginBegin">
+				<layoutData>
+					<l:GridData span="L5 M5 S5" />
+				</layoutData>
+			</Label>
+
+			<Text text="{path: 'LastPublishedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" class="sapUiTinyMarginTop" textAlign="End" width="100%">
+				<layoutData>
+					<l:GridData span="L7 M7 S7" />
+				</layoutData>
+			</Text>
+			<Label text=" " class="sapUiTinyMarginTop">
+				<layoutData>
+					<l:GridData span="L5 M5 S5" />
+				</layoutData>
+			</Label>
+		</l:Grid>
+	</l:HorizontalLayout>
+</core:FragmentDefinition>

@@ -1,0 +1,43 @@
+<FlexBox alignItems="Center" class="textObject-subjectLine" xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:mis="mis.common.controls" 
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<Text text="*" class="textObject-subject textObject-subject-mandatory" visible="{= ${viewModel>/bEditable} === true &amp;&amp; ${viewModel>/bSupportsReadOnlySubject} === false}" />
+
+	<!-- For FUTURE and PUBLISHED there is not trend and outcome data so hide it -->
+	<core:Fragment fragmentName="mis.features.indicatorVariant.OutcomeTrendHeader" type="XML" />
+
+	<!-- Risk / RiskIssue show the Trend Icon in front of the subject -->
+	<VBox visible="{= ${viewModel>/bShowHeaderTrendIcon} === true &amp;&amp; ${TrendID} > 0  }">
+		<core:Icon src="{path: 'TrendID', formatter: '._formatterRiskTrendIDToIcon'}" color="{path: 'TrendID', formatter: '._formatRiskTrendIDToIconColor'}" class="misRiskTrendIcon sapUiTinyMarginEnd" size="18px" width="18px" />
+	</VBox>
+
+	<!-- Icon -->
+	<core:Icon
+		visible="{= ${viewModel>/bfavIcon} === true &amp;&amp; ${viewModel>/bEditable} === false}"
+		app:favorite="{viewModel>/SingleFavorite}"
+		press="onSetUnsetFavorite"
+		src="{path:'viewModel>/SingleFavorite', formatter:'.formatterFavIcon'}"
+		class="favoriteIndicator sapUiTinyMarginEnd">
+		<core:customData>
+			<core:CustomData key="is-favorite" value="{path:'viewModel>/SingleFavorite', formatter:'.formatterFavToCustomData'}" writeToDom="true" />
+		</core:customData>
+	</core:Icon>
+
+	<mis:Notifications notificationProperties="{NotificationProperties}" visible="{= !!${NotificationProperties} }" />
+	
+	<!-- Title Prefix -->
+	<Text text="{viewModel>/sSubjectPrefix}" id="testingIDSubjectPrefix" class="textObject-subject sapUiTinyMarginEnd" visible="{= ${viewModel>/bEditable} === false &amp;&amp; ${viewModel>/bSupportsSubjectPrefix} === true}" />
+	<Text text="{viewModel>/sSubjectPrefix}" id="testingIDSubjectPrefixEdit" class="textObject-subject textObject-subjectPrefixEdit sapUiTinyMarginEnd" visible="{= ${viewModel>/bEditable} === true &amp;&amp; ${viewModel>/bSupportsSubjectPrefix} === true}" />
+
+	<!-- Read-only subject -->
+	<Text text="{viewModel>/sSubject}" id="testingIDReadOnlyTitle" class="textObject-subject" visible="{= ${viewModel>/bSupportsReadOnlySubject} === true}" wrapping="true" />
+
+	<!-- Subject -->
+	<Text text="{Subject}" id="testingIDTitle" class="textObject-subject" visible="{= ${viewModel>/bEditable} === false &amp;&amp; ${viewModel>/bSupportsReadOnlySubject} === false}" wrapping="true" />
+
+	<!-- Subject Input -->
+	<Input value="{Subject}" id="textObjectSubjectInput" class="textObject-subject" visible="{= ${viewModel>/bEditable} === true &amp;&amp; ${viewModel>/bSupportsReadOnlySubject} === false}" maxLength="{viewModel>/iMaxSubjectLength}" width="calc(100% - 1rem)">
+		<layoutData>
+			<FlexItemData growFactor="1.0" />
+		</layoutData>
+	</Input>
+</FlexBox>

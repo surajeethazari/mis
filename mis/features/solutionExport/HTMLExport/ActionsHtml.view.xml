@@ -1,0 +1,178 @@
+<View controllerName="mis.features.solutionExport.ExportHTML"
+	xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:mis="mis.common.controls"
+	xmlns:l="sap.ui.layout" xmlns:u="sap.ui.core.util"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:html="http://www.w3.org/1999/xhtml" displayBlock="true"
+	class="misMeetingExport">
+
+	<mis:ExportHeader id="header" />
+
+	<Text class="misExportTitle"
+		text="MIS {viewModel>/sTextObject} List" />
+	<mis:ExportInfo />
+
+	<Text class="misExportSubTitle" text="{i18n>exportRiskTOC}" />
+	<Text class="misExportTOCLevel1 misExportSubTitle"
+		text="1. {viewModel>/sTextObject} List" />
+
+	<Text
+		class="misExportSubTitle misNewPage level1Absolute contentVSpacerBottomSmall sapUiLargeMarginTop"
+		text="1. Actions List" />
+	<mis:QuickEditTable
+	xmlns="sap.m"
+	xmlns:c="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:l="sap.ui.layout"
+	xmlns:u="sap.ui.core.util"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	id="actionsHtmlTable"		
+	defaultSorter="Perspective,Subject,StrategicPillar"
+	showSortingIndicator="true"	
+	optimizations="1"	
+	class="misActionTable"
+	allowCreate="false"
+	fixedLayout="false"
+	>
+	<mis:columns>
+		<Column vAlign="Middle" width="9%" custom:sortKey="Perspective">
+			<Text text="{i18n>generalPerspective}" wrapping="false" />
+		</Column>
+		<Column vAlign="Middle" width="9%" custom:sortKey="StrategicPillar">
+			<Text text="{i18n>generalStrategicPillars}" wrapping="false" />
+		</Column>
+		<Column vAlign="Middle" custom:sortKey="Subject"  width="25%">
+			<Text text="{i18n>generalTitle}" wrapping="false" />
+		</Column>
+		<Column vAlign="Middle" width="12%" custom:sortKey="PersonResp">
+			<Text text="{i18n>generalResponsible}" wrapping="false" />
+		</Column>
+		<Column vAlign="Middle" width="10%">
+			<Text text="{i18n>generalDueDate}" wrapping="false" />
+		</Column>
+		<Column vAlign="Middle" width="5rem" custom:sortKey="StatusID,OutcomeID">
+			<Text text="{i18n>generalStatus}" wrapping="false" />
+		</Column>
+		<Column vAlign="Middle" width="8%" visible="{= !${device>/misMobile} }" custom:sortKey="CompletionRate">
+			<Text text="{i18n>generalCompletion}" wrapping="false" />
+		</Column>
+		<Column hAlign="Begin" width="5rem" custom:sortKey="PriorityID">
+			<Text text="{i18n>generalPriority}" wrapping="false" />
+		</Column>
+		<Column hAlign="Begin" width="3rem" visible="{= !${device>/misMobile} }" custom:sortKey="Grouping">
+			<Text text="{i18n>generalTag}" wrapping="false" />
+		</Column>
+		<Column vAlign="Middle" width="5rem" visible="{= !${device>/misMobile} }">
+			<!-- Related Findings and Risks -->
+			<Text text="" wrapping="false" />
+		</Column>
+		<Column  width="5rem" custom:sortKey="OverviewPosition,StrategicPillarsPosition">
+			<Text text="{i18n>generalOverviewStrategicPillars}" />
+		</Column>
+	</mis:columns>
+		<mis:displayTemplate>
+		<ColumnListItem class="misMobileEnabledTableItem">
+			<cells>
+				<Text text="{Perspective}" tooltip="{i18n>generalPerspective}" />
+
+				<Text text="{StrategicPillar}" tooltip="{i18n>generalStrategicPillars}" />
+
+				<mis:PrefixedLink
+					createdDate="{path: 'CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+					dueDate="{path: 'DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
+					createdDateTooltip="{i18n>textObjectNotificationCreatedTooltip}"
+					dueDateTooltip="{i18n>textObjectNotificationDueTooltip}"
+					changedTooltip=""
+					notificationProperties="{NotificationProperties}"
+					changeProperties="{ChangeProperties}"
+					prefix="{parts: [{path:'OrgID'}, {path:'OrgName'}], formatter:'._formatterSharedTextObjectIndicator'}"
+					class="sharedOrgUnitPrefixedLink"
+					prefixSeparator=""
+					linkText="{Subject}"				
+					tooltip="{i18n>generalTitle}"
+					wrapping="true" />
+
+
+				<VBox justifyContent="Center" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<Text text="{ path: 'PersonResponsibles', formatter: '._formatters._formatterMultiplePeople' }" tooltip="{ path: 'PersonResponsibles', formatter: '._formatters._formatterMultiplePeople' }" class="sapUiTinyMarginBottom" />
+				</VBox>
+				<VBox justifyContent="Center" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<Text text="{path: 'DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" tooltip="{i18n>generalDueDate}" />
+				</VBox>
+
+				<VBox justifyContent="SpaceAround" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<VBox width="5rem" justifyContent="SpaceAround">
+						<Text text="{Status}" tooltip="{i18n>generalStatus}" class="sapUiTinyMarginBottom"/>
+
+						<mis:Info text="{Outcome}" icon="{OutcomeIcon}" color="{OutcomeColor}"/>
+					</VBox>
+				</VBox>
+
+				<VBox width="6rem" justifyContent="SpaceAround" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<ProgressIndicator
+						height="20px"
+						percentValue="{path: 'CompletionRate', formatter: '._formatter.completionRate'}"
+						displayValue="{path: 'CompletionRate', formatter: '._formatter.completionRate'}%"
+						tooltip="{i18n>generalCompletion}"
+						showValue="true"
+						state="{ path: 'CompletionRate', formatter: '._formatter._formatterPercent2ValueState' }"
+					/>
+				</VBox>
+
+				<VBox width="6rem">
+					<Text text="{Priority}" tooltip="{i18n>generalPriority}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+				</VBox>
+
+				<VBox width="6rem">
+					<Text text="{Grouping}" tooltip="{i18n>generalTag}" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
+				</VBox>
+
+				<HBox justifyContent="SpaceAround" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }">
+					<Button icon="sap-icon://activity-items"
+                        tooltip="{i18n>generalTasks}"
+                        text="{= ${ActiveTaskCounter/AccessCounter} === 0 ? '&#160;' : ${ActiveTaskCounter/AccessCounter} }" 
+                        type="Transparent"
+                        class="relatedObjectButton sapUiTinyMarginRight"
+                      />
+                    <Button icon="sap-icon://compare-2"
+						tooltip="{i18n>a2aAssuranceRelatedRisks}"
+						text="{= (${RelatedRisks}.length + ${RelatedRiskIssues}.length + ${RelatedRiskTrm}.length) === 0 ? '&#160;' : (${RelatedRisks}.length + ${RelatedRiskIssues}.length + ${RelatedRiskTrm}.length) }"
+						type="Transparent"
+						class="relatedObjectButton sapUiTinyMarginRight"
+						/>
+					<Button icon="sap-icon://approvals"
+						tooltip="{i18n>assuranceRelatedFindings}"
+						text="{= ${RelatedFindings}.length === 0 ? '&#160;' : ${RelatedFindings}.length }"
+						type="Transparent"
+						class="relatedObjectButton sapUiTinyMarginRight"
+						/>
+
+
+				</HBox>
+
+				<VBox direction="Column">
+					<Switch
+						class="misOverviewSwitch"
+						state="{= ${OverviewPosition} !== 9999 }"
+						customTextOn=" "
+						customTextOff=" "
+						enabled="false"
+						tooltip="{i18n>generalPositionOnOverviewPerspectives}" />
+					<Switch
+						class="misOverviewSwitch"
+						state="{= ${StrategicPillarsPosition} !== 9999 }"
+						customTextOn=" "
+						customTextOff=" "					
+						enabled="false"
+						tooltip="{i18n>generalPositionOnOverviewStrategicPillars}" />
+				</VBox>				
+
+			</cells>
+		</ColumnListItem>
+	</mis:displayTemplate>
+	</mis:QuickEditTable>
+	<html:div class="misExportFooter">
+		<Text
+			text="Produced {path: 'viewModel>/dateNow', type: 'sap.ui.model.type.DateTime', formatOptions: {UTC: false, style:'medium'}} © 2025 Equinor" />
+	</html:div>
+	</View>

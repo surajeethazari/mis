@@ -1,0 +1,49 @@
+// Special case for ViewSettingsDialog --> Should this be moved to application theme?
+.misQuickEditTableViewSettings.sapMDialog.sapMDialog-CTX.sapMDialogHorScrollDisabled.sapMDialogVerScrollDisabled {
+	.sapMDialogScrollCont.sapMDialogStretchContent {
+		height: 100%;
+	}
+}
+
+
+.misQuickEditTable {}
+
+
+.misQuickEditTable .sapMListTblHeaderCell {
+	white-space: nowrap;
+}
+
+.misQuickEditTable .sapMLnk.sapMLnkWrapping {
+	display: inline-block;
+	max-width: 33vw;
+	text-overflow: ellipsis;
+	vertical-align: text-bottom;
+}
+
+
+
+/* commented entries would lead to indicator style like in the sap.ui.table.Table */
+
+.misColumnSortedAscending, .misColumnSortedDescending {
+	/* position: relative; */
+}
+
+.misColumnSortedAscending::after, .misColumnSortedDescending::after {
+	color: #666666;
+
+	content: "";
+	/* position: absolute; */
+	/* right: 0; */
+	font-family: SAP-Icons;
+	font-size: 0.75rem;
+	/* padding-right: 0.375rem; */
+	padding-left: 0.375rem;
+}
+
+.misColumnSortedAscending::after {
+	content: "\e1fd";
+}
+
+.misColumnSortedDescending::after {
+	content: "\e1fc";
+}

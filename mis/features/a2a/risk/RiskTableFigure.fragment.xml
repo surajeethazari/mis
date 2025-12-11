@@ -1,0 +1,59 @@
+<VBox visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false}" xmlns="sap.m" xmlns:core="sap.ui.core">
+	<VBox visible="{= ${viewModel>/sSelectedRiskShare} === 'Equinor' }">
+		<HBox class="misNumeric" visible="{RiskCategoryMonetary}">
+			<Text text=" "/> <!-- Dummy Text to keep layout if other controls are not visible -->
+			<Text visible="{= ${UpsideFigure} >= 0 }"
+				text="{path: 'UpsideFigure',
+						type:'sap.ui.model.odata.type.Double',
+						formatOptions: {
+							minIntegerDigits: 1,
+							minFractionDigits: 0,
+							maxFractionDigits: 0
+						}}"
+				class="sapUiTinyMarginEnd" wrapping="false" tooltip="{i18n>riskImpactProbabilityTextTooltip}"/>
+			<core:Icon visible="{= ${UpsideFigure} >= 0 }" src="sap-icon://arrow-top" color="#808080" size="0.5rem" class="misRiskArrowIcons"/>
+		</HBox>
+		<HBox class="misNumeric" visible="{RiskCategoryMonetary}">
+			<Text text=" "/> <!-- Dummy Text to keep layout if other controls are not visible -->
+			<Text visible="{= ${DownsideFigure} >= 0 }"
+				text="{path: 'DownsideFigure',
+						type:'sap.ui.model.odata.type.Double',
+						formatOptions: {
+							minIntegerDigits: 1,
+							minFractionDigits: 0,
+							maxFractionDigits: 0
+						}}"
+				class="sapUiTinyMarginEnd" wrapping="false" tooltip="{i18n>riskImpactProbabilityTextTooltip}"/>
+			<core:Icon visible="{= ${DownsideFigure} >= 0 }" src="sap-icon://arrow-bottom" color="#808080" size="0.5rem" class="misRiskArrowIcons"/>
+		</HBox>
+	</VBox>
+
+	<VBox visible="{= ${viewModel>/sSelectedRiskShare} === 'Total' }">
+		<HBox class="misNumeric" visible="{RiskCategoryMonetary}">
+			<Text text=" "/> <!-- Dummy Text to keep layout if other controls are not visible -->
+			<Text visible="{= ${UpsideFigureTotal} >= 0 }"
+				text="{path: 'UpsideFigureTotal',
+						type:'sap.ui.model.odata.type.Double',
+						formatOptions: {
+							minIntegerDigits: 1,
+							minFractionDigits: 0,
+							maxFractionDigits: 0
+						}}"
+				class="sapUiTinyMarginEnd" wrapping="false" tooltip="{i18n>riskImpactProbabilityTextTooltip}"/>
+			<core:Icon visible="{= ${UpsideFigureTotal} >= 0 }" src="sap-icon://arrow-top" color="#808080" size="0.5rem" class="misRiskArrowIcons"/>
+		</HBox>
+		<HBox class="misNumeric" visible="{RiskCategoryMonetary}">
+			<Text text=" "/> <!-- Dummy Text to keep layout if other controls are not visible -->
+			<Text visible="{= ${DownsideFigureTotal} >= 0 }"
+				text="{path: 'DownsideFigureTotal',
+						type:'sap.ui.model.odata.type.Double',
+						formatOptions: {
+							minIntegerDigits: 1,
+							minFractionDigits: 0,
+							maxFractionDigits: 0
+						}}"
+				class="sapUiTinyMarginEnd" wrapping="false" tooltip="{i18n>riskImpactProbabilityTextTooltip}"/>
+			<core:Icon visible="{= ${DownsideFigureTotal} >= 0 }" src="sap-icon://arrow-bottom" color="#808080" size="0.5rem" class="misRiskArrowIcons"/>
+		</HBox>
+	</VBox>
+</VBox>

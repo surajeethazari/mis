@@ -1,0 +1,8 @@
+<OrgUnitCards
+	xmlns="mis.common.controls.cards"
+	id="cardoverview"
+	solution="A2A"
+	period="{PeriodID}"
+	orgUnit="{OrgID}"
+	>
+</OrgUnitCards>

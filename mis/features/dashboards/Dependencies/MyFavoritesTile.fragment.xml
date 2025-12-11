@@ -1,0 +1,46 @@
+<core:FragmentDefinition xmlns="sap.m"
+	xmlns:core="sap.ui.core" xmlns:viz="sap.viz.ui5.controls"
+	xmlns:ui="sap.ui.table" xmlns:mis="mis.common.controls">
+	<GenericTile id="favoriteTile" class="misMyFocusTile misGenericTile sapUiTinyMarginBegin sapUiTinyMarginBottom" visible="false" busyIndicatorDelay="0">
+		<TileContent>
+			<VBox>
+				<HBox alignItems='Center'
+					class='sapUiTinyMarginTop sapUiTinyMarginBottom'>
+					<Label design="Bold" text="{i18n>myFavoritesTileTitle}"
+						class=' sapUiTinyMarginEnd sapUiTinyMarginBegin' />					
+				</HBox>
+				<Toolbar class="sapUiTinyMarginTop misMyFocusTableHeader" design="Solid">
+					<Text class="sapUiTinyMarginBegin" text="{i18n>myFavTableTitle}" wrapping="false"/>
+					<ToolbarSpacer/>
+					<Button
+						type="Transparent"
+						class="myFocusListDisplayButton"
+						press="onTogglePressEditFavoritesTable"
+						icon="{viewModel>/sMyFavListTableActionIcon}"
+						visible="{= ${/}.length>0}">
+						<customData>
+							<core:CustomData key="{viewModel>/sMyFavListIndicatorKey}" value="true" writeToDom="true" />
+						</customData>
+					</Button>
+				</Toolbar>
+				<ScrollContainer height="13rem" width="100%" horizontal="false" 
+					vertical="true" focusable="true">					 
+					
+					 <Table id="idFavoriteTileTable" inset="false" growing="true" growingScrollToLoad="true" growingThreshold="{=${/}.length}" class="meetingTable">
+						<columns>
+							<Column>
+								<Text text="" wrapping="false" />
+							</Column>
+							<Column width="1.2rem">
+								<Text text="" wrapping="false" />
+							</Column>
+						</columns>
+						<items>									
+							<core:Fragment fragmentName="mis.features.dashboards.Dependencies.MyFavoriteColumnListItem" type="XML" />
+						</items> 
+					</Table> 
+				</ScrollContainer>
+			</VBox>
+		</TileContent>
+	</GenericTile>
+</core:FragmentDefinition>

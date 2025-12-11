@@ -1,0 +1,15 @@
+<core:FragmentDefinition
+		height="100%"
+		xmlns:layout="sap.ui.layout"
+		xmlns:form="sap.ui.layout.form"
+		xmlns:core="sap.ui.core"
+		xmlns="sap.m">
+		<Page id="wizardReviewPage" showHeader="false">
+			<content>
+				<core:Fragment fragmentName="mis.features.indicatorVariant.steps.Step1Display" type="XML" />
+				<core:Fragment fragmentName="mis.features.indicatorVariant.steps.Step2Display" type="XML" />
+				<core:Fragment fragmentName="mis.features.indicatorVariant.steps.Step3Display" type="XML" />
+				<core:Fragment fragmentName="mis.features.indicatorVariant.steps.Step4Display" type="XML" />
+			</content>
+		</Page>
+</core:FragmentDefinition>

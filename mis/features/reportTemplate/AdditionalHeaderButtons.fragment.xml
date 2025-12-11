@@ -1,0 +1,18 @@
+<!--
+Additional buttons for the report template screen e.g. approval buttons
+the hbox is only used as a container to be able to iterate over the controls
+-->
+<HBox xmlns="sap.m">
+	<Button text="{i18n>reportTemplateTestReportButtonText}"
+			tooltip="{i18n>reportTemplateTestReportButtonText}"
+			press="onTestReportPressed"
+			visible="{= ${viewModel>/bVersionDisplayed} === false}"
+			enabled="{= ${viewModel>/bTestReportBtnEnabled} === true}"
+			/>
+	<Button text="{i18n>reportTemplateNewIndicatorButtonText}"
+			tooltip="{i18n>reportTemplateNewIndicatorButtonText}"
+			press="onNewVariantPressed"
+			enabled="{= ${viewModel>/bEditable} === false &amp;&amp; ${ChangeProperties/CanEdit} &amp;&amp; ${Inactive} === false &amp;&amp; (${ReportDefinitionStatusID} === 'AT' || ${ReportDefinitionStatusID} === 'RT')}"
+			visible="{= ${viewModel>/bVersionDisplayed} === false &amp;&amp; ${ChangeProperties/AuthEdit} }"
+			/>
+</HBox>
