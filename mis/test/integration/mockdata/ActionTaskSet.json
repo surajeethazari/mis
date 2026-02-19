@@ -1,0 +1,69 @@
+{
+    "d": {
+        "results": [{
+            "__metadata": {
+                "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionTaskSet(guid'E41D2D78-AE40-1EE7-84F3-9D680D17FAA3')",
+                "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionTaskSet(guid'E41D2D78-AE40-1EE7-84F3-9D680D17FAA3')",
+                "type": "/NEWMIS/MAIN_SRV.ActionTask"
+            },
+            "ID": "E41D2D78-AE40-1EE7-84F3-9D680D17FAA3",
+            "OutcomeColor": "#C8CCCF",
+            "OutcomeIcon": "sap-icon://project-definition-triangle-2",
+            "Sequence": 0,
+            "ActionID": "E41D2D78-AE40-1EE7-84F3-75791F8F39EA",
+            "StatusColor": "#F1E945",
+            "StatusIcon": "sap-icon://time-account",
+            "Subject": "[@{",
+            "PersonResp": "KUESTERSE",
+            "DueDate": null,
+            "StatusID": "1",
+            "OutcomeID": "1",
+            "TaskComment": "",
+            "Outcome": "Unknown",
+            "Status": "Wait",
+            "PeriodID": "FUTURE",
+            "MISSolutionID": "A2A",
+            "OrgID": "50000018",
+            "PersonResponsible": {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/UserVHSet('KUESTERSE')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/UserVHSet('KUESTERSE')",
+                    "type": "/NEWMIS/MAIN_SRV.UserVH"
+                },
+                "UserID": "KUESTERSE",
+                "FirstName": "Elmar",
+                "LastName": "Kuesters",
+                "Email": "elmar.kuesters@sap.com",
+                "OrgName": "Statoil Cost Consciousness",
+                "ShortName": "ElmKue"
+            },
+            "Links": {
+                "results": [{
+                    "__metadata": {
+                        "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/LinkStoreSet(guid'E41D2D78-AE40-1ED7-84F8-DDF0CC496FFC')",
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/LinkStoreSet(guid'E41D2D78-AE40-1ED7-84F8-DDF0CC496FFC')",
+                        "type": "/NEWMIS/MAIN_SRV.LinkStore"
+                    },
+                    "LinkID": "E41D2D78-AE40-1ED7-84F8-DDF0CC496FFC",
+                    "Link": "d",
+                    "Description": "d",
+                    "CreatedAt": "\/Date(1490713081000)\/",
+                    "CreatedByFirstName": "Elmar",
+                    "CreatedByLastName": "Kuesters"
+                }, {
+                    "__metadata": {
+                        "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/LinkStoreSet(guid'E41D2D78-AE40-1ED7-84F8-DFC6E4A3EFFF')",
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/LinkStoreSet(guid'E41D2D78-AE40-1ED7-84F8-DFC6E4A3EFFF')",
+                        "type": "/NEWMIS/MAIN_SRV.LinkStore"
+                    },
+                    "LinkID": "E41D2D78-AE40-1ED7-84F8-DFC6E4A3EFFF",
+                    "Link": "3",
+                    "Description": "3",
+                    "CreatedAt": "\/Date(1490713105000)\/",
+                    "CreatedByFirstName": "Elmar",
+                    "CreatedByLastName": "Kuesters"
+                }]
+            }
+        }]
+    }
+}

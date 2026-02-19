@@ -1,0 +1,269 @@
+/*
+-----------------------------------------
+Styling for the outer most shell control.
+-----------------------------------------
+*/
+
+/* hide the top branding bar of the shell */
+.sapMShellBrandingBar{
+	display:none;
+}
+
+.misSolutionView > div.sapMScrollCont > div.sapMScrollContScroll,
+.misDetailView {
+	padding-top: 0.5rem;
+	padding-left: 0.5rem;
+}
+
+.misMyAreaView > div.sapMScrollCont > div.sapMScrollContScroll {
+	
+	padding-left: 0rem !important;
+}
+
+.misSolutionView {
+	.styledSelect, .misButtonExport {
+		margin-right: 1rem;
+	}
+}
+
+.misMyAreaView,
+.misDetailView {
+	.styledSelect {
+		margin-top: 0.5rem;
+	}
+}
+
+.sapMDialog .misDetailView {
+	width: 100% !important;
+	padding-left: 0rem;
+}
+
+.sapMDialog {
+	.misAdminView .sapUiCompFilterBar {	
+		background-color: white;
+	}
+}
+
+.misAdminView .sapUiCompFilterBar {
+	border-bottom: 5px solid @unnamedRed03;
+	margin-bottom: 1.5rem;
+	background-color: aliceblue;
+
+	.sapMIBar {
+		margin-bottom: 0.7rem;		
+	}
+}
+
+
+.misAppView > .sapUiLocalBusyIndicator {
+	z-index: 9999; //z-index for application-wide busy indicator should be the highest.
+}
+
+//General paddings
+.sapMSplitContainerHideMode > .sapMSplitContainerDetail .sapMITB.sapUiResponsiveContentPadding > .sapMITBContainerContent > .sapMITBContent,
+.sapMITB.sapUiResponsiveContentPadding > .sapMITBContainerContent > .sapMITBContent {
+	padding-left: 0rem;
+	padding-right: 0.7rem;
+	padding-top: 0.7rem;
+}
+.sapMITBContent {
+	padding-left: 0rem;
+	padding-right: 0rem;
+	padding-top: 0rem;
+	border-bottom:0px;
+}
+.misAdminView .sapUiRespGridMedia-Std-LargeDesktop.sapUiRespGridHSpace0 > .sapUiRespGridSpanXL12 {
+	width: 100%; //No padding substracted
+}
+.misAdminView .sapUiFixFlexFlexibleContainer,
+.misAdminView .sapUiCompFilterBarNonPhone.sapUiRespGrid.sapUiRespGridHSpace0 {
+	margin-left: 2rem;
+	padding-left: 0rem;
+	padding-right: 1rem;
+}
+.misAdminView .sapUiCompFilterBarNonPhone.sapUiRespGrid.sapUiRespGridHSpace0 {
+	padding-bottom: 1.8rem;
+}
+.misMyAreaView .sapMScrollContScroll {
+	padding-right: 0rem;
+}
+
+//Focus outlines
+html.sap-tablet .sapMBtn:focus > .sapMFocusable,
+html.sap-tablet .sapMListTblRow:focus,
+html.sap-desktop .sapMBtn:focus > .sapMFocusable,
+html.sap-desktop .sapMListTblRow:focus,
+.sapMWizardProgressNavAnchor:focus,
+.sapMLIBFocusable:focus,
+.sapUiTableTr > td:focus:not(*:root), .sapUiTableCol:focus:not(*:root), .sapUiTableRowHdr:focus:not(*:root), .sapUiTableColRowHdr:focus:not(*:root) {
+	outline-color: white;
+}
+html.sap-tablet .sapMCb:not(.sapMCbBgDis).sapMCbHasLabel:focus:before,
+html.sap-desktop .sapMCb:not(.sapMCbBgDis).sapMCbHasLabel:focus:before {
+	border-color: white;
+}
+
+
+// New Navigation control
+.misNavigationSubMenu {
+
+	// Legacy styling // TODO: Move to app theme
+	.orgHierarchy .sapMLIB.sapMLIBSelected {
+		background-color: @unnamedGrey01;
+
+		.sapMSLIImgIcon,
+		.sapMSLITitleOnly {
+			color: white;
+		}
+	}
+	.orgHierarchy .sapMLIB.sapMLIBSelected.sapMLIBHoverable:hover {
+		background-color: @unnamedGrey18;
+	}
+
+
+	.misOrgHierarchyNavigation {
+		overflow: auto;
+		max-height: 100%;
+
+		.sapMSF > .sapMSFF > .sapMSFB,
+		.sapMSF.sapMFocus > .sapMSFF > .sapMSFB {
+			color: #666;
+		}
+	}
+}
+
+
+//Message Icons
+.misDetailViewDialogMessagesIcon::before {
+	color: @unnamedRed03;
+	text-shadow: none;
+}
+
+
+.orgHierarchy .sapMSLIImgIcon {
+	width: 0.7rem;
+	padding-left: 0rem;
+	padding-right: 0.5rem;
+}
+.orgHierarchy-L1, .orgHierarchy-L2, .orgHierarchy-L3{
+	&.sapMLIB.sapMLIB-CTX:not(.sapMSLINoDescIcon) div.sapMLIBContent:before {
+		content: " ";
+		width: 1.2rem;
+		// make the width not affected by the surrounding flex box
+		flex-grow: 0;
+		flex-shrink: 0;
+	}
+}
+.orgHierarchy-L1 .sapMLIBContent {
+	padding-left: 1.6rem;
+}
+.orgHierarchy-L2 .sapMLIBContent {
+	padding-left: 2.4rem;
+}
+
+/**** Belize theme corrections  ****/
+// Remove doted lines on input Box
+.sapMFocus .sapMInputDivWrapper:not(.sapMInputBaseDisabledInner)::before{
+	content:none;
+}
+
+.sapMSltPicker-CTX .sapMSelectListItemBaseSelected,
+.sapMComboBoxBasePicker-CTX .sapMSelectListItemBaseSelected,
+html.sap-tablet .sapMSlt:not(.sapMSltExpanded):not(.sapMSltDisabled):not(.sapMSltState):focus,
+html.sap-tablet .sapContrast .sapMBtn:focus > .sapMBtnActive.sapMFocusable,
+html.sap-tablet .sapMLnk:focus:not(.sapMLnkDsbl),
+html.sap-tablet .sapMBtn:focus > .sapMFocusable,
+html.sap-desktop .sapMSlt:not(.sapMSltExpanded):not(.sapMSltDisabled):not(.sapMSltState):focus,
+html.sap-desktop .sapContrast .sapMBtn:focus > .sapMBtnActive.sapMFocusable,
+html.sap-desktop .sapMLnk:focus:not(.sapMLnkDsbl),
+html.sap-desktop .sapMBtn:focus > .sapMFocusable,
+.sapMFocus .sapMInputBaseContentWrapper::before{
+	outline:none;
+}
+
+/* Remove un-necessary borders */
+html.sap-tablet .sapMFocus > .sapMSFF::before,
+html.sap-desktop .sapMFocus > .sapMSFF::before,
+.sapMInputFocused:not(.sapMInputBaseReadonly) .sapMMultiInputBorder::before,
+.sapMMultiComboBoxFocus .sapMMultiComboBoxBorder::after,
+.sapMFocus .sapMInputBaseContentWrapper::before{
+	border:none;
+}
+.sapUiTableColHdrCnt{
+	border-top:0px;
+}
+
+
+/* Font Colors */
+.sapMBtnInner, .sapMToken, .sapMWizardProgressNavAnchorCircle, div.sapMSLITitleOnly, .sapUiTableColCell > .sapMLabel,
+.sapUiTableColCell > .sapMText, .sapMListNoData{
+	color: @unnamedGrey08;
+}
+.sapMIBar-CTX .sapMLabel,
+html.sap-tablet .sapMBtnTransparent > .sapMBtnIcon,
+html.sap-desktop .sapMBtnTransparent > .sapMBtnIcon {
+	color: @unnamedGrey01;
+}
+.sapMInputDescription span, span.misPrefixedLinkPrefix{
+	color:@unnamedGrey16;
+}
+
+/* Background colors */
+.sapMInputBaseIconPressed .sapMInputBaseIcon,
+html.sap-desktop .sapMInputBaseIconPressed .sapMInputBaseIcon:hover{
+	background-color:@unnamedBlue05;
+}
+
+.sapUiSizeCompact .sapMToken{
+	font-size:0.875rem;
+}
+.sapUiSizeCompact .sapMToken
+.sapMPageWithSubHeader .sapMIBar.sapMHeader-CTX{
+	box-shadow: inset 0 -0.0625rem @unnamedGrey31;
+}
+
+/* Margins */
+.sapMBar .sapMSegB{
+	margin:0.250rem 0;
+}
+.styledSelectPopover.sapMPopover.sapMPopoverHorScrollDisabled.sapMPopoverWithoutBar.sapMPopoverWithoutFooter.sapMPopoverWithoutSubHeader{
+	margin-right:1rem;
+}
+
+/* Issue of Font Cropping*/
+.sapUiTableColCell > .sapMLabel, .sapUiTableColCell > .sapMText{
+	overflow:visible;
+}
+
+.sapMLIB {
+	user-select: none;
+}
+
+.sapMLIB.sapMLIBActive {
+	background: @unnamedBlue05 !important;
+}
+.misNavigationSubMenu .sapMLIB.sapMLIBActive {
+	background: @unnamedGrey10 !important; /* No idea why the important above was necessary. This should never be needed. TODO: Find out why it is there and remove it along with this one. */
+}
+
+/* Page Heading margin */
+.sapMIBar.sapMTB span.sapMBarChild.sapMText:first-child{
+	margin-left:0rem;
+}
+
+/* Hover effect */
+.sapMInputDivWrapper:not(.sapMInputBaseDisabledInner) .sapMInputBaseInner:not(.sapMInputBaseReadonlyInner):not(.sapMInputBaseStateInner):hover,
+.sapMComboBoxBase:not(.sapMComboBoxBaseReadonly):not(.sapMComboBoxBaseState):not(.sapMComboBoxBaseDisabled):hover{
+	border-color: @unnamedBlue05;
+}
+.sapMSltHoverable:not(.sapMSltPressed):hover > .sapMSltArrow{
+	background:@unnamedGrey25;
+}
+
+/* Busy Indicator */
+.sapUiLocalBusyIndicatorAnimation > div::before{
+	background:@unnamedGrey32;
+}
+.sapUiLocalBusyIndicatorAnimation > div::after {
+	box-shadow: inset 0px 0px 2px 1px @unnamedGrey32;
+}

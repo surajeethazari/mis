@@ -658,7 +658,6 @@ sap.ui.define([
 			//mActionCopy.OrgID = this._sOrgUnitID; -- Get OrgID from Dialog
 			mActionCopy.StartDate = new Date();
 			mActionCopy.DueDate = new Date();
-			mActionCopy.InitialDueDate = new Date();
 
 			mActionCopy.EndDate = constants.GENERAL.END_OF_TIME;
 			mActionCopy.OutcomeID = constants.ACTION_COMPLETION_RATE.COPY_OUTCOME;

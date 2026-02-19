@@ -310,6 +310,7 @@ sap.ui.define([
 			this._oDialog.addStyleClass(MISDevice
 				.getContentDensityClass());
 			oCallerView.addDependent(this._oDialog);
+			oCallerView.getController()._oDialog = this._oDialog;
 
 			/*
 			// TODO: Remove and change the XML as well. Only for Demo purposes. The options to change ISOLine smoothness are not officially part of the product, so they will only be shown for me.

@@ -1,0 +1,18 @@
+{
+    "d": {
+        "results": [
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/FavoriteSet(MISSolutionID='A2A',OrgID='50000019')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/FavoriteSet(MISSolutionID='A2A',OrgID='50000019')",
+                    "type": "/NEWMIS/MAIN_SRV.Favorite"
+                },
+                "MISSolutionID": "A2A",
+                "OrgID": "50000030",
+                "PeriodID": "CURRENT",
+                "OrgName": "Gullfaks Fav",
+                "IsHome": false
+            }
+        ]
+    }
+}

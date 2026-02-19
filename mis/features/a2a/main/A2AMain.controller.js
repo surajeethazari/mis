@@ -29,7 +29,7 @@ sap.ui.define([
 	"sap/m/ViewSettingsFilterItem",
 	"sap/m/ViewSettingsItem",
 	"mis/common/controls/VizChartTooltip",
-	"mis/features/dashboards/A2A/ChartSubLevel.controller",
+	"mis/features/dashboards/dynamicEngine/chartSublevel/A2AChartSubLevel.controller",
 	"sap/m/MessageToast",
 	"mis/common/controls/LevelList",
 	"mis/common/controls/LevelListItem",
@@ -48,7 +48,7 @@ sap.ui.define([
 	"mis/features/exportDialogs/ExportRisk.controller",
 	"mis/common/util/DashboardFilterHandler",
 	"mis/common/util/DashboardTileSettings",
-	"mis/features/dashboards/A2A/ChartSettings",
+	"mis/features/dashboards/dynamicEngine/chartSettings/A2AChartSettings",
 	"sap/base/util/uid",
 	"mis/common/controls/VizPopover"
 ], function(
@@ -1133,12 +1133,16 @@ sap.ui.define([
 					this.byId("indicatorDashboard").setActive(true);
 				}.bind(this));
 			} else if (!this._bAssuHistoricalReportsCahched && sSubTab === "HistoricalReports") {
+				this._chartDialogRefresh();
 				this._bindAssuranceHistoricalReports(sOrgUnitID);
 			} else if (!this._bAssuLiveReportsCahched && sSubTab === "LiveReports") {
+				this._chartDialogRefresh();
 				this._bindAssuranceLiveReports(sOrgUnitID, sPeriodID);
 			} else if (!this._bRiskLiveReportsCahched && sSubTab === "RiskLiveReports") {
+				this._chartDialogRefresh();
 				this._bindRiskLiveReports(sOrgUnitID, sPeriodID);
 			} else if (!this._bActionLiveReportsCached && sSubTab === "ActionLiveReports") {
+				this._chartDialogRefresh();
 				this._bindActionLiveReports(sOrgUnitID, sPeriodID);
 			}
 
@@ -1156,6 +1160,8 @@ sap.ui.define([
 						RiskCategoryID: "2"
 					}]);
 				}
+				// Destroying the dialog (if exists) - Fix when Get Link URL is pasted in the same tab
+				this._chartDialogRefresh();
 				this.getModel("periodsModel")._changeDisplayedPeriods(constants.TEXT_OBJECT_TYPES.CHART_VIEW,
 					sPeriodID);
 				let oView = this.getView();
@@ -1434,17 +1440,14 @@ sap.ui.define([
 					case "Relations":
 						this._bindAssuranceRelations(sOrgUnitID, sPeriodID, bOrgUnitOnly);
 						break;
-
-					case "LiveReports":
-						this.getModel("periodsModel")._changeDisplayedPeriods(constants.TEXT_OBJECT_TYPES.ASSURANCE_LIVE_REPORTS,
-							sPeriodID);
-						break;
 				}
 			}
 
 			// Open Dialog for ChartDialog's GetLink feature
 			let aAction = location.href.match(/action=showChart([^&]*)/);
 			if (aAction) {
+				// Destroying the dialog (if exists) - Fix when Get link URL is pasted in the same tab
+				this._chartDialogRefresh();
 				this._openChart(aAction[1]);
 				if (!sap.ui.getCore().getConfiguration().getDebug()) {
 					this.getRouter().removeHashPart("action");
@@ -1453,6 +1456,17 @@ sap.ui.define([
 
 		},
 		/* eslint-enable complexity */
+
+		_chartDialogRefresh: function() {
+			if (this._oDialog) {
+				if (this._oDialog.isOpen() !== null) {
+					this._oDialog.close();
+				}
+				this._oDialog.destroy();
+				this._oDialog = null;
+			}
+			return;
+		},
 
 		_getSharedViewSeetingsFilter: function() {
 			let oi18nModel = this.getModel("i18n");
@@ -2197,6 +2211,7 @@ sap.ui.define([
 				oHistoricalReports.setRefreshable(true);
 				return pBound;
 			}
+			oHistoricalReports.setView(this.getView());
 			oHistoricalReports.setOrgUnitID(sOrgUnitID);
 			let pHistoricalReportBound = new Promise(function(fnResolve, fnReject) {
 				this._bAssuHistoricalReportsCahched = true;
@@ -4638,23 +4653,24 @@ sap.ui.define([
 			]);
 		},
 
+
 		// /////////////////////////////////////////////////////////////////////////////
 		// /// A2A Pie chart tooltip
 		// ////////////////////////////////////////////////////////////////////////////
 
 		addToolTip: function(ovizFrame) {
-			let oVizFrameToolTip;
-			let toolTip = new VizChartTooltip({});
-			let getTooltip = document.getElementsByClassName('viz-controls-chartTooltip');
-			if (getTooltip.length > 0) {
-				for (let i = getTooltip.length; i > 0; i--) {
-					getTooltip[i - 1].remove();
-				}
-			}
-			setTimeout(function() {
-				oVizFrameToolTip = ovizFrame;
-				toolTip.connect(oVizFrameToolTip.getVizUid());
-			}.bind(this), 500);
+			// let oVizFrameToolTip;
+			// let toolTip = new VizChartTooltip({});
+			// let getTooltip = document.getElementsByClassName('viz-controls-chartTooltip');
+			// if (getTooltip.length > 0) {
+			// 	for (let i = getTooltip.length; i > 0; i--) {
+			// 		getTooltip[i - 1].remove();
+			// 	}
+			// }
+			// setTimeout(function() {
+			// 	oVizFrameToolTip = ovizFrame;
+			// 	toolTip.connect(oVizFrameToolTip.getVizUid());
+			// }.bind(this), 500);
 		},
 
 		onTogglePressEditIndicatorListTable: function(oEvent) {
@@ -6643,34 +6659,59 @@ sap.ui.define([
 				oDialog.open();
 			} else if (sTileId.includes("idRiskMapMonetaryTile")) {
 				this.chartId = "idRiskMapMonetaryChart";
+				//Refresh the dialog, when the page is reopened in the same window during Get link
+				if (this._oDialog) {
+					this._chartDialogRefresh();
+				}
 				this._openSVGChartInDialog("idRiskMapMonetaryChart", oBundle.getText("exportMonRiskChartTitle"), "idRiskMapMonetaryTile",
 					"mis.features.dashboards.Dependencies.MyRiskMapMonetaryChart");
 			} else if (sTileId.includes("idRiskMapNonMonetaryTile")) {
 				this.chartId = "idRiskMapNonMonetaryChart";
+				if (this._oDialog) {
+					this._chartDialogRefresh();
+				}
 				this._openSVGChartInDialog("idRiskMapNonMonetaryChart", oBundle.getText("exportNonMonRiskChartTitle"), "idRiskMapNonMonetaryTile",
 					"mis.features.dashboards.Dependencies.MyRiskMapNonMonetaryChart");
 			} else if (sTileId.includes("idRiskMapCombinedTile")) {
 				this.chartId = "idRiskMapCombinedChart";
+				if (this._oDialog) {
+					this._chartDialogRefresh();
+				}
 				this._openSVGChartInDialog("idRiskMapCombinedChart", oBundle.getText("exportRiskChartTitle"), "idRiskMapCombinedTile",
 					"mis.features.dashboards.Dependencies.MyRiskMapChart");
 			} else if (sTileId.includes("idRiskSSUTile")) {
 				this.chartId = "idRiskSSUChart";
+				if (this._oDialog) {
+					this._chartDialogRefresh();
+				}
 				this._openSVGChartInDialog("idRiskSSUChart", oBundle.getText("generalChartSelectLabelSSU"), "idRiskSSUTile",
 					"mis.features.dashboards.Dependencies.MyRiskSSUChart");
 			} else if (sTileId.includes("idRiskBITile")) {
 				this.chartId = "idRiskBIChart";
+				if (this._oDialog) {
+					this._chartDialogRefresh();
+				}
 				this._openSVGChartInDialog("idRiskBIChart", oBundle.getText("generalChartSelectLabelBI"), "idRiskBITile",
 					"mis.features.dashboards.Dependencies.MyRiskBIChart");
 			} else if (sTileId.includes("idRiskIssueRadarTile")) {
 				this.chartId = "idRiskIssueRadarChart";
+				if (this._oDialog) {
+					this._chartDialogRefresh();
+				}
 				this._openSVGChartInDialog("idRiskIssueRadarChart", oBundle.getText("riskIssueRadarChartLabel"), "idRiskIssueRadarTile",
 					"mis.features.dashboards.Dependencies.MyRiskIssueRadar");
 			} else if (sTileId.includes("idTaskRiskMatrixTile")) {
 				this.chartId = "idTaskRiskMatrixChart";
+				if (this._oDialog) {
+					this._chartDialogRefresh();
+				}
 				this._openSVGChartInDialog("idTaskRiskMatrixChart", oBundle.getText("riskLabelTRMChart"), "idTaskRiskMatrixTile",
 					"mis.features.dashboards.Dependencies.MyTaskRiskMatrix");
 			} else if (sTileId.includes("idRiskResponseMatrixTile")) {
 				this.chartId = "idRiskResponseMatrixChart";
+				if (this._oDialog) {
+					this._chartDialogRefresh();
+				}
 				this._openSVGChartInDialog("idRiskResponseMatrixChart", oBundle.getText("riskResponseMatrixChartLabel"), "idRiskResponseMatrixTile",
 					"mis.features.dashboards.Dependencies.MyRiskResponseMatrix");
 			} else if (sTileId.includes("idRedOrangeSSURiskTile")) {
@@ -10197,7 +10238,6 @@ sap.ui.define([
 						"InclSublevels": this._oViewModel.getProperty("/bSubLevelBtnPressed"),
 						"OriginArea": constants.ORIGIN_AREAS.A2ACHART,
 						"Shared": this._oViewModel.getProperty("/bExcludeSharingBtnPressed") ? false : [true, false],
-						"StatusID": ["1", "2"],
 						"AssuranceClassification/Classification": oEvent.getParameters().data[0].data[
 							"measureNames"]
 					}, this._calculateFilter({

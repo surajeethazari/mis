@@ -2,6 +2,7 @@
 	xmlns="sap.m"
 	xmlns:core="sap.ui.core"
 	xmlns:c="mis.common.controls">
+
 	<HBox>
 		<VBox>
 			<HBox alignItems="Center" justifyContent="Center" class="misRiskIssueRadarChartHeader misRiskChartHeader">
@@ -19,9 +20,12 @@
 				press="onShowRiskRadarChartInDialog">
 				<c:bubbles>
 					<c:RiskRadarChartItem
+						ID="{ID}"
 						Perspective="{Perspective}"
 						Subject="{Subject}"
 						RiskID="{RiskID}"
+						BackgroundKnowledge="{BackgroundKnowledge}"
+						BackgroundKnowledgeID="{BackgroundKnowledgeID}"
 						RiskColor1="{RiskIssueCategoryColor1}"
 						RiskColor2="{RiskIssueCategoryColor2}"
 						RiskIssueCategory1ID="{RiskIssueCategory1ID}"
@@ -35,7 +39,9 @@
 						ShowOnChart="{ShowOnRadarChartFlag}"
 						Description="{Description}"
 						RelatedActions="{= ${RelatedActions}.length === 0 ? '&#160;' : ${RelatedActions}.length }"
-						CanMove="{= ${ChangeProperties/CanEdit} &amp;&amp; ${ChangeProperties/AuthEdit}}" 
+						CanMove="{= ${ChangeProperties/CanEdit} &amp;&amp; ${ChangeProperties/AuthEdit}}"
+						ShowTooltip="true"
+						TrendID="{TrendID}"
 						OrgID="{OrgID}"
 						SharedOrgID="{SharedOrgID}"
 						OrgName="{OrgName}"/>

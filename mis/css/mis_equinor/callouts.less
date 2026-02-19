@@ -1,0 +1,104 @@
+.misCallout {
+	background-color: white;
+	max-width: 600px;
+	box-shadow: none;
+	border: 1px solid @unnamedGrey04;
+
+	.sapMLabel {
+		text-transform: uppercase;
+		font-size: 0.55rem;
+		padding-top: 6px;
+	}
+
+}
+
+.misRiskRiskIssueCallout {
+	.misNumeric .sapUiIcon {
+		display: block;
+		margin-top: -1px;
+	}
+
+	.sapMLabel {
+		margin-bottom: -2px;
+	}
+
+	.misSimpleTable .sapUiIcon {
+		font-size: 0.6em;
+		margin-bottom: 4px;
+	}
+
+	.misSimpleTable .sapMText {
+		margin-top: 4px;
+	}
+}
+
+.misIndicatorCallout {
+
+	.misIndicatorMicroChart.misIndicatorMicroChart {
+
+		//styling for the forecast bar
+		.sapSuiteBMCForecastBarValue {
+			background-color: @unnamedGrey04;
+		}
+
+		//styling of actual value bar
+		.sapSuiteBMCBarValue {
+			background-color: @unnamedBlue09;
+		}
+
+		//hide left and right threshold markers
+		.sapSuiteBMCThreshold {
+			display: none;
+		}
+	}
+
+}
+
+
+// For callouts and Chart Popups
+
+.misCalloutLabel.sapMLabel, .sapUiForm .sapMLabel {
+	font-size: 0.875rem !important;
+	text-transform: none !important;
+	padding-left: 0.3rem;
+	color: #333333;
+	display: inline-block;
+}
+
+.misriskCalloutLongTextField {
+	max-height: 1rem;
+	white-space: nowrap;
+  	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.misRelatedActionsHeading {
+	justify-content: start;
+	padding-bottom: 3px;
+	padding: 3px 4px;
+	color: #333333;
+
+	.sapMText.misCount {
+		padding-left: 0.3rem;
+	}
+}
+
+.misRelatedActionsList > div {
+	border-top: 1px solid @unnamedGrey12;
+	padding: 8px 4px 2px 4px;
+}
+
+.misRelatedActionsList > div:first-child {
+	border-top: 2px solid @unnamedGrey13;
+}
+
+.misRelatedFindingsList {
+	justify-content: start;
+	padding: 1px;
+	padding-right: 10px;
+}
+
+.misRelatedFindingsList > div {
+	border-top: 1px solid @unnamedGrey12;
+	padding: 8px 4px 2px 0px;
+}

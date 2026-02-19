@@ -1,0 +1,283 @@
+.sapUiFormResGrid.sapUiFormBackgrTranslucent > div {
+	background-color: transparent;
+}
+
+.noTitleSimpleForm .sapUiFormTitle{
+	display: none;
+}
+
+.sapMLabelRequired:before {
+	font-size: 1rem;
+	color: @unnamedRed03;
+	top: 1px;
+}
+
+.misDetailView, .sapUiForm {
+	.sapMLabel {
+		color: @unnamedGrey08;
+		text-transform: uppercase;
+		font-size: 0.85rem;
+		padding-top: 2px;
+
+		&.sapMCbLabel, &.sapMRbBLabel { //Check boxes and radio buttons
+			text-transform: none;
+		}
+
+	}
+
+	.sapUiFormLabel-CTX.sapMLabelDisplayOnly {
+		padding-top: 1px;
+	}
+
+	.misSecurityClassificationText
+
+	//Radio buttons
+	.sapMRb {
+		.sapMRbBOut {
+			border-color: @unnamedGrey18;
+		}
+		&.sapMRbSel {
+			.sapMRbBInn {
+				background-color: @unnamedGrey18;
+			}
+		}
+	}
+	.sapMRbDis {
+		.sapMRbBOut {
+			border-color: @unnamedGrey19;
+		}
+		&.sapMRbSel {
+			.sapMRbBInn {
+				background-color: @unnamedGrey19;
+			}
+		}
+	}
+
+	.sapMRbHasLabel {
+		.sapMRbBLabel {
+			color: @unnamedGrey16;
+		}
+	}
+
+	//Check boxes
+	.sapMCb {
+		padding-left: 1.5rem;
+
+		.sapMCbBg {
+			left: 0;
+			border-color: @unnamedGrey13;
+
+			&.sapMCbMarkChecked:before {
+				//color: @unnamedGrey13;
+			}
+		}
+		&:hover:not(.sapMCbBgDis) {
+			.sapMCbBg {
+				border-color: @unnamedBlue09;
+			}
+		}
+	}
+
+	//checkbox with label
+	.sapMCb {
+		.sapMCbLabel {
+			color: @unnamedGrey16;
+		}
+	}
+
+	.sapMInputBase .sapMSltArrow,
+	.sapMInputBase .sapUiIconMirrorInRTL ,
+	.sapMSlt .sapMSltArrow,
+	.sapMSlt .sapUiIconMirrorInRTL {
+		color: @unnamedRed03;
+	}
+
+	/* Select Control hover*/
+	.sapMSltHoverable:not(.sapMSltState):hover {
+		.sapMSltArrow {
+			color: @unnamedBlue05;
+			background: @unnamedBlue04;
+		}
+	}
+	.sapMSltHoverable:not(.sapMSltState).sapMSltPressed {
+		.sapMSltArrow {
+			background: @unnamedBlue05;
+		}
+	}
+
+
+	/* combobox hover*/
+	.sapMComboBoxBase:not(.sapMComboBoxBaseReadonly):not(.sapMComboBoxBaseState):not(.sapMComboBoxBaseDisabled):hover {
+		.sapMInputBaseIcon {
+			color: @unnamedBlue05;
+			background-color: @unnamedBlue04;
+		}
+	}
+	.sapMComboBoxBase:not(.sapMComboBoxBaseReadonly):not(.sapMComboBoxBaseState):not(.sapMComboBoxBaseDisabled):hover.sapMInputBaseIconPressed {
+		.sapMInputBaseIcon {
+			background: @unnamedBlue05;
+		}
+	}
+
+	/* input vh hover*/
+	.sapMInputBaseContentWrapper:hover {
+
+		.sapMInputBaseInner:not(.sapMInputBaseReadonlyInner):not(.sapMInputBaseStateInner):not(.sapMInputBaseDisabledInner){
+			border-color: @unnamedBlue05;
+		}
+
+		.sapMInputBaseIconContainer {
+			.sapUiIconMirrorInRTL {
+				color: @unnamedBlue05;
+				background-color: @unnamedBlue04;
+			}
+		}
+	}
+//	.sapMInputBaseContentWrapper:active,
+	.sapMInputVHO:active {
+		.sapMInputBaseIconContainer {
+			.sapUiIconMirrorInRTL {
+				background-color: @unnamedBlue05;
+				color: white;
+			}
+		}
+	}
+
+	/*datepicker hover*/
+	.sapMDP:hover {
+		.sapMInputBaseInner:not(.sapMInputBaseReadonlyInner):not(.sapMInputBaseStateInner):not(.sapMInputBaseDisabledInner){
+			border-color: @unnamedBlue05;
+		}
+
+		.sapMInputBaseIconContainer > .sapUiIconMirrorInRTL, .sapMInputBaseIconContainer > .sapUiIconMirrorInRTL {
+			color: @unnamedBlue05;
+			background-color: @unnamedBlue04;
+		}
+
+		.sapMInputBaseIconContainer > .sapUiIconMirrorInRTL:active{
+			background-color: @unnamedBlue05;
+			color: white;
+		}
+	}
+}
+.sapUiFormEdit .sapMLabel {
+	padding-top: 0px;
+}
+
+.sapUiFormEdit .sapMText.misSecurityClassificationText,
+.sapUiFormEdit .misSecurityClassificationAccessUserIcon {
+	padding-top: 3px;
+}
+
+.sapUiForm:not(.sapUiFormEdit) {
+	div > * {
+		line-height: 160%;
+
+		.sapUiIcon {
+			/* line-height: 140%; */
+		}
+	}
+
+	.sapMRb span {
+		line-height: 2rem;
+	}
+
+	.sapMCbBg {
+		margin-top: -4px; //Fix position of check boxes in display mode
+		line-height: 12px; //Fix position of check mark in check boxes in display mode
+	}
+}
+
+.sapUiFormEdit {
+	.gridRbgRiskType > div {
+		display: flex;
+	}
+
+	.sapMRbG:not(.rbgRiskType) .sapMRbHasLabel .sapMRbBOut{
+		margin-top: 0.45rem;
+		margin-left: 0;
+	}
+
+	.sapMRb .sapMRbBLabel {
+		padding-left: 2rem;
+		padding-right: 1rem;
+	}
+}
+
+.sapUiForm .sapUiFormElementLbl > .sapMLabel{
+    // overflow: visible;
+    &:after {
+		content: none; //Remove ":" after form labels
+	}
+	white-space:nowrap;
+}
+
+.sapUiFormResGridCont > div {
+	padding-right: 0;
+}
+
+//Check boxes
+//.sapMCbBg.sapMCbMarkChecked:before {
+//	color: @mediumGrey;
+//}
+
+//Date picker
+.sapUiCalItemNow > .sapUiCalItemText {
+	border-color: @unnamedRed03;
+}
+
+//Richtext editor
+.cke_chrome {
+	box-shadow: none;
+}
+
+.misDetailsContent .sapUiFormResGrid > div {
+	padding-left: 0;
+	padding-right: 0;
+	padding-top: 0;
+}
+
+.misSimpleFormEditPaddingFix .sapUiFormM.sapUiFormEdit{
+	.sapUiFormResGridCont > div  {
+		padding-top: 0.25rem;
+		padding-bottom: 0.25rem;
+	}
+	.misValueStateGrid {
+		margin-top: -0.25rem;
+		> div {
+			&:not(:first-child) {
+				padding-top: 0.25rem;
+			}
+			padding-bottom: 0.25rem;
+		}
+	}
+	.misFormElementMarginFix{
+		margin-top: -0.1875rem;
+	}
+	.sapMText{
+		padding-top: 0;
+		padding-bottom: 0;
+		min-height: 0;
+	}
+	.sapUiFormElementLbl:first-child + div .misFormElementMarginFix{
+		margin-top: -0.25rem;
+	}
+}
+
+
+//Upgrade from 1.5 to 1.6
+// .sapMInputBase.sapMTextArea .sapMInputBaseContentWrapper {
+// 	height: auto;
+// }
+
+// .sapMInputBaseInner {
+// 	height: 1.625rem;
+// }
+
+// .sapMInputBaseIconContainer {
+// 	position: absolute;
+// }
+
+// .sapMInputBaseInner[placeholder] {
+// 	padding-right: 2.25rem;
+// }

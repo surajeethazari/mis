@@ -22,6 +22,7 @@ sap.ui.define(["sap/ui/thirdparty/jquery", "sap/ui/core/Control", "mis/common/co
 
 				oRm.write("<iframe");
 				oRm.writeAttribute("name", oControl.getId() + "--name");
+				oRm.writeAttribute("allow", "local-network-access");
 				oRm.addStyle("border-width", 0);
 				oRm.writeStyles();
 				oRm.addClass("misIFrame");

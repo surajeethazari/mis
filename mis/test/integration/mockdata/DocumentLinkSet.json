@@ -1,0 +1,34 @@
+{
+	"d": {
+		"results": [
+			{
+				"LinkType": "GENERAL_HELP",
+				"Link": "http://www.sap.com"
+			},
+			{
+				"LinkType": "ASSURANCE",
+				"Link": "http://www.sap.com"
+			},
+			{
+				"LinkType": "ROLE_DESCRIPTIONS",
+				"Link": "http://www.sap.com"
+			},
+			{
+				"LinkType": "ACCESS_IT",
+				"Link": "http://www.sap.com"
+			},
+			{
+				"LinkType": "MONETARY",
+				"Link": "http://www.sap.com"
+			},
+			{
+				"LinkType": "NON_MONETARY",
+				"Link": "http://www.sap.com"
+			},
+			{
+				"LinkType": "ASSURANCE",
+				"Link": "http://www.sap.com"
+			}
+		]
+	}
+}

@@ -1,0 +1,89 @@
+{
+	"d": {
+		"results": [{
+			"ObjectType": "A",
+			"ObjectName": "Action",
+			"DefaultRestriction": "0",
+			"MinimumRestriction": "0",
+			"DefaultTitleVisible": false
+		}, {
+			"ObjectType": "AA",
+			"ObjectName": "A2A Scorecard",
+			"DefaultRestriction": "0",
+			"MinimumRestriction": "0",
+			"DefaultTitleVisible": false
+		}, {
+			"ObjectType": "C",
+			"ObjectName": "Comments (for PR Scorecard)",
+			"DefaultRestriction": "1",
+			"MinimumRestriction": "0",
+			"DefaultTitleVisible": false
+		}, {
+			"ObjectType": "CI",
+			"ObjectName": "Comments (for Indicator)",
+			"DefaultRestriction": "0",
+			"MinimumRestriction": "0",
+			"DefaultTitleVisible": false
+		}, {
+			"ObjectType": "IV",
+			"ObjectName": "Indicator Var./Period Ind. Var",
+			"DefaultRestriction": "0",
+			"MinimumRestriction": "0",
+			"DefaultTitleVisible": false
+		}, {
+			"ObjectType": "ME",
+			"ObjectName": "Meetings w/agenda points",
+			"DefaultRestriction": "1",
+			"MinimumRestriction": "0",
+			"DefaultTitleVisible": true
+		}, {
+			"ObjectType": "PR",
+			"ObjectName": "Partner Report Scorecard",
+			"DefaultRestriction": "1",
+			"MinimumRestriction": "0",
+			"DefaultTitleVisible": false
+		}, {
+			"ObjectType": "R",
+			"ObjectName": "Risk",
+			"DefaultRestriction": "1",
+			"MinimumRestriction": "1",
+			"DefaultTitleVisible": true
+		}, {
+			"ObjectType": "RD",
+			"ObjectName": "Report Defintion",
+			"DefaultRestriction": "0",
+			"MinimumRestriction": "0",
+			"DefaultTitleVisible": false
+		}, {
+			"ObjectType": "RI",
+			"ObjectName": "Risk Issue",
+			"DefaultRestriction": "1",
+			"MinimumRestriction": "1",
+			"DefaultTitleVisible": true
+		}, {
+			"ObjectType": "RT",
+			"ObjectName": "Report Template",
+			"DefaultRestriction": "0",
+			"MinimumRestriction": "0",
+			"DefaultTitleVisible": false
+		}, {
+			"ObjectType": "SO",
+			"ObjectName": "Strategic Objective",
+			"DefaultRestriction": "0",
+			"MinimumRestriction": "0",
+			"DefaultTitleVisible": false
+		}, {
+			"ObjectType": "WR",
+			"ObjectName": "Weekly Report",
+			"DefaultRestriction": "1",
+			"MinimumRestriction": "0",
+			"DefaultTitleVisible": false
+		}, {
+			"ObjectType": "WS",
+			"ObjectName": "Weekly Report Scorecard",
+			"DefaultRestriction": "1",
+			"MinimumRestriction": "0",
+			"DefaultTitleVisible": false
+		}]
+	}
+}

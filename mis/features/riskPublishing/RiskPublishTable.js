@@ -266,9 +266,6 @@ sap.ui.define([
 				oModel.read(oItem.getBindingContext().getPath(), {
 					parameters: {
 						expand: "PBRiskToPublishAction,PBRiskToPRRisk"
-					},
-					success: function() {
-						oModel.setRefreshAfterChange(true);
 					}
 				});
 			});
@@ -297,7 +294,10 @@ sap.ui.define([
 
 		// This must be done to remove the previously set "Published" Property on the actions
 		// TODO: Find better way...
-		oModel.resetChanges();
+		setTimeout(function() {
+			oModel.refresh();
+		}.bind(this), 100);
+
 	};
 
 	RiskPublishTable.prototype.onPressDelimit = function() {

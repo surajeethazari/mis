@@ -1,0 +1,98 @@
+.sapUiBody .sapUiAFLayout .sapUiCompFilterLabel.sapMLabel {
+	text-transform: uppercase;
+	font-size: 0.85rem;
+	color: @unnamedGrey08;
+	vertical-align: bottom;
+	padding-top: 2px;
+	&:after {
+		content: '';
+	}
+}
+
+html.sap-tablet .sapUiSizeCozy .sapUiAFLayout,
+html.sap-desktop .sapUiSizeCompact .sapUiAFLayout{
+	.sapMMultiInputMultiModeBorder {
+    max-height: 6.1rem;
+	}
+	.misMultiLineFilterExpandOneLine .sapMMultiInputMultiModeBorder{
+		max-height: 2.5rem;
+	}
+}
+
+.sapUiAFLayout{
+
+	.sapMInputBaseIcon, .sapMSltArrow, .sapUiIconMirrorInRTL {
+		color: @unnamedRed03;
+	}
+
+	/* Select Control hover*/
+	.sapMSltHoverable:not(.sapMSltState):hover {
+		.sapMSltArrow {
+			color: @unnamedBlue05;
+			background: @unnamedBlue04;
+		}
+	}
+	.sapMSltHoverable:not(.sapMSltState).sapMSltPressed {
+		.sapMSltArrow {
+			background: @unnamedBlue05;
+		}
+	}
+
+
+	/* combobox hover*/
+	.sapMComboBoxBase:not(.sapMComboBoxBaseReadonly):not(.sapMComboBoxBaseState):not(.sapMComboBoxBaseDisabled):hover {
+		.sapMInputBaseIcon {
+			color: @unnamedBlue05;
+			background-color: @unnamedBlue04;
+		}
+	}
+	.sapMComboBoxBase:not(.sapMComboBoxBaseReadonly):not(.sapMComboBoxBaseState):not(.sapMComboBoxBaseDisabled):hover.sapMInputBaseIconPressed {
+		.sapMInputBaseIcon {
+			background: @unnamedBlue05;
+		}
+	}
+
+	/* input vh hover*/
+	.sapMInputBaseContentWrapper:hover,
+	.sapMInputVHO:hover {
+		.sapMInputBaseIconContainer {
+			.sapUiIconMirrorInRTL {
+				color: @unnamedBlue05;
+				background-color: @unnamedBlue04;
+			}
+		}
+	}
+	.sapMInputBaseContentWrapper:active,
+	.sapMInputVHO:active {
+		.sapMInputBaseIconContainer {
+			.sapUiIconMirrorInRTL {
+				background-color: @unnamedBlue05;
+				color: white;
+			}
+		}
+	}
+
+	/*datepicker hover*/
+	.sapMDP:hover {
+		.sapMInputBaseInner:not(.sapMInputBaseReadonlyInner):not(.sapMInputBaseStateInner):not(.sapMInputBaseDisabledInner){
+			border-color: @unnamedBlue05;
+		}
+
+		.sapMInputBaseIconContainer > .sapUiIconMirrorInRTL, .sapMInputBaseIconContainer > .sapUiIconMirrorInRTL {
+			color: @unnamedBlue05;
+			background-color: @unnamedBlue04;
+		}
+
+		.sapMInputBaseIconContainer > .sapUiIconMirrorInRTL:active{
+			background-color: @unnamedBlue05;
+			color: white;
+		}
+	}
+}
+
+.sapMSwtOn .sapMSwtHandle {
+  background: white;
+}
+.sapMSltPressed > .sapMSltArrow {
+  background: @unnamedBlue05;
+}

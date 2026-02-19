@@ -1,0 +1,11 @@
+{
+    "d": {
+        "TextobjRules": {
+            "__metadata": {
+                "type": "/NEWMIS/MAIN_SRV.TextobjRules"
+            },
+            "DefaultStartdate": "\/Date(1476057600000)\/",
+            "LowestStartdate": "\/Date(1472688000000)\/"
+        }
+    }
+}

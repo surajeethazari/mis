@@ -10,7 +10,7 @@ sap.ui.define([
 	"mis/common/constants/constants",
 	"sap/viz/ui5/format/ChartFormatter",
 	"sap/viz/ui5/api/env/Format",
-	"mis/features/dashboards/Assurances/Live/ChartSettings",
+	"mis/features/dashboards/dynamicEngine/chartSettings/AssuranceLiveChartSettings",
 	"mis/common/models/ODataHelper",
 	"sap/m/Button",
 	"mis/common/controls/ActionButton",
@@ -18,7 +18,7 @@ sap.ui.define([
 	"sap/m/MessageToast",
 	"sap/base/strings/formatMessage",
 	"mis/common/dashboard/DashboardLinkUtil",
-	"mis/features/dashboards/Assurances/Live/ChartSublevel.controller",
+	"mis/features/dashboards/dynamicEngine/chartSublevel/AssuranceLiveChartSublevel.controller",
 	"mis/common/controls/LevelListItem",
 	"sap/m/DatePicker",
 	"sap/base/util/uid",
@@ -224,6 +224,10 @@ sap.ui.define([
 			key: "2",
 			text: "Started"
 		}]);
+		if (this.getModel("periodsModel")) {
+			this.getModel("periodsModel")._changeDisplayedPeriods(constants.TEXT_OBJECT_TYPES.ASSURANCE_LIVE_REPORTS,
+				this.getModel("periodsModel").getProperty("/sSelectedPeriod"));
+		}
 	};
 
 	Reports.prototype._refreshOverview = function(oEvent) {
@@ -467,6 +471,7 @@ sap.ui.define([
 		});
 		this._oDialog.addStyleClass("misA2AChartDialog sapUiSizeCompact");
 		this._oDialog.setModel(this.getModel("i18n"), "i18n");
+		this.getView().getController()._oDialog = this._oDialog;
 		return this._oDialog;
 	};
 

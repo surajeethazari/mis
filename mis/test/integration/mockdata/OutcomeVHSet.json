@@ -1,0 +1,37 @@
+{
+    "d": {
+        "results": [{
+            "__metadata": {
+                "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OutcomeVHSet('1')",
+                "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OutcomeVHSet('1')",
+                "type": "/NEWMIS/MAIN_SRV.OutcomeVH"
+            },
+            "OutcomeID": "1",
+            "Outcome": "UNKNOWN"
+        }, {
+            "__metadata": {
+                "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OutcomeVHSet('2')",
+                "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OutcomeVHSet('2')",
+                "type": "/NEWMIS/MAIN_SRV.OutcomeVH"
+            },
+            "OutcomeID": "2",
+            "Outcome": "GREEN"
+        }, {
+            "__metadata": {
+                "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OutcomeVHSet('3')",
+                "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OutcomeVHSet('3')",
+                "type": "/NEWMIS/MAIN_SRV.OutcomeVH"
+            },
+            "OutcomeID": "3",
+            "Outcome": "RED"
+        }, {
+            "__metadata": {
+                "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OutcomeVHSet('4')",
+                "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OutcomeVHSet('4')",
+                "type": "/NEWMIS/MAIN_SRV.OutcomeVH"
+            },
+            "OutcomeID": "4",
+            "Outcome": "YELLOW"
+        }]
+    }
+}

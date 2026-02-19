@@ -1,0 +1,35 @@
+<VBox xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:f="sap.f"
+	xmlns:mis="mis.common.controls"
+	xmlns:viz="sap.viz.ui5.controls"
+	xmlns:viz.data="sap.viz.ui5.data"
+	xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds">
+	<!-- Toolbar -->
+	<Toolbar class="misChartviewToolbar sapUiSmallMarginBottom sapUiSmallMarginTop">
+		<content>
+			<ToolbarSpacer/>
+			<mis:ActionButton icon="sap-icon://chain-link" press="onPressGetLink" text="{i18n>generalGetLink}" class="misLiveReportsGetLinkButton" tooltip="{i18n>generalGetLink}"/>
+			<Button id="idPDGlobalFilter" icon="sap-icon://filter" text="{i18n>globalFilters}" class="misLiveReportsFilterButtons" tooltip="{i18n>globalFilters}" press="onPressGlobalFilter"/>
+			<Button icon="sap-icon://add" text="{i18n>addTiles}" class="misLiveReportsFilterButtons" tooltip="{i18n>addTiles}" press="onPressOpenDashboardSelecter" visible="{viewModel>/bAddVisible}" enabled="{viewModel>/bAddEnabled}"/>
+			<Button icon="sap-icon://edit" text="{i18n>generalEditButtonText}" class="misLiveReportsFilterButtons" visible="{viewModel>/bEditVisible}" enabled="{viewModel>/bEditEnabled}" tooltip="{i18n>generalEditButtonText}" press="onPressEdit"/>
+			<Button icon="sap-icon://save" text="{i18n>generalSaveButtonText}" class="misLiveReportsFilterButtons" tooltip="{i18n>generalSaveButtonText}" press="onPressSaveConfig" visible="{viewModel>/bSaveVisible}"/>
+			<Button icon="sap-icon://sys-cancel" text="{i18n>generalCancelButtonText}" class="misLiveReportsFilterButtons" tooltip="{i18n>generalCancelButtonText}" visible="{viewModel>/bCancelVisible}" press="onPressCancel"/>
+		</content>
+	</Toolbar>
+
+	<VBox >
+		<MessageStrip id="idMsgStrip" text="{i18n>noTilesMessage}" showIcon="true" showCloseButton="true" class="sapUiMediumMarginBottom misCustomMessageStrip"></MessageStrip>
+	</VBox>
+
+	<VBox>
+		<f:GridContainer id="misGridContainer" class="misPersonalizedMyAReaDashboardWrapper" snapToRow="true">
+			<f:layout>
+				<f:GridContainerSettings rowSize="100px" columnSize="150px" gap="18px" />
+			</f:layout>
+			<f:layoutXS>
+				<f:GridContainerSettings rowSize="100px" columnSize="150px" gap="18px" />
+			</f:layoutXS>
+		</f:GridContainer>
+	</VBox>
+</VBox>

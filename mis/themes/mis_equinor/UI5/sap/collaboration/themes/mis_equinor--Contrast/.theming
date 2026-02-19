@@ -1,0 +1,18 @@
+{
+	"mVersionDependency": {
+		"UI5.sap/collaboration.sap_belize_plus": "1.71.0",
+		"UI5.sap/collaboration": "1.71.0",
+		"UI5": "1.71.19"
+	},
+	"sEntity": "Theme",
+	"sId": "mis_equinor--Contrast",
+	"sVendor": "Equinor",
+	"oExtends": "UI5.sap/collaboration.sap_belize_plus",
+	"aBundled": [
+		"mis_equinor"
+	],
+	"sBuildOptions": "SKIP",
+	"sType": "ABSTRACT",
+	"sThemability": "PRIVATE",
+	"sReleaseStage": "GENERAL_AVAILABILITY"
+}

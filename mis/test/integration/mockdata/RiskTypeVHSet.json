@@ -1,0 +1,14 @@
+{  
+    "d":{  
+       "results":[  
+          {
+             "RiskType":"A",
+             "RiskTypeText":"Asset Unit"
+          },
+          {
+             "RiskType":"P",
+             "RiskTypeText":"Portfolio"
+          }
+       ]
+    }
+ }

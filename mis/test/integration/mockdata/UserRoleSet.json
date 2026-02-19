@@ -1,0 +1,1126 @@
+{
+	"d": {
+		"results": [
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='688924',RoleID='A2A_USER_ORG_RISK',OrgID='50000590',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='688924',RoleID='A2A_USER_ORG_RISK',OrgID='50000590',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "688924",
+				"UserName": "Ove Aasen (688924)",
+				"RoleID": "A2A_USER_ORG_RISK",
+				"RoleName": "Risk Org MIS",
+				"OrgID": "50000590",
+				"OrgName": "Exploration",
+				"OrgNameShort": "EXP",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "51056671",
+				"HROrgName": "ØFT KTJ ITS BKS SAP BASIS"
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='890883',RoleID='A2A_ADMIN_ORG',OrgID='50000732',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='890883',RoleID='A2A_ADMIN_ORG',OrgID='50000732',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "890883",
+				"UserName": "Jens Himmelrath (890883)",
+				"RoleID": "A2A_ADMIN_ORG",
+				"RoleName": "Admin Org with Access Approval MIS",
+				"OrgID": "50000732",
+				"OrgName": "Test AccessIT Add/Deactivate/Reactivate",
+				"OrgNameShort": "TSTCH_MODIFY",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "00000000",
+				"HROrgName": ""
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='890883',RoleID='A2A_USER_ORG_RISK',OrgID='50000588',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='890883',RoleID='A2A_USER_ORG_RISK',OrgID='50000588',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "890883",
+				"UserName": "Jens Himmelrath (890883)",
+				"RoleID": "A2A_USER_ORG_RISK",
+				"RoleName": "Risk Org MIS",
+				"OrgID": "50000588",
+				"OrgName": "New Energy Solutions",
+				"OrgNameShort": "NES",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "00000000",
+				"HROrgName": ""
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='890889',RoleID='A2A_ADMIN_ORG',OrgID='50000732',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='890889',RoleID='A2A_ADMIN_ORG',OrgID='50000732',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "890889",
+				"UserName": "Michael Redmann (890889)",
+				"RoleID": "A2A_ADMIN_ORG",
+				"RoleName": "Admin Org with Access Approval MIS",
+				"OrgID": "50000732",
+				"OrgName": "Test AccessIT Add/Deactivate/Reactivate",
+				"OrgNameShort": "TSTCH_MODIFY",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52376825",
+				"HROrgName": ""
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='890889',RoleID='A2A_ADMIN_ORG',OrgID='50000558',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='890889',RoleID='A2A_ADMIN_ORG',OrgID='50000558',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "890889",
+				"UserName": "Michael Redmann (890889)",
+				"RoleID": "A2A_ADMIN_ORG",
+				"RoleName": "Admin Org with Access Approval MIS",
+				"OrgID": "50000558",
+				"OrgName": "Equinor",
+				"OrgNameShort": "1 Equinor",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52376825",
+				"HROrgName": ""
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='%2A',UserID='890889',RoleID='INDICATOR_DEF_ADMIN',OrgID='50000558',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='%2A',UserID='890889',RoleID='INDICATOR_DEF_ADMIN',OrgID='50000558',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "*",
+				"UserID": "890889",
+				"UserName": "Michael Redmann (890889)",
+				"RoleID": "INDICATOR_DEF_ADMIN",
+				"RoleName": "Indicator Definitions Approver",
+				"OrgID": "50000558",
+				"OrgName": "Equinor",
+				"OrgNameShort": "1 Equinor",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52376825",
+				"HROrgName": ""
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='890889',RoleID='A2A_ADMIN_ORG',OrgID='50000558',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='890889',RoleID='A2A_ADMIN_ORG',OrgID='50000558',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "890889",
+				"UserName": "Michael Redmann (890889)",
+				"RoleID": "A2A_ADMIN_ORG",
+				"RoleName": "Admin Org with Access Approval MIS",
+				"OrgID": "50000558",
+				"OrgName": "Equinor",
+				"OrgNameShort": "1 Equinor",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52376825",
+				"HROrgName": ""
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='890890',RoleID='A2A_ADMIN_ORG',OrgID='50000732',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='890890',RoleID='A2A_ADMIN_ORG',OrgID='50000732',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "890890",
+				"UserName": "Michael Witte (890890)",
+				"RoleID": "A2A_ADMIN_ORG",
+				"RoleName": "Admin Org with Access Approval MIS",
+				"OrgID": "50000732",
+				"OrgName": "Test AccessIT Add/Deactivate/Reactivate",
+				"OrgNameShort": "TSTCH_MODIFY",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "00000000",
+				"HROrgName": ""
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='890890',RoleID='A2A_ADMIN_ORG',OrgID='50000632',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='890890',RoleID='A2A_ADMIN_ORG',OrgID='50000632',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "890890",
+				"UserName": "Michael Witte (890890)",
+				"RoleID": "A2A_ADMIN_ORG",
+				"RoleName": "Admin Org with Access Approval MIS",
+				"OrgID": "50000632",
+				"OrgName": "Testarea",
+				"OrgNameShort": "TESTAREA",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "00000000",
+				"HROrgName": ""
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='890890',RoleID='A2A_ADMIN_ORG_NA',OrgID='50000632',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='890890',RoleID='A2A_ADMIN_ORG_NA',OrgID='50000632',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "890890",
+				"UserName": "Michael Witte (890890)",
+				"RoleID": "A2A_ADMIN_ORG_NA",
+				"RoleName": "Admin Org w/o Access Approval MIS",
+				"OrgID": "50000632",
+				"OrgName": "Testarea",
+				"OrgNameShort": "TESTAREA",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "00000000",
+				"HROrgName": ""
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='890890',RoleID='A2A_ADMIN_ORG',OrgID='50000633',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='890890',RoleID='A2A_ADMIN_ORG',OrgID='50000633',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "890890",
+				"UserName": "Michael Witte (890890)",
+				"RoleID": "A2A_ADMIN_ORG",
+				"RoleName": "Admin Org with Access Approval MIS",
+				"OrgID": "50000633",
+				"OrgName": "Test Risk Map Lvl 1 (renamed3)",
+				"OrgNameShort": "TSTCH1",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "00000000",
+				"HROrgName": ""
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='890896',RoleID='A2A_ADMIN_ORG',OrgID='50000591',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='890896',RoleID='A2A_ADMIN_ORG',OrgID='50000591',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "890896",
+				"UserName": "Elmar Kuesters (890896)",
+				"RoleID": "A2A_ADMIN_ORG",
+				"RoleName": "Admin Org with Access Approval MIS",
+				"OrgID": "50000591",
+				"OrgName": "Global Strategy and Business Development",
+				"OrgNameShort": "GSB",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "00000000",
+				"HROrgName": ""
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='%2A',UserID='900875',RoleID='INDICATOR_DEF_EDIT',OrgID='50000558',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='%2A',UserID='900875',RoleID='INDICATOR_DEF_EDIT',OrgID='50000558',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "*",
+				"UserID": "900875",
+				"UserName": "Stefan Römer (900875)",
+				"RoleID": "INDICATOR_DEF_EDIT",
+				"RoleName": "Indicator Definition and Templates Editor",
+				"OrgID": "50000558",
+				"OrgName": "Equinor",
+				"OrgNameShort": "1 Equinor",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "00000000",
+				"HROrgName": ""
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='914204',RoleID='A2A_ADMIN_ORG',OrgID='50000558',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='914204',RoleID='A2A_ADMIN_ORG',OrgID='50000558',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "914204",
+				"UserName": "Dieter Worbel (914204)",
+				"RoleID": "A2A_ADMIN_ORG",
+				"RoleName": "Admin Org with Access Approval MIS",
+				"OrgID": "50000558",
+				"OrgName": "Equinor",
+				"OrgNameShort": "1 Equinor",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52376825",
+				"HROrgName": ""
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='%2A',UserID='943321',RoleID='GLOBAL_ADMIN',OrgID='50000558',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='%2A',UserID='943321',RoleID='GLOBAL_ADMIN',OrgID='50000558',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "*",
+				"UserID": "943321",
+				"UserName": "Holger Wingold (943321)",
+				"RoleID": "GLOBAL_ADMIN",
+				"RoleName": "Global Aministrator MIS Access",
+				"OrgID": "50000558",
+				"OrgName": "Equinor",
+				"OrgNameShort": "1 Equinor",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52376825",
+				"HROrgName": ""
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900001',RoleID='A2A_USER_ORG',OrgID='50000558',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900001',RoleID='A2A_USER_ORG',OrgID='50000558',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "99900001",
+				"UserName": "Test user 99900001 (99900001)",
+				"RoleID": "A2A_USER_ORG",
+				"RoleName": "Basic Org MIS",
+				"OrgID": "50000558",
+				"OrgName": "Equinor",
+				"OrgNameShort": "1 Equinor",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52164905",
+				"HROrgName": "Chief Executive Officer"
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='WR',UserID='99900001',RoleID='WEEKLY_USER_ORG',OrgID='50000563',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='WR',UserID='99900001',RoleID='WEEKLY_USER_ORG',OrgID='50000563',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "WR",
+				"UserID": "99900001",
+				"UserName": "Test user 99900001 (99900001)",
+				"RoleID": "WEEKLY_USER_ORG",
+				"RoleName": "Basic Org Weekly MIS",
+				"OrgID": "50000563",
+				"OrgName": "Equinor",
+				"OrgNameShort": "Equinor",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52164905",
+				"HROrgName": "Chief Executive Officer"
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900002',RoleID='A2A_USER_ORG',OrgID='50000593',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900002',RoleID='A2A_USER_ORG',OrgID='50000593',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "99900002",
+				"UserName": "Test user 99900002 (99900002)",
+				"RoleID": "A2A_USER_ORG",
+				"RoleName": "Basic Org MIS",
+				"OrgID": "50000593",
+				"OrgName": "Chief Financial Officer",
+				"OrgNameShort": "CFO",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52375020",
+				"HROrgName": ""
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900003',RoleID='A2A_USER_ORG',OrgID='50000593',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900003',RoleID='A2A_USER_ORG',OrgID='50000593',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "99900003",
+				"UserName": "Test user 99900003 (99900003)",
+				"RoleID": "A2A_USER_ORG",
+				"RoleName": "Basic Org MIS",
+				"OrgID": "50000593",
+				"OrgName": "Chief Financial Officer",
+				"OrgNameShort": "CFO",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52375020",
+				"HROrgName": ""
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='WR',UserID='99900004',RoleID='WEEKLY_ADMIN_ORG',OrgID='50000563',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='WR',UserID='99900004',RoleID='WEEKLY_ADMIN_ORG',OrgID='50000563',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "WR",
+				"UserID": "99900004",
+				"UserName": "Test user 99900004 (99900004)",
+				"RoleID": "WEEKLY_ADMIN_ORG",
+				"RoleName": "Admin Org with Access Approval Weekly MIS",
+				"OrgID": "50000563",
+				"OrgName": "Equinor",
+				"OrgNameShort": "Equinor",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52375020",
+				"HROrgName": ""
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900004',RoleID='A2A_ADMIN_ORG',OrgID='50000583',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900004',RoleID='A2A_ADMIN_ORG',OrgID='50000583',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "99900004",
+				"UserName": "Test user 99900004 (99900004)",
+				"RoleID": "A2A_ADMIN_ORG",
+				"RoleName": "Admin Org with Access Approval MIS",
+				"OrgID": "50000583",
+				"OrgName": "Development and Production International",
+				"OrgNameShort": "DPI",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52375020",
+				"HROrgName": ""
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='WR',UserID='99900005',RoleID='WEEKLY_USER_ORG',OrgID='50000563',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='WR',UserID='99900005',RoleID='WEEKLY_USER_ORG',OrgID='50000563',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "WR",
+				"UserID": "99900005",
+				"UserName": " 99900005 (99900005)",
+				"RoleID": "WEEKLY_USER_ORG",
+				"RoleName": "Basic Org Weekly MIS",
+				"OrgID": "50000563",
+				"OrgName": "Equinor",
+				"OrgNameShort": "Equinor",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52374588",
+				"HROrgName": "DEVELOPMENT & PRODUCTION NORWAY"
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='PR',UserID='99900005',RoleID='PARTNER_READ_ORG',OrgID='50000562',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='PR',UserID='99900005',RoleID='PARTNER_READ_ORG',OrgID='50000562',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "PR",
+				"UserID": "99900005",
+				"UserName": " 99900005 (99900005)",
+				"RoleID": "PARTNER_READ_ORG",
+				"RoleName": "Read Org Partner MIS",
+				"OrgID": "50000562",
+				"OrgName": "Equinor",
+				"OrgNameShort": "Equinor",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52374588",
+				"HROrgName": "DEVELOPMENT & PRODUCTION NORWAY"
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='PR',UserID='99900005',RoleID='PARTNER_USER_ORG',OrgID='50000562',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='PR',UserID='99900005',RoleID='PARTNER_USER_ORG',OrgID='50000562',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "PR",
+				"UserID": "99900005",
+				"UserName": " 99900005 (99900005)",
+				"RoleID": "PARTNER_USER_ORG",
+				"RoleName": "Basic Org Partner MIS",
+				"OrgID": "50000562",
+				"OrgName": "Equinor",
+				"OrgNameShort": "Equinor",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52374588",
+				"HROrgName": "DEVELOPMENT & PRODUCTION NORWAY"
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900005',RoleID='A2A_ADMIN_ORG',OrgID='50000559',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900005',RoleID='A2A_ADMIN_ORG',OrgID='50000559',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "99900005",
+				"UserName": " 99900005 (99900005)",
+				"RoleID": "A2A_ADMIN_ORG",
+				"RoleName": "Admin Org with Access Approval MIS",
+				"OrgID": "50000559",
+				"OrgName": "Development and Production Norway",
+				"OrgNameShort": "DPN",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52374588",
+				"HROrgName": "DEVELOPMENT & PRODUCTION NORWAY"
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900005',RoleID='A2A_USER_ORG_RISK',OrgID='50000559',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900005',RoleID='A2A_USER_ORG_RISK',OrgID='50000559',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "99900005",
+				"UserName": " 99900005 (99900005)",
+				"RoleID": "A2A_USER_ORG_RISK",
+				"RoleName": "Risk Org MIS",
+				"OrgID": "50000559",
+				"OrgName": "Development and Production Norway",
+				"OrgNameShort": "DPN",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52374588",
+				"HROrgName": "DEVELOPMENT & PRODUCTION NORWAY"
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='PR',UserID='99900006',RoleID='PARTNER_ADMIN_ORG_NA',OrgID='50000596',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='PR',UserID='99900006',RoleID='PARTNER_ADMIN_ORG_NA',OrgID='50000596',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "PR",
+				"UserID": "99900006",
+				"UserName": "Test user 99900006 (99900006)",
+				"RoleID": "PARTNER_ADMIN_ORG_NA",
+				"RoleName": "Admin Org w/o Access Approval Partner MIS",
+				"OrgID": "50000596",
+				"OrgName": "Testarea renamed",
+				"OrgNameShort": "Testarea ren",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52374588",
+				"HROrgName": "DEVELOPMENT & PRODUCTION NORWAY"
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900006',RoleID='A2A_USER_ORG',OrgID='50000559',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900006',RoleID='A2A_USER_ORG',OrgID='50000559',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "99900006",
+				"UserName": "Test user 99900006 (99900006)",
+				"RoleID": "A2A_USER_ORG",
+				"RoleName": "Basic Org MIS",
+				"OrgID": "50000559",
+				"OrgName": "Development and Production Norway",
+				"OrgNameShort": "DPN",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52374588",
+				"HROrgName": "DEVELOPMENT & PRODUCTION NORWAY"
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900007',RoleID='A2A_USER_ORG',OrgID='50000601',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900007',RoleID='A2A_USER_ORG',OrgID='50000601',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "99900007",
+				"UserName": "Test user 99900007 (99900007)",
+				"RoleID": "A2A_USER_ORG",
+				"RoleName": "Basic Org MIS",
+				"OrgID": "50000601",
+				"OrgName": "Operations West",
+				"OrgNameShort": "DPN",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52374896",
+				"HROrgName": "DPN OPERATIONS NORTH SEA WEST"
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900008',RoleID='A2A_USER_ORG',OrgID='50000600',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900008',RoleID='A2A_USER_ORG',OrgID='50000600',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "99900008",
+				"UserName": "Test user 99900008 (99900008)",
+				"RoleID": "A2A_USER_ORG",
+				"RoleName": "Basic Org MIS",
+				"OrgID": "50000600",
+				"OrgName": "Operations South",
+				"OrgNameShort": "DPN",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52374880",
+				"HROrgName": ""
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900009',RoleID='A2A_ADMIN_ORG',OrgID='50000600',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900009',RoleID='A2A_ADMIN_ORG',OrgID='50000600',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "99900009",
+				"UserName": "Test user 99900009 (99900009)",
+				"RoleID": "A2A_ADMIN_ORG",
+				"RoleName": "Admin Org with Access Approval MIS",
+				"OrgID": "50000600",
+				"OrgName": "Operations South",
+				"OrgNameShort": "DPN",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52374955",
+				"HROrgName": ""
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900009',RoleID='A2A_USER_ORG',OrgID='50000610',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900009',RoleID='A2A_USER_ORG',OrgID='50000610',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "99900009",
+				"UserName": "Test user 99900009 (99900009)",
+				"RoleID": "A2A_USER_ORG",
+				"RoleName": "Basic Org MIS",
+				"OrgID": "50000610",
+				"OrgName": "Gullfaks",
+				"OrgNameShort": "DPN OW",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52374955",
+				"HROrgName": ""
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900011',RoleID='A2A_READ_ORG',OrgID='50000590',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900011',RoleID='A2A_READ_ORG',OrgID='50000590',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "99900011",
+				"UserName": "Test user 99900011 (99900011)",
+				"RoleID": "A2A_READ_ORG",
+				"RoleName": "Extended Read Org MIS",
+				"OrgID": "50000590",
+				"OrgName": "Exploration",
+				"OrgNameShort": "EXP",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52374538",
+				"HROrgName": "DEVELOPMENT & PRODUCTION INTERNATIONAL"
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900011',RoleID='A2A_ADMIN_ORG',OrgID='50000584',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900011',RoleID='A2A_ADMIN_ORG',OrgID='50000584',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "99900011",
+				"UserName": "Test user 99900011 (99900011)",
+				"RoleID": "A2A_ADMIN_ORG",
+				"RoleName": "Admin Org with Access Approval MIS",
+				"OrgID": "50000584",
+				"OrgName": "Development and Production USA",
+				"OrgNameShort": "DPUSA",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52374538",
+				"HROrgName": "DEVELOPMENT & PRODUCTION INTERNATIONAL"
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900011',RoleID='A2A_ADMIN_ORG',OrgID='50000583',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900011',RoleID='A2A_ADMIN_ORG',OrgID='50000583',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "99900011",
+				"UserName": "Test user 99900011 (99900011)",
+				"RoleID": "A2A_ADMIN_ORG",
+				"RoleName": "Admin Org with Access Approval MIS",
+				"OrgID": "50000583",
+				"OrgName": "Development and Production International",
+				"OrgNameShort": "DPI",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52374538",
+				"HROrgName": "DEVELOPMENT & PRODUCTION INTERNATIONAL"
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900011',RoleID='A2A_USER_ORG_RISK',OrgID='50000583',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900011',RoleID='A2A_USER_ORG_RISK',OrgID='50000583',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "99900011",
+				"UserName": "Test user 99900011 (99900011)",
+				"RoleID": "A2A_USER_ORG_RISK",
+				"RoleName": "Risk Org MIS",
+				"OrgID": "50000583",
+				"OrgName": "Development and Production International",
+				"OrgNameShort": "DPI",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52374538",
+				"HROrgName": "DEVELOPMENT & PRODUCTION INTERNATIONAL"
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='WR',UserID='99900011',RoleID='WEEKLY_ADMIN_ORG_NA',OrgID='50000563',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='WR',UserID='99900011',RoleID='WEEKLY_ADMIN_ORG_NA',OrgID='50000563',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "WR",
+				"UserID": "99900011",
+				"UserName": "Test user 99900011 (99900011)",
+				"RoleID": "WEEKLY_ADMIN_ORG_NA",
+				"RoleName": "Admin Org w/o Access Approval Weekly MIS",
+				"OrgID": "50000563",
+				"OrgName": "Equinor",
+				"OrgNameShort": "Equinor",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52374538",
+				"HROrgName": "DEVELOPMENT & PRODUCTION INTERNATIONAL"
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900012',RoleID='A2A_USER_ORG',OrgID='50000583',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900012',RoleID='A2A_USER_ORG',OrgID='50000583',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "99900012",
+				"UserName": "Test user 99900012 (99900012)",
+				"RoleID": "A2A_USER_ORG",
+				"RoleName": "Basic Org MIS",
+				"OrgID": "50000583",
+				"OrgName": "Development and Production International",
+				"OrgNameShort": "DPI",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52374538",
+				"HROrgName": "DEVELOPMENT & PRODUCTION INTERNATIONAL"
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900013',RoleID='A2A_ADMIN_ORG',OrgID='50000590',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900013',RoleID='A2A_ADMIN_ORG',OrgID='50000590',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "99900013",
+				"UserName": "Test user 99900013 (99900013)",
+				"RoleID": "A2A_ADMIN_ORG",
+				"RoleName": "Admin Org with Access Approval MIS",
+				"OrgID": "50000590",
+				"OrgName": "Exploration",
+				"OrgNameShort": "EXP",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52369240",
+				"HROrgName": "EXPLORATION"
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900015',RoleID='A2A_USER_ORG_RISK',OrgID='50000591',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900015',RoleID='A2A_USER_ORG_RISK',OrgID='50000591',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "99900015",
+				"UserName": "Test user 99900015 (99900015)",
+				"RoleID": "A2A_USER_ORG_RISK",
+				"RoleName": "Risk Org MIS",
+				"OrgID": "50000591",
+				"OrgName": "Global Strategy and Business Development",
+				"OrgNameShort": "GSB",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52369241",
+				"HROrgName": "GLOBAL STRATEGY & BUSINESS DEVELOPMENT"
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900015',RoleID='A2A_ADMIN_ORG',OrgID='50000591',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900015',RoleID='A2A_ADMIN_ORG',OrgID='50000591',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "99900015",
+				"UserName": "Test user 99900015 (99900015)",
+				"RoleID": "A2A_ADMIN_ORG",
+				"RoleName": "Admin Org with Access Approval MIS",
+				"OrgID": "50000591",
+				"OrgName": "Global Strategy and Business Development",
+				"OrgNameShort": "GSB",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52369241",
+				"HROrgName": "GLOBAL STRATEGY & BUSINESS DEVELOPMENT"
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900016',RoleID='A2A_ADMIN_ORG',OrgID='50000732',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900016',RoleID='A2A_ADMIN_ORG',OrgID='50000732',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "99900016",
+				"UserName": "Test user 99900016 (99900016)",
+				"RoleID": "A2A_ADMIN_ORG",
+				"RoleName": "Admin Org with Access Approval MIS",
+				"OrgID": "50000732",
+				"OrgName": "Test AccessIT Add/Deactivate/Reactivate",
+				"OrgNameShort": "TSTCH_MODIFY",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52369241",
+				"HROrgName": "GLOBAL STRATEGY & BUSINESS DEVELOPMENT"
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='PR',UserID='99900016',RoleID='PARTNER_ADMIN_ORG',OrgID='50000596',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='PR',UserID='99900016',RoleID='PARTNER_ADMIN_ORG',OrgID='50000596',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "PR",
+				"UserID": "99900016",
+				"UserName": "Test user 99900016 (99900016)",
+				"RoleID": "PARTNER_ADMIN_ORG",
+				"RoleName": "Admin Org with Access Approval Partner MIS",
+				"OrgID": "50000596",
+				"OrgName": "Testarea renamed",
+				"OrgNameShort": "Testarea ren",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52369241",
+				"HROrgName": "GLOBAL STRATEGY & BUSINESS DEVELOPMENT"
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900016',RoleID='A2A_USER_ORG',OrgID='50000591',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900016',RoleID='A2A_USER_ORG',OrgID='50000591',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "99900016",
+				"UserName": "Test user 99900016 (99900016)",
+				"RoleID": "A2A_USER_ORG",
+				"RoleName": "Basic Org MIS",
+				"OrgID": "50000591",
+				"OrgName": "Global Strategy and Business Development",
+				"OrgNameShort": "GSB",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52369241",
+				"HROrgName": "GLOBAL STRATEGY & BUSINESS DEVELOPMENT"
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900016',RoleID='A2A_USER_ORG',OrgID='50000558',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900016',RoleID='A2A_USER_ORG',OrgID='50000558',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "99900016",
+				"UserName": "Test user 99900016 (99900016)",
+				"RoleID": "A2A_USER_ORG",
+				"RoleName": "Basic Org MIS",
+				"OrgID": "50000558",
+				"OrgName": "Equinor",
+				"OrgNameShort": "1 Equinor",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52369241",
+				"HROrgName": "GLOBAL STRATEGY & BUSINESS DEVELOPMENT"
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900016',RoleID='A2A_READ_ORG',OrgID='50000588',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900016',RoleID='A2A_READ_ORG',OrgID='50000588',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "99900016",
+				"UserName": "Test user 99900016 (99900016)",
+				"RoleID": "A2A_READ_ORG",
+				"RoleName": "Extended Read Org MIS",
+				"OrgID": "50000588",
+				"OrgName": "New Energy Solutions",
+				"OrgNameShort": "NES",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52369241",
+				"HROrgName": "GLOBAL STRATEGY & BUSINESS DEVELOPMENT"
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='WR',UserID='99900016',RoleID='WEEKLY_USER_ORG',OrgID='50000582',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='WR',UserID='99900016',RoleID='WEEKLY_USER_ORG',OrgID='50000582',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "WR",
+				"UserID": "99900016",
+				"UserName": "Test user 99900016 (99900016)",
+				"RoleID": "WEEKLY_USER_ORG",
+				"RoleName": "Basic Org Weekly MIS",
+				"OrgID": "50000582",
+				"OrgName": "Testarea",
+				"OrgNameShort": "Testarea",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52369241",
+				"HROrgName": "GLOBAL STRATEGY & BUSINESS DEVELOPMENT"
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900017',RoleID='A2A_USER_ORG_RISK',OrgID='50000588',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900017',RoleID='A2A_USER_ORG_RISK',OrgID='50000588',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "99900017",
+				"UserName": "Test user 99900017 (99900017)",
+				"RoleID": "A2A_USER_ORG_RISK",
+				"RoleName": "Risk Org MIS",
+				"OrgID": "50000588",
+				"OrgName": "New Energy Solutions",
+				"OrgNameShort": "NES",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52730596",
+				"HROrgName": "NEW ENERGY SOLUTIONS"
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900017',RoleID='A2A_ADMIN_ORG',OrgID='50000588',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900017',RoleID='A2A_ADMIN_ORG',OrgID='50000588',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "99900017",
+				"UserName": "Test user 99900017 (99900017)",
+				"RoleID": "A2A_ADMIN_ORG",
+				"RoleName": "Admin Org with Access Approval MIS",
+				"OrgID": "50000588",
+				"OrgName": "New Energy Solutions",
+				"OrgNameShort": "NES",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52730596",
+				"HROrgName": "NEW ENERGY SOLUTIONS"
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900018',RoleID='A2A_USER_ORG',OrgID='50000588',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900018',RoleID='A2A_USER_ORG',OrgID='50000588',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "99900018",
+				"UserName": "Test user 99900018 (99900018)",
+				"RoleID": "A2A_USER_ORG",
+				"RoleName": "Basic Org MIS",
+				"OrgID": "50000588",
+				"OrgName": "New Energy Solutions",
+				"OrgNameShort": "NES",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52730596",
+				"HROrgName": "NEW ENERGY SOLUTIONS"
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900019',RoleID='A2A_ADMIN_ORG',OrgID='50000589',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900019',RoleID='A2A_ADMIN_ORG',OrgID='50000589',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "99900019",
+				"UserName": "Test user 99900019 (99900019)",
+				"RoleID": "A2A_ADMIN_ORG",
+				"RoleName": "Admin Org with Access Approval MIS",
+				"OrgID": "50000589",
+				"OrgName": "Technology Projects and Drilling",
+				"OrgNameShort": "TPD",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52374548",
+				"HROrgName": "TECHNOLOGY PROJECTS & DRILLING"
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900019',RoleID='A2A_USER_ORG_RISK',OrgID='50000589',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900019',RoleID='A2A_USER_ORG_RISK',OrgID='50000589',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "99900019",
+				"UserName": "Test user 99900019 (99900019)",
+				"RoleID": "A2A_USER_ORG_RISK",
+				"RoleName": "Risk Org MIS",
+				"OrgID": "50000589",
+				"OrgName": "Technology Projects and Drilling",
+				"OrgNameShort": "TPD",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52374548",
+				"HROrgName": "TECHNOLOGY PROJECTS & DRILLING"
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900020',RoleID='A2A_USER_ORG',OrgID='50000589',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900020',RoleID='A2A_USER_ORG',OrgID='50000589',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "99900020",
+				"UserName": "Test user 99900020 (99900020)",
+				"RoleID": "A2A_USER_ORG",
+				"RoleName": "Basic Org MIS",
+				"OrgID": "50000589",
+				"OrgName": "Technology Projects and Drilling",
+				"OrgNameShort": "TPD",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52374548",
+				"HROrgName": "TECHNOLOGY PROJECTS & DRILLING"
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900021',RoleID='A2A_USER_ORG',OrgID='50000782',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900021',RoleID='A2A_USER_ORG',OrgID='50000782',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "99900021",
+				"UserName": "Test user 99900021 (99900021)",
+				"RoleID": "A2A_USER_ORG",
+				"RoleName": "Basic Org MIS",
+				"OrgID": "50000782",
+				"OrgName": "Johan Sverdrup",
+				"OrgNameShort": "TPD",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52495481",
+				"HROrgName": ""
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900022',RoleID='A2A_ADMIN_ORG',OrgID='50000732',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='A2A',UserID='99900022',RoleID='A2A_ADMIN_ORG',OrgID='50000732',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "A2A",
+				"UserID": "99900022",
+				"UserName": "Test user 99900022 (99900022)",
+				"RoleID": "A2A_ADMIN_ORG",
+				"RoleName": "Admin Org with Access Approval MIS",
+				"OrgID": "50000732",
+				"OrgName": "Test AccessIT Add/Deactivate/Reactivate",
+				"OrgNameShort": "TSTCH_MODIFY",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52375020",
+				"HROrgName": ""
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='%2A',UserID='99900025',RoleID='A2A_INTERNAL_READ',OrgID='50000558',ReasonForAssignmentID='2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/UserRoleSet(MISSolutionID='%2A',UserID='99900025',RoleID='A2A_INTERNAL_READ',OrgID='50000558',ReasonForAssignmentID='2')",
+					"type": "/NEWMIS/MAIN_SRV.UserRole"
+				},
+				"MISSolutionID": "*",
+				"UserID": "99900025",
+				"UserName": "Test user 99900025 (99900025)",
+				"RoleID": "A2A_INTERNAL_READ",
+				"RoleName": "Basic MIS Access for external employees",
+				"OrgID": "50000558",
+				"OrgName": "Equinor",
+				"OrgNameShort": "1 Equinor",
+				"ReasonForAssignmentID": "2",
+				"ReasonForAssignment": "Approved by Access IT",
+				"InclSublevels": false,
+				"HROrgID": "52375020",
+				"HROrgName": ""
+			}
+		]
+	}
+}

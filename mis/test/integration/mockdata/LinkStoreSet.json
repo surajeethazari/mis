@@ -1,0 +1,45 @@
+{
+  "d": {
+    "results": [
+      {
+        "__metadata": {
+          "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/LinkStoreSet(guid'E41D2D78-AE40-1ED6-9FCF-9A734CCBAC02')",
+          "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/LinkStoreSet(guid'E41D2D78-AE40-1ED6-9FCF-9A734CCBAC02')",
+          "type": "/NEWMIS/MAIN_SRV.LinkStore"
+        },
+        "LinkID": "E41D2D78-AE40-1ED6-9FCF-9A734CCBAC02",
+        "Link": "www.sap.de",
+        "Description": "SAP DE",
+        "CreatedAt": "/Date(1474298527000)/",
+        "CreatedByFirstName": "Tibor",
+        "CreatedByLastName": "Molnar"
+      },
+      {
+        "__metadata": {
+          "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/LinkStoreSet(guid'E41D2D78-AE40-1ED6-9FCF-9B11ED6DAC02')",
+          "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/LinkStoreSet(guid'E41D2D78-AE40-1ED6-9FCF-9B11ED6DAC02')",
+          "type": "/NEWMIS/MAIN_SRV.LinkStore"
+        },
+        "LinkID": "E41D2D78-AE40-1ED6-9FCF-9B11ED6DAC02",
+        "Link": "www.sap.us",
+        "Description": "SAP US",
+        "CreatedAt": "/Date(1474298535000)/",
+        "CreatedByFirstName": "Tibor",
+        "CreatedByLastName": "Molnar"
+      },
+      {
+        "__metadata": {
+          "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/LinkStoreSet(guid'E41D2D78-AE40-1EE6-9FFE-291FC814E59A')",
+          "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/LinkStoreSet(guid'E41D2D78-AE40-1EE6-9FFE-291FC814E59A')",
+          "type": "/NEWMIS/MAIN_SRV.LinkStore"
+        },
+        "LinkID": "E41D2D78-AE40-1EE6-9FFE-291FC814E59A",
+        "Link": "www.sap.de",
+        "Description": "www sap",
+        "CreatedAt": "/Date(1474458497000)/",
+        "CreatedByFirstName": "Tibor",
+        "CreatedByLastName": "Molnar"
+      }
+    ]
+  }
+}

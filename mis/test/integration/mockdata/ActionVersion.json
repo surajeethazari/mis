@@ -1,0 +1,846 @@
+{
+  "d" : {
+    "results" : [
+      {
+        "__metadata" : {
+          "id" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='FUTURE',Version=21)",
+          "uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='FUTURE',Version=21)",
+          "type" : "/NEWMIS/MAIN_SRV.ActionVersion"
+        },
+        "ChangeProperties" : {
+          "__metadata" : {
+            "type" : "/NEWMIS/MAIN_SRV.ChangeProperties"
+          },
+          "CanEdit" : false,
+          "CanDelete" : false,
+          "CanChangeStartDate" : false
+        },
+        "MISSolutionID" : "A2A",
+        "ID" : "E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6",
+        "PeriodID" : "FUTURE",
+        "Version" : 21,
+        "OrgID" : "50000006",
+        "Subject" : "Complete Second Sprint Update",
+        "StartDate" : "\/Date(1467331200000)\/",
+        "EndDate" : "\/Date(253402214400000)\/",
+        "PersonResp" : "WITTEM",
+        "StatusID" : "1",
+        "Status" : "Wait",
+        "OutcomeID" : "2",
+        "Outcome" : "Green",
+        "CompletionRate" : 22,
+        "Purpose" : "Test Action Update",
+        "ScorecardPosition" : 1,
+        "PerspectiveID" : "",
+        "Perspective" : "",
+        "ChangedBy" : "WITTEM",
+        "ChangedAt" : "\/Date(1472736290000)\/"
+      },
+      {
+        "__metadata" : {
+          "id" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='FUTURE',Version=22)",
+          "uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='FUTURE',Version=22)",
+          "type" : "/NEWMIS/MAIN_SRV.ActionVersion"
+        },
+        "ChangeProperties" : {
+          "__metadata" : {
+            "type" : "/NEWMIS/MAIN_SRV.ChangeProperties"
+          },
+          "CanEdit" : false,
+          "CanDelete" : false,
+          "CanChangeStartDate" : false
+        },
+        "MISSolutionID" : "A2A",
+        "ID" : "E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6",
+        "PeriodID" : "FUTURE",
+        "Version" : 22,
+        "OrgID" : "50000006",
+        "Subject" : "Complete Second Sprint Update",
+        "StartDate" : "\/Date(1467331200000)\/",
+        "EndDate" : "\/Date(253402214400000)\/",
+        "PersonResp" : "WITTEM",
+        "StatusID" : "1",
+        "Status" : "Wait",
+        "OutcomeID" : "2",
+        "Outcome" : "Green",
+        "CompletionRate" : 22,
+        "Purpose" : "Test Action Update",
+        "ScorecardPosition" : 1,
+        "PerspectiveID" : "",
+        "Perspective" : "",
+        "ChangedBy" : "WITTEM",
+        "ChangedAt" : "\/Date(1472736350000)\/"
+      },
+      {
+        "__metadata" : {
+          "id" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='FUTURE',Version=23)",
+          "uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='FUTURE',Version=23)",
+          "type" : "/NEWMIS/MAIN_SRV.ActionVersion"
+        },
+        "ChangeProperties" : {
+          "__metadata" : {
+            "type" : "/NEWMIS/MAIN_SRV.ChangeProperties"
+          },
+          "CanEdit" : false,
+          "CanDelete" : false,
+          "CanChangeStartDate" : false
+        },
+        "MISSolutionID" : "A2A",
+        "ID" : "E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6",
+        "PeriodID" : "FUTURE",
+        "Version" : 23,
+        "OrgID" : "50000006",
+        "Subject" : "Complete Second Sprint Update",
+        "StartDate" : "\/Date(1467331200000)\/",
+        "EndDate" : "\/Date(253402214400000)\/",
+        "PersonResp" : "WITTEM",
+        "StatusID" : "1",
+        "Status" : "Wait",
+        "OutcomeID" : "2",
+        "Outcome" : "Green",
+        "CompletionRate" : 22,
+        "Purpose" : "Test Action Update",
+        "ScorecardPosition" : 1,
+        "PerspectiveID" : "",
+        "Perspective" : "",
+        "ChangedBy" : "WITTEM",
+        "ChangedAt" : "\/Date(1472829083000)\/"
+      },
+      {
+        "__metadata" : {
+          "id" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=0)",
+          "uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=0)",
+          "type" : "/NEWMIS/MAIN_SRV.ActionVersion"
+        },
+        "ChangeProperties" : {
+          "__metadata" : {
+            "type" : "/NEWMIS/MAIN_SRV.ChangeProperties"
+          },
+          "CanEdit" : true,
+          "CanDelete" : false,
+          "CanChangeStartDate" : false
+        },
+        "MISSolutionID" : "A2A",
+        "ID" : "E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6",
+        "PeriodID" : "CURRENT",
+        "Version" : 0,
+        "OrgID" : "50000006",
+        "Subject" : "Complete Second Sprint",
+        "StartDate" : "\/Date(1467331200000)\/",
+        "EndDate" : "\/Date(253402214400000)\/",
+        "PersonResp" : "WITTEM",
+        "StatusID" : "2",
+        "Status" : "Started",
+        "OutcomeID" : "3",
+        "Outcome" : "Red",
+        "CompletionRate" : 25,
+        "Purpose" : "At the International Summer Science School Heidelberg (ISH) on Wednesday, July 20, 2016, 28 students aged between 16 and 21 coming from Heidelberg’s various twin towns got to know the method of “Design Thinking”.",
+        "ScorecardPosition" : 1,
+        "PerspectiveID" : "3",
+        "Perspective" : "Market and environment",
+        "ChangedBy" : "",
+        "ChangedAt" : "\/Date(1472551981000)\/"
+      },
+      {
+        "__metadata" : {
+          "id" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=1)",
+          "uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=1)",
+          "type" : "/NEWMIS/MAIN_SRV.ActionVersion"
+        },
+        "ChangeProperties" : {
+          "__metadata" : {
+            "type" : "/NEWMIS/MAIN_SRV.ChangeProperties"
+          },
+          "CanEdit" : true,
+          "CanDelete" : false,
+          "CanChangeStartDate" : false
+        },
+        "MISSolutionID" : "A2A",
+        "ID" : "E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6",
+        "PeriodID" : "CURRENT",
+        "Version" : 1,
+        "OrgID" : "50000006",
+        "Subject" : "Complete Second Sprint",
+        "StartDate" : "\/Date(1467331200000)\/",
+        "EndDate" : "\/Date(253402214400000)\/",
+        "PersonResp" : "WITTEM",
+        "StatusID" : "2",
+        "Status" : "Started",
+        "OutcomeID" : "3",
+        "Outcome" : "Red",
+        "CompletionRate" : 25,
+        "Purpose" : "At the International Summer Science School Heidelberg (ISH) on Wednesday, July 20, 2016, 28 students aged between 16 and 21 coming from Heidelberg’s various twin towns got to know the method of “Design Thinking”.",
+        "ScorecardPosition" : 1,
+        "PerspectiveID" : "",
+        "Perspective" : "",
+        "ChangedBy" : "WITTEM",
+        "ChangedAt" : "\/Date(1472562129000)\/"
+      },
+      {
+        "__metadata" : {
+          "id" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=2)",
+          "uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=2)",
+          "type" : "/NEWMIS/MAIN_SRV.ActionVersion"
+        },
+        "ChangeProperties" : {
+          "__metadata" : {
+            "type" : "/NEWMIS/MAIN_SRV.ChangeProperties"
+          },
+          "CanEdit" : true,
+          "CanDelete" : false,
+          "CanChangeStartDate" : false
+        },
+        "MISSolutionID" : "A2A",
+        "ID" : "E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6",
+        "PeriodID" : "CURRENT",
+        "Version" : 2,
+        "OrgID" : "50000006",
+        "Subject" : "Complete Second Sprint",
+        "StartDate" : "\/Date(1467331200000)\/",
+        "EndDate" : "\/Date(253402214400000)\/",
+        "PersonResp" : "WITTEM",
+        "StatusID" : "2",
+        "Status" : "Started",
+        "OutcomeID" : "3",
+        "Outcome" : "Red",
+        "CompletionRate" : 25,
+        "Purpose" : "At the International Summer Science School Heidelberg (ISH) on Wednesday, July 20, 2016, 28 students aged between 16 and 21 coming from Heidelberg’s various twin towns got to know the method of “Design Thinking”.",
+        "ScorecardPosition" : 1,
+        "PerspectiveID" : "",
+        "Perspective" : "",
+        "ChangedBy" : "WITTEM",
+        "ChangedAt" : "\/Date(1472562136000)\/"
+      },
+      {
+        "__metadata" : {
+          "id" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=3)",
+          "uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=3)",
+          "type" : "/NEWMIS/MAIN_SRV.ActionVersion"
+        },
+        "ChangeProperties" : {
+          "__metadata" : {
+            "type" : "/NEWMIS/MAIN_SRV.ChangeProperties"
+          },
+          "CanEdit" : true,
+          "CanDelete" : false,
+          "CanChangeStartDate" : false
+        },
+        "MISSolutionID" : "A2A",
+        "ID" : "E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6",
+        "PeriodID" : "CURRENT",
+        "Version" : 3,
+        "OrgID" : "50000006",
+        "Subject" : "Complete Second Sprint",
+        "StartDate" : "\/Date(1467331200000)\/",
+        "EndDate" : "\/Date(253402214400000)\/",
+        "PersonResp" : "WITTEM",
+        "StatusID" : "2",
+        "Status" : "Started",
+        "OutcomeID" : "3",
+        "Outcome" : "Red",
+        "CompletionRate" : 25,
+        "Purpose" : "At the International Summer Science School Heidelberg (ISH) on Wednesday, July 20, 2016, 28 students aged between 16 and 21 coming from Heidelberg’s various twin towns got to know the method of “Design Thinking”.",
+        "ScorecardPosition" : 1,
+        "PerspectiveID" : "",
+        "Perspective" : "",
+        "ChangedBy" : "WITTEM",
+        "ChangedAt" : "\/Date(1472562163000)\/"
+      },
+      {
+        "__metadata" : {
+          "id" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=4)",
+          "uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=4)",
+          "type" : "/NEWMIS/MAIN_SRV.ActionVersion"
+        },
+        "ChangeProperties" : {
+          "__metadata" : {
+            "type" : "/NEWMIS/MAIN_SRV.ChangeProperties"
+          },
+          "CanEdit" : true,
+          "CanDelete" : false,
+          "CanChangeStartDate" : false
+        },
+        "MISSolutionID" : "A2A",
+        "ID" : "E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6",
+        "PeriodID" : "CURRENT",
+        "Version" : 4,
+        "OrgID" : "50000006",
+        "Subject" : "Complete Second Sprint Update",
+        "StartDate" : "\/Date(1467331200000)\/",
+        "EndDate" : "\/Date(253402214400000)\/",
+        "PersonResp" : "WITTEM",
+        "StatusID" : "1",
+        "Status" : "Wait",
+        "OutcomeID" : "2",
+        "Outcome" : "Green",
+        "CompletionRate" : 25,
+        "Purpose" : "Test Action Update",
+        "ScorecardPosition" : 1,
+        "PerspectiveID" : "",
+        "Perspective" : "",
+        "ChangedBy" : "WITTEM",
+        "ChangedAt" : "\/Date(1472562331000)\/"
+      },
+      {
+        "__metadata" : {
+          "id" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=5)",
+          "uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=5)",
+          "type" : "/NEWMIS/MAIN_SRV.ActionVersion"
+        },
+        "ChangeProperties" : {
+          "__metadata" : {
+            "type" : "/NEWMIS/MAIN_SRV.ChangeProperties"
+          },
+          "CanEdit" : true,
+          "CanDelete" : false,
+          "CanChangeStartDate" : false
+        },
+        "MISSolutionID" : "A2A",
+        "ID" : "E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6",
+        "PeriodID" : "CURRENT",
+        "Version" : 5,
+        "OrgID" : "50000006",
+        "Subject" : "Complete Second Sprint Update",
+        "StartDate" : "\/Date(1467331200000)\/",
+        "EndDate" : "\/Date(253402214400000)\/",
+        "PersonResp" : "WITTEM",
+        "StatusID" : "1",
+        "Status" : "Wait",
+        "OutcomeID" : "2",
+        "Outcome" : "Green",
+        "CompletionRate" : 25,
+        "Purpose" : "Test Action Update",
+        "ScorecardPosition" : 1,
+        "PerspectiveID" : "",
+        "Perspective" : "",
+        "ChangedBy" : "WITTEM",
+        "ChangedAt" : "\/Date(1472562358000)\/"
+      },
+      {
+        "__metadata" : {
+          "id" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=6)",
+          "uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=6)",
+          "type" : "/NEWMIS/MAIN_SRV.ActionVersion"
+        },
+        "ChangeProperties" : {
+          "__metadata" : {
+            "type" : "/NEWMIS/MAIN_SRV.ChangeProperties"
+          },
+          "CanEdit" : true,
+          "CanDelete" : false,
+          "CanChangeStartDate" : false
+        },
+        "MISSolutionID" : "A2A",
+        "ID" : "E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6",
+        "PeriodID" : "CURRENT",
+        "Version" : 6,
+        "OrgID" : "50000006",
+        "Subject" : "Complete Second Sprint Update",
+        "StartDate" : "\/Date(1467331200000)\/",
+        "EndDate" : "\/Date(253402214400000)\/",
+        "PersonResp" : "WITTEM",
+        "StatusID" : "1",
+        "Status" : "Wait",
+        "OutcomeID" : "2",
+        "Outcome" : "Green",
+        "CompletionRate" : 20,
+        "Purpose" : "Test Action Update",
+        "ScorecardPosition" : 1,
+        "PerspectiveID" : "",
+        "Perspective" : "",
+        "ChangedBy" : "WITTEM",
+        "ChangedAt" : "\/Date(1472562399000)\/"
+      },
+      {
+        "__metadata" : {
+          "id" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=7)",
+          "uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=7)",
+          "type" : "/NEWMIS/MAIN_SRV.ActionVersion"
+        },
+        "ChangeProperties" : {
+          "__metadata" : {
+            "type" : "/NEWMIS/MAIN_SRV.ChangeProperties"
+          },
+          "CanEdit" : true,
+          "CanDelete" : false,
+          "CanChangeStartDate" : false
+        },
+        "MISSolutionID" : "A2A",
+        "ID" : "E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6",
+        "PeriodID" : "CURRENT",
+        "Version" : 7,
+        "OrgID" : "50000006",
+        "Subject" : "Complete Second Sprint Update",
+        "StartDate" : "\/Date(1467331200000)\/",
+        "EndDate" : "\/Date(253402214400000)\/",
+        "PersonResp" : "WITTEM",
+        "StatusID" : "1",
+        "Status" : "Wait",
+        "OutcomeID" : "2",
+        "Outcome" : "Green",
+        "CompletionRate" : 20,
+        "Purpose" : "Test Action Update",
+        "ScorecardPosition" : 1,
+        "PerspectiveID" : "",
+        "Perspective" : "",
+        "ChangedBy" : "WITTEM",
+        "ChangedAt" : "\/Date(1472562428000)\/"
+      },
+      {
+        "__metadata" : {
+          "id" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=8)",
+          "uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=8)",
+          "type" : "/NEWMIS/MAIN_SRV.ActionVersion"
+        },
+        "ChangeProperties" : {
+          "__metadata" : {
+            "type" : "/NEWMIS/MAIN_SRV.ChangeProperties"
+          },
+          "CanEdit" : true,
+          "CanDelete" : false,
+          "CanChangeStartDate" : false
+        },
+        "MISSolutionID" : "A2A",
+        "ID" : "E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6",
+        "PeriodID" : "CURRENT",
+        "Version" : 8,
+        "OrgID" : "50000006",
+        "Subject" : "Complete Second Sprint Update",
+        "StartDate" : "\/Date(1467331200000)\/",
+        "EndDate" : "\/Date(253402214400000)\/",
+        "PersonResp" : "WITTEM",
+        "StatusID" : "1",
+        "Status" : "Wait",
+        "OutcomeID" : "2",
+        "Outcome" : "Green",
+        "CompletionRate" : 20,
+        "Purpose" : "Test Action Update",
+        "ScorecardPosition" : 1,
+        "PerspectiveID" : "",
+        "Perspective" : "",
+        "ChangedBy" : "WITTEM",
+        "ChangedAt" : "\/Date(1472562479000)\/"
+      },
+      {
+        "__metadata" : {
+          "id" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=9)",
+          "uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=9)",
+          "type" : "/NEWMIS/MAIN_SRV.ActionVersion"
+        },
+        "ChangeProperties" : {
+          "__metadata" : {
+            "type" : "/NEWMIS/MAIN_SRV.ChangeProperties"
+          },
+          "CanEdit" : true,
+          "CanDelete" : false,
+          "CanChangeStartDate" : false
+        },
+        "MISSolutionID" : "A2A",
+        "ID" : "E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6",
+        "PeriodID" : "CURRENT",
+        "Version" : 9,
+        "OrgID" : "50000006",
+        "Subject" : "Complete Second Sprint Update",
+        "StartDate" : "\/Date(1467331200000)\/",
+        "EndDate" : "\/Date(253402214400000)\/",
+        "PersonResp" : "WITTEM",
+        "StatusID" : "1",
+        "Status" : "Wait",
+        "OutcomeID" : "2",
+        "Outcome" : "Green",
+        "CompletionRate" : 20,
+        "Purpose" : "Test Action Update",
+        "ScorecardPosition" : 1,
+        "PerspectiveID" : "",
+        "Perspective" : "",
+        "ChangedBy" : "WITTEM",
+        "ChangedAt" : "\/Date(1472562610000)\/"
+      },
+      {
+        "__metadata" : {
+          "id" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=10)",
+          "uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=10)",
+          "type" : "/NEWMIS/MAIN_SRV.ActionVersion"
+        },
+        "ChangeProperties" : {
+          "__metadata" : {
+            "type" : "/NEWMIS/MAIN_SRV.ChangeProperties"
+          },
+          "CanEdit" : true,
+          "CanDelete" : false,
+          "CanChangeStartDate" : false
+        },
+        "MISSolutionID" : "A2A",
+        "ID" : "E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6",
+        "PeriodID" : "CURRENT",
+        "Version" : 10,
+        "OrgID" : "50000006",
+        "Subject" : "Complete Second Sprint Update",
+        "StartDate" : "\/Date(1467331200000)\/",
+        "EndDate" : "\/Date(253402214400000)\/",
+        "PersonResp" : "WITTEM",
+        "StatusID" : "1",
+        "Status" : "Wait",
+        "OutcomeID" : "2",
+        "Outcome" : "Green",
+        "CompletionRate" : 20,
+        "Purpose" : "Test Action Update",
+        "ScorecardPosition" : 1,
+        "PerspectiveID" : "",
+        "Perspective" : "",
+        "ChangedBy" : "WITTEM",
+        "ChangedAt" : "\/Date(1472562705000)\/"
+      },
+      {
+        "__metadata" : {
+          "id" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=11)",
+          "uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=11)",
+          "type" : "/NEWMIS/MAIN_SRV.ActionVersion"
+        },
+        "ChangeProperties" : {
+          "__metadata" : {
+            "type" : "/NEWMIS/MAIN_SRV.ChangeProperties"
+          },
+          "CanEdit" : true,
+          "CanDelete" : false,
+          "CanChangeStartDate" : false
+        },
+        "MISSolutionID" : "A2A",
+        "ID" : "E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6",
+        "PeriodID" : "CURRENT",
+        "Version" : 11,
+        "OrgID" : "50000006",
+        "Subject" : "Complete Second Sprint Update",
+        "StartDate" : "\/Date(1467331200000)\/",
+        "EndDate" : "\/Date(253402214400000)\/",
+        "PersonResp" : "WITTEM",
+        "StatusID" : "1",
+        "Status" : "Wait",
+        "OutcomeID" : "2",
+        "Outcome" : "Green",
+        "CompletionRate" : 20,
+        "Purpose" : "Test Action Update",
+        "ScorecardPosition" : 1,
+        "PerspectiveID" : "",
+        "Perspective" : "",
+        "ChangedBy" : "WITTEM",
+        "ChangedAt" : "\/Date(1472563025000)\/"
+      },
+      {
+        "__metadata" : {
+          "id" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=12)",
+          "uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=12)",
+          "type" : "/NEWMIS/MAIN_SRV.ActionVersion"
+        },
+        "ChangeProperties" : {
+          "__metadata" : {
+            "type" : "/NEWMIS/MAIN_SRV.ChangeProperties"
+          },
+          "CanEdit" : true,
+          "CanDelete" : false,
+          "CanChangeStartDate" : false
+        },
+        "MISSolutionID" : "A2A",
+        "ID" : "E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6",
+        "PeriodID" : "CURRENT",
+        "Version" : 12,
+        "OrgID" : "50000006",
+        "Subject" : "Complete Second Sprint Update",
+        "StartDate" : "\/Date(1467331200000)\/",
+        "EndDate" : "\/Date(253402214400000)\/",
+        "PersonResp" : "WITTEM",
+        "StatusID" : "1",
+        "Status" : "Wait",
+        "OutcomeID" : "2",
+        "Outcome" : "Green",
+        "CompletionRate" : 20,
+        "Purpose" : "Test Action Update",
+        "ScorecardPosition" : 1,
+        "PerspectiveID" : "",
+        "Perspective" : "",
+        "ChangedBy" : "WITTEM",
+        "ChangedAt" : "\/Date(1472563037000)\/"
+      },
+      {
+        "__metadata" : {
+          "id" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=13)",
+          "uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=13)",
+          "type" : "/NEWMIS/MAIN_SRV.ActionVersion"
+        },
+        "ChangeProperties" : {
+          "__metadata" : {
+            "type" : "/NEWMIS/MAIN_SRV.ChangeProperties"
+          },
+          "CanEdit" : true,
+          "CanDelete" : false,
+          "CanChangeStartDate" : false
+        },
+        "MISSolutionID" : "A2A",
+        "ID" : "E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6",
+        "PeriodID" : "CURRENT",
+        "Version" : 13,
+        "OrgID" : "50000006",
+        "Subject" : "Complete Second Sprint Update",
+        "StartDate" : "\/Date(1467331200000)\/",
+        "EndDate" : "\/Date(253402214400000)\/",
+        "PersonResp" : "WITTEM",
+        "StatusID" : "1",
+        "Status" : "Wait",
+        "OutcomeID" : "2",
+        "Outcome" : "Green",
+        "CompletionRate" : 20,
+        "Purpose" : "Test Action Update",
+        "ScorecardPosition" : 1,
+        "PerspectiveID" : "",
+        "Perspective" : "",
+        "ChangedBy" : "WITTEM",
+        "ChangedAt" : "\/Date(1472563082000)\/"
+      },
+      {
+        "__metadata" : {
+          "id" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=14)",
+          "uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=14)",
+          "type" : "/NEWMIS/MAIN_SRV.ActionVersion"
+        },
+        "ChangeProperties" : {
+          "__metadata" : {
+            "type" : "/NEWMIS/MAIN_SRV.ChangeProperties"
+          },
+          "CanEdit" : true,
+          "CanDelete" : false,
+          "CanChangeStartDate" : false
+        },
+        "MISSolutionID" : "A2A",
+        "ID" : "E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6",
+        "PeriodID" : "CURRENT",
+        "Version" : 14,
+        "OrgID" : "50000006",
+        "Subject" : "Complete Second Sprint Update",
+        "StartDate" : "\/Date(1467331200000)\/",
+        "EndDate" : "\/Date(253402214400000)\/",
+        "PersonResp" : "WITTEM",
+        "StatusID" : "1",
+        "Status" : "Wait",
+        "OutcomeID" : "2",
+        "Outcome" : "Green",
+        "CompletionRate" : 20,
+        "Purpose" : "Test Action Update",
+        "ScorecardPosition" : 1,
+        "PerspectiveID" : "",
+        "Perspective" : "",
+        "ChangedBy" : "WITTEM",
+        "ChangedAt" : "\/Date(1472563128000)\/"
+      },
+      {
+        "__metadata" : {
+          "id" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=15)",
+          "uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=15)",
+          "type" : "/NEWMIS/MAIN_SRV.ActionVersion"
+        },
+        "ChangeProperties" : {
+          "__metadata" : {
+            "type" : "/NEWMIS/MAIN_SRV.ChangeProperties"
+          },
+          "CanEdit" : true,
+          "CanDelete" : false,
+          "CanChangeStartDate" : false
+        },
+        "MISSolutionID" : "A2A",
+        "ID" : "E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6",
+        "PeriodID" : "CURRENT",
+        "Version" : 15,
+        "OrgID" : "50000006",
+        "Subject" : "Complete Second Sprint Update",
+        "StartDate" : "\/Date(1467331200000)\/",
+        "EndDate" : "\/Date(253402214400000)\/",
+        "PersonResp" : "WITTEM",
+        "StatusID" : "1",
+        "Status" : "Wait",
+        "OutcomeID" : "2",
+        "Outcome" : "Green",
+        "CompletionRate" : 20,
+        "Purpose" : "Test Action Update",
+        "ScorecardPosition" : 1,
+        "PerspectiveID" : "",
+        "Perspective" : "",
+        "ChangedBy" : "WITTEM",
+        "ChangedAt" : "\/Date(1472563161000)\/"
+      },
+      {
+        "__metadata" : {
+          "id" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=16)",
+          "uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=16)",
+          "type" : "/NEWMIS/MAIN_SRV.ActionVersion"
+        },
+        "ChangeProperties" : {
+          "__metadata" : {
+            "type" : "/NEWMIS/MAIN_SRV.ChangeProperties"
+          },
+          "CanEdit" : true,
+          "CanDelete" : false,
+          "CanChangeStartDate" : false
+        },
+        "MISSolutionID" : "A2A",
+        "ID" : "E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6",
+        "PeriodID" : "CURRENT",
+        "Version" : 16,
+        "OrgID" : "50000006",
+        "Subject" : "Complete Second Sprint Update",
+        "StartDate" : "\/Date(1467331200000)\/",
+        "EndDate" : "\/Date(253402214400000)\/",
+        "PersonResp" : "WITTEM",
+        "StatusID" : "1",
+        "Status" : "Wait",
+        "OutcomeID" : "2",
+        "Outcome" : "Green",
+        "CompletionRate" : 20,
+        "Purpose" : "Test Action Update",
+        "ScorecardPosition" : 1,
+        "PerspectiveID" : "",
+        "Perspective" : "",
+        "ChangedBy" : "WITTEM",
+        "ChangedAt" : "\/Date(1472563190000)\/"
+      },
+      {
+        "__metadata" : {
+          "id" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=17)",
+          "uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=17)",
+          "type" : "/NEWMIS/MAIN_SRV.ActionVersion"
+        },
+        "ChangeProperties" : {
+          "__metadata" : {
+            "type" : "/NEWMIS/MAIN_SRV.ChangeProperties"
+          },
+          "CanEdit" : true,
+          "CanDelete" : false,
+          "CanChangeStartDate" : false
+        },
+        "MISSolutionID" : "A2A",
+        "ID" : "E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6",
+        "PeriodID" : "CURRENT",
+        "Version" : 17,
+        "OrgID" : "50000006",
+        "Subject" : "Complete Second Sprint Update",
+        "StartDate" : "\/Date(1467331200000)\/",
+        "EndDate" : "\/Date(253402214400000)\/",
+        "PersonResp" : "WITTEM",
+        "StatusID" : "1",
+        "Status" : "Wait",
+        "OutcomeID" : "2",
+        "Outcome" : "Green",
+        "CompletionRate" : 22,
+        "Purpose" : "Test Action Update",
+        "ScorecardPosition" : 1,
+        "PerspectiveID" : "",
+        "Perspective" : "",
+        "ChangedBy" : "WITTEM",
+        "ChangedAt" : "\/Date(1472563269000)\/"
+      },
+      {
+        "__metadata" : {
+          "id" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=18)",
+          "uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=18)",
+          "type" : "/NEWMIS/MAIN_SRV.ActionVersion"
+        },
+        "ChangeProperties" : {
+          "__metadata" : {
+            "type" : "/NEWMIS/MAIN_SRV.ChangeProperties"
+          },
+          "CanEdit" : true,
+          "CanDelete" : false,
+          "CanChangeStartDate" : false
+        },
+        "MISSolutionID" : "A2A",
+        "ID" : "E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6",
+        "PeriodID" : "CURRENT",
+        "Version" : 18,
+        "OrgID" : "50000006",
+        "Subject" : "Complete Second Sprint Update",
+        "StartDate" : "\/Date(1467331200000)\/",
+        "EndDate" : "\/Date(253402214400000)\/",
+        "PersonResp" : "WITTEM",
+        "StatusID" : "1",
+        "Status" : "Wait",
+        "OutcomeID" : "2",
+        "Outcome" : "Green",
+        "CompletionRate" : 22,
+        "Purpose" : "Test Action Update",
+        "ScorecardPosition" : 1,
+        "PerspectiveID" : "",
+        "Perspective" : "",
+        "ChangedBy" : "WITTEM",
+        "ChangedAt" : "\/Date(1472564323000)\/"
+      },
+      {
+        "__metadata" : {
+          "id" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=19)",
+          "uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=19)",
+          "type" : "/NEWMIS/MAIN_SRV.ActionVersion"
+        },
+        "ChangeProperties" : {
+          "__metadata" : {
+            "type" : "/NEWMIS/MAIN_SRV.ChangeProperties"
+          },
+          "CanEdit" : true,
+          "CanDelete" : false,
+          "CanChangeStartDate" : false
+        },
+        "MISSolutionID" : "A2A",
+        "ID" : "E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6",
+        "PeriodID" : "CURRENT",
+        "Version" : 19,
+        "OrgID" : "50000006",
+        "Subject" : "Complete Second Sprint Update",
+        "StartDate" : "\/Date(1467331200000)\/",
+        "EndDate" : "\/Date(253402214400000)\/",
+        "PersonResp" : "WITTEM",
+        "StatusID" : "1",
+        "Status" : "Wait",
+        "OutcomeID" : "2",
+        "Outcome" : "Green",
+        "CompletionRate" : 22,
+        "Purpose" : "Test Action Update",
+        "ScorecardPosition" : 1,
+        "PerspectiveID" : "",
+        "Perspective" : "",
+        "ChangedBy" : "WITTEM",
+        "ChangedAt" : "\/Date(1472564560000)\/"
+      },
+      {
+        "__metadata" : {
+          "id" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=20)",
+          "uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionVersionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6',PeriodID='CURRENT',Version=20)",
+          "type" : "/NEWMIS/MAIN_SRV.ActionVersion"
+        },
+        "ChangeProperties" : {
+          "__metadata" : {
+            "type" : "/NEWMIS/MAIN_SRV.ChangeProperties"
+          },
+          "CanEdit" : true,
+          "CanDelete" : false,
+          "CanChangeStartDate" : false
+        },
+        "MISSolutionID" : "A2A",
+        "ID" : "E41D2D78-AE40-1ED6-9AB9-DE649E42D8A6",
+        "PeriodID" : "CURRENT",
+        "Version" : 20,
+        "OrgID" : "50000006",
+        "Subject" : "Complete Second Sprint Update",
+        "StartDate" : "\/Date(1467331200000)\/",
+        "EndDate" : "\/Date(253402214400000)\/",
+        "PersonResp" : "WITTEM",
+        "StatusID" : "1",
+        "Status" : "Wait",
+        "OutcomeID" : "2",
+        "Outcome" : "Green",
+        "CompletionRate" : 22,
+        "Purpose" : "Test Action Update",
+        "ScorecardPosition" : 1,
+        "PerspectiveID" : "",
+        "Perspective" : "",
+        "ChangedBy" : "WITTEM",
+        "ChangedAt" : "\/Date(1472567609000)\/"
+      }
+    ]
+  }
+}

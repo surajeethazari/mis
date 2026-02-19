@@ -1,0 +1,434 @@
+.misMobile.sapUiTheme-mis_equinor {
+
+  /****************
+   *** Overview ***
+   ****************/
+  .scorecard-principleObjectives{
+    .scorecard-generalStrategicObjects,
+    .scorecard-generalRisks,
+    .scorecard-generalIndicators{
+      width: 23%;
+      margin-right: 2rem;
+    }
+    .scorecard-generalActions{
+      width: 39%;
+      margin-right: 2rem;
+    }
+  }
+
+  /********************
+   *** StyledSelect ***
+   ********************/
+  .styledSelect{
+    .sapMSltArrow{
+      font-size: 0.875rem;
+      line-height: 2.5rem;
+    }
+  }
+
+  /*******************
+   *** Breadcrumbs ***
+   *******************/
+  .textObject-header{
+    .sapMBreadcrumbs {
+      margin-top: 0.75rem;
+    }
+  }
+
+  /**************
+   *** Tables ***
+   **************/
+  .tasksTable,
+  .misRiskTable,
+  .misRiskIssueTable,
+  .misActionTable,
+  .misIndicatorTable,
+  .misMonitoringReportsTable,
+  .misMeetingsTable,
+  .misApprovalsTable,
+  .misLinksTable,
+  .misPartnerReportActionsTable {
+    // Toolbar
+		.sapMTB.sapMListHdrTBar {
+      height: 3rem;
+    }
+    // Table itself
+    .sapMListTbl{
+      tbody{
+        .sapMListTblNavCol,
+        .sapMListTblCell{
+          vertical-align: middle;
+        }
+      }
+    }
+    .sapMListTblHeaderCell[data-tablettableautowidth="true"] {
+      width: auto !important;
+    }
+  }
+  .misRiskTable.misQuickEditModeEdit {
+    .sapMListTblHeaderCell[data-riskchartcolumnlabel-tablet="true"]{
+      width: 5.5rem !important;
+    }
+    .sapMCb{
+      height: 2.5rem;
+      padding-left: 2.5rem;
+      .sapMCbBg {
+        left: 0.5625rem;
+        top: 0.5625rem;
+      }
+    }
+  }
+  // hard overwrite of internal states to adjust this table
+  .misPartnerReportActionsTable {
+    .sapMListTbl {
+      table-layout: fixed !important;
+      .sapMListTblHeader {
+        .sapMListTblCell  {
+          &:nth-child(2) {
+            width: 7rem !important;
+          }
+          &:nth-child(5) {
+            width: 6rem !important;
+          }
+          &:nth-child(6) {
+            width: 9rem !important;
+          }
+        }
+      }
+    }
+    &.misQuickEditModeEdit {
+      .sapMListTbl {
+        table-layout: fixed !important;
+        .sapMListTblHeader {
+          .sapMListTblCell  {
+            &:nth-child(2) {
+              width: 7rem !important;
+            }
+            &:nth-child(5) {
+              width: 8rem !important;
+            }
+            &:nth-child(6) {
+              width: 6rem !important;
+            }
+            &:nth-child(7) {
+              width: 7rem !important;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  /*********************
+   *** SortingDialog ***
+   *********************/
+  .misQuickEditTableViewSettings {
+    .sapMPageSubHeader{
+      .sapMBar {
+        padding-bottom: 0.5rem;
+      }
+      + .sapMPageEnableScrolling{
+        top: 6.5rem;
+      }
+    }
+    .sapMVSDUpperList:not(:last-child){
+      border-bottom-width: 2px;
+      padding-bottom: 0.25rem;
+    }
+    .sapMList {
+      .sapMLIB {
+        &.sapMLIBActive {
+          .sapMRbBOut {
+            border: 0.125rem solid @unnamedGrey19;
+          }
+          .sapMRbSel {
+            .sapMRbBOut {
+              background: white;
+            }
+            .sapMRbBInn {
+              background: @unnamedBlue05;
+            }
+          }
+        }
+
+        &:last-child {
+          border-bottom: 0;
+        }
+      }
+      .sapMRb {
+        &::before {
+          display: none;
+        }
+        .sapMRbB .sapMRbBOut {
+          margin-top: 0.825rem;
+        }
+      }
+    }
+    .sapMPageEnableScrolling {
+      > .sapMList ~ .sapMList {
+        margin-top: 0.25rem;
+      }
+    }
+  }
+
+  /************************
+   *** PopoverInGeneral ***
+   ************************/
+   .sapMPopoverCont {
+     overflow: hidden auto !important;
+   }
+
+  /**********************
+   *** LinksInGeneral ***
+   **********************/
+  .sapMLnk:active:not(.sapMLnkDsbl){
+    text-decoration: underline;
+  }
+
+  /***************
+   *** Buttons ***
+   ***************/
+  // Buttons on DetailsUI
+  .textObject-headerButtonsGrid {
+    .sapMBtnInner.sapMBtnText{
+      padding-left: 0.9rem;
+      padding-right: 0.9rem;
+    }
+  }
+  .sapMIBar-CTX.sapMFooter-CTX .sapMBtn:not(.sapMBtnDisabled) > .sapMBtnActive,
+  .sapMBtn:not(.sapMBtnDisabled) > span.sapMBtnInner.sapMBtnEmphasized.sapMBtnActive {
+    background-color: @unnamedRed04;
+  }
+  // ToggleButton
+  .sapUiBody{
+    .sapMListHdrTBar .misToggleButton.sapMBtn > .sapMBtnActive,
+    .sapMTB-Transparent-CTX.sapMTB .misToggleButton > .sapMBtnActive{
+      color: white;
+      background-color: @unnamedBlue08;
+      border-color: @unnamedBlue05;
+    }
+  }
+  // MisActionButton
+  .misActionButton{
+    height: 2.5rem;
+    border-radius: 0;
+    padding-left: 0.6rem;
+    padding-right: 0.75rem;
+
+    &.sapMBarChild {
+      padding-bottom: 2px;
+    }
+  }
+
+  :not(.sapMDialog footer) .misActionButton{
+    &:hover:not(:active) {
+      color: @unnamedGrey08;
+      background-color: transparent;
+    }
+  }
+  .misAdditionalButton{
+    height: 2.5rem;
+  }
+  // MisAssuranceButton
+  .misAssuranceButton {
+    position: absolute;
+    right: 0;
+  }
+  // RelatedMeetingObjects
+  .relatedObjectMeetingButton .sapMBtnTransparent.sapMBtnActive{
+    background-color: transparent;
+  }
+  // Comment button on PR
+  .misPRCommentButton{
+    margin-top: 0!important; // overwrite set class
+  }
+
+  /*****************
+   *** DetailsUI ***
+   *****************/
+   .noTitleSimpleForm .sapUiRGLContainerCont {
+     margin-top: 0.5rem;
+   }
+  // Right side container
+  .rightSideButtonToolbarInnerContainer{
+    .sapMBtnInner.sapMBtnText.sapMBtnIconFirst{
+      padding-right: 0;
+    }
+  }
+  // Title Edit
+  .sapMInputDivWrapper:not(.sapMInputBaseReadonlyInner):not(.sapMInputBaseStateInner):not(.sapMInputBaseDisabledInner):hover{
+    background: transparent;
+  }
+  // Checkbox
+  .sapUiFormM:not(.sapUiFormEdit) .sapUiFormResGridCont > div .sapMCbBg{
+    height: 0.75rem;
+    width: 0.75rem;
+  }
+  .misTabletCheckboxFix {
+    height: 1.5rem;
+    .sapMCbBg {
+      margin-top: -0.6rem;
+    }
+  }
+  // RiskType RadioButtons
+  .misRiskTypeRB .sapMRbBLabel {
+    display: inline-block;
+    line-height: 2.75rem;
+    padding-left: 3rem;
+    padding-right: 0;
+  }
+  // AccessField
+  .misSecurityClassificationCBNotNew {
+    display: flex;
+    height: 2.5rem;
+    .sapMCbBg{
+      margin: auto;
+    }
+    .sapMCbLabel {
+      white-space: normal;
+      line-height: 1rem;
+      margin: auto;
+    }
+  }
+
+  .textObject-subject .sapMInputBaseContentWrapper {
+    height: 100%;
+  }
+  // EditMode
+  .sapUiFormEdit{
+    .misSecurityClassificationAccessUserIcon {
+      padding-top: 0.7rem;
+    }
+    .sapUiFormResGridMain > div {
+      padding-top: 1rem;
+    }
+    .sapUiFormResGridCont > div:nth-child(even) {
+      min-height: 3rem;
+    }
+    .misSecurityClassificationText {
+      min-height: 1rem;
+      padding: 0;
+      line-height: 2.9rem;
+    }
+    .misSecurityClassificationCBNotNew .sapMCbLabel {
+        line-height: 1rem;
+        margin-top: 0.5rem;
+        padding-left: 0.5rem;
+        box-sizing: border-box;
+    }
+    // RiskType RadioButtons
+    .misRiskTypeRB .sapMRbBLabel {
+      line-height: 3.2rem;
+    }
+  }
+  //SimpleForm Adjustments
+  .tablet-simpleForm{
+    .sapUiFormElementLbl {
+      height: 1.85rem;
+      overflow: visible;
+      display: flex;
+      align-items: center;
+      .sapMLabel{
+        white-space: normal;
+        line-height: 1;
+        padding-right: 0;
+      }
+    }
+    .tablet-description{
+      padding-top: 0.25rem;
+      line-height: 1rem;
+    }
+  }
+  //SimpleForm EditMode Adjustments
+  .tablet-simpleFormEdit{
+    .tablet-simpleFormEdit .sapUiFormEdit.sapUiFormM .sapUiFormElementLbl {
+      .sapUiFormEdit.sapUiFormM .sapUiFormElementLbl {
+        padding-top: 0.5rem;
+        height: 2.5rem;
+        display: flex
+      }
+    }
+    .sapUiFormContainerTitle .sapUiFormTitle[data-newgridwithpadding="true"] + .sapUiRGLContainerCont .sapUiFormElementLbl:first-child{
+      padding-top: 0.5rem;
+      height: 2.5rem;
+      display: flex;
+    }
+    .sapMLabel{
+      white-space: normal;
+      margin: auto;
+    }
+    .tablet-description{
+      padding-top: 0.25rem;
+      line-height: 1rem;
+    }
+  }
+  .editTable-startEndDateGrid{
+    .sapMFlexItem:nth-child(1){
+      width: 45%;
+    }
+    .sapMFlexItem:nth-child(2){
+      width: 10%;
+    }
+    .sapMFlexItem:nth-child(3){
+      width: 45%;
+    }
+  }
+  // All input controls
+  .sapMInputBaseInner{
+    height: 100%;
+    border-radius: 0;
+  }
+  // Action Details UI
+  .misActionDetailTaskTable {
+    .misToggleButton{
+      padding-top: 0px;
+    }
+    .sapMListTbl {
+      tbody {
+        .sapMListTblCell {
+          padding: 0.25rem 0.5rem;
+          vertical-align: middle;
+        }
+        .relatedObjectButton{
+          height: 2.5rem;
+          .sapMBtnIcon {
+            line-height: 2rem;
+          }
+        }
+      }
+    }
+  }
+  // Indicator details UI
+  .misIndicatorDetailsTabBar{
+    .sapMITBContent{
+      -webkit-overflow-scrolling: touch;
+      overflow: scroll;
+      .misIFrame{
+        height: 100%;
+        width: 100%;
+      }
+    }
+  }
+  .misReportOpenerButton {
+    bottom: 4rem;
+  }
+
+  /***************
+   *** Dialogs ***
+   ***************/
+  .misExportMeetingDialog{
+    height: auto !important;
+    .sapMPageEnableScrolling{
+      > .sapMList ~ .sapMList {
+        margin-top: 0.5rem;
+      }
+    }
+  }
+
+  /***********************
+   *** Partner Reports ***
+   ***********************/
+  .misRiskPublishRisk > td:nth-child(2) {
+    font-size: 1.25rem;
+  }
+}

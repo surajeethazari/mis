@@ -1,0 +1,136 @@
+.misMeetingPopover {
+	// text-align: center;
+}
+
+.misMeetingPopover .misMeetingPopoverRightSideScrollContainer {
+	border-width: 0px;
+	border-left-width: 1px;
+	border-color: @unnamedGrey07;
+	border-style: solid;
+}
+
+.misMeetingPopover .sapUiVlt {
+	// margin: 1rem;
+}
+
+.misMeetingPopover .misMeetingPopoverMainScrollContainer {
+	outline: none;
+}
+
+.misMeetingPopover .misMeetingPopoverMainHBox {
+	> .sapMFlexItem {
+		width: 100% !important;
+	}
+}
+
+.misMeetingPopover .misMeetingPopoverMainContent .sapMTitle {
+	font-size: 1.5rem;
+	color: @unnamedGrey16;
+}
+
+.misMeetingPopover .misMeetingPopoverMainContent .sapMLnk {
+	margin-top: 0.75rem;
+	font-size: 1.2rem;
+}
+
+.misMeetingPopover .misMeetingPopoverMainContent .sapMList {
+	margin-top: 1rem;
+}
+
+.misMeetingPopover .misMeetingPopoverMainContent .sapMLIB {
+	font-size: 1.1rem;
+	padding: 0.5rem;
+	padding-left: 1rem;
+	padding-bottom: 0.20rem;
+}
+
+.misMeetingPopover .topicStartTime {
+	vertical-align: top;
+}
+
+.misMeetingPopover .topicStartTimeSelected {
+	color: black;
+	font-weight: bold;
+	line-height: 1.8;
+}
+
+.misMeetingPopover .topicTitle {
+	vertical-align: top;
+}
+
+.misMeetingPopover .topicTitleSelected {
+	color: black;
+	font-weight: bold;
+	border-width: 0px;
+	border-bottom-width: 2px;
+	border-style: solid;
+	border-color: @unnamedRed03;
+	padding-bottom: 0.2rem;
+	padding-right: 0.6rem;
+	display: inline;
+	line-height: 1.8
+}
+
+.misMeetingPopover .misMeetingPopoverTopicListItem.misMeetingPopoverTopicListItem {
+	border-width: 0px;
+}
+
+.misMeetingPopover .misMeetingPopoverTopicListItem.sapMLIBActive .sapUiIcon {
+	color: white !important;
+}
+
+.misMeetingPopover .misMeetingPopoverTopicListItem .misMeetingPopoverTopicResponsible {
+	margin-left: 4rem;
+	margin-top: 0.7rem;
+
+	// .sapMText {
+	// 	vertical-align: top;
+	// }
+}
+
+.misMeetingPopover .relatedObjectMeetingPopoverFirstToogleButton {
+	margin-left: 4rem;
+}
+
+.misMeetingPopoverRightSideContent {
+	.sapMLIB {
+		border-bottom: 1px solid @unnamedGrey20 !important;
+		background-color: white !important;
+	}
+
+	.sapUiFupGroup {
+		.sapMBtnDisabled {
+			display: none;
+		}
+	}
+
+}
+
+.misMeetingPopover .misMeetingPopoverBottomButtons {
+	.sapMTB {
+		border-bottom: 0px !important;
+		margin-left: -0.25rem !important;
+	}
+	.sapMBtn:hover > .sapMBtnHoverable {
+		color: @coloredButtonHoverTextColor;
+		background: @coloredButtonHoverBackgroundColor;
+	}
+	.sapMBtnInner {
+		border: 0;
+		font-size: @roundButtonFontSize;
+		color: @coloredButtonTextColor;
+		background: @coloredButtonBackgroundColor;
+
+		&.sapMBtnText {
+			padding-left: @roundButtonPaddingLeft;
+			padding-right: @roundButtonPaddingRight;
+			padding-top: 1px;
+		}
+	}
+	.sapMBtnDisabled {
+		.sapMBtnInner {
+			color: @mediumGrey;
+			background-color: @unnamedGrey24;
+		}
+	}
+}

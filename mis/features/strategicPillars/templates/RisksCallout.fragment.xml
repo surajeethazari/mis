@@ -20,7 +20,7 @@
 						<Text text="({= ${strategicPillarsOverview>RelatedActions}.length })" visible="{= ${strategicPillarsOverview>RelatedActions}.length &lt;= 5 &amp;&amp; ${strategicPillarsOverview>RelatedActions}.length > 0 }" class="misCount" />
 						<Text text="({= ${strategicPillarsOverview>RelatedActions}.length > 5 ? '5' : ${strategicPillarsOverview>RelatedActions}.length }/{= ${strategicPillarsOverview>RelatedActions}.length })" visible="{= ${strategicPillarsOverview>RelatedActions}.length > 5}" class="misCount" />
 					</HBox>
-					<VBox items="{ path: 'strategicPillarsOverview>RelatedActions', length: 5 }" class="misRelatedActionsList">
+					<VBox items="{ path: 'strategicPillarsOverview>RelatedActions', templateShareable: false, length: 5 }" class="misRelatedActionsList">
 
 						<mis:PrefixedLink
 							createdDate="{path: 'strategicPillarsOverview>ObjLinkToAction/CreatedAt', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}"
@@ -57,7 +57,7 @@
 						<Text text="({= ${strategicPillarsOverview>RelatedActions}.length })" visible="{= ${strategicPillarsOverview>RelatedActions}.length &lt;= 5 &amp;&amp; ${strategicPillarsOverview>RelatedActions}.length > 0 }" class="misCount" />
 						<Text text="({= ${strategicPillarsOverview>RelatedActions}.length > 5 ? '5' : ${strategicPillarsOverview>RelatedActions}.length }/{= ${strategicPillarsOverview>RelatedActions}.length })" visible="{= ${strategicPillarsOverview>RelatedActions}.length > 5}" class="misCount" />
 					</HBox>
-					<VBox items="{ path: 'strategicPillarsOverview>RelatedActions', length: 5 }" class="misRelatedActionsList">
+					<VBox items="{ path: 'strategicPillarsOverview>RelatedActions', templateShareable: false, length: 5 }" class="misRelatedActionsList">
 
 						<!-- <Link href="{path: 'strategicPillarsOverview>ObjLinkToAction/ID', formatter:'._formatterUrlForAction'}"
 							text="{strategicPillarsOverview>ObjLinkToAction/Subject}"
@@ -99,7 +99,7 @@
 						<Text text="({= ${strategicPillarsOverview>RelatedActions}.length })" visible="{= ${strategicPillarsOverview>RelatedActions}.length &lt;= 5 &amp;&amp; ${strategicPillarsOverview>RelatedActions}.length > 0 }" class="misCount" />
 						<Text text="({= ${strategicPillarsOverview>RelatedActions}.length > 5 ? '5' : ${strategicPillarsOverview>RelatedActions}.length }/{= ${strategicPillarsOverview>RelatedActions}.length })" visible="{= ${strategicPillarsOverview>RelatedActions}.length > 5}" class="misCount" />
 					</HBox>
-					<VBox items="{ path: 'strategicPillarsOverview>RelatedActions', length: 5 }" class="misRelatedActionsList">
+					<VBox items="{ path: 'strategicPillarsOverview>RelatedActions', templateShareable: false, length: 5 }" class="misRelatedActionsList">
 
 						<!-- <Link href="{path: 'strategicPillarsOverview>ObjLinkToAction/ID', formatter:'._formatterUrlForAction'}"
 							text="{strategicPillarsOverview>ObjLinkToAction/Subject}"

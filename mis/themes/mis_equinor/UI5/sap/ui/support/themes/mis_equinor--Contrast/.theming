@@ -1,0 +1,17 @@
+{
+	"mVersionDependency": {
+		"UI5.sap/ui/support.sap_belize_plus": "1.52.9",
+		"UI5.sap/ui/support": "1.52.9",
+		"UI5": "1.52.9"
+	},
+	"sEntity": "Theme",
+	"sId": "mis_equinor--Contrast",
+	"sVendor": "Equinor",
+	"oExtends": "UI5.sap/ui/support.sap_belize_plus",
+	"aBundled": [
+		"mis_equinor"
+	],
+	"sBuildOptions": "SKIP",
+	"sType": "ABSTRACT",
+	"sThemability": "PRIVATE"
+}

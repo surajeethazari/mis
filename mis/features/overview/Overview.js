@@ -361,7 +361,8 @@ sap.ui.define([
 			oCommentsList.bindAggregation("items", {
 				path: sCommentPath,
 				sorter: oSorter,
-				template: oTemplate
+				template: oTemplate,
+				templateShareable: true
 			});
 			oCommentsList.setModel(this.getModel("i18n"), "i18n");
 			if ((sCurrentPeriod === constants.PERIODS.REPORT_ID || sCurrentPeriod === sPeriodId) && parseInt(sCount) > 0) {
@@ -654,7 +655,8 @@ sap.ui.define([
 			oTable.bindItems({
 				path: "positions>/items",
 				sorter: [new Sorter("OverviewPosition", false), new Sorter("Subject", false)],
-				template: oTemplate
+				template: oTemplate,
+				templateShareable: true
 			});
 			oTable.setBusyIndicatorDelay(0);
 			oTable.setBusy(true);

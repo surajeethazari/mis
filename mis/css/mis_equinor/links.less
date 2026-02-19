@@ -1,0 +1,98 @@
+.misLink{
+	&.sapMLnk,
+	&.emphasizedLink,
+	&.sapMLnk:active,
+	&.sapMLnk:hover,
+	&.sapMLnk:focus:not(.sapMLnkDsbl),
+	&.sapMLnk:visited {
+		color: @energeticRed;
+		vertical-align: middle;
+	}
+
+	&.sapMLnk:not(:hover):active,
+	&.sapMLnk:not(:hover):focus:not(.sapMLnkDsbl),
+	&.sapMLnk:not(:hover):not(.sapMLnkDsbl) {
+		text-decoration: none;
+	}
+
+}
+
+
+.misDetailView,
+.misIndicatorWizardDialog,
+.misAdminView {
+
+	.sapMLnk, .emphasizedLink {
+		&:not(.misPrefixedLinkLink) {
+			color: @unnamedRed03;
+		}
+
+		//For prefixed links
+		&.misPrefixedLink {
+			.sapMLnk {
+				color: @unnamedRed03;
+			}
+		}
+	}
+
+	.sapUiTableRowSel .sapUiTableCell .sapMLnk:not(.misPrefixedLink),
+	.emphasizedLink:not(.misPrefixedLink) {
+		color: white;
+	}
+
+	.sapUiTableRowHvr:not(.sapUiTableRowSel) .sapUiTableCell {
+		.sapMLnk:not(.misPrefixedLink) {
+			color: @unnamedBlue01;
+		}
+	}
+
+	.sapUiTableRowHvr .sapUiTableCell {
+		.sapMLnk,
+		.sapMLnk:not(.misPrefixedLink),
+		.emphasizedLink:not(.misPrefixedLink) {
+			color: white;
+		}
+	}
+
+	.sapUiTableCell .sapMLnk, .emphasizedLink {
+		&:not(.misPrefixedLink) {
+			color: @unnamedBlue01;
+		}
+	}
+
+
+}
+
+.misEnergeticLink.sapMLnk{
+	&,
+	&:hover{
+		color: @unnamedRed03 !important;
+	}
+}
+
+.sapMBreadcrumbs {
+
+	.sapMLnk {
+		&:not(.misPrefixedLink) {
+			color: black;
+		}
+	}
+
+}
+
+.sapMLnk, .sapMLnk:visited {
+	color: black;
+}
+
+.misRelatedObject {
+	 .sapMLnk {
+	 font-size: 0.6rem;
+	}
+	.sapMLnk, .sapMLnk:visited {
+			color: white;
+			}
+	.sapMLnk, .sapMLnk:hover {
+			color: white;
+			text-decoration: none !important;
+			}		
+}

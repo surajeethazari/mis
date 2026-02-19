@@ -1,0 +1,133 @@
+{
+	"mVersionDependency": {
+		"Base.baseLib.sap_belize": "11.1.19",
+		"Base.baseLib": "11.1.19",
+		"Base": "11.1.19"
+	},
+	"sEntity": "Theme",
+	"sId": "mis_equinor",
+	"sLabel": "Equinor Belize",
+	"sVendor": "Equinor",
+	"oExtends": "Base.baseLib.sap_belize",
+	"aFiles": [
+		"base",
+		"preview",
+		"css_variables",
+		"custom"
+	],
+	"aBundled": [
+		"mis_equinor--Contrast"
+	],
+	"sTextDirections": "LTR",
+	"sType": "STANDARD",
+	"sThemability": "PUBLIC",
+	"mData": {
+		"mThemeMasterState": {
+			"mSourceInfo": {
+				"sCreated": "2018-08-21T20:09:11.057Z",
+				"sLastModified": "2020-09-17T05:00:54.687Z",
+				"aVersionHistory": [
+					{
+						"sDate": "2020-09-17T04:52:28.369Z",
+						"mVersion": {
+							"Base": "11.1.19",
+							"CRMWebUI": "748.0.0.0.0",
+							"NWBC": "3.6.25.44.0",
+							"UI5": "1.71.19",
+							"UR": "10.30.7.324162.0"
+						}
+					},
+					{
+						"sDate": "2019-08-22T05:54:54.735Z",
+						"mVersion": {
+							"Base": "11.0.24",
+							"CRMWebUI": "748.0.0.0.0",
+							"NWBC": "3.6.25.44.0",
+							"UI5": "1.60.13",
+							"UR": "10.30.7.312925.0"
+						}
+					},
+					{
+						"sDate": "2019-07-24T09:37:50.717Z",
+						"mVersion": {
+							"Base": "11.0.21",
+							"CRMWebUI": "748.0.0.0.0",
+							"NWBC": "3.6.25.44.0",
+							"UI5": "1.52.9",
+							"UR": "10.30.7.308830.0"
+						}
+					},
+					{
+						"sDate": "2018-08-21T20:09:11.057Z",
+						"mVersion": {
+							"Base": "11.0.13",
+							"CRMWebUI": "748.0.0.0.0",
+							"NWBC": "3.6.25.44.0",
+							"UI5": "1.52.9",
+							"UR": "10.30.7.301056.0"
+						}
+					}
+				],
+				"aErrorLog": [
+					"[SILENT ERROR] sap.theming.less.ParsingException:Theme parsing error.\n  in code \"sap.theming.less.Parser.oLoadAndAddStructureBundle\"\n  while processing entity \"CRMWebUI.baseLib.mis_equinor\"\nCAUSED BY \"sap.theming.less.NonExistingThemeException:Loading Theme \"CRMWebUI.baseLib.sap_belize\" failed. No valid configuration found at \"https://sapd8401.statoil.no:4316/sap/bc/theming/themes/~client-215/CRMWebUI/baseLib/sap_belize/.theming\".\n  in code \"sap.theming.less.Theme.bApplyMetaData\"\n  while processing entity \"CRMWebUI.baseLib.sap_belize\"",
+					"[SILENT ERROR] sap.theming.less.ParsingException:Theme parsing error.\n  in code \"sap.theming.less.Parser.oLoadAndAddStructureBundle\"\n  while processing entity \"UI5.sap/ui/support.mis_equinor\"\nCAUSED BY \"sap.theming.less.NonExistingThemeException:Loading Theme \"UI5.sap/ui/support.sap_belize\" failed. No valid configuration found at \"https://sapd8401.statoil.no:4316/sap/bc/theming/themes/~client-215/UI5/sap/ui/support/themes/sap_belize/.theming\".\n  in code \"sap.theming.less.Theme.bApplyMetaData\"\n  while processing entity \"UI5.sap/ui/support.sap_belize\""
+				]
+			},
+			"mBuildInfo": {
+				"sLastBuilt": "2020-09-17T05:01:07.941Z",
+				"mVersion": {
+					"Base": "11.1.19",
+					"CRMWebUI": "748.0.0.0.0",
+					"NWBC": "3.6.25.44.0",
+					"UI5": "1.71.19",
+					"UR": "10.30.7.324162.0"
+				}
+			}
+		}
+	},
+	"sReleaseStage": "GENERAL_AVAILABILITY",
+	"aBadgeParameters": [
+		{
+			"Id": "sapBrandColor",
+			"CssValue": "#ffffff",
+			"Label": "Brand Color",
+			"Tags": "Quick,Base,Color"
+		},
+		{
+			"Id": "sapHighlightColor",
+			"CssValue": "#007079",
+			"Label": "Highlight Color",
+			"Tags": "Quick,Base,Content,Color"
+		},
+		{
+			"Id": "sapBaseColor",
+			"CssValue": "#ffffff",
+			"Label": "Base Color",
+			"Tags": "Quick,Base,Color"
+		},
+		{
+			"Id": "sapShellColor",
+			"CssValue": "transparent",
+			"Label": "Shell Header Color",
+			"Tags": "Quick,Base,Base,Shell,Color"
+		},
+		{
+			"Id": "sapBackgroundColor",
+			"CssValue": "#FFFFFF",
+			"Label": "Background Color",
+			"Tags": "Quick,Base,Color"
+		},
+		{
+			"Id": "sapTextColor",
+			"CssValue": "#333333",
+			"Label": "Text Color",
+			"Tags": "Quick,Base,Content,Color,Font"
+		},
+		{
+			"Id": "sapLinkColor",
+			"CssValue": "#333",
+			"Label": "Link Color",
+			"Tags": "Quick,Base,Content,Color,Font,Link"
+		}
+	]
+}

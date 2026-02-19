@@ -213,6 +213,7 @@ sap.ui.define([
 			this._oDialog.addStyleClass(MISDevice.getContentDensityClass());
 
 			oCallerView.addDependent(this._oDialog);
+			oCallerView.getController()._oDialog = this._oDialog;
 			let navCon = this.getView().byId("riskRadarChartContainer");
 			navCon.attachAfterNavigate(this._onAfterNavigate.bind(this));
 		},

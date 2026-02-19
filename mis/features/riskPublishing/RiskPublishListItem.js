@@ -228,8 +228,9 @@ sap.ui.define([
 	RiskPublishListItem.prototype.onPressDelete = function(oEvent) {
 		const oContext = oEvent.getSource().getBindingContext();
 		oContext.getModel().remove(oContext.getPath());
-		oContext.getModel().setRefreshAfterChange(true);
-		this.getBinding("actions").refresh(true);
+		setTimeout(function() {
+			oContext.getModel().refresh();
+		}.bind(this), 100);
 	};
 
 

@@ -1,0 +1,779 @@
+@import "constants";
+@import "adminArea";
+@import "breadcrumbs";
+@import "buttonToolBar";
+@import "callouts";
+@import "charts";
+@import "dialog";
+@import "filterBar";
+@import "footer";
+@import "forms";
+@import "edgeFixes";
+@import "iconTabBar";
+@import "links";
+@import "meetingPopover";
+@import "myArea";
+@import "objectLinking";
+@import "popovers";
+@import "progressIndicator";
+@import "reportTemplate";
+@import "scorecard";
+@import "scrollBar";
+@import "searchField";
+@import "shell";
+@import "switch";
+@import "tables";
+@import "textObjects";
+@import "valueHelps";
+@import "wizard";
+@import "mobile";
+@import "riskDetails";
+@import "buttons";
+@import "tablet";
+@import "seamlessRiskTable";
+@import "dragAndDrop";
+@import "tinyMCE";
+@import "a2achart";
+@import "indDashboard";
+@import "historicalReports";
+@import "home";
+
+@font-face {
+	font-family: Equinor;
+	src: url('Equinor-Medium.woff') format('woff');
+}
+
+html.sapUiTheme-mis_equinor {
+	.sapUiBody,
+	.sapThemeFontFamily,
+	.sapMLabel,
+	.sapMLnk,
+	.sapMText,
+	.sapMPanelHdr,
+	.sapMSFI,
+	.sapMBtnInner,
+	.sapMTitle,
+	.sapMInputBaseInner,
+	.sapUiBlockCellContent
+	.sapMH1Style,
+	.sapMH2Style,
+	.sapMH3Style,
+	.sapMH4Style,
+	.sapMH5Style,
+	.sapMH6Style,
+	.sapMTB-Transparent-CTX .sapMText,
+	.sapUiForm .sapUiFormTitle {
+		font-family: Equinor, 'Lucida Sans', Arial, Helvetica, sans-serif;
+	}
+}
+
+html, body {
+	height: 100%;
+	width: 100%;
+}
+
+
+/* the dialog does not support NO SCROLLING when the content is a VIEW like our detail pages
+so we have to disable scrolling the hard way.
+ */
+.dialogWithoutVerticalScroll .sapMDialogScrollCont {
+	height: 100%;
+}
+
+/*
+ * used for vertical layout where we show a text next to a linkWithPrefix
+ * and want them to wrap together
+ */
+.linkWithTextPrefix {
+	* {
+		display: inline;
+	}
+	.sapUiHLayoutChildWrapper:first-child {
+		vertical-align: text-bottom;
+	}
+}
+
+.misHalfTinyMarginTop {
+	margin-top: 3px;
+}
+
+.misNumeric {
+	text-align: right;
+	justify-content: flex-end;
+}
+
+.misNumeric input, input.misNumeric {
+	text-align: right;
+}
+
+.misMarginBottom12 {
+	margin-bottom: 12px !important;
+}
+
+.misMarginBottom2 {
+	margin-bottom: 2px !important;
+}
+
+.misPublishedIcon[data-sap-ui-icon-content], .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misPublishedIcon[data-sap-ui-icon-content],
+.misOutdatedIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misOutdatedIcon,
+.misDelimitedIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misDelimitedIcon,
+.misNewIcon.sapUiIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misNewIcon,
+.misSoonIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misSoonIcon,
+.misTodayIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misTodayIcon,
+.misOverdueIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misOverdueIcon,
+.misNoNotificationIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misNoNotificationIcon,
+.misChangedIcon.sapUiIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misChangedIcon,
+.misA2AIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misA2AIcon,
+.misPRIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misPRIcon,
+.misSharedIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misSharedIcon,
+.misNotSharedIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misNotSharedIcon,
+.misNotPublishedIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misNotPublishedIcon,
+.misRelationIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misRelationIcon,
+.misLiveIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misLiveIcon,
+.misTextIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misTextIcon {
+	font-size: 0.55rem;
+	font-family: 'Lucida Sans', Arial, Helvetica, sans-serif !important; /* !important is needed because the Icon only allows to specify one Font family value without fallback */
+	padding: 2px;
+	padding-left: 4px;
+	padding-right: 5px;
+	color: white;
+}
+
+.misNotificationIcon {
+	margin-right: 4px;
+	position: relative;
+	top: -2px;
+}
+
+.misNoAttachedActionNotificationIcon {
+	color: @unnamedRed10;
+}
+
+.misNoAttachedActionNotificationIconBar {
+	color: @unnamedRed10;
+	vertical-align: bottom;
+    line-height: 0.5;
+}
+
+.misPublishedIcon[data-sap-ui-icon-content], .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misPublishedIcon[data-sap-ui-icon-content],
+.misA2AIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misA2AIcon,
+.misPRIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misPRIcon,
+.misLiveIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misLiveIcon,
+.misSharedIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misSharedIcon,
+.misNotPublishedIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misNotPublishedIcon,
+.misTextIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misTextIcon {
+	background-color: @mediumGrey;
+	-webkit-print-color-adjust: exact;
+}
+
+
+.misRelationIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misRelationIcon,
+.misNotSharedIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misNotSharedIcon {
+	background-color: @unnamedGrey36;
+	-webkit-print-color-adjust: exact;
+}
+
+
+.misSharedIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misSharedIcon {
+	cursor: pointer;
+	margin-left: 0.5rem;
+	margin-right: 0.5rem;
+}
+
+.misRelationIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misRelationIcon,
+.misNotSharedIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misNotSharedIcon {
+	margin-left: 0.5rem;
+	margin-right: 0.5rem;
+}
+
+.misNotPublishedIcon {
+	white-space: nowrap;
+	margin-right: 4px;
+}
+.misNoNotificationIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misNoNotificationIcon {
+	background-color: @unnamedGrey36;
+	-webkit-print-color-adjust: exact;
+}
+
+.misOverdueIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misOverdueIcon {
+	background-color: @unnamedRed10;
+	-webkit-print-color-adjust: exact;
+}
+
+.misOutdatedIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misOutdatedIcon,
+.misTodayIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misTodayIcon {
+	background-color: @unnamedOrange01;
+	-webkit-print-color-adjust: exact;
+}
+
+.misOutdatedIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misOutdatedIcon,
+.misSoonIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misSoonIcon {
+	background-color: #F6DD63;
+	-webkit-print-color-adjust: exact;
+}
+
+.misDelimitedIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misDelimitedIcon,
+.misNewIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misNewIcon,
+.misChangedIcon, .sapMListTbl .sapUiIcon:not(.sapMLIBImgNav).misChangedIcon {
+	background-color: @unnamedBlue10;
+	-webkit-print-color-adjust: exact;
+}
+
+
+//Placement for live icon on overview
+.scorecard-entries {
+	.misLiveIcon {
+		display: block;
+		margin-top: 3px;
+	}
+}
+
+.misScrollContainerWorkaround > .sapMFlexItem  {
+	position: absolute;
+	top: 0;
+	left: 0;
+	bottom: 0;
+	right: 0;
+}
+
+// Allow some space to the right
+.misSpaceRight {
+	margin-right: 0.5rem;
+}
+
+.misLeftAligned {
+	text-align: left;
+}
+
+
+.misReportOpenerButton {
+	position: absolute;
+	bottom: 3rem;
+	right: 1rem;
+}
+
+.misIconText .sapUiHLayoutChildWrapper {
+	vertical-align: text-bottom;
+}
+
+
+.misEllipsisFixFlex > .sapUiFixFlexFlexible, .misEllipsisFixFlex > .sapUiFixFlexFlexible > .sapUiFixFlexFlexibleContainer {
+	height: 1rem;
+	overflow: hidden;
+}
+
+
+/* Margin for icon groups like related items */
+.misIconGroupMarginLeft {
+	margin-left: 2rem;
+}
+
+.misIconGroupMarginRight {
+	margin-right: 2rem;
+}
+
+/*** error pages ***/
+
+.misErrorPage.sapMMessagePage >.sapMPage section {
+	max-width: 80%; /* Increase size so it is larger than the GUID. Else the full stop will be put on an extraline */
+}
+
+
+.detailsToggler {
+	outline: 0px solid transparent;
+}
+
+
+/*** Message Dialog ***/
+
+.misMessageDialog {
+
+	// .sapUiIcon {
+	// 	vertical-align: bottom;
+	// 	text-align: right;
+	// }
+
+	.misError {
+		color: @unnamedRed05;
+	}
+
+	.misWarning {
+		color: @unnamedRed11;
+	}
+
+	.misSuccess {
+		color: @unnamedGreen03;
+	}
+
+}
+
+.sapMText.misWarning {
+	color: @unnamedRed11;
+}
+
+
+.misMessageLayout {
+	white-space: pre-line;
+	word-wrap: break-word;
+
+	td {
+		padding: 0.25rem 0rem 0.25rem 1rem;
+	}
+}
+
+/*** special styling of sap.m controls ***/
+
+/*fix height issues with the footer in the indicator wizard*/
+.misIndicatorWizardDialog {
+	.sapMDialogSection {
+		.sapMDialogScroll {
+			.sapMDialogScrollCont {
+				height: 100%;
+			}
+		}
+	}
+}
+
+
+.misFlexBoxChildFullHeight {
+	.sapMFlexItem {
+		height: 100%;
+	}
+}
+
+
+.misPIVSaveDialog {
+
+	.sapMLabel {
+		color: @unnamedGrey18;
+		text-transform: uppercase;
+		font-size: 0.85rem;
+		padding-top: 2px;
+
+		&.sapMCbLabel, &.sapMRbBLabel { //Check boxes and radio buttons
+			text-transform: none;
+		}
+	}
+
+}
+
+html[data-sap-ui-browser^=ie] .sapUiFixFlex.misTableSizingWorkaround > .sapUiFixFlexFlexible > .sapUiFixFlexFlexibleContainer {
+	padding-bottom: 0.75rem;
+}
+
+
+
+.misRiskChartPopup {
+	background-color: white;
+	border: 2px solid #CeCeCe;
+	box-shadow: none;
+	padding: 1rem;
+	max-width: 1000px;
+	top: 58px !important;
+    left: 122px !important;
+    max-height: 555px;
+}
+
+.misRiskChartPopup .sapUiIcon {
+	font-size: 0.6em;
+}
+
+.misRiskChartPopup .sapMLabel {
+	text-transform: uppercase;
+	font-size: 0.55rem;
+	padding-left: 0.3rem;
+}
+
+.misRiskMap {
+	background-color: white;
+}
+
+.misRiskMapChartThumb {
+	margin-left: 0;
+	margin-top: 6px;
+	background-color: transparent;
+}
+
+.misVerticalSpacer {
+	height: 3rem;
+}
+
+
+.misTableLinkDialog {
+	width: 80%;
+	max-width: 1600px; /* 80% of our 200px maximum for the app */
+}
+
+.mislinkingWizardStep {
+	min-height: 110%; /* Makes sure previous step is hidden completely */
+}
+
+
+/* Report Variables Mass Change - Animate Progress Indicator */
+.misAnimatedProgress {
+	.misError {
+		color: @unnamedRed05;
+	}
+
+	.sapMPI > .sapMPIBar {
+		transition: width 1s ease;
+		background-color: @unnamedBlue09
+	}
+
+	.sapMPI {
+		border: 1px solid @unnamedGrey19;
+		background: transparent;
+	}
+
+	.misVerticalSpacer {
+		margin-top: 1rem;
+	}
+}
+
+
+
+.misLinkingWizard, .misQuickAddDialog {
+	.sapMLIBTypeInactive > td,
+	.sapMLIBTypeInactive > td .sapMText,
+	.sapMLIBTypeInactive > td .misPrefixedLink,
+	.sapMLIBTypeInactive > td span.misPrefixedLinkPrefix {
+		color: @unnamedGrey19;
+	}
+
+}
+
+html.sap-desktop .sapMSegBBtnFocusable:hover {
+	background-color: @unnamedBlue04;
+}
+
+
+
+
+// The following rules were added to fix upgrade changes in version 1.4 in 2018-11
+.sapUiTheme-mis_equinor {
+
+
+	.sapMDialog {
+		border-radius: 0;
+	}
+
+	&.sap-desktop .styledSelect.sapMSlt:not(.sapMSltDisabled):focus,
+	&.sap-desktop .styledSelect.sapMSltHoverable.sapMSltExpanded,
+	.styledSelect.sapMSltPressed:not(.sapMSltDisabled),
+	.styledSelect.sapMSlt:not(.sapMSltDisabled):focus,
+	.styledSelect.sapMSltHoverable:hover {
+		background-color: transparent;
+		border-color: @unnamedBlue05;
+		border-width: 1px;
+	}
+
+	.styledSelect.sapMSltHoverable.sapMSltExpanded > .sapMSltArrow {
+		background-color: @unnamedBlue05;
+
+		&::before {
+			color: white;
+		}
+	}
+
+
+	.sapMMultiComboBoxList .sapMLIB {
+		border-bottom-width: 0;
+	}
+
+	.sapMMultiComboBoxPicker .sapMListModeMultiSelect {
+		overflow: hidden;
+	}
+
+	.sapContrast .sapTntNavLI .permanentSelection.sapTntNavLIGroup.sapTntNavLIItem:not(.sapTntNavLIItemDisabled):active > .sapMText,
+	.sapTntNavLI.sapContrast .permanentSelection.sapTntNavLIGroup.sapTntNavLIItem:not(.sapTntNavLIItemDisabled):active > .sapMText,
+	.sapContrast .sapTntNavLI .permanentSelection.sapTntNavLIGroupItem.sapTntNavLIItem:not(.sapTntNavLIItemDisabled):active > .sapMText,
+	.sapTntNavLI.sapContrast .permanentSelection.sapTntNavLIGroupItem.sapTntNavLIItem:not(.sapTntNavLIItemDisabled):active > .sapMText {
+		color: white;
+	}
+
+	.sapUiBody .sapMListTbl .sapMLIBActive .sapMText,
+	.sapMLIBActive .misPrefixedLink,
+	.sapMLIBActive .sapUiIcon::before,
+	.sapMLIBActive .sapMLnk,
+	.sapMLIBActive .sapMLnk:visited {
+		color: white;
+	}
+
+	.misIndicatorWizardDialog .misDetailViewDialogMessagesIcon {
+		color: white;
+	}
+
+	.sapMPopoverArrDown:after {
+		border-color: @unnamedBlue11;
+	}
+
+	&.sap-tablet .sapMFocus > .sapMSFF::before,
+	&.sap-desktop .sapMFocus > .sapMSFF::before {
+		border: 1px dotted white;
+	}
+
+	.sapMITBTextOnly .sapMITBFilterDefault.sapMITBSelected:hover > .sapMITBText {
+		color: black;
+	}
+
+	.sapMLIBActive {
+		span.misPrefixedLinkPrefix,
+		.relatedObjectButton .sapMBtnInner.sapMBtnText.sapMBtnIconFirst > .sapMBtnContent {
+			color: white;
+		}
+
+		.misInfo {
+			color: white !important; /* Needs to use important as the color is set on the element directly using  color value */
+		}
+	}
+
+	:not(.sapMBtnDisabled) > .sapMBtnInner.sapMBtnActive {
+		border-color: transparent;
+	}
+
+
+	/** D-26873 - Token Colors **/
+	.sapUiBody .sapMToken {
+		border-color: transparent;
+		color: @unnamedGrey16;
+		background-color: @unnamedGrey10;
+	}
+
+
+	/** D-26865 - Active Button color in A2A tables **/
+	.sapMLIB:not(.sapMLIBActive) :not(.sapMBtnDisabled) > .sapMBtnInner.sapMBtnActive .sapMBtnIcon {
+		color: black ; /* !important was needed to overwrite style from the UI5 m-library */
+	}
+
+
+}
+
+html.sap-tablet.sapUiTheme-mis_equinor .sapMFooter-CTX .sapMBtn:focus .sapMBtnFocusDiv,
+html.sap-desktop.sapUiTheme-mis_equinor .sapMFooter-CTX .sapMBtn:focus .sapMBtnFocusDiv,
+.sapUiTheme-mis_equinor .sapMBtn:focus .sapMBtnFocusDiv, .sapMInputBaseInner:focus,
+:not(.sapMInputBaseReadonlyWrapper):not(.sapMInputBaseContentWrapperState).sapMInputBaseInner:focus{
+	border-color: transparent;
+}
+
+html.sap-tablet.sapUiTheme-mis_equinor .sapContrast .sapMBtn:focus > .sapMFocusable,
+html.sap-tablet.sapUiTheme-mis_equinor .sapMBtn.sapContrast:focus > .sapMFocusable,
+html.sap-tablet.sapUiTheme-mis_equinor .sapMFooter-CTX .sapMBtn:focus .sapMBtnFocusDiv,
+html.sap-desktop.sapUiTheme-mis_equinor .sapContrast .sapMBtn:focus > .sapMFocusable,
+html.sap-desktop.sapUiTheme-mis_equinor .sapMBtn.sapContrast:focus > .sapMFocusable,
+html.sap-desktop.sapUiTheme-mis_equinor .sapMFooter-CTX .sapMBtn:focus .sapMBtnFocusDiv,
+.sapUiTheme-mis_equinor .sapMBtn:focus .sapMBtnFocusDiv {
+	outline-color: transparent;
+}
+
+
+.orgUnitSelector {
+	.misOrgName {
+		margin-top: 4px;
+	}
+
+	.sapMSFF {
+		border: 0px solid transparent;
+	}
+}
+
+.misLinkingWizardOrgUnitSelector,
+.misOrgUnitAndPerspectiveSelector {
+	&:not(.sapMDialogFooter).sapMIBar.sapMTB .sapMBarChild,
+	.sapMSegB {
+		margin-left: 0;
+		margin-right: 0;
+	}
+
+	.sapMTBStandard	{
+		border-bottom: 0px solid transparent;
+	}
+
+	.sapUiTableTr > td {
+		border-bottom: 0px solid transparent;
+	}
+
+}
+
+.misNoMinWidth.sapMTextArea {
+	min-width: 0px;
+}
+
+
+.misAccessRestriction  {
+	//checkbox with label
+	.sapMCb {
+		.sapMCbLabel {
+			color: @unnamedGrey16;
+		}
+	}
+
+	.sapMRbHasLabel {
+		.sapMRbBLabel {
+			color: @unnamedGrey16;
+		}
+	}
+}
+
+.misCBRBFullOpacity {
+	opacity: 1;
+}
+
+.misOneSpaceOnEnd {
+	margin-right: 0.2em;
+}
+
+.misSolutionSelector > div:first-child {
+	padding: 10px 10px 2px 12px;
+}
+
+.misSolutionSelector > div:nth-child(2) {
+	padding: 6px 0 2px;
+}
+
+.misOutomeIconNegativeMargin {
+	margin-top: -0.15rem;
+}
+
+/* Workaround: Do not show links to actions that are published in PR - i.e. a without href */
+html.sap-desktop .misRiskChartPopup a.sapMLnk:not(.sapMLnkDsbl):not([href]),
+html.sap-desktop .misRiskChartPopup a.sapMLnk:not(.sapMLnkDsbl):not([href]):hover {
+	text-decoration: none;
+	cursor: default;
+}
+
+
+/* Weekly Reports */
+
+.misWRTextPanel > .sapMPanelContent {
+	padding: 0 1rem;
+}
+
+.misStepTwoSearch > .sapMInputBaseContentWrapper {
+	border: none;
+	overflow: visible;
+}
+
+.sapMMultiInput .sapMTokenizer {
+	z-index: 0;
+}
+
+.sapUiRTE {
+	width: 99.7% !important;
+}
+
+
+.sapMMenu.sapUiMnu {
+	border-radius: 0;
+}
+
+/* upgrade issue css */
+.sapMText.sapUiSelectable.sapMTextMaxWidth.sapMSltPickerValueState.sapMSltPickerNoneState.sapUiSimpleFixFlexFixed.sapUiSimpleFixFlexFixedWrap {
+	display:none; 
+}
+.sapMPopover .sapMPopoverScroll  {
+	overflow-y: auto ;
+} 
+.sapMBtn:hover>.sapMBtnTransparent.sapMBtnHoverable:not(.sapMBtnActive):not(.sapMToggleBtnPressed) bdi, .sapMIBar-CTX .sapMBtn:hover
+>.sapMBtnTransparent.sapMBtnHoverable:not(.sapMBtnActive):not(.sapMToggleBtnPressed) bdi {
+ color:#666 
+}
+.sapUiMedia-Std-Desktop .sapMITB.sapUiResponsiveContentPadding .sapMBtn {
+ 	padding-right: 0rem !important;
+ }
+
+.sapMBtn:hover>.sapMBtnTransparent.sapMBtnHoverable:not(.sapMBtnActive):not(.sapMToggleBtnPressed){
+    background-color: transparent;
+    border-color: transparent;
+    color: #004146;
+}
+.misRiskPR > div:first-child {
+    padding-top: .5rem;
+    padding-bottom: .5rem;
+    padding-left: 0;
+}
+
+.misRiskChartInfoLayout {
+    width: 100%;
+}
+.misRiskChartInfoRiskLayout {
+    width: 40%;
+}
+.misRiskCalloutForm {
+    width: 720px;
+    .sapUiFormResGrid>div {
+        padding-top: 0.5rem !important;
+    }
+}
+
+.misRiskCalloutForm1 {
+    width: 300px;
+    .sapUiFormResGrid>div {
+        padding-top: 0.5rem !important;
+    }	
+}
+
+.misRiskCalloutForm2 {
+    width: 700px;
+    .sapUiFormResGrid>div {
+        padding-top: 0.5rem !important;
+    }	
+}
+
+.misRiskCallOutImportance {
+	width: 200px;
+	margin: 0.5rem 0;
+}
+
+//.misRiskEffectivenessIcon {
+
+	[data-iconcolor="#4BB87C"] {
+		[data-sap-ui-icon-content]{	
+			color: green !important;
+			}
+		}
+	
+	
+	[data-iconcolor="#F6DD63"] {
+		[data-sap-ui-icon-content]{	
+			color: yellow !important;
+		}
+	}
+	
+	[data-iconcolor="#F79646"] {
+		[data-sap-ui-icon-content]{	
+				color: #f79646 !important;
+				}
+	}
+	
+	[data-iconcolor="#FF1C00"] {
+		[data-sap-ui-icon-content]{	
+				color: #FF1C00 !important;
+				}
+	}
+	
+// Risk factors value help title
+	.customDialogTitle {
+	    color: red !important; /* Change color as needed */
+	}
+//}
+
+// .sapMGT.meetingsTile {
+// 	height: 20rem !important;
+// 	width: 20rem !important;
+//   }
+//   .meetingsTile .sapMGTHdrContent {
+// 	height: 2rem;
+//   }
+//   .meetingsTile .sapMTileCntContent {
+// 	height: fit-content;
+//   }
+//   .meetingsTile .sapMGTContent {
+// 	height: fit-content;
+//   }
+//   .meetingsTile .sapMTileCnt {
+// 	height: fit-content;
+//   }
+//   .vizPopover .sapMPopoverHeader{
+// 	visibility: hidden;
+//     height: 0;
+//   }

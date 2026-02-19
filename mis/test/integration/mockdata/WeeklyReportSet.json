@@ -1,0 +1,677 @@
+{
+    "d": {
+        "results": [{
+            "__metadata": {
+                "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58F-DD0C5A60F867',PeriodID='CURRENT')",
+                "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58F-DD0C5A60F867',PeriodID='CURRENT')",
+                "type": "/NEWMIS/MAIN_SRV.WeeklyReport",
+                "etag": "W/\"datetime'2016-10-17T15%3A32%3A27'\""
+            },
+            "MISSolutionID": "WR",
+            "ID": "E41D2D78-AE40-1EE6-A58F-DD0C5A60F867",
+            "PeriodID": "CURRENT",
+            "OrgID": "50000050",
+            "OrgName": "Statoil",
+            "Subject": "My first weekly report",
+            "CalendarWeekID": "201642",
+            "CalendarWeekName": "42 2016",
+            "PersonResp": "WITTEM",
+            "SharedOrgID": "00000000",
+            "SharedOrgName": "",
+            "StatusID": "1",
+            "Status": "Draft",
+            "ChangedAt": "\/Date(1476718347000)\/",
+            "ChangedBy": "WITTEM",
+            "ChangedByFirstName": "Michael",
+            "ChangedByLastName": "Witte",
+            "CurrentVersion": true,
+            "Shared": false,
+            "Attachments": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58F-DD0C5A60F867',PeriodID='CURRENT')/Attachments"
+                }
+            },
+            "Breadcrumbs": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58F-DD0C5A60F867',PeriodID='CURRENT')/Breadcrumbs"
+                }
+            },
+            "Links": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58F-DD0C5A60F867',PeriodID='CURRENT')/Links"
+                }
+            },
+            "PersonResponsible": {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/UserVHSet('WITTEM')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/UserVHSet('WITTEM')",
+                    "type": "/NEWMIS/MAIN_SRV.UserVH"
+                },
+                "UserID": "WITTEM",
+                "FirstName": "Michael",
+                "LastName": "Witte",
+                "Email": "michael.witte@sap.com",
+                "OrgName": "Statoil Cost Consciousness",
+                "ShortName": "MicWit"
+            },
+            "Shares": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58F-DD0C5A60F867',PeriodID='CURRENT')/Shares"
+                }
+            },
+            "Versions": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58F-DD0C5A60F867',PeriodID='CURRENT')/Versions"
+                }
+            },
+            "Texts": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58F-DD0C5A60F867',PeriodID='CURRENT')/Texts"
+                }
+            }
+        }, {
+            "__metadata": {
+                "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58C-AB9869790C8F',PeriodID='CURRENT')",
+                "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58C-AB9869790C8F',PeriodID='CURRENT')",
+                "type": "/NEWMIS/MAIN_SRV.WeeklyReport",
+                "etag": "W/\"datetime'2016-10-17T12%3A29%3A35'\""
+            },
+            "MISSolutionID": "WR",
+            "ID": "E41D2D78-AE40-1EE6-A58C-AB9869790C8F",
+            "PeriodID": "CURRENT",
+            "OrgID": "50000050",
+            "OrgName": "Statoil",
+            "Subject": "My first weekly report",
+            "CalendarWeekID": "201642",
+            "CalendarWeekName": "42 2016",
+            "PersonResp": "WITTEM",
+            "StatusID": "1",
+            "Status": "Draft",
+            "ChangedAt": "\/Date(1476707375000)\/",
+            "ChangedBy": "WITTEM",
+            "ChangedByFirstName": "Michael",
+            "ChangedByLastName": "Witte",
+            "CurrentVersion": true,
+            "Shared": false,
+            "Attachments": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58C-AB9869790C8F',PeriodID='CURRENT')/Attachments"
+                }
+            },
+            "Breadcrumbs": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58C-AB9869790C8F',PeriodID='CURRENT')/Breadcrumbs"
+                }
+            },
+            "Links": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58C-AB9869790C8F',PeriodID='CURRENT')/Links"
+                }
+            },
+            "PersonResponsible": {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/UserVHSet('WITTEM')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/UserVHSet('WITTEM')",
+                    "type": "/NEWMIS/MAIN_SRV.UserVH"
+                },
+                "UserID": "WITTEM",
+                "FirstName": "Michael",
+                "LastName": "Witte",
+                "Email": "michael.witte@sap.com",
+                "OrgName": "Statoil Cost Consciousness",
+                "ShortName": "MicWit"
+            },
+            "Shares": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58C-AB9869790C8F',PeriodID='CURRENT')/Shares"
+                }
+            },
+            "Versions": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58C-AB9869790C8F',PeriodID='CURRENT')/Versions"
+                }
+            },
+            "Texts": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58C-AB9869790C8F',PeriodID='CURRENT')/Texts"
+                }
+            }
+        }, {
+            "__metadata": {
+                "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58C-AE16DB3B2C91',PeriodID='CURRENT')",
+                "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58C-AE16DB3B2C91',PeriodID='CURRENT')",
+                "type": "/NEWMIS/MAIN_SRV.WeeklyReport",
+                "etag": "W/\"datetime'2016-10-17T12%3A30%3A08'\""
+            },
+            "MISSolutionID": "WR",
+            "ID": "E41D2D78-AE40-1EE6-A58C-AE16DB3B2C91",
+            "PeriodID": "CURRENT",
+            "OrgID": "50000050",
+            "OrgName": "Statoil",
+            "Subject": "My first weekly report",
+            "CalendarWeekID": "201642",
+            "CalendarWeekName": "42 2016",
+            "PersonResp": "WITTEM",
+            "StatusID": "1",
+            "Status": "Draft",
+            "ChangedAt": "\/Date(1476707408000)\/",
+            "ChangedBy": "WITTEM",
+            "ChangedByFirstName": "Michael",
+            "ChangedByLastName": "Witte",
+            "CurrentVersion": true,
+            "Shared": false,
+            "Attachments": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58C-AE16DB3B2C91',PeriodID='CURRENT')/Attachments"
+                }
+            },
+            "Breadcrumbs": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58C-AE16DB3B2C91',PeriodID='CURRENT')/Breadcrumbs"
+                }
+            },
+            "Links": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58C-AE16DB3B2C91',PeriodID='CURRENT')/Links"
+                }
+            },
+            "PersonResponsible": {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/UserVHSet('WITTEM')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/UserVHSet('WITTEM')",
+                    "type": "/NEWMIS/MAIN_SRV.UserVH"
+                },
+                "UserID": "WITTEM",
+                "FirstName": "Michael",
+                "LastName": "Witte",
+                "Email": "michael.witte@sap.com",
+                "OrgName": "Statoil Cost Consciousness",
+                "ShortName": "MicWit"
+            },
+            "Shares": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58C-AE16DB3B2C91',PeriodID='CURRENT')/Shares"
+                }
+            },
+            "Versions": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58C-AE16DB3B2C91',PeriodID='CURRENT')/Versions"
+                }
+            },
+            "Texts": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58C-AE16DB3B2C91',PeriodID='CURRENT')/Texts"
+                }
+            }
+        }, {
+            "__metadata": {
+                "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58C-AF3E98F9CC91',PeriodID='CURRENT')",
+                "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58C-AF3E98F9CC91',PeriodID='CURRENT')",
+                "type": "/NEWMIS/MAIN_SRV.WeeklyReport",
+                "etag": "W/\"datetime'2016-10-17T12%3A30%3A24'\""
+            },
+            "MISSolutionID": "WR",
+            "ID": "E41D2D78-AE40-1EE6-A58C-AF3E98F9CC91",
+            "PeriodID": "CURRENT",
+            "OrgID": "50000050",
+            "OrgName": "Statoil",
+            "Subject": "My first weekly report",
+            "CalendarWeekID": "201642",
+            "CalendarWeekName": "42 2016",
+            "PersonResp": "WITTEM",
+            "StatusID": "1",
+            "Status": "Draft",
+            "ChangedAt": "\/Date(1476707424000)\/",
+            "ChangedBy": "WITTEM",
+            "ChangedByFirstName": "Michael",
+            "ChangedByLastName": "Witte",
+            "CurrentVersion": true,
+            "Shared": false,
+            "Attachments": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58C-AF3E98F9CC91',PeriodID='CURRENT')/Attachments"
+                }
+            },
+            "Breadcrumbs": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58C-AF3E98F9CC91',PeriodID='CURRENT')/Breadcrumbs"
+                }
+            },
+            "Links": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58C-AF3E98F9CC91',PeriodID='CURRENT')/Links"
+                }
+            },
+            "PersonResponsible": {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/UserVHSet('WITTEM')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/UserVHSet('WITTEM')",
+                    "type": "/NEWMIS/MAIN_SRV.UserVH"
+                },
+                "UserID": "WITTEM",
+                "FirstName": "Michael",
+                "LastName": "Witte",
+                "Email": "michael.witte@sap.com",
+                "OrgName": "Statoil Cost Consciousness",
+                "ShortName": "MicWit"
+            },
+            "Shares": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58C-AF3E98F9CC91',PeriodID='CURRENT')/Shares"
+                }
+            },
+            "Versions": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58C-AF3E98F9CC91',PeriodID='CURRENT')/Versions"
+                }
+            },
+            "Texts": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58C-AF3E98F9CC91',PeriodID='CURRENT')/Texts"
+                }
+            }
+        }, {
+            "__metadata": {
+                "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58E-8B5108D37383',PeriodID='CURRENT')",
+                "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58E-8B5108D37383',PeriodID='CURRENT')",
+                "type": "/NEWMIS/MAIN_SRV.WeeklyReport",
+                "etag": "W/\"datetime'2016-10-17T14%3A21%3A45'\""
+            },
+            "MISSolutionID": "WR",
+            "ID": "E41D2D78-AE40-1EE6-A58E-8B5108D37383",
+            "PeriodID": "CURRENT",
+            "OrgID": "50000050",
+            "OrgName": "Statoil",
+            "Subject": "New Weekly Report3",
+            "CalendarWeekID": "201642",
+            "CalendarWeekName": "42 2016",
+            "PersonResp": "ADACHISA",
+            "StatusID": "2",
+            "Status": "Published",
+            "ChangedAt": "\/Date(1476714105000)\/",
+            "ChangedBy": "KUESTERSE",
+            "ChangedByFirstName": "Elmar",
+            "ChangedByLastName": "Kuesters",
+            "CurrentVersion": true,
+            "Shared": false,
+            "Attachments": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58E-8B5108D37383',PeriodID='CURRENT')/Attachments"
+                }
+            },
+            "Breadcrumbs": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58E-8B5108D37383',PeriodID='CURRENT')/Breadcrumbs"
+                }
+            },
+            "Links": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58E-8B5108D37383',PeriodID='CURRENT')/Links"
+                }
+            },
+            "PersonResponsible": {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/UserVHSet('ADACHISA')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/UserVHSet('ADACHISA')",
+                    "type": "/NEWMIS/MAIN_SRV.UserVH"
+                },
+                "UserID": "ADACHISA",
+                "FirstName": "Samina",
+                "LastName": "Ankele",
+                "Email": "samina.ankele@sap.com",
+                "OrgName": "Statoil Cost Consciousness",
+                "ShortName": "SamAnk"
+            },
+            "Shares": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58E-8B5108D37383',PeriodID='CURRENT')/Shares"
+                }
+            },
+            "Versions": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58E-8B5108D37383',PeriodID='CURRENT')/Versions"
+                }
+            },
+            "Texts": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58E-8B5108D37383',PeriodID='CURRENT')/Texts"
+                }
+            }
+        }, {
+            "__metadata": {
+                "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1ED6-A4AB-9D513EED7E2E',PeriodID='CURRENT')",
+                "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1ED6-A4AB-9D513EED7E2E',PeriodID='CURRENT')",
+                "type": "/NEWMIS/MAIN_SRV.WeeklyReport",
+                "etag": "W/\"datetime'2016-10-17T14%3A48%3A34'\""
+            },
+            "MISSolutionID": "WR",
+            "ID": "E41D2D78-AE40-1ED6-A4AB-9D513EED7E2E",
+            "PeriodID": "CURRENT",
+            "OrgID": "50000050",
+            "OrgName": "Statoil",
+            "Subject": "1My first weekly reportd",
+            "CalendarWeekID": "201642",
+            "CalendarWeekName": "42 2016",
+            "PersonResp": "ASTAL",
+            "StatusID": "2",
+            "Status": "Published",
+            "ChangedAt": "\/Date(1476715714000)\/",
+            "ChangedBy": "KUESTERSE",
+            "ChangedByFirstName": "Elmar",
+            "ChangedByLastName": "Kuesters",
+            "CurrentVersion": true,
+            "Shared": false,
+            "Attachments": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1ED6-A4AB-9D513EED7E2E',PeriodID='CURRENT')/Attachments"
+                }
+            },
+            "Breadcrumbs": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1ED6-A4AB-9D513EED7E2E',PeriodID='CURRENT')/Breadcrumbs"
+                }
+            },
+            "Links": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1ED6-A4AB-9D513EED7E2E',PeriodID='CURRENT')/Links"
+                }
+            },
+            "PersonResponsible": {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/UserVHSet('ASTAL')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/UserVHSet('ASTAL')",
+                    "type": "/NEWMIS/MAIN_SRV.UserVH"
+                },
+                "UserID": "ASTAL",
+                "FirstName": "Stalin",
+                "LastName": "A",
+                "Email": "stalin.a@sap.com",
+                "OrgName": "Statoil Cost Consciousness",
+                "ShortName": "StaA"
+            },
+            "Shares": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1ED6-A4AB-9D513EED7E2E',PeriodID='CURRENT')/Shares"
+                }
+            },
+            "Versions": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1ED6-A4AB-9D513EED7E2E',PeriodID='CURRENT')/Versions"
+                }
+            },
+            "Texts": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1ED6-A4AB-9D513EED7E2E',PeriodID='CURRENT')/Texts"
+                }
+            }
+        }, {
+            "__metadata": {
+                "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58D-073B595BADDF',PeriodID='CURRENT')",
+                "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58D-073B595BADDF',PeriodID='CURRENT')",
+                "type": "/NEWMIS/MAIN_SRV.WeeklyReport",
+                "etag": "W/\"datetime'2016-10-17T15%3A44%3A57'\""
+            },
+            "MISSolutionID": "WR",
+            "ID": "E41D2D78-AE40-1EE6-A58D-073B595BADDF",
+            "PeriodID": "CURRENT",
+            "OrgID": "50000050",
+            "OrgName": "Statoil",
+            "Subject": "First of many234",
+            "CalendarWeekID": "201642",
+            "CalendarWeekName": "42 2016",
+            "PersonResp": "ASTAL",
+            "StatusID": "1",
+            "Status": "Draft",
+            "ChangedAt": "\/Date(1476719097000)\/",
+            "ChangedBy": "KUESTERSE",
+            "ChangedByFirstName": "Elmar",
+            "ChangedByLastName": "Kuesters",
+            "CurrentVersion": true,
+            "Shared": false,
+            "Attachments": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58D-073B595BADDF',PeriodID='CURRENT')/Attachments"
+                }
+            },
+            "Breadcrumbs": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58D-073B595BADDF',PeriodID='CURRENT')/Breadcrumbs"
+                }
+            },
+            "Links": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58D-073B595BADDF',PeriodID='CURRENT')/Links"
+                }
+            },
+            "PersonResponsible": {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/UserVHSet('ASTAL')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/UserVHSet('ASTAL')",
+                    "type": "/NEWMIS/MAIN_SRV.UserVH"
+                },
+                "UserID": "ASTAL",
+                "FirstName": "Stalin",
+                "LastName": "A",
+                "Email": "stalin.a@sap.com",
+                "OrgName": "Statoil Cost Consciousness",
+                "ShortName": "StaA"
+            },
+            "Shares": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58D-073B595BADDF',PeriodID='CURRENT')/Shares"
+                }
+            },
+            "Versions": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58D-073B595BADDF',PeriodID='CURRENT')/Versions"
+                }
+            },
+            "Texts": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A58D-073B595BADDF',PeriodID='CURRENT')/Texts"
+                }
+            }
+        }, {
+            "__metadata": {
+                "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1ED6-A4AB-CF38113D3EFC',PeriodID='CURRENT')",
+                "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1ED6-A4AB-CF38113D3EFC',PeriodID='CURRENT')",
+                "type": "/NEWMIS/MAIN_SRV.WeeklyReport",
+                "etag": "W/\"datetime'2016-10-18T08%3A25%3A01'\""
+            },
+            "MISSolutionID": "WR",
+            "ID": "E41D2D78-AE40-1ED6-A4AB-CF38113D3EFC",
+            "PeriodID": "CURRENT",
+            "OrgID": "50000050",
+            "OrgName": "Statoil",
+            "Subject": "wr in 41 on statoil",
+            "CalendarWeekID": "201642",
+            "CalendarWeekName": "42 2016",
+            "PersonResp": "ADACHISA",
+            "StatusID": "1",
+            "Status": "Draft",
+            "ChangedAt": "\/Date(1476779101000)\/",
+            "ChangedBy": "KUESTERSE",
+            "ChangedByFirstName": "Elmar",
+            "ChangedByLastName": "Kuesters",
+            "CurrentVersion": true,
+            "Shared": false,
+            "Attachments": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1ED6-A4AB-CF38113D3EFC',PeriodID='CURRENT')/Attachments"
+                }
+            },
+            "Breadcrumbs": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1ED6-A4AB-CF38113D3EFC',PeriodID='CURRENT')/Breadcrumbs"
+                }
+            },
+            "Links": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1ED6-A4AB-CF38113D3EFC',PeriodID='CURRENT')/Links"
+                }
+            },
+            "PersonResponsible": {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/UserVHSet('ADACHISA')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/UserVHSet('ADACHISA')",
+                    "type": "/NEWMIS/MAIN_SRV.UserVH"
+                },
+                "UserID": "ADACHISA",
+                "FirstName": "Samina",
+                "LastName": "Ankele",
+                "Email": "samina.ankele@sap.com",
+                "OrgName": "Statoil Cost Consciousness",
+                "ShortName": "SamAnk"
+            },
+            "Shares": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1ED6-A4AB-CF38113D3EFC',PeriodID='CURRENT')/Shares"
+                }
+            },
+            "Versions": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1ED6-A4AB-CF38113D3EFC',PeriodID='CURRENT')/Versions"
+                }
+            },
+            "Texts": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1ED6-A4AB-CF38113D3EFC',PeriodID='CURRENT')/Texts"
+                }
+            }
+        }, {
+            "__metadata": {
+                "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A5A1-A3D8619178EE',PeriodID='CURRENT')",
+                "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A5A1-A3D8619178EE',PeriodID='CURRENT')",
+                "type": "/NEWMIS/MAIN_SRV.WeeklyReport",
+                "etag": "W/\"datetime'2016-10-18T08%3A30%3A27'\""
+            },
+            "MISSolutionID": "WR",
+            "ID": "E41D2D78-AE40-1EE6-A5A1-A3D8619178EE",
+            "PeriodID": "CURRENT",
+            "OrgID": "50000050",
+            "OrgName": "Statoil",
+            "Subject": "My first weekly report",
+            "CalendarWeekID": "201642",
+            "CalendarWeekName": "42 2016",
+            "PersonResp": "WITTEM",
+            "StatusID": "1",
+            "Status": "Draft",
+            "ChangedAt": "\/Date(1476779427000)\/",
+            "ChangedBy": "WITTEM",
+            "ChangedByFirstName": "Michael",
+            "ChangedByLastName": "Witte",
+            "CurrentVersion": true,
+            "Shared": true,
+            "Attachments": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A5A1-A3D8619178EE',PeriodID='CURRENT')/Attachments"
+                }
+            },
+            "Breadcrumbs": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A5A1-A3D8619178EE',PeriodID='CURRENT')/Breadcrumbs"
+                }
+            },
+            "Links": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A5A1-A3D8619178EE',PeriodID='CURRENT')/Links"
+                }
+            },
+            "PersonResponsible": {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/UserVHSet('WITTEM')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/UserVHSet('WITTEM')",
+                    "type": "/NEWMIS/MAIN_SRV.UserVH"
+                },
+                "UserID": "WITTEM",
+                "FirstName": "Michael",
+                "LastName": "Witte",
+                "Email": "michael.witte@sap.com",
+                "OrgName": "Statoil Cost Consciousness",
+                "ShortName": "MicWit"
+            },
+            "Shares": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A5A1-A3D8619178EE',PeriodID='CURRENT')/Shares"
+                }
+            },
+            "Versions": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A5A1-A3D8619178EE',PeriodID='CURRENT')/Versions"
+                }
+            },
+            "Texts": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1EE6-A5A1-A3D8619178EE',PeriodID='CURRENT')/Texts"
+                }
+            }
+        }, {
+            "__metadata": {
+                "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1ED6-A5A6-06C7D0886948',PeriodID='CURRENT')",
+                "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1ED6-A5A6-06C7D0886948',PeriodID='CURRENT')",
+                "type": "/NEWMIS/MAIN_SRV.WeeklyReport",
+                "etag": "W/\"datetime'2016-10-18T12%3A41%3A38'\""
+            },
+            "MISSolutionID": "WR",
+            "ID": "E41D2D78-AE40-1ED6-A5A6-06C7D0886948",
+            "PeriodID": "CURRENT",
+            "OrgID": "50000050",
+            "OrgName": "Statoil",
+            "Subject": "My first weekly report",
+            "CalendarWeekID": "201642",
+            "CalendarWeekName": "42 2016",
+            "PersonResp": "WITTEM",
+            "StatusID": "1",
+            "Status": "Draft",
+            "ChangedAt": "\/Date(1476794498000)\/",
+            "ChangedBy": "WITTEM",
+            "ChangedByFirstName": "Michael",
+            "ChangedByLastName": "Witte",
+            "CurrentVersion": true,
+            "Shared": true,
+            "Attachments": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1ED6-A5A6-06C7D0886948',PeriodID='CURRENT')/Attachments"
+                }
+            },
+            "Breadcrumbs": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1ED6-A5A6-06C7D0886948',PeriodID='CURRENT')/Breadcrumbs"
+                }
+            },
+            "Links": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1ED6-A5A6-06C7D0886948',PeriodID='CURRENT')/Links"
+                }
+            },
+            "PersonResponsible": {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/UserVHSet('WITTEM')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/UserVHSet('WITTEM')",
+                    "type": "/NEWMIS/MAIN_SRV.UserVH"
+                },
+                "UserID": "WITTEM",
+                "FirstName": "Michael",
+                "LastName": "Witte",
+                "Email": "michael.witte@sap.com",
+                "OrgName": "Statoil Cost Consciousness",
+                "ShortName": "MicWit"
+            },
+            "Shares": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1ED6-A5A6-06C7D0886948',PeriodID='CURRENT')/Shares"
+                }
+            },
+            "Versions": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1ED6-A5A6-06C7D0886948',PeriodID='CURRENT')/Versions"
+                }
+            },
+            "Texts": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WeeklyReportSet(MISSolutionID='WR',ID=guid'E41D2D78-AE40-1ED6-A5A6-06C7D0886948',PeriodID='CURRENT')/Texts"
+                }
+            }
+        }]
+    }
+}

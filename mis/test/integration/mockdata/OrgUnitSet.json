@@ -1,0 +1,946 @@
+{
+    "d": {
+        "results": [
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000006')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000006')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000006",
+                "OrgName": "Statoil",
+                "OrgParentOrgID": "50000001",
+                "OrgLevel": 1,
+                "OrgIsLeaf": "",
+                "OrgFullPath": "Statoil",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000006')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000019')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000019')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000019",
+                "OrgName": "People and Leadership",
+                "OrgParentOrgID": "50000006",
+                "OrgLevel": 2,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/People and Leadership",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000019')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000018')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000018')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000018",
+                "OrgName": "Legal",
+                "OrgParentOrgID": "50000006",
+                "OrgLevel": 2,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/Legal",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000018')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000017')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000017')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000017",
+                "OrgName": "Corporate Communication",
+                "OrgParentOrgID": "50000006",
+                "OrgLevel": 2,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/Corporate Communication",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000017')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000016')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000016')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000016",
+                "OrgName": "Corporate Audit",
+                "OrgParentOrgID": "50000006",
+                "OrgLevel": 2,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/Corporate Audit",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000016')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000015')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000015')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000015",
+                "OrgName": "Chief Operating Officer",
+                "OrgParentOrgID": "50000006",
+                "OrgLevel": 2,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/Chief Operating Officer",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000015')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000014')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000014')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000014",
+                "OrgName": "Chief Financial Officer",
+                "OrgParentOrgID": "50000006",
+                "OrgLevel": 2,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/Chief Financial Officer",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000014')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000013')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000013')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000013",
+                "OrgName": "Statoil Cost Consciousness",
+                "OrgParentOrgID": "50000006",
+                "OrgLevel": 2,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/Statoil Cost Consciousness",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000013')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000012')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000012')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000012",
+                "OrgName": "Global Strategy and Business Development",
+                "OrgParentOrgID": "50000006",
+                "OrgLevel": 2,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/Global Strategy and Business Development",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000012')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000011')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000011')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000011",
+                "OrgName": "Exploration",
+                "OrgParentOrgID": "50000006",
+                "OrgLevel": 2,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/Exploration",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000011')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000010')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000010')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000010",
+                "OrgName": "Technology Projects and Drilling",
+                "OrgParentOrgID": "50000006",
+                "OrgLevel": 2,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/Technology Projects and Drilling",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000010')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000009')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000009')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000009",
+                "OrgName": "New Energy Solutions",
+                "OrgParentOrgID": "50000006",
+                "OrgLevel": 2,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/New Energy Solutions",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000009')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000008')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000008')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000008",
+                "OrgName": "Marketing and Midstream Processing",
+                "OrgParentOrgID": "50000006",
+                "OrgLevel": 2,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/Marketing and Midstream Processing",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000008')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000007')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000007')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000007",
+                "OrgName": "Development and Production USA",
+                "OrgParentOrgID": "50000006",
+                "OrgLevel": 2,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/Development and Production USA",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000007')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000005')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000005')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000005",
+                "OrgName": "Development and Production International",
+                "OrgParentOrgID": "50000006",
+                "OrgLevel": 2,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/Development and Production International",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000005')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000004')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000004')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000004",
+                "OrgName": "Development and Production Norway",
+                "OrgParentOrgID": "50000006",
+                "OrgLevel": 2,
+                "OrgIsLeaf": "",
+                "OrgFullPath": "Statoil/Development and Production Norway",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000004')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000029')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000029')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000029",
+                "OrgName": "Operations Technology",
+                "OrgParentOrgID": "50000004",
+                "OrgLevel": 3,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/Development and Production Norway/Operations Technology",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000029')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000028')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000028')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000028",
+                "OrgName": "Financial and Control",
+                "OrgParentOrgID": "50000004",
+                "OrgLevel": 3,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/Development and Production Norway/Financial and Control",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000028')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000027')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000027')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000027",
+                "OrgName": "DPN Q Reporting",
+                "OrgParentOrgID": "50000004",
+                "OrgLevel": 3,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/Development and Production Norway/DPN Q Reporting",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000027')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000026')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000026')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000026",
+                "OrgName": "Safety, Security and Sustainibility",
+                "OrgParentOrgID": "50000004",
+                "OrgLevel": 3,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/Development and Production Norway/Safety, Security and Sustainibility",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000026')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000025')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000025')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000025",
+                "OrgName": "Strategy and Portfolio",
+                "OrgParentOrgID": "50000004",
+                "OrgLevel": 3,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/Development and Production Norway/Strategy and Portfolio",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000025')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000024')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000024')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000024",
+                "OrgName": "People and Leadership",
+                "OrgParentOrgID": "50000004",
+                "OrgLevel": 3,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/Development and Production Norway/People and Leadership",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000024')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000023')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000023')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000023",
+                "OrgName": "Joint Operations Support",
+                "OrgParentOrgID": "50000004",
+                "OrgLevel": 3,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/Development and Production Norway/Joint Operations Support",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000023')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000022')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000022')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000022",
+                "OrgName": "Operations North",
+                "OrgParentOrgID": "50000004",
+                "OrgLevel": 3,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/Development and Production Norway/Operations North",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000022')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000021')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000021')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000021",
+                "OrgName": "Operations West",
+                "OrgParentOrgID": "50000004",
+                "OrgLevel": 3,
+                "OrgIsLeaf": "",
+                "OrgFullPath": "Statoil/Development and Production Norway/Operations West",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000021')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000020')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000020')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000020",
+                "OrgName": "Operations South",
+                "OrgParentOrgID": "50000004",
+                "OrgLevel": 3,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/Development and Production Norway/Operations South",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000020')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000030')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000030')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000030",
+                "OrgName": "Gullfaks",
+                "OrgParentOrgID": "50000021",
+                "OrgLevel": 4,
+                "OrgIsLeaf": "",
+                "OrgFullPath": "Statoil/Development and Production Norway/Operations West/Gullfaks",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000030')/A2A"
+                    }
+                }
+            },
+			   {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='FUTURE',OrgID='50000030')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='FUTURE',OrgID='50000030')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "FUTURE",
+                "OrgID": "50000030",
+                "OrgName": "Gullfaks",
+                "OrgParentOrgID": "50000021",
+                "OrgLevel": 4,
+                "OrgIsLeaf": "",
+                "OrgFullPath": "Statoil/Development and Production Norway/Operations West/Gullfaks",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='FUTURE',OrgID='50000030')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000031')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000031')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000031",
+                "OrgName": "Area Development",
+                "OrgParentOrgID": "50000021",
+                "OrgLevel": 4,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/Development and Production Norway/Operations West/Area Development",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000031')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000032')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000032')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000032",
+                "OrgName": "Kvitebjørn. Visund. Grane",
+                "OrgParentOrgID": "50000021",
+                "OrgLevel": 4,
+                "OrgIsLeaf": "",
+                "OrgFullPath": "Statoil/Development and Production Norway/Operations West/Kvitebjørn. Visund. Grane",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000032')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000033')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000033')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000033",
+                "OrgName": "Oseberg",
+                "OrgParentOrgID": "50000021",
+                "OrgLevel": 4,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/Development and Production Norway/Operations West/Oseberg",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000033')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000034')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000034')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000034",
+                "OrgName": "Troll",
+                "OrgParentOrgID": "50000021",
+                "OrgLevel": 4,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/Development and Production Norway/Operations West/Troll",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000034')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000045')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000045')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000045",
+                "OrgName": "Visund",
+                "OrgParentOrgID": "50000032",
+                "OrgLevel": 5,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/Development and Production Norway/Operations West/Kvitebjørn. Visund. Grane/Visund",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000045')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000044')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000044')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000044",
+                "OrgName": "Valemund",
+                "OrgParentOrgID": "50000032",
+                "OrgLevel": 5,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/Development and Production Norway/Operations West/Kvitebjørn. Visund. Grane/Valemund",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000044')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000043')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000043')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000043",
+                "OrgName": "Kvitebjørn",
+                "OrgParentOrgID": "50000032",
+                "OrgLevel": 5,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/Development and Production Norway/Operations West/Kvitebjørn. Visund. Grane/Kvitebjørn",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000043')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000042')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000042')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000042",
+                "OrgName": "Heimdal",
+                "OrgParentOrgID": "50000032",
+                "OrgLevel": 5,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/Development and Production Norway/Operations West/Kvitebjørn. Visund. Grane/Heimdal",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000042')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000041')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000041')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000041",
+                "OrgName": "Grane",
+                "OrgParentOrgID": "50000032",
+                "OrgLevel": 5,
+                "OrgIsLeaf": "",
+                "OrgFullPath": "Statoil/Development and Production Norway/Operations West/Kvitebjørn. Visund. Grane/Grane",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000041')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000040')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000040')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000040",
+                "OrgName": "Volve",
+                "OrgParentOrgID": "50000030",
+                "OrgLevel": 5,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/Development and Production Norway/Operations West/Gullfaks/Volve",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000040')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000039')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000039')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000039",
+                "OrgName": "Glitne",
+                "OrgParentOrgID": "50000030",
+                "OrgLevel": 5,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/Development and Production Norway/Operations West/Gullfaks/Glitne",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000039')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000038')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000038')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000038",
+                "OrgName": "Gullfaks C",
+                "OrgParentOrgID": "50000030",
+                "OrgLevel": 5,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/Development and Production Norway/Operations West/Gullfaks/Gullfaks C",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000038')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000037')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000037')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000037",
+                "OrgName": "Gullfaks B",
+                "OrgParentOrgID": "50000030",
+                "OrgLevel": 5,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/Development and Production Norway/Operations West/Gullfaks/Gullfaks B",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000037')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000036')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000036')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000036",
+                "OrgName": "Gullfaks A",
+                "OrgParentOrgID": "50000030",
+                "OrgLevel": 5,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/Development and Production Norway/Operations West/Gullfaks/Gullfaks A",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000036')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000046')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000046')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000046",
+                "OrgName": "Grane Operation (r)",
+                "OrgParentOrgID": "50000041",
+                "OrgLevel": 6,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/Development and Production Norway/Operations West/Kvitebjørn. Visund. Grane/Grane/Grane Operation (r)",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000046')/A2A"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000047')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000047')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "A2A",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000047",
+                "OrgName": "Grane OPS",
+                "OrgParentOrgID": "50000041",
+                "OrgLevel": 6,
+                "OrgIsLeaf": "X",
+                "OrgFullPath": "Statoil/Development and Production Norway/Operations West/Kvitebjørn. Visund. Grane/Grane/Grane OPS",
+                "A2A": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='A2A',PeriodID='CURRENT',OrgID='50000047')/A2A"
+                    }
+                }
+            },
+			{
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='WR',PeriodID='CURRENT',OrgID='50000050')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='WR',PeriodID='CURRENT',OrgID='50000050')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "WR",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000050",
+                "OrgName": "Gullfaks",
+                "OrgParentOrgID": "50000021",
+                "OrgLevel": 4,
+                "OrgIsLeaf": "",
+                "OrgFullPath": "Statoil/Development and Production Norway/Operations West/Gullfaks",
+                "PR": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='WR',PeriodID='CURRENT',OrgID='50000050')/WR"
+                    }
+                }
+            },
+			{
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='PR',PeriodID='CURRENT',OrgID='50000052')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='PR',PeriodID='CURRENT',OrgID='50000052')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "PR",
+                "PeriodID": "CURRENT",
+                "OrgID": "50000052",
+                "OrgName": "Gullfaks",
+                "OrgParentOrgID": "50000021",
+                "OrgLevel": 4,
+                "OrgIsLeaf": "",
+                "OrgFullPath": "Statoil/Development and Production Norway/Operations West/Gullfaks",
+                "PR": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='PR',PeriodID='CURRENT',OrgID='50000052')/PR"
+                    }
+                }
+            },
+			{
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='PR',PeriodID='FUTURE',OrgID='50000052')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='PR',PeriodID='FUTURE',OrgID='50000052')",
+                    "type": "/NEWMIS/MAIN_SRV.OrgUnit"
+                },
+                "MISSolutionID": "PR",
+                "PeriodID": "FUTURE",
+                "OrgID": "50000052",
+                "OrgName": "Gullfaks",
+                "OrgParentOrgID": "50000021",
+                "OrgLevel": 4,
+                "OrgIsLeaf": "",
+                "OrgFullPath": "Statoil/Development and Production Norway/Operations West/Gullfaks",
+                "PR": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/OrgUnitSet(MISSolutionID='PR',PeriodID='FUTURE',OrgID='50000052')/PR"
+                    }
+                }
+            }
+        ]
+    }
+}

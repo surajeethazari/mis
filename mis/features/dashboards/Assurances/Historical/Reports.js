@@ -10,7 +10,7 @@ sap.ui.define([
 	"mis/common/constants/constants",
 	"sap/viz/ui5/format/ChartFormatter",
 	"sap/viz/ui5/api/env/Format",
-	"mis/features/dashboards/Assurances/Historical/ChartSettings",
+	"mis/features/dashboards/dynamicEngine/chartSettings/AssuranceHistoricalChartSettings",
 	"mis/common/models/ODataHelper",
 	"sap/m/Button",
 	"sap/m/Dialog",
@@ -2764,6 +2764,7 @@ sap.ui.define([
 		});
 		this._oDialog.addStyleClass("misA2AChartDialog sapUiSizeCompact");
 		this._oDialog.setModel(this.getModel("i18n"), "i18n");
+		this.getView().getController()._oDialog = this._oDialog;
 		return this._oDialog;
 	};
 

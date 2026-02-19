@@ -33,7 +33,7 @@
 		<Column hAlign="Center" width="2rem">
 			<Text text="{i18n>generalId}" tooltip= "{i18n>generalRiskId}" wrapping="false" class="misColumnRequired" />
 		</Column>
-		<Column hAlign="Left" width="3rem" justifyContent="Center">
+		<Column hAlign="Left" width="3rem">
 			<Text text="{i18n>riskChartPRColumnLabel}" tooltip="{i18n>riskChartPRColumnLabel}" />
 			<customData>
 				<c:CustomData key="riskChartPRColumnLabel-tablet" value="true" writeToDom="true"/>
@@ -122,7 +122,7 @@
 
 				<!-- Related actions -->
 				<VBox class="misRiskActivityRisk">
-					<VBox items="{RelatedActions}" class="misRiskActivityRisk" visible="{= !${Published}}">
+					<VBox items="{path: 'RelatedActions', templateShareable:'false'}" class="misRiskActivityRisk" visible="{= !${Published}}">
 
 					<FlexBox direction="Row" alignItems="Start"
 					justifyContent="Start" class="">
@@ -152,7 +152,7 @@
 						</FlexBox>
 						</FlexBox>
 						</VBox>
-						<VBox items="{RelatedActions}" class="misRiskActivityRisk" visible="{Published}">
+						<VBox items="{path: 'RelatedActions', templateShareable:'false'}" class="misRiskActivityRisk" visible="{Published}">
 						<FlexBox direction="Row" alignItems="Start"
 							justifyContent="Start" class="">
 
@@ -167,7 +167,7 @@
 						</VBox>
 						
 						<!-- ORGANIZATIONAL UNIT -->
-						<VBox items="{RelatedActions}" class="misRiskActivityRisk">
+						<VBox items="{path: 'RelatedActions', templateShareable:'false'}" class="misRiskActivityRisk">
 						
 						<FlexBox direction="Row" alignItems="Start"
 							justifyContent="Start" class="">
@@ -183,7 +183,7 @@
 						
 						<!-- action responsibles -->
 						
-						<VBox items="{RelatedActions}" class="misRiskActivityRisk" >
+						<VBox items="{path: 'RelatedActions', templateShareable:'false'}" class="misRiskActivityRisk" >
 
 						<FlexBox direction="Row" alignItems="Start"
 							justifyContent="Start" class="">
@@ -199,7 +199,7 @@
 						
 						<!-- action due date -->
 						
-						<VBox items="{RelatedActions}" class="misRiskActivityRisk">
+						<VBox items="{path: 'RelatedActions', templateShareable:'false'}" class="misRiskActivityRisk">
 
 						<FlexBox direction="Row" alignItems="Start"
 							justifyContent="Start" class="">
@@ -215,7 +215,7 @@
 						
 						<!-- action status -->
 						
-						<VBox items="{RelatedActions}" class="misRiskActivityRisk">
+						<VBox items="{path: 'RelatedActions', templateShareable:'false'}" class="misRiskActivityRisk">
 
 						<FlexBox direction="Row" alignItems="Start"
 							justifyContent="Start" class="">
@@ -231,7 +231,7 @@
 						
 						<!-- action outvome -->
 						
-						<VBox items="{RelatedActions}" class="misRiskActivityRisk">
+						<VBox items="{path: 'RelatedActions', templateShareable:'false'}" class="misRiskActivityRisk">
 
 						<FlexBox direction="Row" alignItems="Start"
 							justifyContent="Start" class="">
@@ -249,7 +249,7 @@
 						
 						<!-- action completion -->
 						
-						<VBox items="{RelatedActions}" class="misRiskActivityRisk">
+						<VBox items="{path: 'RelatedActions', templateShareable:'false'}" class="misRiskActivityRisk">
 
 						<FlexBox direction="Row" alignItems="Start"
 							justifyContent="Start" class="">
@@ -274,7 +274,7 @@
 						
 						<!-- action priority -->
 						
-						<VBox items="{RelatedActions}" class="misRiskActivityRisk">
+						<VBox items="{path: 'RelatedActions' , templateShareable:'false'}" class="misRiskActivityRisk">
 
 						<FlexBox direction="Row" alignItems="Start"
 							justifyContent="Start" class="">
@@ -290,7 +290,7 @@
 						
 						<!-- action tag -->
 						
-						<VBox items="{RelatedActions}" class="misRiskActivityRisk">
+						<VBox items="{path: 'RelatedActions', templateShareable:'false'}" class="misRiskActivityRisk">
 
 						<FlexBox direction="Row" alignItems="Start"
 							justifyContent="Start" class="">

@@ -1,0 +1,127 @@
+{
+    "d": {
+        "results": [
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/A2ASet(PeriodID='CURRENT',OrgID='50000030')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/A2ASet(PeriodID='CURRENT',OrgID='50000030')",
+                    "type": "/NEWMIS/MAIN_SRV.A2A"
+                },
+                "PeriodID": "CURRENT",
+				"RestrictionType": "0",
+                "OrgID": "50000030",
+                "OrgName": "Gullfaks",
+				"OrgNameShort":"Statoil",
+				"AmbitionStatement": "Statoil",
+				"InclSublevels" : false,
+                "PPOMELocked" :false,
+                "PROrgID": "",
+                "ChangeProperties": {
+                   "__metadata": {
+                       "type": "/NEWMIS/MAIN_SRV.A2AChangeProperties"
+                   },
+                   "AuthEditRisks": true,
+                   "AuthEditRiskIssues": true,
+                   "AuthEditActions": true,
+                   "AuthEditIndicators": true,
+                   "AuthDispRisks": true,
+                   "AuthDispRiskIssues": true,
+                   "AuthDispActions": true,
+                   "AuthDispIndicators": true,
+                   "CanEdit": true
+               },
+                "Breadcrumbs": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/A2ASet(PeriodID='CURRENT',OrgID='50000030')/Breadcrumbs"
+                    }
+                },
+				"SingleFavorite": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/A2ASet(PeriodID='CURRENT',OrgID='50000030')/SingleFavorite"
+                    }
+                }
+            },
+
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/A2ASet(PeriodID='FUTURE',OrgID='50000030')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/A2ASet(PeriodID='FUTURE',OrgID='50000030')",
+                    "type": "/NEWMIS/MAIN_SRV.A2A"
+                },
+                "PeriodID": "FUTURE",
+				"RestrictionType": "0",
+                "OrgID": "50000030",
+                "OrgName": "Gullfaks",
+				"OrgNameShort":"Statoil",
+				"AmbitionStatement": "Statoil",
+				"InclSublevels" : false,
+				"PPOMELocked" :false,
+                "PROrgID": "",
+                "ChangeProperties": {
+                   "__metadata": {
+                       "type": "/NEWMIS/MAIN_SRV.A2AChangeProperties"
+                   },
+                   "AuthEditRisks": true,
+                   "AuthEditRiskIssues": true,
+                   "AuthEditActions": true,
+                   "AuthEditIndicators": true,
+                   "AuthDispRisks": true,
+                   "AuthDispRiskIssues": true,
+                   "AuthDispActions": true,
+                   "AuthDispIndicators": true,
+                   "CanEdit": true
+               },
+                "Breadcrumbs": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/A2ASet(PeriodID='FUTURE',OrgID='50000030')/Breadcrumbs"
+                    }
+                },
+				"SingleFavorite": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/A2ASet(PeriodID='FUTURE',OrgID='50000030')/SingleFavorite"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/A2ASet(PeriodID='CURRENT',OrgID='50000006')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/A2ASet(PeriodID='CURRENT',OrgID='50000006')",
+                    "type": "/NEWMIS/MAIN_SRV.A2A"
+                },
+                "PeriodID": "CURRENT",
+				"RestrictionType": "0",
+                "OrgID": "50000006",
+                "OrgName": "Gullfaks",
+				"OrgNameShort":"Statoil",
+				"AmbitionStatement": "Statoil",
+				"InclSublevels" : false,
+				"PPOMELocked" :false,
+                "PROrgID": "",
+                "ChangeProperties": {
+                   "__metadata": {
+                       "type": "/NEWMIS/MAIN_SRV.A2AChangeProperties"
+                   },
+                   "AuthEditRisks": true,
+                   "AuthEditRiskIssues": true,
+                   "AuthEditActions": true,
+                   "AuthEditIndicators": true,
+                   "AuthDispRisks": true,
+                   "AuthDispRiskIssues": true,
+                   "AuthDispActions": true,
+                   "AuthDispIndicators": true,
+                   "CanEdit": true
+               },
+                "Breadcrumbs": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/A2ASet(PeriodID='CURRENT',OrgID='50000006')/Breadcrumbs"
+                    }
+                },
+				"SingleFavorite": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/A2ASet(PeriodID='CURRENT',OrgID='50000006')/SingleFavorite"
+                    }
+                }
+            }
+        ]
+    }
+}

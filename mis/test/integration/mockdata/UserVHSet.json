@@ -1,0 +1,40 @@
+{
+    "d": {
+        "results": [{
+            "UserID": "FRASSA",
+            "FirstName": "Andrea",
+            "LastName": "Frass",
+            "Email": "andrea.frass@sap.com",
+            "OrgName": "Statoil Cost Consciousness",
+            "ShortName": "AndFra"
+        }, {
+            "UserID": ".SA",
+            "FirstName": "Saira",
+            "LastName": "Sultana",
+            "Email": "saira.sultana@sap.com",
+            "OrgName": "Statoil Cost Consciousness",
+            "ShortName": "SaiSul"
+        }, {
+            "UserID": "ADACHISA",
+            "FirstName": "Samina",
+            "LastName": "Ankele",
+            "Email": "samina.ankele@sap.com",
+            "OrgName": "Statoil Cost Consciousness",
+            "ShortName": "SamAnk"
+        }, {
+            "UserID": "AENUGU",
+            "FirstName": "Raghuveer Reddy",
+            "LastName": "Aenugu",
+            "Email": "r.aenugu@sap.com",
+            "OrgName": "Statoil Cost Consciousness",
+            "ShortName": "RagAen"
+        }, {
+            "UserID": "ASTAL",
+            "FirstName": "Stalin",
+            "LastName": "A",
+            "Email": "stalin.a@sap.com",
+            "OrgName": "Statoil Cost Consciousness",
+            "ShortName": "StaA"
+        }]
+    }
+}

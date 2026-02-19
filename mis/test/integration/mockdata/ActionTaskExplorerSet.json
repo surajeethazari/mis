@@ -1,0 +1,1700 @@
+{
+	"d": {
+		"__count": "15",
+		"results": [
+			{
+				"NotificationPropertiesAction": {
+					"IsDelimited": false,
+					"IsNew": false,
+					"IsOutDated": false,
+					"IsSoon": false,
+					"IsToday": false,
+					"IsOverdue": true,
+					"IsWithoutAction": false,
+					"IsChanged": false
+				},
+				"NotificationPropertiesTask": {
+					"IsDelimited": false,
+					"IsNew": false,
+					"IsOutDated": false,
+					"IsSoon": false,
+					"IsToday": false,
+					"IsOverdue": false,
+					"IsWithoutAction": false,
+					"IsChanged": false
+				},
+				"ChangeProperties": {
+					"AuthOnlyTitleDisplay": false,
+					"CanDeletePublish": false,
+					"RestrictionOnlyTitleDisplay": false,
+					"CanEdit": true,
+					"CanChangeStartDate": false,
+					"CanChangeEndDate": true,
+					"CanDelete": false,
+					"CanExtendEndDate": false,
+					"AuthEdit": true
+				},
+				"ID": "0050568d-0827-1ed8-b48d-ed507db8a13a",
+				"SubVersion": 0,
+				"Shared": false,
+				"Version": 28,
+				"ActionPersonRespFirstName": "Jens",
+				"Sequence": 0,
+				"ActionID": "00000000-0000-0000-0000-000000000000",
+				"ActionPersonRespLastName": "Himmelrath",
+				"Subject": "",
+				"PersonResp": "",
+				"DueDateAction": "\/Date(1540425600000)\/",
+				"DueDateTask": null,
+				"DueDateSorter": "\/Date(1540425600000)\/",
+				"DueDateFilter": "\/Date(1540425600000)\/",
+				"StatusID": "1",
+				"OutcomeID": "1",
+				"TaskComment": "",
+				"Outcome": "Unknown",
+				"OutcomeColor": "#D4D6DB",
+				"OutcomeIcon": "sap-icon://project-definition-triangle-2",
+				"Status": "Wait",
+				"StatusColor": "#F1E945",
+				"StatusIcon": "sap-icon://time-account",
+				"PeriodID": "CURRENT",
+				"MISSolutionID": "A2A",
+				"OrgID": "50000558",
+				"OrgNameShort": "1 Equinor",
+				"OrgName": "Equinor",
+				"ActionSubject": "2Test • Ddd 1. Rest",
+				"ActionPersonResp": "890883",
+				"Perspective": "Finance",
+				"PerspectiveShort": "FIN",
+				"PerspectiveID": "6",
+				"InclSublevels": false,
+				"SharedOrgName": "Equinor",
+				"SharedOrgNameShort": "1 Equinor",
+				"SharedOrgID": "50000558",
+				"IsAction": true,
+				"IsActive": true,
+				"OriginArea": "",
+				"CompletionRate": "000",
+				"CreatedAt": "\/Date(1547109855000)\/",
+				"StartDate": "\/Date(1529020800000)\/",
+				"EndDate": "\/Date(253402214400000)\/",
+				"Links": {
+					"results": []
+				},
+				"TaskResponsibles": {
+					"results": []
+				},
+				"RelatedRisks": {
+					"results": []
+				},
+				"RelatedRiskIssues": {
+					"results": []
+				},
+				"RelatedStrategicObjectives": {
+					"results": []
+				}
+			},
+			{
+				"NotificationPropertiesAction": {
+					"IsDelimited": false,
+					"IsNew": false,
+					"IsOutDated": false,
+					"IsSoon": false,
+					"IsToday": false,
+					"IsOverdue": false,
+					"IsWithoutAction": false,
+					"IsChanged": false
+				},
+				"NotificationPropertiesTask": {
+					"IsDelimited": false,
+					"IsNew": false,
+					"IsOutDated": false,
+					"IsSoon": false,
+					"IsToday": false,
+					"IsOverdue": false,
+					"IsWithoutAction": false,
+					"IsChanged": false
+				},
+				"ChangeProperties": {
+					"AuthOnlyTitleDisplay": false,
+					"CanDeletePublish": false,
+					"RestrictionOnlyTitleDisplay": false,
+					"CanEdit": false,
+					"CanChangeStartDate": false,
+					"CanChangeEndDate": false,
+					"CanDelete": false,
+					"CanExtendEndDate": false,
+					"AuthEdit": true
+				},
+				"ID": "0050568d-0827-1ed9-91c9-99abf69ce142",
+				"SubVersion": 0,
+				"Shared": false,
+				"Version": 20,
+				"ActionPersonRespFirstName": "",
+				"Sequence": 0,
+				"ActionID": "0050568d-0827-1ed8-96a2-cd3c73b78135",
+				"ActionPersonRespLastName": "",
+				"Subject": "newTask",
+				"PersonResp": "914271",
+				"DueDateAction": "\/Date(1528416000000)\/",
+				"DueDateTask": null,
+				"DueDateSorter": null,
+				"DueDateFilter": null,
+				"StatusID": "1",
+				"OutcomeID": "1",
+				"TaskComment": "",
+				"Outcome": "Unknown",
+				"OutcomeColor": "#D4D6DB",
+				"OutcomeIcon": "sap-icon://project-definition-triangle-2",
+				"Status": "Wait",
+				"StatusColor": "#F1E945",
+				"StatusIcon": "sap-icon://time-account",
+				"PeriodID": "CURRENT",
+				"MISSolutionID": "A2A",
+				"OrgID": "50000558",
+				"OrgNameShort": "1 Equinor",
+				"OrgName": "Equinor",
+				"ActionSubject": "ddddd3c",
+				"ActionPersonResp": "",
+				"Perspective": "Market",
+				"PerspectiveShort": "MRK",
+				"PerspectiveID": "5",
+				"InclSublevels": false,
+				"SharedOrgName": "Equinor",
+				"SharedOrgNameShort": "1 Equinor",
+				"SharedOrgID": "50000558",
+				"IsAction": false,
+				"IsActive": true,
+				"OriginArea": "",
+				"CompletionRate": "",
+				"CreatedAt": "\/Date(-6847804800000)\/",
+				"StartDate": null,
+				"EndDate": null,
+				"Links": {
+					"results": []
+				},
+				"TaskResponsibles": {
+					"results": [
+						{
+							"FullName": "Jens Himmelrath",
+							"UserID": "890883",
+							"FirstName": "Jens",
+							"LastName": "Himmelrath",
+							"Email": "jehi@statoil.com",
+							"OrgName": "",
+							"ShortName": "JenHim"
+						}
+					]
+				},
+				"RelatedRisks": {
+					"results": []
+				},
+				"RelatedRiskIssues": {
+					"results": []
+				},
+				"RelatedStrategicObjectives": {
+					"results": []
+				}
+			},
+			{
+				"NotificationPropertiesAction": {
+					"IsDelimited": false,
+					"IsNew": false,
+					"IsOutDated": false,
+					"IsSoon": false,
+					"IsToday": false,
+					"IsOverdue": true,
+					"IsWithoutAction": false,
+					"IsChanged": false
+				},
+				"NotificationPropertiesTask": {
+					"IsDelimited": false,
+					"IsNew": false,
+					"IsOutDated": false,
+					"IsSoon": false,
+					"IsToday": false,
+					"IsOverdue": false,
+					"IsWithoutAction": false,
+					"IsChanged": false
+				},
+				"ChangeProperties": {
+					"AuthOnlyTitleDisplay": false,
+					"CanDeletePublish": false,
+					"RestrictionOnlyTitleDisplay": false,
+					"CanEdit": true,
+					"CanChangeStartDate": false,
+					"CanChangeEndDate": true,
+					"CanDelete": false,
+					"CanExtendEndDate": false,
+					"AuthEdit": true
+				},
+				"ID": "0050568d-0827-1ed8-b48d-e855cb38013a",
+				"SubVersion": 0,
+				"Shared": false,
+				"Version": 1,
+				"ActionPersonRespFirstName": "Jens",
+				"Sequence": 0,
+				"ActionID": "00000000-0000-0000-0000-000000000000",
+				"ActionPersonRespLastName": "Himmelrath",
+				"Subject": "",
+				"PersonResp": "",
+				"DueDateAction": "\/Date(1539129600000)\/",
+				"DueDateTask": null,
+				"DueDateSorter": "\/Date(1539129600000)\/",
+				"DueDateFilter": "\/Date(1539129600000)\/",
+				"StatusID": "1",
+				"OutcomeID": "1",
+				"TaskComment": "",
+				"Outcome": "Unknown",
+				"OutcomeColor": "#D4D6DB",
+				"OutcomeIcon": "sap-icon://project-definition-triangle-2",
+				"Status": "Wait",
+				"StatusColor": "#F1E945",
+				"StatusIcon": "sap-icon://time-account",
+				"PeriodID": "CURRENT",
+				"MISSolutionID": "A2A",
+				"OrgID": "50000558",
+				"OrgNameShort": "1 Equinor",
+				"OrgName": "Equinor",
+				"ActionSubject": "defafsdfafsdf",
+				"ActionPersonResp": "890883",
+				"Perspective": "People and organisation",
+				"PerspectiveShort": "PO",
+				"PerspectiveID": "3",
+				"InclSublevels": false,
+				"SharedOrgName": "Equinor",
+				"SharedOrgNameShort": "1 Equinor",
+				"SharedOrgID": "50000558",
+				"IsAction": true,
+				"IsActive": true,
+				"OriginArea": "",
+				"CompletionRate": "000",
+				"CreatedAt": "\/Date(1529062893000)\/",
+				"StartDate": "\/Date(1529020800000)\/",
+				"EndDate": "\/Date(253402214400000)\/",
+				"Links": {
+					"results": []
+				},
+				"TaskResponsibles": {
+					"results": []
+				},
+				"RelatedRisks": {
+					"results": []
+				},
+				"RelatedRiskIssues": {
+					"results": []
+				},
+				"RelatedStrategicObjectives": {
+					"results": []
+				}
+			},
+			{
+				"NotificationPropertiesAction": {
+					"IsDelimited": false,
+					"IsNew": false,
+					"IsOutDated": false,
+					"IsSoon": false,
+					"IsToday": false,
+					"IsOverdue": true,
+					"IsWithoutAction": false,
+					"IsChanged": false
+				},
+				"NotificationPropertiesTask": {
+					"IsDelimited": false,
+					"IsNew": false,
+					"IsOutDated": false,
+					"IsSoon": false,
+					"IsToday": false,
+					"IsOverdue": false,
+					"IsWithoutAction": false,
+					"IsChanged": false
+				},
+				"ChangeProperties": {
+					"AuthOnlyTitleDisplay": false,
+					"CanDeletePublish": false,
+					"RestrictionOnlyTitleDisplay": false,
+					"CanEdit": true,
+					"CanChangeStartDate": false,
+					"CanChangeEndDate": true,
+					"CanDelete": false,
+					"CanExtendEndDate": false,
+					"AuthEdit": true
+				},
+				"ID": "0050568d-0827-1ed8-b48e-13faa358213a",
+				"SubVersion": 0,
+				"Shared": false,
+				"Version": 1,
+				"ActionPersonRespFirstName": "Jens",
+				"Sequence": 0,
+				"ActionID": "00000000-0000-0000-0000-000000000000",
+				"ActionPersonRespLastName": "Himmelrath",
+				"Subject": "",
+				"PersonResp": "",
+				"DueDateAction": "\/Date(1540857600000)\/",
+				"DueDateTask": null,
+				"DueDateSorter": "\/Date(1540857600000)\/",
+				"DueDateFilter": "\/Date(1540857600000)\/",
+				"StatusID": "1",
+				"OutcomeID": "1",
+				"TaskComment": "",
+				"Outcome": "Unknown",
+				"OutcomeColor": "#D4D6DB",
+				"OutcomeIcon": "sap-icon://project-definition-triangle-2",
+				"Status": "Wait",
+				"StatusColor": "#F1E945",
+				"StatusIcon": "sap-icon://time-account",
+				"PeriodID": "CURRENT",
+				"MISSolutionID": "A2A",
+				"OrgID": "50000558",
+				"OrgNameShort": "1 Equinor",
+				"OrgName": "Equinor",
+				"ActionSubject": "dfvbnmloe98rzr4 ,fsdo9438 flseiw54uh..8",
+				"ActionPersonResp": "890883",
+				"Perspective": "People and organisation",
+				"PerspectiveShort": "PO",
+				"PerspectiveID": "3",
+				"InclSublevels": false,
+				"SharedOrgName": "Equinor",
+				"SharedOrgNameShort": "1 Equinor",
+				"SharedOrgID": "50000558",
+				"IsAction": true,
+				"IsActive": true,
+				"OriginArea": "",
+				"CompletionRate": "000",
+				"CreatedAt": "\/Date(1529063481000)\/",
+				"StartDate": "\/Date(1529020800000)\/",
+				"EndDate": "\/Date(253402214400000)\/",
+				"Links": {
+					"results": []
+				},
+				"TaskResponsibles": {
+					"results": []
+				},
+				"RelatedRisks": {
+					"results": []
+				},
+				"RelatedRiskIssues": {
+					"results": []
+				},
+				"RelatedStrategicObjectives": {
+					"results": []
+				}
+			},
+			{
+				"NotificationPropertiesAction": {
+					"IsDelimited": false,
+					"IsNew": false,
+					"IsOutDated": false,
+					"IsSoon": false,
+					"IsToday": false,
+					"IsOverdue": true,
+					"IsWithoutAction": false,
+					"IsChanged": false
+				},
+				"NotificationPropertiesTask": {
+					"IsDelimited": false,
+					"IsNew": false,
+					"IsOutDated": false,
+					"IsSoon": false,
+					"IsToday": false,
+					"IsOverdue": false,
+					"IsWithoutAction": false,
+					"IsChanged": false
+				},
+				"ChangeProperties": {
+					"AuthOnlyTitleDisplay": false,
+					"CanDeletePublish": false,
+					"RestrictionOnlyTitleDisplay": false,
+					"CanEdit": true,
+					"CanChangeStartDate": false,
+					"CanChangeEndDate": true,
+					"CanDelete": false,
+					"CanExtendEndDate": false,
+					"AuthEdit": true
+				},
+				"ID": "0050568d-0827-1ed8-b48e-1abd009fc13a",
+				"SubVersion": 0,
+				"Shared": false,
+				"Version": 1,
+				"ActionPersonRespFirstName": "Jens",
+				"Sequence": 0,
+				"ActionID": "00000000-0000-0000-0000-000000000000",
+				"ActionPersonRespLastName": "Himmelrath",
+				"Subject": "",
+				"PersonResp": "",
+				"DueDateAction": "\/Date(1540684800000)\/",
+				"DueDateTask": null,
+				"DueDateSorter": "\/Date(1540684800000)\/",
+				"DueDateFilter": "\/Date(1540684800000)\/",
+				"StatusID": "1",
+				"OutcomeID": "1",
+				"TaskComment": "",
+				"Outcome": "Unknown",
+				"OutcomeColor": "#D4D6DB",
+				"OutcomeIcon": "sap-icon://project-definition-triangle-2",
+				"Status": "Wait",
+				"StatusColor": "#F1E945",
+				"StatusIcon": "sap-icon://time-account",
+				"PeriodID": "CURRENT",
+				"MISSolutionID": "A2A",
+				"OrgID": "50000558",
+				"OrgNameShort": "1 Equinor",
+				"OrgName": "Equinor",
+				"ActionSubject": "kjhvfe.sadkajhdaf.4",
+				"ActionPersonResp": "890883",
+				"Perspective": "Safety, security and sustainability",
+				"PerspectiveShort": "SSU",
+				"PerspectiveID": "1",
+				"InclSublevels": false,
+				"SharedOrgName": "Equinor",
+				"SharedOrgNameShort": "1 Equinor",
+				"SharedOrgID": "50000558",
+				"IsAction": true,
+				"IsActive": true,
+				"OriginArea": "",
+				"CompletionRate": "000",
+				"CreatedAt": "\/Date(1529063571000)\/",
+				"StartDate": "\/Date(1529020800000)\/",
+				"EndDate": "\/Date(253402214400000)\/",
+				"Links": {
+					"results": []
+				},
+				"TaskResponsibles": {
+					"results": []
+				},
+				"RelatedRisks": {
+					"results": []
+				},
+				"RelatedRiskIssues": {
+					"results": []
+				},
+				"RelatedStrategicObjectives": {
+					"results": []
+				}
+			},
+			{
+				"NotificationPropertiesAction": {
+					"IsDelimited": false,
+					"IsNew": false,
+					"IsOutDated": false,
+					"IsSoon": false,
+					"IsToday": false,
+					"IsOverdue": true,
+					"IsWithoutAction": false,
+					"IsChanged": false
+				},
+				"NotificationPropertiesTask": {
+					"IsDelimited": false,
+					"IsNew": false,
+					"IsOutDated": false,
+					"IsSoon": false,
+					"IsToday": false,
+					"IsOverdue": false,
+					"IsWithoutAction": false,
+					"IsChanged": false
+				},
+				"ChangeProperties": {
+					"AuthOnlyTitleDisplay": false,
+					"CanDeletePublish": false,
+					"RestrictionOnlyTitleDisplay": false,
+					"CanEdit": true,
+					"CanChangeStartDate": false,
+					"CanChangeEndDate": true,
+					"CanDelete": false,
+					"CanExtendEndDate": false,
+					"AuthEdit": true
+				},
+				"ID": "0050568d-0827-1ed8-b48d-f1c10a93213a",
+				"SubVersion": 0,
+				"Shared": false,
+				"Version": 1,
+				"ActionPersonRespFirstName": "Jens",
+				"Sequence": 0,
+				"ActionID": "00000000-0000-0000-0000-000000000000",
+				"ActionPersonRespLastName": "Himmelrath",
+				"Subject": "",
+				"PersonResp": "",
+				"DueDateAction": "\/Date(1540425600000)\/",
+				"DueDateTask": null,
+				"DueDateSorter": "\/Date(1540425600000)\/",
+				"DueDateFilter": "\/Date(1540425600000)\/",
+				"StatusID": "1",
+				"OutcomeID": "1",
+				"TaskComment": "",
+				"Outcome": "Unknown",
+				"OutcomeColor": "#D4D6DB",
+				"OutcomeIcon": "sap-icon://project-definition-triangle-2",
+				"Status": "Wait",
+				"StatusColor": "#F1E945",
+				"StatusIcon": "sap-icon://time-account",
+				"PeriodID": "CURRENT",
+				"MISSolutionID": "A2A",
+				"OrgID": "50000558",
+				"OrgNameShort": "1 Equinor",
+				"OrgName": "Equinor",
+				"ActionSubject": "op34nl.a37i4 ci875öA §$(TGD",
+				"ActionPersonResp": "890883",
+				"Perspective": "Operations",
+				"PerspectiveShort": "OPR",
+				"PerspectiveID": "4",
+				"InclSublevels": false,
+				"SharedOrgName": "Equinor",
+				"SharedOrgNameShort": "1 Equinor",
+				"SharedOrgID": "50000558",
+				"IsAction": true,
+				"IsActive": true,
+				"OriginArea": "",
+				"CompletionRate": "000",
+				"CreatedAt": "\/Date(1529063019000)\/",
+				"StartDate": "\/Date(1529020800000)\/",
+				"EndDate": "\/Date(253402214400000)\/",
+				"Links": {
+					"results": []
+				},
+				"TaskResponsibles": {
+					"results": []
+				},
+				"RelatedRisks": {
+					"results": []
+				},
+				"RelatedRiskIssues": {
+					"results": []
+				},
+				"RelatedStrategicObjectives": {
+					"results": []
+				}
+			},
+			{
+				"NotificationPropertiesAction": {
+					"IsDelimited": false,
+					"IsNew": false,
+					"IsOutDated": false,
+					"IsSoon": false,
+					"IsToday": false,
+					"IsOverdue": true,
+					"IsWithoutAction": false,
+					"IsChanged": false
+				},
+				"NotificationPropertiesTask": {
+					"IsDelimited": false,
+					"IsNew": false,
+					"IsOutDated": false,
+					"IsSoon": false,
+					"IsToday": false,
+					"IsOverdue": false,
+					"IsWithoutAction": false,
+					"IsChanged": false
+				},
+				"ChangeProperties": {
+					"AuthOnlyTitleDisplay": false,
+					"CanDeletePublish": false,
+					"RestrictionOnlyTitleDisplay": false,
+					"CanEdit": true,
+					"CanChangeStartDate": false,
+					"CanChangeEndDate": true,
+					"CanDelete": false,
+					"CanExtendEndDate": false,
+					"AuthEdit": true
+				},
+				"ID": "0050568d-0827-1ed8-b48d-f9c493c2613a",
+				"SubVersion": 0,
+				"Shared": false,
+				"Version": 1,
+				"ActionPersonRespFirstName": "Jens",
+				"Sequence": 0,
+				"ActionID": "00000000-0000-0000-0000-000000000000",
+				"ActionPersonRespLastName": "Himmelrath",
+				"Subject": "",
+				"PersonResp": "",
+				"DueDateAction": "\/Date(1540598400000)\/",
+				"DueDateTask": null,
+				"DueDateSorter": "\/Date(1540598400000)\/",
+				"DueDateFilter": "\/Date(1540598400000)\/",
+				"StatusID": "1",
+				"OutcomeID": "1",
+				"TaskComment": "",
+				"Outcome": "Unknown",
+				"OutcomeColor": "#D4D6DB",
+				"OutcomeIcon": "sap-icon://project-definition-triangle-2",
+				"Status": "Wait",
+				"StatusColor": "#F1E945",
+				"StatusIcon": "sap-icon://time-account",
+				"PeriodID": "CURRENT",
+				"MISSolutionID": "A2A",
+				"OrgID": "50000558",
+				"OrgNameShort": "1 Equinor",
+				"OrgName": "Equinor",
+				"ActionSubject": "pklfr43gcqz8h-ckseh8v..euitc7wvci5v 87",
+				"ActionPersonResp": "890883",
+				"Perspective": "People and organisation",
+				"PerspectiveShort": "PO",
+				"PerspectiveID": "3",
+				"InclSublevels": false,
+				"SharedOrgName": "Equinor",
+				"SharedOrgNameShort": "1 Equinor",
+				"SharedOrgID": "50000558",
+				"IsAction": true,
+				"IsActive": true,
+				"OriginArea": "",
+				"CompletionRate": "000",
+				"CreatedAt": "\/Date(1529063127000)\/",
+				"StartDate": "\/Date(1529020800000)\/",
+				"EndDate": "\/Date(253402214400000)\/",
+				"Links": {
+					"results": []
+				},
+				"TaskResponsibles": {
+					"results": []
+				},
+				"RelatedRisks": {
+					"results": []
+				},
+				"RelatedRiskIssues": {
+					"results": []
+				},
+				"RelatedStrategicObjectives": {
+					"results": []
+				}
+			},
+			{
+				"NotificationPropertiesAction": {
+					"IsDelimited": false,
+					"IsNew": false,
+					"IsOutDated": false,
+					"IsSoon": false,
+					"IsToday": false,
+					"IsOverdue": false,
+					"IsWithoutAction": false,
+					"IsChanged": false
+				},
+				"NotificationPropertiesTask": {
+					"IsDelimited": false,
+					"IsNew": false,
+					"IsOutDated": false,
+					"IsSoon": false,
+					"IsToday": false,
+					"IsOverdue": false,
+					"IsWithoutAction": false,
+					"IsChanged": false
+				},
+				"ChangeProperties": {
+					"AuthOnlyTitleDisplay": false,
+					"CanDeletePublish": false,
+					"RestrictionOnlyTitleDisplay": false,
+					"CanEdit": true,
+					"CanChangeStartDate": false,
+					"CanChangeEndDate": true,
+					"CanDelete": false,
+					"CanExtendEndDate": false,
+					"AuthEdit": true
+				},
+				"ID": "0050568d-0827-1ed8-87be-64b357504133",
+				"SubVersion": 0,
+				"Shared": false,
+				"Version": 1,
+				"ActionPersonRespFirstName": "Jens",
+				"Sequence": 0,
+				"ActionID": "00000000-0000-0000-0000-000000000000",
+				"ActionPersonRespLastName": "Himmelrath",
+				"Subject": "",
+				"PersonResp": "",
+				"DueDateAction": "\/Date(1680307200000)\/",
+				"DueDateTask": null,
+				"DueDateSorter": "\/Date(1680307200000)\/",
+				"DueDateFilter": "\/Date(1680307200000)\/",
+				"StatusID": "2",
+				"OutcomeID": "2",
+				"TaskComment": "",
+				"Outcome": "Green",
+				"OutcomeColor": "#4BB87C",
+				"OutcomeIcon": "sap-icon://color-fill",
+				"Status": "Started",
+				"StatusColor": "#1DF3E3",
+				"StatusIcon": "sap-icon://begin",
+				"PeriodID": "CURRENT",
+				"MISSolutionID": "A2A",
+				"OrgID": "50000558",
+				"OrgNameShort": "1 Equinor",
+				"OrgName": "Equinor",
+				"ActionSubject": "Related Objects Linking",
+				"ActionPersonResp": "890883",
+				"Perspective": "Market",
+				"PerspectiveShort": "MRK",
+				"PerspectiveID": "5",
+				"InclSublevels": false,
+				"SharedOrgName": "Equinor",
+				"SharedOrgNameShort": "1 Equinor",
+				"SharedOrgID": "50000558",
+				"IsAction": true,
+				"IsActive": true,
+				"OriginArea": "",
+				"CompletionRate": "075",
+				"CreatedAt": "\/Date(1509438280000)\/",
+				"StartDate": "\/Date(1504224000000)\/",
+				"EndDate": "\/Date(253402214400000)\/",
+				"Links": {
+					"results": []
+				},
+				"TaskResponsibles": {
+					"results": []
+				},
+				"RelatedRisks": {
+					"results": [
+						{
+							"LinkID": "0050568d-0827-1ed8-b1f9-8bd209b8613a",
+							"ObjIDFrom": "0050568d-0827-1ed8-87be-64b357504133",
+							"ObjIDTo": "0050568d-0827-1ed7-a3ae-647e322c612e",
+							"MISSolutionIDTo": "A2A",
+							"ObjLinkToMeetingTopic": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed8-b1f9-8bd209b8613a',ObjIDFrom=guid'0050568d-0827-1ed8-87be-64b357504133')/ObjLinkToMeetingTopic"
+								}
+							},
+							"ObjLinkToIndPerVar": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed8-b1f9-8bd209b8613a',ObjIDFrom=guid'0050568d-0827-1ed8-87be-64b357504133')/ObjLinkToIndPerVar"
+								}
+							},
+							"ObjLinkToAction": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed8-b1f9-8bd209b8613a',ObjIDFrom=guid'0050568d-0827-1ed8-87be-64b357504133')/ObjLinkToAction"
+								}
+							},
+							"ObjLinkToRisk": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed8-b1f9-8bd209b8613a',ObjIDFrom=guid'0050568d-0827-1ed8-87be-64b357504133')/ObjLinkToRisk"
+								}
+							},
+							"ObjLinkToRiskIssue": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed8-b1f9-8bd209b8613a',ObjIDFrom=guid'0050568d-0827-1ed8-87be-64b357504133')/ObjLinkToRiskIssue"
+								}
+							},
+							"ObjLinkToIndicator": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed8-b1f9-8bd209b8613a',ObjIDFrom=guid'0050568d-0827-1ed8-87be-64b357504133')/ObjLinkToIndicator"
+								}
+							},
+							"ObjLinkToStratObj": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed8-b1f9-8bd209b8613a',ObjIDFrom=guid'0050568d-0827-1ed8-87be-64b357504133')/ObjLinkToStratObj"
+								}
+							}
+						},
+						{
+							"LinkID": "0050568d-0827-1ed8-b1f9-86c192b2413a",
+							"ObjIDFrom": "0050568d-0827-1ed8-87be-64b357504133",
+							"ObjIDTo": "005056a1-0627-1ed7-8bfe-dccfa4b320e8",
+							"MISSolutionIDTo": "A2A",
+							"ObjLinkToMeetingTopic": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed8-b1f9-86c192b2413a',ObjIDFrom=guid'0050568d-0827-1ed8-87be-64b357504133')/ObjLinkToMeetingTopic"
+								}
+							},
+							"ObjLinkToIndPerVar": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed8-b1f9-86c192b2413a',ObjIDFrom=guid'0050568d-0827-1ed8-87be-64b357504133')/ObjLinkToIndPerVar"
+								}
+							},
+							"ObjLinkToAction": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed8-b1f9-86c192b2413a',ObjIDFrom=guid'0050568d-0827-1ed8-87be-64b357504133')/ObjLinkToAction"
+								}
+							},
+							"ObjLinkToRisk": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed8-b1f9-86c192b2413a',ObjIDFrom=guid'0050568d-0827-1ed8-87be-64b357504133')/ObjLinkToRisk"
+								}
+							},
+							"ObjLinkToRiskIssue": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed8-b1f9-86c192b2413a',ObjIDFrom=guid'0050568d-0827-1ed8-87be-64b357504133')/ObjLinkToRiskIssue"
+								}
+							},
+							"ObjLinkToIndicator": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed8-b1f9-86c192b2413a',ObjIDFrom=guid'0050568d-0827-1ed8-87be-64b357504133')/ObjLinkToIndicator"
+								}
+							},
+							"ObjLinkToStratObj": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed8-b1f9-86c192b2413a',ObjIDFrom=guid'0050568d-0827-1ed8-87be-64b357504133')/ObjLinkToStratObj"
+								}
+							}
+						}
+					]
+				},
+				"RelatedRiskIssues": {
+					"results": []
+				},
+				"RelatedStrategicObjectives": {
+					"results": []
+				}
+			},
+			{
+				"NotificationPropertiesAction": {
+					"IsDelimited": false,
+					"IsNew": false,
+					"IsOutDated": false,
+					"IsSoon": false,
+					"IsToday": false,
+					"IsOverdue": false,
+					"IsWithoutAction": false,
+					"IsChanged": false
+				},
+				"NotificationPropertiesTask": {
+					"IsDelimited": false,
+					"IsNew": false,
+					"IsOutDated": false,
+					"IsSoon": false,
+					"IsToday": false,
+					"IsOverdue": true,
+					"IsWithoutAction": false,
+					"IsChanged": false
+				},
+				"ChangeProperties": {
+					"AuthOnlyTitleDisplay": false,
+					"CanDeletePublish": false,
+					"RestrictionOnlyTitleDisplay": false,
+					"CanEdit": false,
+					"CanChangeStartDate": false,
+					"CanChangeEndDate": false,
+					"CanDelete": false,
+					"CanExtendEndDate": false,
+					"AuthEdit": true
+				},
+				"ID": "0050568d-0827-1ed8-87be-64b357506133",
+				"SubVersion": 0,
+				"Shared": false,
+				"Version": 1,
+				"ActionPersonRespFirstName": "",
+				"Sequence": 0,
+				"ActionID": "0050568d-0827-1ed8-87be-64b357504133",
+				"ActionPersonRespLastName": "",
+				"Subject": "Task 1",
+				"PersonResp": "890883",
+				"DueDateAction": "\/Date(1680307200000)\/",
+				"DueDateTask": "\/Date(1521590400000)\/",
+				"DueDateSorter": "\/Date(1521590400000)\/",
+				"DueDateFilter": "\/Date(1521590400000)\/",
+				"StatusID": "2",
+				"OutcomeID": "3",
+				"TaskComment": "",
+				"Outcome": "Red",
+				"OutcomeColor": "#FF1C00",
+				"OutcomeIcon": "sap-icon://circle-task-2",
+				"Status": "Started",
+				"StatusColor": "#1DF3E3",
+				"StatusIcon": "sap-icon://begin",
+				"PeriodID": "CURRENT",
+				"MISSolutionID": "A2A",
+				"OrgID": "50000558",
+				"OrgNameShort": "1 Equinor",
+				"OrgName": "Equinor",
+				"ActionSubject": "Related Objects Linking",
+				"ActionPersonResp": "",
+				"Perspective": "Market",
+				"PerspectiveShort": "MRK",
+				"PerspectiveID": "5",
+				"InclSublevels": false,
+				"SharedOrgName": "Equinor",
+				"SharedOrgNameShort": "1 Equinor",
+				"SharedOrgID": "50000558",
+				"IsAction": false,
+				"IsActive": true,
+				"OriginArea": "",
+				"CompletionRate": "",
+				"CreatedAt": "\/Date(-6847804800000)\/",
+				"StartDate": null,
+				"EndDate": null,
+				"Links": {
+					"results": []
+				},
+				"TaskResponsibles": {
+					"results": [
+						{
+							"FullName": "Jens Himmelrath",
+							"UserID": "890883",
+							"FirstName": "Jens",
+							"LastName": "Himmelrath",
+							"Email": "jehi@statoil.com",
+							"OrgName": "",
+							"ShortName": "JenHim"
+						}
+					]
+				},
+				"RelatedRisks": {
+					"results": []
+				},
+				"RelatedRiskIssues": {
+					"results": []
+				},
+				"RelatedStrategicObjectives": {
+					"results": []
+				}
+			},
+			{
+				"NotificationPropertiesAction": {
+					"IsDelimited": false,
+					"IsNew": false,
+					"IsOutDated": false,
+					"IsSoon": false,
+					"IsToday": false,
+					"IsOverdue": false,
+					"IsWithoutAction": false,
+					"IsChanged": false
+				},
+				"NotificationPropertiesTask": {
+					"IsDelimited": false,
+					"IsNew": false,
+					"IsOutDated": false,
+					"IsSoon": false,
+					"IsToday": false,
+					"IsOverdue": false,
+					"IsWithoutAction": false,
+					"IsChanged": false
+				},
+				"ChangeProperties": {
+					"AuthOnlyTitleDisplay": false,
+					"CanDeletePublish": false,
+					"RestrictionOnlyTitleDisplay": false,
+					"CanEdit": true,
+					"CanChangeStartDate": false,
+					"CanChangeEndDate": true,
+					"CanDelete": false,
+					"CanExtendEndDate": false,
+					"AuthEdit": true
+				},
+				"ID": "0050568d-0827-1ed8-ab88-4cccd2eda138",
+				"SubVersion": 0,
+				"Shared": false,
+				"Version": 2,
+				"ActionPersonRespFirstName": "Jens",
+				"Sequence": 0,
+				"ActionID": "00000000-0000-0000-0000-000000000000",
+				"ActionPersonRespLastName": "Himmelrath",
+				"Subject": "",
+				"PersonResp": "",
+				"DueDateAction": "\/Date(2134944000000)\/",
+				"DueDateTask": null,
+				"DueDateSorter": "\/Date(2134944000000)\/",
+				"DueDateFilter": "\/Date(2134944000000)\/",
+				"StatusID": "2",
+				"OutcomeID": "4",
+				"TaskComment": "",
+				"Outcome": "Yellow",
+				"OutcomeColor": "#F6DD63",
+				"OutcomeIcon": "sap-icon://rhombus-milestone-2",
+				"Status": "Started",
+				"StatusColor": "#1DF3E3",
+				"StatusIcon": "sap-icon://begin",
+				"PeriodID": "CURRENT",
+				"MISSolutionID": "A2A",
+				"OrgID": "50000558",
+				"OrgNameShort": "1 Equinor",
+				"OrgName": "Equinor",
+				"ActionSubject": "Unicode Madness: ⛳ 💩 👩‍❤️‍💋‍👩",
+				"ActionPersonResp": "890883",
+				"Perspective": "Safety, security and sustainability",
+				"PerspectiveShort": "SSU",
+				"PerspectiveID": "1",
+				"InclSublevels": false,
+				"SharedOrgName": "Equinor",
+				"SharedOrgNameShort": "1 Equinor",
+				"SharedOrgID": "50000558",
+				"IsAction": true,
+				"IsActive": true,
+				"OriginArea": "",
+				"CompletionRate": "050",
+				"CreatedAt": "\/Date(1523530183000)\/",
+				"StartDate": "\/Date(1523491200000)\/",
+				"EndDate": "\/Date(253402214400000)\/",
+				"Links": {
+					"results": []
+				},
+				"TaskResponsibles": {
+					"results": []
+				},
+				"RelatedRisks": {
+					"results": []
+				},
+				"RelatedRiskIssues": {
+					"results": []
+				},
+				"RelatedStrategicObjectives": {
+					"results": []
+				}
+			},
+			{
+				"NotificationPropertiesAction": {
+					"IsDelimited": false,
+					"IsNew": false,
+					"IsOutDated": false,
+					"IsSoon": false,
+					"IsToday": false,
+					"IsOverdue": true,
+					"IsWithoutAction": false,
+					"IsChanged": false
+				},
+				"NotificationPropertiesTask": {
+					"IsDelimited": false,
+					"IsNew": false,
+					"IsOutDated": false,
+					"IsSoon": false,
+					"IsToday": false,
+					"IsOverdue": false,
+					"IsWithoutAction": false,
+					"IsChanged": false
+				},
+				"ChangeProperties": {
+					"AuthOnlyTitleDisplay": false,
+					"CanDeletePublish": false,
+					"RestrictionOnlyTitleDisplay": false,
+					"CanEdit": true,
+					"CanChangeStartDate": false,
+					"CanChangeEndDate": true,
+					"CanDelete": false,
+					"CanExtendEndDate": false,
+					"AuthEdit": true
+				},
+				"ID": "0050568d-0827-1ed8-b48d-f54d59cb813a",
+				"SubVersion": 0,
+				"Shared": false,
+				"Version": 14,
+				"ActionPersonRespFirstName": "Jens",
+				"Sequence": 0,
+				"ActionID": "00000000-0000-0000-0000-000000000000",
+				"ActionPersonRespLastName": "Himmelrath",
+				"Subject": "",
+				"PersonResp": "",
+				"DueDateAction": "\/Date(1540512000000)\/",
+				"DueDateTask": null,
+				"DueDateSorter": "\/Date(1540512000000)\/",
+				"DueDateFilter": "\/Date(1540512000000)\/",
+				"StatusID": "1",
+				"OutcomeID": "1",
+				"TaskComment": "",
+				"Outcome": "Unknown",
+				"OutcomeColor": "#D4D6DB",
+				"OutcomeIcon": "sap-icon://project-definition-triangle-2",
+				"Status": "Wait",
+				"StatusColor": "#F1E945",
+				"StatusIcon": "sap-icon://time-account",
+				"PeriodID": "CURRENT",
+				"MISSolutionID": "A2A",
+				"OrgID": "50000558",
+				"OrgNameShort": "1 Equinor",
+				"OrgName": "Equinor",
+				"ActionSubject": " Propose solution covering org. and competencies",
+				"ActionPersonResp": "890883",
+				"Perspective": "Finance",
+				"PerspectiveShort": "FIN",
+				"PerspectiveID": "6",
+				"InclSublevels": false,
+				"SharedOrgName": "Equinor",
+				"SharedOrgNameShort": "1 Equinor",
+				"SharedOrgID": "50000558",
+				"IsAction": true,
+				"IsActive": true,
+				"OriginArea": "",
+				"CompletionRate": "000",
+				"CreatedAt": "\/Date(1547105495000)\/",
+				"StartDate": "\/Date(1529020800000)\/",
+				"EndDate": "\/Date(253402214400000)\/",
+				"Links": {
+					"results": []
+				},
+				"TaskResponsibles": {
+					"results": []
+				},
+				"RelatedRisks": {
+					"results": []
+				},
+				"RelatedRiskIssues": {
+					"results": []
+				},
+				"RelatedStrategicObjectives": {
+					"results": []
+				}
+			},
+			{
+				"NotificationPropertiesAction": {
+					"IsDelimited": false,
+					"IsNew": false,
+					"IsOutDated": false,
+					"IsSoon": false,
+					"IsToday": false,
+					"IsOverdue": false,
+					"IsWithoutAction": false,
+					"IsChanged": false
+				},
+				"NotificationPropertiesTask": {
+					"IsDelimited": false,
+					"IsNew": false,
+					"IsOutDated": false,
+					"IsSoon": false,
+					"IsToday": false,
+					"IsOverdue": false,
+					"IsWithoutAction": false,
+					"IsChanged": false
+				},
+				"ChangeProperties": {
+					"AuthOnlyTitleDisplay": false,
+					"CanDeletePublish": false,
+					"RestrictionOnlyTitleDisplay": false,
+					"CanEdit": true,
+					"CanChangeStartDate": false,
+					"CanChangeEndDate": true,
+					"CanDelete": false,
+					"CanExtendEndDate": false,
+					"AuthEdit": true
+				},
+				"ID": "0050568d-0827-1ed8-9ff2-2e7890414137",
+				"SubVersion": 0,
+				"Shared": false,
+				"Version": 1,
+				"ActionPersonRespFirstName": "Jens",
+				"Sequence": 0,
+				"ActionID": "00000000-0000-0000-0000-000000000000",
+				"ActionPersonRespLastName": "Himmelrath",
+				"Subject": "",
+				"PersonResp": "",
+				"DueDateAction": "\/Date(2698012800000)\/",
+				"DueDateTask": null,
+				"DueDateSorter": "\/Date(2698012800000)\/",
+				"DueDateFilter": "\/Date(2698012800000)\/",
+				"StatusID": "1",
+				"OutcomeID": "1",
+				"TaskComment": "",
+				"Outcome": "Unknown",
+				"OutcomeColor": "#D4D6DB",
+				"OutcomeIcon": "sap-icon://project-definition-triangle-2",
+				"Status": "Wait",
+				"StatusColor": "#F1E945",
+				"StatusIcon": "sap-icon://time-account",
+				"PeriodID": "CURRENT",
+				"MISSolutionID": "A2A",
+				"OrgID": "50000604",
+				"OrgNameShort": "DPN",
+				"OrgName": "People and Leadership",
+				"ActionSubject": "Ää-Öö-Üü-ß-€-Ôô-Ææ-Øø-Åå",
+				"ActionPersonResp": "890883",
+				"Perspective": "People and organisation",
+				"PerspectiveShort": "PO",
+				"PerspectiveID": "3",
+				"InclSublevels": false,
+				"SharedOrgName": "People and Leadership",
+				"SharedOrgNameShort": "DPN",
+				"SharedOrgID": "50000604",
+				"IsAction": true,
+				"IsActive": true,
+				"OriginArea": "",
+				"CompletionRate": "000",
+				"CreatedAt": "\/Date(1520175133000)\/",
+				"StartDate": "\/Date(1520121600000)\/",
+				"EndDate": "\/Date(253402214400000)\/",
+				"Links": {
+					"results": []
+				},
+				"TaskResponsibles": {
+					"results": []
+				},
+				"RelatedRisks": {
+					"results": []
+				},
+				"RelatedRiskIssues": {
+					"results": []
+				},
+				"RelatedStrategicObjectives": {
+					"results": []
+				}
+			},
+			{
+				"NotificationPropertiesAction": {
+					"IsDelimited": false,
+					"IsNew": false,
+					"IsOutDated": false,
+					"IsSoon": false,
+					"IsToday": false,
+					"IsOverdue": false,
+					"IsWithoutAction": false,
+					"IsChanged": false
+				},
+				"NotificationPropertiesTask": {
+					"IsDelimited": false,
+					"IsNew": false,
+					"IsOutDated": false,
+					"IsSoon": false,
+					"IsToday": false,
+					"IsOverdue": false,
+					"IsWithoutAction": false,
+					"IsChanged": false
+				},
+				"ChangeProperties": {
+					"AuthOnlyTitleDisplay": false,
+					"CanDeletePublish": false,
+					"RestrictionOnlyTitleDisplay": false,
+					"CanEdit": true,
+					"CanChangeStartDate": false,
+					"CanChangeEndDate": true,
+					"CanDelete": false,
+					"CanExtendEndDate": false,
+					"AuthEdit": true
+				},
+				"ID": "0050568d-0827-1ed7-b5a0-827a1e37c130",
+				"SubVersion": 0,
+				"Shared": false,
+				"Version": 2,
+				"ActionPersonRespFirstName": "Jens",
+				"Sequence": 0,
+				"ActionID": "00000000-0000-0000-0000-000000000000",
+				"ActionPersonRespLastName": "Himmelrath",
+				"Subject": "",
+				"PersonResp": "",
+				"DueDateAction": "\/Date(1952985600000)\/",
+				"DueDateTask": null,
+				"DueDateSorter": "\/Date(1952985600000)\/",
+				"DueDateFilter": "\/Date(1952985600000)\/",
+				"StatusID": "1",
+				"OutcomeID": "1",
+				"TaskComment": "",
+				"Outcome": "Unknown",
+				"OutcomeColor": "#D4D6DB",
+				"OutcomeIcon": "sap-icon://project-definition-triangle-2",
+				"Status": "Wait",
+				"StatusColor": "#F1E945",
+				"StatusIcon": "sap-icon://time-account",
+				"PeriodID": "CURRENT",
+				"MISSolutionID": "A2A",
+				"OrgID": "50000632",
+				"OrgNameShort": "TESTAREA",
+				"OrgName": "Testarea",
+				"ActionSubject": "Action containing xml special characters: < & ' \"",
+				"ActionPersonResp": "890883",
+				"Perspective": "Safety, security and sustainability",
+				"PerspectiveShort": "SSU",
+				"PerspectiveID": "1",
+				"InclSublevels": false,
+				"SharedOrgName": "Testarea",
+				"SharedOrgNameShort": "TESTAREA",
+				"SharedOrgID": "50000632",
+				"IsAction": true,
+				"IsActive": true,
+				"OriginArea": "",
+				"CompletionRate": "010",
+				"CreatedAt": "\/Date(1501415525000)\/",
+				"StartDate": "\/Date(1501372800000)\/",
+				"EndDate": "\/Date(253402214400000)\/",
+				"Links": {
+					"results": []
+				},
+				"TaskResponsibles": {
+					"results": []
+				},
+				"RelatedRisks": {
+					"results": [
+						{
+							"LinkID": "0050568d-0827-1ed8-8891-4d2c3a5da133",
+							"ObjIDFrom": "0050568d-0827-1ed7-b5a0-827a1e37c130",
+							"ObjIDTo": "005056a1-0627-1ed7-8db0-3f1588e1c0e8",
+							"MISSolutionIDTo": "A2A",
+							"ObjLinkToMeetingTopic": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed8-8891-4d2c3a5da133',ObjIDFrom=guid'0050568d-0827-1ed7-b5a0-827a1e37c130')/ObjLinkToMeetingTopic"
+								}
+							},
+							"ObjLinkToIndPerVar": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed8-8891-4d2c3a5da133',ObjIDFrom=guid'0050568d-0827-1ed7-b5a0-827a1e37c130')/ObjLinkToIndPerVar"
+								}
+							},
+							"ObjLinkToAction": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed8-8891-4d2c3a5da133',ObjIDFrom=guid'0050568d-0827-1ed7-b5a0-827a1e37c130')/ObjLinkToAction"
+								}
+							},
+							"ObjLinkToRisk": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed8-8891-4d2c3a5da133',ObjIDFrom=guid'0050568d-0827-1ed7-b5a0-827a1e37c130')/ObjLinkToRisk"
+								}
+							},
+							"ObjLinkToRiskIssue": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed8-8891-4d2c3a5da133',ObjIDFrom=guid'0050568d-0827-1ed7-b5a0-827a1e37c130')/ObjLinkToRiskIssue"
+								}
+							},
+							"ObjLinkToIndicator": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed8-8891-4d2c3a5da133',ObjIDFrom=guid'0050568d-0827-1ed7-b5a0-827a1e37c130')/ObjLinkToIndicator"
+								}
+							},
+							"ObjLinkToStratObj": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed8-8891-4d2c3a5da133',ObjIDFrom=guid'0050568d-0827-1ed7-b5a0-827a1e37c130')/ObjLinkToStratObj"
+								}
+							}
+						}
+					]
+				},
+				"RelatedRiskIssues": {
+					"results": []
+				},
+				"RelatedStrategicObjectives": {
+					"results": [
+						{
+							"LinkID": "0050568d-0827-1ed8-8891-4f2204e1a133",
+							"ObjIDFrom": "0050568d-0827-1ed7-b5a0-827a1e37c130",
+							"ObjIDTo": "005056a1-0627-1ed7-87e9-af2a1218c0e7",
+							"MISSolutionIDTo": "A2A",
+							"ObjLinkToMeetingTopic": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed8-8891-4f2204e1a133',ObjIDFrom=guid'0050568d-0827-1ed7-b5a0-827a1e37c130')/ObjLinkToMeetingTopic"
+								}
+							},
+							"ObjLinkToIndPerVar": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed8-8891-4f2204e1a133',ObjIDFrom=guid'0050568d-0827-1ed7-b5a0-827a1e37c130')/ObjLinkToIndPerVar"
+								}
+							},
+							"ObjLinkToAction": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed8-8891-4f2204e1a133',ObjIDFrom=guid'0050568d-0827-1ed7-b5a0-827a1e37c130')/ObjLinkToAction"
+								}
+							},
+							"ObjLinkToRisk": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed8-8891-4f2204e1a133',ObjIDFrom=guid'0050568d-0827-1ed7-b5a0-827a1e37c130')/ObjLinkToRisk"
+								}
+							},
+							"ObjLinkToRiskIssue": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed8-8891-4f2204e1a133',ObjIDFrom=guid'0050568d-0827-1ed7-b5a0-827a1e37c130')/ObjLinkToRiskIssue"
+								}
+							},
+							"ObjLinkToIndicator": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed8-8891-4f2204e1a133',ObjIDFrom=guid'0050568d-0827-1ed7-b5a0-827a1e37c130')/ObjLinkToIndicator"
+								}
+							},
+							"ObjLinkToStratObj": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed8-8891-4f2204e1a133',ObjIDFrom=guid'0050568d-0827-1ed7-b5a0-827a1e37c130')/ObjLinkToStratObj"
+								}
+							}
+						}
+					]
+				}
+			},
+			{
+				"NotificationPropertiesAction": {
+					"IsDelimited": false,
+					"IsNew": false,
+					"IsOutDated": false,
+					"IsSoon": false,
+					"IsToday": false,
+					"IsOverdue": false,
+					"IsWithoutAction": false,
+					"IsChanged": false
+				},
+				"NotificationPropertiesTask": {
+					"IsDelimited": false,
+					"IsNew": false,
+					"IsOutDated": false,
+					"IsSoon": false,
+					"IsToday": false,
+					"IsOverdue": false,
+					"IsWithoutAction": false,
+					"IsChanged": false
+				},
+				"ChangeProperties": {
+					"AuthOnlyTitleDisplay": false,
+					"CanDeletePublish": false,
+					"RestrictionOnlyTitleDisplay": false,
+					"CanEdit": true,
+					"CanChangeStartDate": false,
+					"CanChangeEndDate": true,
+					"CanDelete": false,
+					"CanExtendEndDate": false,
+					"AuthEdit": true
+				},
+				"ID": "0050568d-0827-1ed7-b5a0-4272e116c130",
+				"SubVersion": 0,
+				"Shared": false,
+				"Version": 8,
+				"ActionPersonRespFirstName": "Jens",
+				"Sequence": 0,
+				"ActionID": "00000000-0000-0000-0000-000000000000",
+				"ActionPersonRespLastName": "Himmelrath",
+				"Subject": "",
+				"PersonResp": "",
+				"DueDateAction": "\/Date(1920672000000)\/",
+				"DueDateTask": null,
+				"DueDateSorter": "\/Date(1920672000000)\/",
+				"DueDateFilter": "\/Date(1920672000000)\/",
+				"StatusID": "1",
+				"OutcomeID": "1",
+				"TaskComment": "",
+				"Outcome": "Unknown",
+				"OutcomeColor": "#D4D6DB",
+				"OutcomeIcon": "sap-icon://project-definition-triangle-2",
+				"Status": "Wait",
+				"StatusColor": "#F1E945",
+				"StatusIcon": "sap-icon://time-account",
+				"PeriodID": "CURRENT",
+				"MISSolutionID": "A2A",
+				"OrgID": "50000632",
+				"OrgNameShort": "TESTAREA",
+				"OrgName": "Testarea",
+				"ActionSubject": "Action with Description longer than 1024 characters",
+				"ActionPersonResp": "890883",
+				"Perspective": "Safety, security and sustainability",
+				"PerspectiveShort": "SSU",
+				"PerspectiveID": "1",
+				"InclSublevels": false,
+				"SharedOrgName": "Testarea",
+				"SharedOrgNameShort": "TESTAREA",
+				"SharedOrgID": "50000632",
+				"IsAction": true,
+				"IsActive": true,
+				"OriginArea": "",
+				"CompletionRate": "075",
+				"CreatedAt": "\/Date(1501414665000)\/",
+				"StartDate": "\/Date(1501372800000)\/",
+				"EndDate": "\/Date(253402214400000)\/",
+				"Links": {
+					"results": []
+				},
+				"TaskResponsibles": {
+					"results": []
+				},
+				"RelatedRisks": {
+					"results": [
+						{
+							"LinkID": "0050568d-0827-1ed7-bfee-8ff6613d0132",
+							"ObjIDFrom": "0050568d-0827-1ed7-b5a0-4272e116c130",
+							"ObjIDTo": "005056a1-0627-1ed7-8cb3-8dfbc9dd40e8",
+							"MISSolutionIDTo": "A2A",
+							"ObjLinkToMeetingTopic": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed7-bfee-8ff6613d0132',ObjIDFrom=guid'0050568d-0827-1ed7-b5a0-4272e116c130')/ObjLinkToMeetingTopic"
+								}
+							},
+							"ObjLinkToIndPerVar": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed7-bfee-8ff6613d0132',ObjIDFrom=guid'0050568d-0827-1ed7-b5a0-4272e116c130')/ObjLinkToIndPerVar"
+								}
+							},
+							"ObjLinkToAction": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed7-bfee-8ff6613d0132',ObjIDFrom=guid'0050568d-0827-1ed7-b5a0-4272e116c130')/ObjLinkToAction"
+								}
+							},
+							"ObjLinkToRisk": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed7-bfee-8ff6613d0132',ObjIDFrom=guid'0050568d-0827-1ed7-b5a0-4272e116c130')/ObjLinkToRisk"
+								}
+							},
+							"ObjLinkToRiskIssue": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed7-bfee-8ff6613d0132',ObjIDFrom=guid'0050568d-0827-1ed7-b5a0-4272e116c130')/ObjLinkToRiskIssue"
+								}
+							},
+							"ObjLinkToIndicator": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed7-bfee-8ff6613d0132',ObjIDFrom=guid'0050568d-0827-1ed7-b5a0-4272e116c130')/ObjLinkToIndicator"
+								}
+							},
+							"ObjLinkToStratObj": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed7-bfee-8ff6613d0132',ObjIDFrom=guid'0050568d-0827-1ed7-b5a0-4272e116c130')/ObjLinkToStratObj"
+								}
+							}
+						}
+					]
+				},
+				"RelatedRiskIssues": {
+					"results": [
+						{
+							"LinkID": "0050568d-0827-1ed7-bfee-9103c9c42132",
+							"ObjIDFrom": "0050568d-0827-1ed7-b5a0-4272e116c130",
+							"ObjIDTo": "0050568d-0827-1ed7-b9cd-e3b7079b6132",
+							"MISSolutionIDTo": "A2A",
+							"ObjLinkToMeetingTopic": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed7-bfee-9103c9c42132',ObjIDFrom=guid'0050568d-0827-1ed7-b5a0-4272e116c130')/ObjLinkToMeetingTopic"
+								}
+							},
+							"ObjLinkToIndPerVar": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed7-bfee-9103c9c42132',ObjIDFrom=guid'0050568d-0827-1ed7-b5a0-4272e116c130')/ObjLinkToIndPerVar"
+								}
+							},
+							"ObjLinkToAction": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed7-bfee-9103c9c42132',ObjIDFrom=guid'0050568d-0827-1ed7-b5a0-4272e116c130')/ObjLinkToAction"
+								}
+							},
+							"ObjLinkToRisk": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed7-bfee-9103c9c42132',ObjIDFrom=guid'0050568d-0827-1ed7-b5a0-4272e116c130')/ObjLinkToRisk"
+								}
+							},
+							"ObjLinkToRiskIssue": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed7-bfee-9103c9c42132',ObjIDFrom=guid'0050568d-0827-1ed7-b5a0-4272e116c130')/ObjLinkToRiskIssue"
+								}
+							},
+							"ObjLinkToIndicator": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed7-bfee-9103c9c42132',ObjIDFrom=guid'0050568d-0827-1ed7-b5a0-4272e116c130')/ObjLinkToIndicator"
+								}
+							},
+							"ObjLinkToStratObj": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed7-bfee-9103c9c42132',ObjIDFrom=guid'0050568d-0827-1ed7-b5a0-4272e116c130')/ObjLinkToStratObj"
+								}
+							}
+						}
+					]
+				},
+				"RelatedStrategicObjectives": {
+					"results": [
+						{
+							"LinkID": "0050568d-0827-1ed7-bfee-9340a378a132",
+							"ObjIDFrom": "0050568d-0827-1ed7-b5a0-4272e116c130",
+							"ObjIDTo": "0050568d-0827-1ed7-b59f-627bcc228130",
+							"MISSolutionIDTo": "A2A",
+							"ObjLinkToMeetingTopic": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed7-bfee-9340a378a132',ObjIDFrom=guid'0050568d-0827-1ed7-b5a0-4272e116c130')/ObjLinkToMeetingTopic"
+								}
+							},
+							"ObjLinkToIndPerVar": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed7-bfee-9340a378a132',ObjIDFrom=guid'0050568d-0827-1ed7-b5a0-4272e116c130')/ObjLinkToIndPerVar"
+								}
+							},
+							"ObjLinkToAction": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed7-bfee-9340a378a132',ObjIDFrom=guid'0050568d-0827-1ed7-b5a0-4272e116c130')/ObjLinkToAction"
+								}
+							},
+							"ObjLinkToRisk": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed7-bfee-9340a378a132',ObjIDFrom=guid'0050568d-0827-1ed7-b5a0-4272e116c130')/ObjLinkToRisk"
+								}
+							},
+							"ObjLinkToRiskIssue": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed7-bfee-9340a378a132',ObjIDFrom=guid'0050568d-0827-1ed7-b5a0-4272e116c130')/ObjLinkToRiskIssue"
+								}
+							},
+							"ObjLinkToIndicator": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed7-bfee-9340a378a132',ObjIDFrom=guid'0050568d-0827-1ed7-b5a0-4272e116c130')/ObjLinkToIndicator"
+								}
+							},
+							"ObjLinkToStratObj": {
+								"__deferred": {
+									"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ObjLinkSet(LinkID=guid'0050568d-0827-1ed7-bfee-9340a378a132',ObjIDFrom=guid'0050568d-0827-1ed7-b5a0-4272e116c130')/ObjLinkToStratObj"
+								}
+							}
+						}
+					]
+				}
+			},
+			{
+				"NotificationPropertiesAction": {
+					"IsDelimited": false,
+					"IsNew": false,
+					"IsOutDated": false,
+					"IsSoon": false,
+					"IsToday": false,
+					"IsOverdue": false,
+					"IsWithoutAction": false,
+					"IsChanged": false
+				},
+				"NotificationPropertiesTask": {
+					"IsDelimited": false,
+					"IsNew": false,
+					"IsOutDated": false,
+					"IsSoon": false,
+					"IsToday": false,
+					"IsOverdue": false,
+					"IsWithoutAction": false,
+					"IsChanged": false
+				},
+				"ChangeProperties": {
+					"AuthOnlyTitleDisplay": false,
+					"CanDeletePublish": false,
+					"RestrictionOnlyTitleDisplay": false,
+					"CanEdit": true,
+					"CanChangeStartDate": false,
+					"CanChangeEndDate": true,
+					"CanDelete": false,
+					"CanExtendEndDate": false,
+					"AuthEdit": true
+				},
+				"ID": "0050568d-0827-1ed8-affd-586cd5d08139",
+				"SubVersion": 0,
+				"Shared": false,
+				"Version": 1,
+				"ActionPersonRespFirstName": "Jens",
+				"Sequence": 0,
+				"ActionID": "00000000-0000-0000-0000-000000000000",
+				"ActionPersonRespLastName": "Himmelrath",
+				"Subject": "",
+				"PersonResp": "",
+				"DueDateAction": "\/Date(2105827200000)\/",
+				"DueDateTask": null,
+				"DueDateSorter": "\/Date(2105827200000)\/",
+				"DueDateFilter": "\/Date(2105827200000)\/",
+				"StatusID": "2",
+				"OutcomeID": "4",
+				"TaskComment": "",
+				"Outcome": "Yellow",
+				"OutcomeColor": "#F6DD63",
+				"OutcomeIcon": "sap-icon://rhombus-milestone-2",
+				"Status": "Started",
+				"StatusColor": "#1DF3E3",
+				"StatusIcon": "sap-icon://begin",
+				"PeriodID": "CURRENT",
+				"MISSolutionID": "PR",
+				"OrgID": "50000596",
+				"OrgNameShort": "Testarea ren",
+				"OrgName": "Testarea renamed",
+				"ActionSubject": "PR Test",
+				"ActionPersonResp": "890883",
+				"Perspective": "<invalid>",
+				"PerspectiveShort": "",
+				"PerspectiveID": "",
+				"InclSublevels": false,
+				"SharedOrgName": "Testarea renamed",
+				"SharedOrgNameShort": "Testarea ren",
+				"SharedOrgID": "50000596",
+				"IsAction": true,
+				"IsActive": true,
+				"OriginArea": "",
+				"CompletionRate": "075",
+				"CreatedAt": "\/Date(1525691575000)\/",
+				"StartDate": "\/Date(1522540800000)\/",
+				"EndDate": "\/Date(253402214400000)\/",
+				"Links": {
+					"results": []
+				},
+				"TaskResponsibles": {
+					"results": []
+				},
+				"RelatedRisks": {
+					"results": []
+				},
+				"RelatedRiskIssues": {
+					"results": []
+				},
+				"RelatedStrategicObjectives": {
+					"results": []
+				}
+			}
+		]
+	}
+}

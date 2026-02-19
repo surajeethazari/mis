@@ -1,0 +1,92 @@
+.sapMWizardProgressNavAnchorCircle {
+	border-color: @unnamedRed03;
+}
+
+.sapMWizardProgressNavStep[data-sap-ui-wpn-step-current="true"] {
+
+	&:hover .sapMWizardProgressNavAnchorCircle, .sapMWizardProgressNavAnchorCircle {
+		background-color: @unnamedRed03;
+	}
+
+	.sapMWizardProgressNavAnchor {
+
+		&:after {
+			background-color: @unnamedRed03;
+		}
+
+	}
+}
+.sapMWizardProgressNavStep:hover .sapMWizardProgressNavAnchorCircle {
+	background-color: @unnamedRed08;
+}
+
+.sapMWizardProgressNavStep::after{
+	border-bottom-color: @unnamedRed03;
+}
+.sapMWizardProgressNavStep[data-sap-ui-wpn-step-active="true"]::after{
+	border-bottom-color:@unnamedGrey28;
+}
+
+.sapMWizardNextButton {
+
+	span.sapMBtnInner.sapMBtnEmphasized {
+		color: @coloredButtonTextColor;
+		background: @coloredButtonBackgroundColor;
+		border: 0;
+		text-shadow: none;
+	}
+
+	&:hover > .sapMBtnHoverable.sapMBtnInner.sapMBtnEmphasized {
+		color: @coloredButtonHoverTextColor;
+		background: @coloredButtonHoverBackgroundColor;
+	}
+}
+
+//Indicator specific
+.testReport {
+
+	.sapMBtnInner {
+		color: @coloredButtonTextColor;
+		background: @coloredButtonBackgroundColor;
+		border: 0;
+	}
+
+	&:hover > .sapMBtnHoverable {
+		color: @coloredButtonHoverTextColor;
+		background: @coloredButtonHoverBackgroundColor;
+	}
+}
+
+
+.sapMSegBBtn.sapMSegBBtnFocusable.sapMSegBBtnSel,
+html.sap-desktop .sapMSegBBtn.sapMSegBBtnFocusable.sapMSegBBtnSel:hover{
+	background-color: @segmentedButtonHoverBackgroundColor;
+	border-color: @segmentedButtonHoverBorderColor;
+}
+
+
+/*Belize theme changes*/
+.sapMWizardProgressNavStep[data-sap-ui-wpn-step-active="true"] ~ .sapMWizardProgressNavStep .sapMWizardProgressNavAnchorCircle {
+    color: @unnamedGrey01;
+    background: @unnamedGrey22;
+    border-color: @unnamedGrey28;
+}
+.sapMWizardProgressNavStep[data-sap-ui-wpn-step-current="true"] .sapMWizardProgressNavAnchor::after{
+	bottom:-1rem;
+}
+/* upgrade to version 1.71 */
+.sapUiSizeCompact .sapMSegBBtn:first-child {
+    border-top-left-radius: 0.2rem;
+    border-bottom-left-radius: 0.2rem;
+}
+.sapUiSizeCompact .sapMSegBBtn:last-child {
+    border-top-right-radius: 0.2rem;
+    border-bottom-right-radius: 0.2rem;
+}
+.sapMSegBBtn.sapMSegBBtnSel .sapMSegBBtnInner{
+	background-color: @segmentedButtonHoverBackgroundColor;
+	border-color: @segmentedButtonHoverBorderColor;
+}
+.sapUiSizeCompact .sapMSegB .sapMSegBBtn {
+	padding: 0;
+}

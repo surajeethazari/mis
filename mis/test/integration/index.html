@@ -1,0 +1,50 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<meta charset="UTF-8">
+
+	<script id="sap-ui-bootstrap"
+		src="/resources/sap-ui-core.js"
+		data-sap-ui-libs="sap.m"
+		data-sap-ui-theme="mis_equinor"
+		data-sap-ui-xx-bindingSyntax="complex"
+		data-sap-ui-theme-roots='{
+			"mis_equinor": {
+				"": "../../themes/mis_equinor/UI5",
+				"mis.common.controls": "../../"
+			}
+		}'
+		data-sap-ui-resourceroots='{
+			"mis": "../../",
+			"mis.common.controls": "../../mis/common/controls",
+			"misTest": "/webapp/test/integration"
+		}'>
+	</script>
+	<script src="opatests.js"></script>
+	<style>
+		* {
+			box-sizing: border-box;
+		}
+
+		html, body {
+			padding: 0;
+			margin: 0;
+			width: 100%;
+			height: 100%;
+		}
+	</style>
+</head>
+
+<body class="sapUiBody">
+	<div id="content" style="position: absolute; width: 100%; height: 50vh;">
+		<h1 id="qunit-header">Opa tests for MIS</h1>
+		<h2 id="qunit-banner"></h2>
+		<h2 id="qunit-userAgent"></h2>
+		<ol id="qunit-tests"></ol>
+	</div>
+	<!-- <iframe id="OpaFrame" src="" style="position: absolute; width: 100%; height: 50vh; top: 50vh;"></iframe> -->
+</body>
+
+</html>

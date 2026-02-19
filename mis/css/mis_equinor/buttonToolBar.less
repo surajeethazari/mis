@@ -1,0 +1,218 @@
+/* the button bar is in a scroll container but should not scroll together with the other content
+ */
+.rightSideButtonToolbarOuterContainer {
+	position: absolute;
+	right: 0.5rem;
+	top: 7.2rem;
+	z-index: 1;
+}
+.rightSideButtonToolbarInnerContainer {
+	position: absolute;
+	right: 5px;
+
+	&> .sapMFlexItem {
+		min-width: 42px;
+	}
+
+	.sapMBtn {
+		margin-top: 0.3rem;
+	}
+}
+
+html.sap-desktop,
+html.sap-tablet { //Used to make the following rules more specific than the standard rules
+
+	.relatedObjectButton {
+
+		.sapMBtnContent {
+			line-height: 0.70rem;
+			font-size: 0.7rem;
+			margin-left: -4px;
+			color: @mediumGrey;
+			overflow: visible;
+		}
+
+		.sapMBtnTransparent {
+			> .sapMBtnIcon {
+				color: @mediumGrey !important;
+			}
+		}
+
+		.sapMBtnAccept {
+			background-color: transparent;
+			border-color: transparent;
+			color: #4BB87C;
+			.sapMBtnIcon{
+				color: #39e586 !important;
+			}
+			.sapMBtnContent{
+				color: #39e586 !important;
+			}
+		}
+	}
+
+	.relatedObjectButton:hover {
+		.sapMBtnContent {
+			color: @unnamedGrey07;
+		}
+		.sapMBtnIcon {
+			color: @unnamedGrey07;
+		}
+		.sapMBtnTransparent {
+			&.sapMBtnHoverable {
+				background-color: transparent !important;
+			}
+		}
+		.sapMBtnAccept {
+			&.sapMBtnHoverable {
+				color: #39e586 !important;
+			}
+			background-color: transparent !important;
+			border-color: transparent !important;
+			color: #39e586 !important;
+			bdi{
+				color: #39e586 !important;
+			}
+		}
+	}
+
+	.relatedObjectButton:not(.sapMBtnDisabled) > .sapMBtnActive {
+		.sapMBtnContent {
+			color: @unnamedGrey07;
+		}
+		.sapMBtnIcon {
+			color: @unnamedGrey07;
+		}
+		&.sapMBtnTransparent {
+			background-color: transparent;
+		}
+	}
+
+
+	.relatedObjectMeetingButton {
+
+		.sapMBtnText {
+			padding-right: 0px;
+		}
+
+		.sapMBtnContent {
+			line-height: 0.70rem;
+			font-size: 0.7rem;
+			margin-left: -9px;
+			color: @mediumGrey;
+		}
+
+		.sapMBtnTransparent {
+			> .sapMBtnIcon {
+				color: @mediumGrey;
+			}
+		}
+	}
+
+	.relatedObjectMeetingButton:hover {
+		.sapMBtnContent {
+			color: @unnamedGrey07;
+		}
+		.sapMBtnIcon {
+			color: @unnamedGrey07;
+		}
+		.sapMBtnTransparent {
+			&.sapMBtnHoverable {
+				background-color: transparent;
+			}
+		}
+	}
+
+	/*
+		styling for the toggleButton on the meething popover.
+	 */
+	.relatedObjectMeetingPopoverToogleButton {
+
+		height: 2.1rem;
+		margin-top: 0.5rem;
+		padding-top: 0;
+		margin-bottom: 0.2rem;
+
+		.sapMBtnInner {
+			border: 0;
+			height: 1.9rem;
+			outline: none !important;
+		}
+
+		.sapMBtnText {
+			padding-right: 0px;
+		}
+
+		.sapMBtnContent {
+			line-height: 0.70rem;
+			font-size: 0.7rem;
+			margin-left: -12px;
+			color: @mediumGrey;
+			margin-top: 2px;
+			padding-top: 5px;
+		}
+
+		.sapMBtnInner .sapMBtnIcon {
+			top: 2px;
+			margin-left: 0.3rem;
+		}
+
+
+		.sapMBtnTransparent {
+			> .sapMBtnIcon {
+				color: @mediumGrey;
+			}
+		}
+
+		.sapMBtnActive {
+			> .sapMBtnIcon {
+				color: white;
+			}
+
+			> .sapMBtnContent {
+				color: white;
+			}
+		}
+
+		.sapMToggleBtnPressed {
+			> .sapMBtnIcon {
+				color: white;
+			}
+
+			> .sapMBtnContent {
+				color: white;
+			}
+		}
+	}
+
+	.relatedObjectMeetingPopoverToogleButton:hover {
+		.sapMBtnContent {
+			color: @unnamedGrey07;
+		}
+		.sapMBtnIcon {
+			color: @unnamedGrey07;
+		}
+
+		.sapMBtnTransparent {
+			&.sapMBtnHoverable {
+				background-color: transparent;
+			}
+		}
+
+		.sapMToggleBtnPressed.sapMBtnTransparent {
+			&.sapMBtnHoverable {
+				background-color: @unnamedBlue01;
+			}
+		}
+
+		.sapMToggleBtnPressed {
+			> .sapMBtnIcon {
+				color: white;
+			}
+
+			> .sapMBtnContent {
+				color: white;
+			}
+		}
+	}
+}

@@ -1,0 +1,157 @@
+.sapMDialog {
+	background-color: white;
+}
+
+// Global Error Dialog (for example when the service fails to load) should be above Shell BusyIndicator
+.sapMDialog.sapMMessageBoxError.sapMDialogOpen {
+	z-index: 10000 !important;
+}
+
+
+/* Footer */
+html.sap-desktop,
+html.sap-tablet{
+	.sapMIBar.sapMFooter-CTX.sapContrast{
+		background-color: white;
+		padding-right: 0.2rem;
+	}
+
+	.sapMIBar.sapMFooter-CTX, .sapMIBar.sapMFooter-CTX.sapContrast{
+		border-top: 1px solid @unnamedRed03;
+	}
+}
+
+/* Footer buttons */
+.sapMFooter-CTX, .sapMIBar-CTX.sapMFooter-CTX.sapContrast{
+	span.sapMBtnInner,
+	label.sapMSltLabel {
+		color: @coloredButtonTextColor;
+		background-color: @coloredButtonBackgroundColor;
+	}
+
+	.sapMBtnDisabled {
+		span.sapMBtnInner,
+		label.sapMSltLabel {
+			background-color: @unnamedGrey09;
+			color: black;
+		}
+	}
+
+	.sapMBtn:hover > .sapMBtnHoverable.sapMBtnActive, .sapMBtn:hover > .sapMBtnHoverable:not(.sapMBtnActive) {
+		color: @coloredButtonHoverTextColor;
+		background-color: @coloredButtonHoverBackgroundColor;
+		text-shadow: none;
+		border-color: transparent;
+	}
+}
+
+.sapMFooter-CTX.sapContrast span.sapMBtnInner,
+.sapMIBar-CTX.sapMFooter-CTX.sapContrast .sapMBtnInner > .sapMBtnIcon,
+.sapMIBar-CTX.sapMFooter-CTX.sapContrast .sapMBtnContent > .sapMBtnIcon,
+.sapContrast .sapMBtnInner, .sapMBtnInner.sapContrast{
+	text-shadow: none;
+	border-color: transparent;
+}
+
+/*Belize theme changes*/
+.sapMDialog{
+	border: solid 1px @unnamedGrey15;
+}
+.sapMIBar-CTX .sapMTitle{
+	text-shadow: none;
+}
+
+.sapMDialog > header.sapMDialogTitle .sapMTitle {
+	color: @unnamedGrey16;
+}
+
+//Message dialogs
+.sapMMessageDialog > .sapMBar {
+	box-shadow: inset 0 -0.0625rem @unnamedGrey16; //Line beneath header
+}
+
+html.sap-desktop .sapMFooter-CTX.sapContrast,
+html.sap-tablet .sapMFooter-CTX.sapContrast{
+	.sapMBtnInner.sapMBtnAccept{
+		border-color:@unnamedGreen02;
+		background-color:@unnamedGreen02;
+		color: @coloredButtonTextColor;
+	}
+	.sapMBtnInner.sapMBtnReject{
+		color: @coloredButtonTextColor;
+		background: @unnamedRed05;
+		border-color:@unnamedRed05;
+	}
+}
+.sapMIBar-CTX.sapContrast .sapMBtn:hover > .sapMBtnHoverable{
+
+	&.sapMBtnReject:not(.sapMBtnActive){
+		background-color: @unnamedRed06;
+		border-color: @unnamedRed06;
+		color: @coloredButtonHoverTextColor;
+	}
+
+	&.sapMBtnAccept:not(.sapMBtnActive){
+		background-color: @unnamedGreen01;
+		border-color: @unnamedGreen01;
+		color: @coloredButtonHoverTextColor;
+	}
+}
+
+.misDialogButton {
+	.sapMBtnInner {
+		color: @coloredButtonTextColor;
+		background: @coloredButtonBackgroundColor;
+		text-shadow: none;
+		border-color: transparent;
+		border-radius: 0rem;
+	}
+
+	&:hover > .sapMBtnHoverable.sapMBtnActive, &:hover > .sapMBtnHoverable:not(.sapMBtnActive) {
+		color: @coloredButtonHoverTextColor;
+		background: @coloredButtonHoverBackgroundColor;
+		text-shadow: none;
+	}
+}
+
+.misDialogLightButton {
+	.sapMBtnInner {
+		color: black;
+		background: @coloredButtonTextColor;
+		text-shadow: none;
+		border-color: @coloredButtonBackgroundColor;
+		border-radius: 0.2rem;
+	}
+
+	&:hover > .sapMBtnHoverable.sapMBtnActive, &:hover > .sapMBtnHoverable:not(.sapMBtnActive) {
+		color: @coloredButtonHoverTextColor;
+		background: @coloredButtonHoverBackgroundColor;
+		text-shadow: none;
+	}
+}
+
+.sapMDialog .sapMDialogTitleGroup {
+    height: 2.75rem;
+    left: 0;
+    position: absolute !important;
+    right: 0;
+    top: 0;
+}
+.sapMDialog.sapMMessageDialog.sapMMessageBoxError .sapMDialogTitleGroup>.sapMBar {
+    box-shadow: inset 0 -0.125rem #b00;
+}
+.misRiskDefaultsDialog {
+	.sapMLabel.misHeading {
+		font-weight: bold;
+	}
+}
+
+
+/*Upgrade to V1.60.13*/
+.sapMDialogInformation>header.sapMDialogTitle .sapMDialogIcon.sapUiIcon{
+	display:none;
+}
+.sapMDialogInformation>header:last-of-type .sapMIBar.sapMIBar{
+	box-shadow:inset 0 -0.125rem @unnamedGrey17;
+}
+

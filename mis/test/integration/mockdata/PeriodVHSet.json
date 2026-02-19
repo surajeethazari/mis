@@ -1,0 +1,219 @@
+{
+    "d": {
+        "results": [
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='A2A',PeriodID='201606')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='A2A',PeriodID='201606')",
+                    "type": "/NEWMIS/MAIN_SRV.Period"
+                },
+                "MISSolutionID": "A2A",
+				"StartDate": "/Date(1464739200000)/",
+                "PeriodID": "201606",
+                "PeriodName": "06 2016",
+                "PeriodIsDefault": false
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='A2A',PeriodID='201607')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='A2A',PeriodID='201607')",
+                    "type": "/NEWMIS/MAIN_SRV.Period"
+                },
+                "MISSolutionID": "A2A",
+				"StartDate": "/Date(1467331200000)/",
+                "PeriodID": "201607",
+                "PeriodName": "07 2016",
+                "PeriodIsDefault": false
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='A2A',PeriodID='CURRENT')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='A2A',PeriodID='CURRENT')",
+                    "type": "/NEWMIS/MAIN_SRV.Period"
+                },
+                "MISSolutionID": "A2A",
+				"StartDate": "/Date(1470009600000)/",
+                "PeriodID": "CURRENT",
+                "PeriodName": "08 2016 (Current)",
+                "PeriodIsDefault": true
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='A2A',PeriodID='FUTURE')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='A2A',PeriodID='FUTURE')",
+                    "type": "/NEWMIS/MAIN_SRV.Period"
+                },
+                "MISSolutionID": "A2A",
+				"StartDate": "/Date(1472688000000)/",
+                "PeriodID": "FUTURE",
+                "PeriodName": "Future",
+                "PeriodIsDefault": false
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='WR',PeriodID='201622')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='WR',PeriodID='201622')",
+                    "type": "/NEWMIS/MAIN_SRV.Period"
+                },
+                "MISSolutionID": "WR",
+                "PeriodID": "201622",
+                "PeriodName": "22 2016",
+                "PeriodIsDefault": false
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='WR',PeriodID='201623')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='WR',PeriodID='201623')",
+                    "type": "/NEWMIS/MAIN_SRV.Period"
+                },
+                "MISSolutionID": "WR",
+                "PeriodID": "201623",
+                "PeriodName": "23 2016",
+                "PeriodIsDefault": false
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='WR',PeriodID='201624')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='WR',PeriodID='201624')",
+                    "type": "/NEWMIS/MAIN_SRV.Period"
+                },
+                "MISSolutionID": "WR",
+                "PeriodID": "201624",
+                "PeriodName": "24 2016",
+                "PeriodIsDefault": false
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='WR',PeriodID='201625')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='WR',PeriodID='201625')",
+                    "type": "/NEWMIS/MAIN_SRV.Period"
+                },
+                "MISSolutionID": "WR",
+                "PeriodID": "201625",
+                "PeriodName": "25 2016",
+                "PeriodIsDefault": false
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='WR',PeriodID='201626')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='WR',PeriodID='201626')",
+                    "type": "/NEWMIS/MAIN_SRV.Period"
+                },
+                "MISSolutionID": "WR",
+                "PeriodID": "201626",
+                "PeriodName": "26 2016",
+                "PeriodIsDefault": false
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='WR',PeriodID='201627')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='WR',PeriodID='201627')",
+                    "type": "/NEWMIS/MAIN_SRV.Period"
+                },
+                "MISSolutionID": "WR",
+                "PeriodID": "201627",
+                "PeriodName": "27 2016",
+                "PeriodIsDefault": false
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='WR',PeriodID='201628')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='WR',PeriodID='201628')",
+                    "type": "/NEWMIS/MAIN_SRV.Period"
+                },
+                "MISSolutionID": "WR",
+                "PeriodID": "201628",
+                "PeriodName": "28 2016",
+                "PeriodIsDefault": false
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='WR',PeriodID='201629')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='WR',PeriodID='201629')",
+                    "type": "/NEWMIS/MAIN_SRV.Period"
+                },
+                "MISSolutionID": "WR",
+                "PeriodID": "201629",
+                "PeriodName": "29 2016",
+                "PeriodIsDefault": false
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='WR',PeriodID='201630')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='WR',PeriodID='201630')",
+                    "type": "/NEWMIS/MAIN_SRV.Period"
+                },
+                "MISSolutionID": "WR",
+                "PeriodID": "201630",
+                "PeriodName": "30 2016",
+                "PeriodIsDefault": false
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='WR',PeriodID='201631')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='WR',PeriodID='201631')",
+                    "type": "/NEWMIS/MAIN_SRV.Period"
+                },
+                "MISSolutionID": "WR",
+                "PeriodID": "CURRENT",
+                "PeriodName": "31 2016 (Current)",
+                "PeriodIsDefault": true
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='WR',PeriodID='FUTURE')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='WR',PeriodID='FUTURE')",
+                    "type": "/NEWMIS/MAIN_SRV.Period"
+                },
+                "MISSolutionID": "WR",
+                "PeriodID": "FUTURE",
+                "PeriodName": "Future",
+                "PeriodIsDefault": false
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='PR',PeriodID='201606')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='PR',PeriodID='201606')",
+                    "type": "/NEWMIS/MAIN_SRV.Period"
+                },
+                "MISSolutionID": "PR",
+                "PeriodID": "201606",
+                "PeriodName": "06 2016",
+                "PeriodIsDefault": false
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='PR',PeriodID='201607')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='PR',PeriodID='201607')",
+                    "type": "/NEWMIS/MAIN_SRV.Period"
+                },
+                "MISSolutionID": "PR",
+                "PeriodID": "201607",
+                "PeriodName": "07 2016",
+                "PeriodIsDefault": false
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='PR',PeriodID='CURRENT')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='PR',PeriodID='CURRENT')",
+                    "type": "/NEWMIS/MAIN_SRV.Period"
+                },
+                "MISSolutionID": "PR",
+                "PeriodID": "CURRENT",
+                "PeriodName": "08 2016 (Current)",
+                "PeriodIsDefault": true
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='PR',PeriodID='FUTURE')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/VHPeriod(MISSolutionID='PR',PeriodID='FUTURE')",
+                    "type": "/NEWMIS/MAIN_SRV.Period"
+                },
+                "MISSolutionID": "PR",
+                "PeriodID": "FUTURE",
+                "PeriodName": "Future",
+                "PeriodIsDefault": false
+            }
+        ]
+    }
+}

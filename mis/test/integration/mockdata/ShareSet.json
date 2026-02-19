@@ -1,0 +1,24 @@
+{
+  "d": {
+    "results": [
+      {
+        "CanEdit": true,
+        "ID": "0050568d-0827-1ed9-b7d6-42ee8eaf8149",
+        "OrgID": "50000590",
+        "OrgName": "Exploration",
+        "Perspective": "Finance",
+        "PerspectiveID": "6",
+        "SharedAt": "/Date(1556877619000)/",
+        "SharedBy": "890883",
+        "SharedByAvailable": true,
+        "SharedByFirstName": "Jens",
+        "SharedByLastName": "Himmelrath",
+        "__metadata": {
+          "id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ShareSet(guid'0050568d-0827-1ed9-b7d6-42ee8eaf8149')",
+          "type": "NEWMIS_MAIN_SRV.Share",
+          "uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ShareSet(guid'0050568d-0827-1ed9-b7d6-42ee8eaf8149')"
+        }
+      }
+    ]
+  }
+}

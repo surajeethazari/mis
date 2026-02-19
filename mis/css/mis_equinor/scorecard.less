@@ -1,0 +1,459 @@
+.scorecard-ambitionStatement {
+	color: black;
+	font-size: 16pt;
+	margin-top: 0.5rem;
+	margin-bottom: 0;
+}
+
+.scorecard-principleObjectives .sapMPanelHdr {
+	line-height: 1.5rem;
+	height: 1.5rem;
+	font-size: 0.9rem;
+}
+
+.scorecard-principleObjectives {
+
+	margin-top: 1rem;
+	background: white !important;
+
+	.sapMPanelWrappingDiv {
+		border-bottom: 0;
+	}
+
+	.sapMPanel .sapMPanelHdr {
+		margin-left: 1.4rem;
+		//text-transform: uppercase;
+		font-size: 13pt;
+		color: @unnamedGrey07;
+	}
+
+	.sapMPanelExpandableIcon {
+		border-radius: 50%;
+		color: @unnamedRed03;
+		width: 1.3rem;
+		height: 1.3rem;
+		line-height: 1.3rem;
+		font-size: 0.8rem;
+		margin:0px;
+	}
+	.sapMPanelExpandableIcon:focus::after {
+		border: 0;
+	}
+	.misPanelContent {
+		padding-top: 0;
+		padding-bottom: 0;
+		padding-left: 1.3rem;
+		padding-right: 0rem;
+
+		.sapMPanelContent {
+			padding-top: 0;			
+		}
+
+		.scorecard-entries {
+			>ul {
+				border-top: 1px solid @unnamedGrey21;
+				padding-top: 0.5rem;
+			}
+
+			padding-right: 2.5rem;
+		}
+	}
+
+	.scorecard-perspectives {
+		.sapMPanel .sapMPanelHdr {
+			text-transform: none;
+			font-size: 12pt;
+		}
+		.scorecard-perspectives .sapMPanelContent {
+			padding-left: 1.5rem;
+			padding-bottom: 1rem;
+		}
+		.sapMPanelExpandableIcon {
+			border-radius: 50%;
+			width: 1rem;
+			height: 1rem;
+			line-height: 1rem;
+			font-size: 0.6rem;
+		}
+		li {
+			margin-bottom: 0.5rem;
+		}
+
+		//Emphasized feature
+		li {
+			position: relative;
+		}
+		.emphasized {
+			border-left: 5px solid @unnamedRed09;
+		    height: 100%;
+		    left: -14px;
+		    position: absolute;
+		}
+	}
+
+	.scorecard-generalStrategicObjects,
+	.scorecard-generalRisks,
+	.scorecard-generalActions,
+	.scorecard-generalIndicators{
+		width: 25%;
+	}
+	
+
+	.scorecard-columnHeaders {
+		padding-left: 1.4rem;
+		padding-right: 0rem;
+		padding-top: 0.8rem;
+		padding-bottom: 0.7rem;
+		span.sapMLabel {
+			color: @mediumGrey;
+			border-left: 1px solid @unnamedGrey29;
+			padding-left: 0.4rem;
+			text-transform: uppercase;
+			padding-top: 0;
+			font-size: 0.85rem;
+		}
+	}
+}
+html[data-sap-ui-animation='on'] .scorecard-principleObjectives .sapMPanelExpandableIcon {
+	transition: background-color 0s linear; //No animation for background color
+}
+.scorecard-entries {
+	margin-top: 0.5rem;
+	margin-bottom: 0.25rem;
+
+	.misOverviewInvisibleToolbar.sapMTB.sapMTBHeader-CTX {
+		height: 0rem;
+		border-width: 0;
+		overflow: visible;
+		top: 0.75rem;
+		position: relative;
+		right: -2.25rem;
+
+		.sapMBtnInner {
+			padding-left: 0;
+			padding-right: 0;
+		}
+	}
+
+	ul {
+		min-height: 40px;
+	}
+
+	li {
+		margin-bottom: 0.7rem;
+	}
+
+	.sapUiIcon {
+		vertical-align: bottom;
+	}
+}
+
+.overview-header {
+	border-bottom: 5px solid @unnamedRed03;
+}
+.overview-title {
+	color: @unnamedGrey07;
+	font-size: 17pt;
+}
+
+.favoriteIndicator {
+	margin-top: 0.4rem;
+	margin-left: 0.3rem;
+	font-size: 0.9rem;
+}
+.favoriteIndicator[data-is-favorite="false"] {
+	color: @unnamedGrey08;
+}
+.favoriteIndicator[data-is-favorite="true"] {
+	color: @unnamedRed03;
+}
+
+.favoriteRelatedAction {
+	margin-top: 0.4rem;
+	margin-left: 0.3rem;
+	font-size: 0.9rem;
+}
+.favoriteRelatedAction[data-is-favorite="false"] {
+	color: @unnamedGrey08;
+}
+.favoriteRelatedAction[data-is-favorite="true"] {
+	color: @unnamedRed03;
+}
+
+.misLockedMessage {
+	margin-left: 4px;
+}
+
+.sapUiTheme-mis_equinor .misOverviewReorderDialog.sapMDialog {
+	min-width: 50rem;
+
+	.misOverviewStateIcon {
+		margin-top: -1px;
+	}
+}
+
+.misOverViewQuickAddMenu {
+	border-radius: 0;
+
+	.sapUiMnuItm.sapUiMnuItmHov:active {
+		background-color: @unnamedRed03;
+	}
+}
+
+.misOverview {
+
+	.misPanel {
+		> .misPanelButton {
+			color: #FF033D; // TODO: Use constant when available
+			width: 1.5rem;
+			height: 1.75rem;
+			line-height: 1.75rem;
+			font-size: 0.8rem;
+		}
+
+		> .misPanelTitle {
+			color: #323334; // TODO: Use constant when available
+			font-size: 13pt;
+			left: 1.5rem;
+		}
+
+		> .misPanelContent {
+			margin-left: 1rem;
+		}
+	}
+
+	.sapMIBar.sapMTB.misOverviewMainToolbar {
+		border-width: 0;
+		background-color: transparent;
+		height: 1.25rem;
+		position: absolute;
+		right: 0;
+		overflow: visible;
+		top: 3px;
+
+		.misOverviewReorderCheckbox {
+			user-select: none;
+		}
+
+		.misOverViewQuickAddMenuButton > .sapMBtn {
+			margin: 0;
+
+			&:not(.sapMBtnDisabled) > .sapMBtnInner {
+				padding-left: 0;
+				// Remove down-arrow from menubutton
+				padding-right: 0;
+				min-width: 0;
+				&::after {
+					display: none;
+				}
+
+				.sapMBtnIcon {
+					margin: 0 0.25rem;
+				}
+
+				&:not(.sapMToggleBtnPressed):not(.sapMBtnEmphasized):not(.sapMBtnAccept):not(.sapMBtnReject):not(.sapMBtnGhost) {
+					padding: 0;
+					border: 1px solid transparent;
+					background-color: transparent;
+
+					.sapMBtnIcon {
+						color: black;
+					}
+
+					&:hover {
+						border: 1px solid @energeticRed;
+						background-color: @energeticRed;
+
+						.sapMBtnIcon {
+							color: white;
+						}
+					}
+
+					// Clicked
+					&.sapMBtnActive {
+						border: 1px solid @unnamedRed04;
+						background-color: @unnamedRed04;
+
+						.sapMBtnIcon {
+							color: white !important;
+						}
+					}
+				}
+			}
+		}
+		.misOverViewQuickAddMenuButton.misMenuButtonOpenMenu > .sapMBtn:not(.sapMBtnDisabled) > .sapMBtnInner:not(.sapMToggleBtnPressed):not(.sapMBtnEmphasized):not(.sapMBtnAccept):not(.sapMBtnReject):not(.sapMBtnGhost) {
+			border: 1px solid @energeticRed;
+			background-color: @energeticRed;
+
+			.sapMBtnIcon {
+				color: white;
+			}
+		}
+
+
+		html[data-sap-ui-browser="ie11"] .misOverviewToggleButton {
+			/* IE Fix */
+			&:hover .sapMBtnInner,
+			&:hover .sapMBtnInner:hover {
+				border: 1px solid @energeticRed;
+				background-color: @energeticRed10 !important;
+				.sapMBtnIcon {
+					color: @unnamedGrey08;
+				}
+
+				&.sapMBtnActive {
+					border: 1px solid @heritageRed;
+					background-color: @unnamedRed01 !important;
+
+					.sapMBtnIcon {
+						color: white !important;
+					}
+				}
+
+				&.sapMToggleBtnPressed {
+					border: 1px solid @heritageRed;
+					background-color: @unnamedRed01 !important;
+
+					.sapMBtnIcon {
+						color: white;
+					}
+
+					&.sapMBtnActive {
+						border: 1px solid @energeticRed;
+						background-color: @energeticRed10 !important;
+
+						.sapMBtnIcon {
+							color: @unnamedGrey08 !important;
+						}
+					}
+				}
+			}
+		}
+
+		.misOverviewToggleButton {
+
+			.sapMBtnInner {
+				padding: 0;
+
+				// Not toggled
+				&:not(.sapMToggleBtnPressed):not(.sapMBtnEmphasized):not(.sapMBtnAccept):not(.sapMBtnReject):not(.sapMBtnGhost) {
+					padding: 0;
+					border: 1px solid @energeticRed;
+					background-color: white;
+
+					.sapMBtnIcon {
+						color: @unnamedGrey08;
+					}
+
+					&:hover {
+						border: 1px solid @energeticRed;
+						background-color: @energeticRed10 !important;
+
+						.sapMBtnIcon {
+							color: @unnamedGrey08;
+						}
+					}
+
+					// Clicked
+					&.sapMBtnActive {
+						border: 1px solid @heritageRed;
+						background-color: @unnamedRed01 !important;
+
+						.sapMBtnIcon {
+							color: white !important;
+						}
+					}
+				}
+
+				// Toggled
+				&.sapMToggleBtnPressed {
+					padding: 0;
+					background-color: @energeticRed;
+					border-color: @heritageRed;
+
+					.sapMBtnIcon {
+						color: white;
+					}
+
+					&:hover {
+						border: 1px solid @heritageRed;
+						background-color: @unnamedRed01;
+
+						.sapMBtnIcon {
+							color: white;
+						}
+					}
+
+					// Clicked
+					&.sapMBtnActive {
+						border: 1px solid @energeticRed;
+						background-color: @energeticRed10;
+
+						.sapMBtnIcon {
+							color: @unnamedGrey08 !important;
+						}
+					}
+				}
+			}
+		}
+	}
+
+
+}
+
+.sapUiTheme-mis_equinor .sapMLIB:not(.sapMLIBActive) .misOverviewReorderButton {
+
+	/* IE Fix */
+	&:hover .sapMBtnInner {
+		color: @energeticRed !important;
+
+		.sapMBtnIcon {
+			color: @energeticRed !important;
+			background-color: transparent !important;
+		}
+	}
+
+	.sapMBtnInner {
+		color: @unnamedGrey08;
+		padding: 0;
+		border: 1px solid transparent;
+		background-color: transparent !important;
+
+		.sapMBtnIcon {
+			color: black;
+		}
+
+		&:hover {
+			color: @energeticRed;
+			border: 1px solid transparent !important;
+			background-color: transparent !important;
+
+			.sapMBtnIcon {
+				color: @energeticRed !important;
+				background-color: transparent !important;
+			}
+		}
+
+		// Clicked
+		&.sapMBtnActive:not(.sapMBtnDisabled) {
+			border: 1px solid transparent;
+			background-color: transparent;
+
+			.sapMBtnIcon {
+				color: @energeticRed !important;
+			}
+		}
+	}
+}
+
+
+.misReorderVisibleIcon {
+	/* Workaround for IE so it keeps the wisth of 3rem for the table column this is located in */
+	margin: 0 1rem;
+}
+
+
+
+.misIndicatorCallout .sapUiRespGridSpanInvisible {
+	display: none;
+}

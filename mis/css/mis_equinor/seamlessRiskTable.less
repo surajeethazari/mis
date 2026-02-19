@@ -1,0 +1,131 @@
+
+
+// Icon Focus Outline Fix
+html:not([data-sap-ui-browser^="ie"]):not([data-sap-ui-browser^="ed"]) .misRiskPublishTable .sapUiIcon:focus,
+html .misRiskPublishTable .sapUiIcon:focus {
+	outline: none;
+}
+
+.misRiskPublishTable {
+	padding-top: 1rem;
+
+	.misRefreshButton {
+		margin-left: -0.25rem;
+	}
+
+	.sapMListTblCell {
+		padding: 0;
+	}
+
+	.misRiskPublishRisk > td {
+		border-top: 1px solid @unnamedGrey12;
+	}
+
+	.misCollapsed .misRiskPublishAction{
+		display: none;
+	}
+
+	.misPublishedRiskLink.misLink.sapMLnk {
+		color: @unnamedBlue05;
+	}
+
+	.misRiskPublishAction,
+	.misRiskPublishRisk {
+		&:focus {
+			outline: 0px solid transparent;
+		}
+	}
+
+	.misRiskPublishAction .sapMSwtCont {
+		.sapMSwt {
+			height: 1.25rem;
+			width: 4.5rem;
+			.sapMSwtHandle {
+				height: 0.9rem;
+				width: 0.9rem;
+				left: 3.9rem;
+			}
+			.sapMSwtTextOn,
+			.sapMSwtTextOff {
+				.sapMSwtLabel {
+					width: auto;
+					text-transform: none;
+					font-size: 0.6rem;
+					line-height: 1.4rem;
+				}
+			}
+			.sapMSwtTextOff{
+				left: 3.2rem;
+			}
+		}
+		.sapMSwtOn > .sapMSwtInner {
+			left: -0.6rem;
+		}
+		.sapMSwtOff > .sapMSwtInner {
+			left: -3.6rem;
+		}
+	}
+
+	.misPublishedRiskDeleteButton:not(.sapMBtnDisabled) {
+		.sapMBtnInner:not(.sapMToggleBtnPressed):not(.sapMBtnEmphasized):not(.sapMBtnAccept):not(.sapMBtnReject){
+			border: 0;
+			width: 1rem;
+			padding: 0;
+			background-color: @deleteIconColorbackground !important;
+			&:not(.sapMBtnActive) > .sapMBtnIcon {
+				color: @deleteIconColor;
+			}
+			&:hover > .sapMBtnIcon {
+				color: @deleteIconColorHover;
+			}
+			&.sapMBtnActive > .sapMBtnIcon {
+				color: @deleteIconColorActive;
+				border: 0;
+			}
+		}
+	}
+
+	thead > tr {
+		.sortAsc::after,
+		.sortDsc::after {
+			color: @unnamedGrey08;
+			font-family: SAP-Icons;
+			font-size: 0.75rem;
+			padding-left: 0.375rem;
+		}
+		.sortAsc::after{
+			content: "\e1fd";
+		}
+		.sortDsc::after{
+			content: "\e1fc";
+		}
+	}
+
+}
+
+html:not(.sap-tablet ) .misRiskPublishTable {
+
+	.sapMIBar.sapMListHdr.sapMListHdrTBar.sapMTB {
+		height: 2rem;
+	}
+
+	.sapMCb {
+		height: 1rem;
+		top: -0.5rem;
+	}
+
+	.misRiskPublishRisk {
+		height: 2rem;
+	}
+
+
+	.misExpanded .misRiskPublishAction {
+	}
+}
+
+html.sap-tablet .misRiskPublishTable {
+	.sapMListTblHeader > th:nth-child(4),
+	.misRiskPublishRisk > td:nth-child(4) {
+		padding-left: 1rem;
+	}
+}

@@ -1,0 +1,292 @@
+{
+	"d" : {
+		"results" : [{
+				"__metadata" : {
+					"id" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905BE59',SharedOrgID='50000006',PeriodID='CURRENT')",
+					"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905BE59',SharedOrgID='50000006',PeriodID='CURRENT')",
+					"type" : "/NEWMIS/MAIN_SRV.Meeting"
+				},
+				"ChangeProperties" : {
+					"__metadata" : {
+						"type" : "/NEWMIS/MAIN_SRV.ChangeProperties"
+					},
+					"CanEdit" : true,
+					"CanChangeStartDate" : false,
+					"CanChangeEndDate" : true,
+					"CanDelete" : false,
+					"AuthEdit" : true
+				},
+				"UpdateFlag" : false,
+				"OriginArea" : "",
+				"MISSolutionID" : "A2A",
+				"ID" : "E41D2D78-AE40-1ED6-B0DC-2B254905BE59",
+				"SharedOrgID" : "50000006",
+				"PeriodID" : "CURRENT",
+				"Subject" : "BLABLA",
+				"Purpose" : "",
+				"StartDate" : "\/Date(1451952000000)\/",
+				"StartTime" : "PT15H06M07S",
+				"EndTime" : "PT00H00M00S",
+				"EndDate" : "\/Date(1578182400000)\/",
+				"CreatedBy" : "DAVLEKAMOVA",
+				"CreatedAt" : "\/Date(1472551981000)\/",
+				"ChangedBy" : "DAVLEKAMOVA",
+				"ChangedAt" : "\/Date(1472551981000)\/",
+				"CurrentVersion" : "X",
+				"Inactive" : "",
+				"OrgID" : "50000006",
+				"Topics" : {
+					"results" : [{
+							"__metadata" : {
+								"id" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B111')",
+								"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B111')",
+								"type" : "/NEWMIS/MAIN_SRV.MeetingTopic"
+							},
+							"PeriodID" : "CURRENT",
+							"ID" : "E41D2D78-AE40-1ED6-B0DC-2B254905B111",
+							"Sequence" : 1,
+							"MeetingID" : "E41D2D78-AE40-1ED6-B0DC-2B254905BE59",
+							"Subject" : "Topic1",
+							"Purpose" : "Pu",
+							"Duration" : 20,
+							"RelatedRiskIssues" : {
+								"__deferred" : {
+									"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B111')/RelatedRiskIssues"
+								}
+							},
+							"RelatedRisks" : {
+								"__deferred" : {
+									"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B111')/RelatedRisks"
+								}
+							},
+							"RelatedActions" : {
+								"__deferred" : {
+									"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B111')/RelatedActions"
+								}
+							},
+							"RelatedIndicators" : {
+								"__deferred" : {
+									"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B111')/RelatedIndicators"
+								}
+							},
+							"RelatedStrategicObjectives" : {
+								"__deferred" : {
+									"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B111')/RelatedStrategicObjectives"
+								}
+							},
+							"Attachments" : {
+								"__deferred" : {
+									"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B111')/Attachments"
+								}
+							},
+							"Links" : {
+								"__deferred" : {
+									"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B111')/Links"
+								}
+							},
+							"Comments" : {
+								"__deferred" : {
+									"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B111')/Comments"
+								}
+							},
+							"Responsibles" : {
+								"__deferred" : {
+									"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B111')/Responsibles"
+								}
+							},
+							"OrgUnits" : {
+								"__deferred" : {
+									"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B111')/OrgUnits"
+								}
+							}
+						}, {
+							"__metadata" : {
+								"id" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B112')",
+								"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B112')",
+								"type" : "/NEWMIS/MAIN_SRV.MeetingTopic"
+							},
+							"PeriodID" : "CURRENT",
+							"ID" : "E41D2D78-AE40-1ED6-B0DC-2B254905B112",
+							"Sequence" : 2,
+							"MeetingID" : "E41D2D78-AE40-1ED6-B0DC-2B254905BE59",
+							"Subject" : "Topic2",
+							"Purpose" : "Pu",
+							"Duration" : 30,
+							"RelatedRiskIssues" : {
+								"__deferred" : {
+									"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B112')/RelatedRiskIssues"
+								}
+							},
+							"RelatedRisks" : {
+								"__deferred" : {
+									"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B112')/RelatedRisks"
+								}
+							},
+							"RelatedActions" : {
+								"__deferred" : {
+									"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B112')/RelatedActions"
+								}
+							},
+							"RelatedIndicators" : {
+								"__deferred" : {
+									"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B112')/RelatedIndicators"
+								}
+							},
+							"RelatedStrategicObjectives" : {
+								"__deferred" : {
+									"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B112')/RelatedStrategicObjectives"
+								}
+							},
+							"Attachments" : {
+								"__deferred" : {
+									"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B112')/Attachments"
+								}
+							},
+							"Links" : {
+								"__deferred" : {
+									"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B112')/Links"
+								}
+							},
+							"Comments" : {
+								"__deferred" : {
+									"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B112')/Comments"
+								}
+							},
+							"Responsibles" : {
+								"__deferred" : {
+									"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B112')/Responsibles"
+								}
+							},
+							"OrgUnits" : {
+								"__deferred" : {
+									"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B112')/OrgUnits"
+								}
+							}
+						}, {
+							"__metadata" : {
+								"id" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B113')",
+								"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B113')",
+								"type" : "/NEWMIS/MAIN_SRV.MeetingTopic"
+							},
+							"PeriodID" : "CURRENT",
+							"ID" : "E41D2D78-AE40-1ED6-B0DC-2B254905B113",
+							"Sequence" : 3,
+							"MeetingID" : "E41D2D78-AE40-1ED6-B0DC-2B254905BE59",
+							"Subject" : "Topic3",
+							"Purpose" : "Pu",
+							"Duration" : 40,
+							"RelatedRiskIssues" : {
+								"__deferred" : {
+									"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B113')/RelatedRiskIssues"
+								}
+							},
+							"RelatedRisks" : {
+								"__deferred" : {
+									"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B113')/RelatedRisks"
+								}
+							},
+							"RelatedActions" : {
+								"__deferred" : {
+									"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B113')/RelatedActions"
+								}
+							},
+							"RelatedIndicators" : {
+								"__deferred" : {
+									"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B113')/RelatedIndicators"
+								}
+							},
+							"RelatedStrategicObjectives" : {
+								"__deferred" : {
+									"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B113')/RelatedStrategicObjectives"
+								}
+							},
+							"Attachments" : {
+								"__deferred" : {
+									"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B113')/Attachments"
+								}
+							},
+							"Links" : {
+								"__deferred" : {
+									"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B113')/Links"
+								}
+							},
+							"Comments" : {
+								"__deferred" : {
+									"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B113')/Comments"
+								}
+							},
+							"Responsibles" : {
+								"__deferred" : {
+									"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B113')/Responsibles"
+								}
+							},
+							"OrgUnits" : {
+								"__deferred" : {
+									"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingTopicSet(PeriodID='CURRENT',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905B113')/OrgUnits"
+								}
+							}
+						}
+					]
+				},
+				"Owner" : {
+					"__metadata" : {
+						"id" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/UserVHSet('DAVLEKAMOVA')",
+						"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/UserVHSet('DAVLEKAMOVA')",
+						"type" : "/NEWMIS/MAIN_SRV.UserVH"
+					},
+					"UserID" : "DAVLEKAMOVA",
+					"FirstName" : "Elmira",
+					"LastName" : "Davlekamova",
+					"Email" : "elmira.davlekamova@sap.com",
+					"OrgName" : "Statoil Cost Consciousness",
+					"ShortName" : "ElmDav"
+				},
+				"Organizers" : {
+					"results" : [{
+							"__metadata" : {
+								"id" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/UserVHSet('HIMMELRATH')",
+								"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/UserVHSet('HIMMELRATH')",
+								"type" : "/NEWMIS/MAIN_SRV.UserVH"
+							},
+							"UserID" : "HIMMELRATH",
+							"FirstName" : "Jens",
+							"LastName" : "Himmelrath",
+							"Email" : "jens.himmelrath@sap.com",
+							"OrgName" : "Statoil Cost Consciousness",
+							"ShortName" : "JenHim"
+						}, {
+							"__metadata" : {
+								"id" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/UserVHSet('WITTEM')",
+								"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/UserVHSet('WITTEM')",
+								"type" : "/NEWMIS/MAIN_SRV.UserVH"
+							},
+							"UserID" : "WITTEM",
+							"FirstName" : "Michael",
+							"LastName" : "Witte",
+							"Email" : "michael.witte@sap.com",
+							"OrgName" : "Statoil Cost Consciousness",
+							"ShortName" : "MicWit"
+						}, {
+							"__metadata" : {
+								"id" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/UserVHSet('REDMANN')",
+								"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/UserVHSet('REDMANN')",
+								"type" : "/NEWMIS/MAIN_SRV.UserVH"
+							},
+							"UserID" : "REDMANN",
+							"FirstName" : "Michael",
+							"LastName" : "Redmann",
+							"Email" : "michael.redmann@sap.com",
+							"OrgName" : "Statoil Cost Consciousness",
+							"ShortName" : "MicRed"
+						}
+					]
+				},
+				"Shares" : {
+					"__deferred" : {
+						"uri" : "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/MeetingSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-B0DC-2B254905BE59',SharedOrgID='50000006',PeriodID='CURRENT')/Shares"
+					}
+				}
+			}
+		]
+	}
+}

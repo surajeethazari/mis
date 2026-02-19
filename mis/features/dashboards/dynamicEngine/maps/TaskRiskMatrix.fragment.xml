@@ -1,0 +1,98 @@
+<core:FragmentDefinition xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:mis="mis.common.controls"
+	xmlns:l="sap.ui.layout"
+	xmlns:f="sap.ui.layout.form">
+	<mis:TRMChart showUpsideDownsideLink="true" editMode="false">
+		<mis:TRMitems>
+			<mis:RiskMapChartItem RiskID="{RiskID}" UpsideProbability="{UpsideProbability}" RiskCategoryMarker="{RiskCategoryMarker}" DownsideProbability="{DownsideProbability}" BackgroundKnowledge="{BackgroundKnowledge}" BackgroundKnowledgeID="{BackgroundKnowledgeID}" UpsideImpact="{UpsideImpact}" DownsideImpact="{DownsideImpact}" ShowOnPlotChart="{ShowOnMatrixChartFlag}" Subject="{Subject}" TrendID="{TrendID}" OffsetDownX="{path: 'ShowOnMatrixChart', formatter:'.formatterDownsideX'}" OffsetDownY="{path: 'ShowOnMatrixChart', formatter:'.formatterDownsideY'}" OffsetUpX="{path: 'ShowOnMatrixChart', formatter:'.formatterUpsideX'}" OffsetUpY="{path: 'ShowOnMatrixChart', formatter:'.formatterUpsideY'}" />
+		</mis:TRMitems>
+		<mis:bubblePopup>
+			<mis:Container class="misRiskChartPopup" width="auto" height="100%">
+				<HBox visible="{offset/active}" class="misRiskmapOffsetWarning sapUiTinyMarginBottom">
+					<core:Icon src="sap-icon://chart-axis" />
+					<Text text="{i18n>riskMapChartBubbleHasOffset}" class="sapUiTinyMarginBegin" />
+				</HBox>
+				<core:Icon width="1em" src="{path: 'trendID', formatter: '.riskTrendIDToIcon'}" class="misRiskTrendIconRiskCharts sapUiTinyMarginEnd" visible="{= ${trendID} > 0 }" tooltip="{i18n>generalTrend}" color="{path: 'trendID', formatter: '.riskTrendIDToIconColor'}" />
+				<Text text="{text} - " tooltip="{text}" textAlign="Begin" class="sharedOrgUnitPrefixedLink sapUiTinyMarginEnd"/>
+				<mis:PrefixedLink prefix="{parts: ['orgID', 'sharedOrgID', 'orgName'], formatter:'._formatterShared'}" href="{path:'ID', formatter:'._formatterUrlForRiskTrm'}" linkText="{title}" class="sharedOrgUnitPrefixedLink" target="_blank" textAlign="Begin" wrapping="true" />
+
+				<Text width="100%" />
+
+				<l:HorizontalLayout class="misRiskChartInfoLayout">
+					<mis:TrmImpactTable risk="{riskObject}" class="misRiskImpackTableLabel" />
+					<f:SimpleForm class="misRiskCalloutForm" visible="{= ${MISSolutionID} === 'A2A'}" editable="false" layout="ResponsiveGridLayout" labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="3" adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4" emptySpanM="4" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+						<f:content>
+							<Label text="{i18n>generalStatus}:" class="misCalloutLabel"/>
+							<Text text="{status}" tooltip="{status}" />
+							<Label text="{i18n>trmRiskOwner}" tooltip="{i18n>trmTaskOwnerTT}"/>
+							<Text text="{riskowner}" />
+							<Label text="{i18n>trmRiskManager}:" tooltip="{i18n>trmRiskManagerTT}" class="misCalloutLabel"/>
+							<Text text="{riskmanagers}" tooltip="{riskmanagers}" class="misriskCalloutLongTextField">
+								<layoutData>
+									<l:GridData span="XL5 L5 M9 S12"/>
+								</layoutData>
+							</Text>
+						</f:content>
+					</f:SimpleForm>
+				</l:HorizontalLayout>
+
+				<VBox>
+					<Label text="{i18n>generalDescription}" tooltip="{i18n>generalDescription}" class="misCalloutLabel"/>
+					<TextArea value="{description}" rows="3" cols="200" editable="false"/>
+				</VBox>
+
+				<Text width="100%" />
+
+				<Text text="Related Actions ({relatedActions})" class="misRelatedActionsHeading misCount"/>
+				<ScrollContainer height="315px" vertical="true" horizontal="true">
+					<Table items="{path: 'relatedActionList' , sorter: { path: 'Status', descending: true}}" inset="false">
+						<columns>
+							<Column vAlign="Middle" width="15rem">
+								<Text text="{i18n>generalTitle}" wrapping="false" />
+							</Column>
+							<Column vAlign="Middle" width="7rem">
+								<Text text="{i18n>generalResponsible}" wrapping="false" />
+							</Column>
+							<Column vAlign="Middle" width="6rem">
+								<Text text="{i18n>generalDueDate}" wrapping="true" />
+							</Column>
+							<Column vAlign="Middle" width="6rem">
+								<Text text="{i18n>generalOrgUnit}" wrapping="true" />
+							</Column>
+							<Column vAlign="Middle" width="6rem">
+								<Text text="{i18n>generalStatus}" wrapping="false" />
+							</Column>
+							<Column vAlign="Middle" width="6rem">
+								<Text text="{i18n>generalOutcome}" wrapping="true" />
+							</Column>
+							<Column vAlign="Middle" width="6rem">
+								<Text text="{i18n>generalCompletionRate}" wrapping="true" />
+							</Column>
+							<Column vAlign="Middle" width="7rem">
+								<Text text="{i18n>generalPriority}" wrapping="false" />
+							</Column>
+						</columns>
+						<items>
+							<ColumnListItem type="Inactive">
+								<cells>
+									<mis:PrefixedLink changeProperties="{ChangeProperties}" notificationProperties="{NotificationProperties}" class="sharedOrgUnitPrefixedLink" linkText="{Subject}" tooltip="{Subject}" href="{parts: ['ID', 'MISSolutionID', 'PeriodID'], formatter:'._formatterUrlForAction'}" target="_blank" />
+									<Text text="{path: 'PersonResponsibles', formatter: '._formatterMultipleManagers'}" tooltip="{path: 'PersonResponsibles', formatter: '._formatterMultipleManagers'}"/>
+									<Text text="{path: 'DueDate', type: 'sap.ui.model.type.Date', formatOptions: {UTC: true, style:'short'}}" tooltip="{i18n>generalDueDate}" />
+									<Text text="{SharedOrgNameShort}" tooltip="{i18n>generalOrgUnit}" />
+									<Text text="{Status}" tooltip="{i18n>generalStatus}" />
+									<HBox fitContainer="true" alignItems="Center" justifyContent="Center">
+										<mis:Info tooltip="{Outcome}" icon="{OutcomeIcon}" color="{OutcomeColor}" />
+									</HBox>
+									<Text text="{path: 'CompletionRate', formatter: '.completionRate'}%" tooltip="{i18n>generalCompletion}" />
+									<Text text="{Priority}" tooltip="{i18n>generalPriority}" />
+								</cells>
+							</ColumnListItem>
+						</items>
+					</Table>
+				</ScrollContainer>
+				<Text visible="{= ${message}.length > 0 }" width="100%" class="misWarning" text="{message}" />
+			</mis:Container>
+		</mis:bubblePopup>
+	</mis:TRMChart>
+</core:FragmentDefinition>

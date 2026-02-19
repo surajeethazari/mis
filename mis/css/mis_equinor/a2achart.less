@@ -1,0 +1,314 @@
+.misA2AChartDialog{
+	.sapMTitle {
+		span {
+			color: #a3a4a6 !important;
+            font-size: 26px;
+			font-family: "72","72full",Arial,Helvetica,sans-serif !important;
+			font-weight: bold;
+		}
+	}
+	.sapMHeader-CTX {
+		height: 40px !important;
+		box-shadow: inset 0 -1px #ef4545 !important;
+	}
+}
+.misHideChartPopover {
+	display: none !important;
+}
+.misSublevelLink {
+	color: #006F7A !important;
+	font-weight: bold !important;
+}
+.sapMIBar.sapMTB.misChartviewToolbar  {
+		border-bottom: none !important;
+		background-color: transparent;
+
+		html[data-sap-ui-browser="ie11"] .misChartviewToggleButton {
+			/* IE Fix */
+			&:hover .sapMBtnInner,
+			&:hover .sapMBtnInner:hover {
+				border: 1px solid @energeticRed;
+				background-color: @energeticRed10 !important;
+				.sapMBtnIcon {
+					color: @unnamedGrey08;
+				}
+
+				&.sapMBtnActive {
+					border: 1px solid @heritageRed;
+					background-color: @unnamedRed01 !important;
+
+					.sapMBtnIcon {
+						color: white !important;
+					}
+				}
+
+				&.sapMToggleBtnPressed {
+					border: 1px solid @heritageRed;
+					background-color: @unnamedRed01 !important;
+
+					.sapMBtnIcon {
+						color: white;
+					}
+
+					&.sapMBtnActive {
+						border: 1px solid @energeticRed;
+						background-color: @energeticRed10 !important;
+
+						.sapMBtnIcon {
+							color: @unnamedGrey08 !important;
+						}
+					}
+				}
+			}
+		}
+
+		.misChartviewToggleButton {
+
+			.sapMBtnInner {
+
+				// Not toggled
+				&:not(.sapMToggleBtnPressed):not(.sapMBtnEmphasized):not(.sapMBtnAccept):not(.sapMBtnReject):not(.sapMBtnGhost) {
+					border: 1px solid @energeticRed;
+					background-color: white;
+
+					.sapMBtnIcon {
+						color: @unnamedGrey08;
+					}
+
+					&:hover {
+						border: 1px solid @energeticRed;
+						background-color: @energeticRed10 !important;
+
+						.sapMBtnIcon {
+							color: @unnamedGrey08;
+						}
+					}
+
+					// Clicked
+					&.sapMBtnActive {
+						border: 1px solid @heritageRed;
+						background-color: @unnamedRed01 !important;
+
+						.sapMBtnIcon {
+							color: white !important;
+						}
+					}
+				}
+
+				// Toggled
+				&.sapMToggleBtnPressed {
+					background-color: @energeticRed;
+					border-color: @heritageRed;
+
+					.sapMBtnIcon {
+						color: white;
+					}
+
+					&:hover {
+						border: 1px solid @heritageRed;
+						background-color: @unnamedRed01;
+
+						.sapMBtnIcon {
+							color: white;
+						}
+					}
+
+					// Clicked
+					&.sapMBtnActive {
+						border: 1px solid @energeticRed;
+						background-color: @energeticRed10;
+
+						.sapMBtnIcon {
+							color: @unnamedGrey08 !important;
+						}
+					}
+				}
+			}
+		}
+}
+.misChartToolTip{
+	margin-top: 2px;
+}
+
+.sapUiTheme-mis_equinor .misAssuranceActivityStatusFilterBtn[data-is-changed="0"],
+.sapUiTheme-mis_equinor .misOpenFindingFilterBtn[data-is-changed="0"],
+.sapUiTheme-mis_equinor .misChartViewExpandButton[data-is-changed="0"],
+.sapUiTheme-mis_equinor .misChartViewExpandButton {
+	.sapMBtnDefault {
+		padding: 0;
+	}
+}
+
+/* IE Fix */
+.misAssuranceActivityStatusFilterBtn[data-is-changed="0"]:hover .sapMBtnInner,
+.misOpenFindingFilterBtn[data-is-changed="0"]:hover .sapMBtnInner,
+.misChartViewExpandButton[data-is-changed="0"]:hover .sapMBtnInner,
+.misChartViewExpandButton:hover .sapMBtnInner {
+	color: white !important;
+	background-color: transparent !important;
+
+	.sapMBtnIcon {
+		color: white !important;
+		background-color: transparent !important;
+	}
+}
+
+.misChartFilterPressed {
+	color: white !important;
+}
+
+.misAssuranceActivityStatusFilterBtn[data-is-changed="0"] .sapMBtnDefault,
+.misOpenFindingFilterBtn[data-is-changed="0"] .sapMBtnDefault,
+.misChartViewExpandButton[data-is-changed="0"] .sapMBtnDefault,
+.misChartViewExpandButton .sapMBtnDefault,
+.sapUiTheme-mis_equinor .sapMLIB:not(.sapMLIBActive) .misAssuranceActivityStatusFilterBtn[data-is-changed="0"] .sapMBtnDefault,
+.sapUiTheme-mis_equinor .sapMLIB:not(.sapMLIBActive) .misOpenFindingFilterBtn[data-is-changed="0"] .sapMBtnDefault,
+.sapUiTheme-mis_equinor .sapMLIB:not(.sapMLIBActive) .misChartViewExpandButton[data-is-changed="0"] .sapMBtnDefault,
+.sapUiTheme-mis_equinor .sapMLIB:not(.sapMLIBActive) .misChartViewExpandButton .sapMBtnDefault {
+	margin-left: -0.25rem;
+	padding: 0;
+	border: 1px solid transparent;
+	background-color: transparent;
+
+	.sapMBtnIcon {
+		color: #666 !important;
+	}
+
+	&:hover {
+		border: 1px solid transparent;
+		background-color: transparent !important;
+
+		.sapMBtnIcon {
+			color: @energeticRed !important;
+		}
+	}
+
+	// Clicked
+	&.sapMBtnActive,
+	&.sapMBtnActive:not(.sapMBtnDisabled) {
+		border: 1px solid transparent;
+		background-color: transparent !important;
+
+		.sapMBtnIcon,
+		.sapMBtnInner.sapMBtnActive .sapMBtnIcon {
+			color: @energeticRed !important;
+		}
+	}
+} 
+
+.misRiskMapAlignMargin {
+	margin-left: -5px !important;
+}
+
+.misIndicatorFavTable{
+	.sapMListBGTranslucent .sapMListTblHeader {
+		height: 0;
+		line-height: 0;
+	}
+	.sapMListTblRow{
+		height: 0;
+		line-height: 0;
+	}
+	.sapMColumnHeader{
+		display: none !important;
+	}
+}
+
+.IndicatorFavTile .sapMBtnIcon{
+	color: #004146 !important;
+}
+
+html.sap-desktop .IndicatorFavTileLink{
+	line-height: 1.4 !important;
+}
+.misAssuranceForClosureDisclaimer{
+	color: #B50C30;
+    font-style: italic;
+}
+.misLastChangedSelected.sapMMenuBtn.sapMMenuBtnRegular .sapMBtnInner {
+	border: 1px solid #990025 !important;
+    background-color: #FF4169 !important;
+    color: #fff !important;
+    text-shadow: none;
+}
+.misAssuranceActivityStatusFilterBtn[data-is-changed="1"],
+.misOpenFindingFilterBtn[data-is-changed="1"],
+.misChartViewExpandButton[data-is-changed="1"],
+.misTileFilterApplied{
+	.sapMBtnIcon {
+		color: @energeticRed !important;
+	}	
+}
+.misAssuranceActivityStatusFilterBtn[data-is-changed="1"] .sapMBtnDefault,
+.misOpenFindingFilterBtn[data-is-changed="1"] .sapMBtnDefault,
+.misChartViewExpandButton[data-is-changed="1"] .sapMBtnDefault,
+.misTileFilterApplied .sapMBtnDefault,
+.sapUiTheme-mis_equinor .sapMLIB:not(.sapMLIBActive) .misAssuranceActivityStatusFilterBtn[data-is-changed="1"] .sapMBtnDefault,
+.sapUiTheme-mis_equinor .sapMLIB:not(.sapMLIBActive) .misOpenFindingFilterBtn[data-is-changed="1"] .sapMBtnDefault,
+.sapUiTheme-mis_equinor .sapMLIB:not(.sapMLIBActive) .misChartViewExpandButton[data-is-changed="1"] .sapMBtnDefault,
+.sapUiTheme-mis_equinor .sapMLIB:not(.sapMLIBActive) .misTileFilterApplied .sapMBtnDefault {
+	margin-left: -0.25rem;
+	padding: 0;
+	border: 1px solid transparent;
+	background-color: transparent;
+
+	&:hover {
+		border: 1px solid transparent;
+		background-color: transparent !important;
+
+		.sapMBtnIcon {
+			color: @energeticRed !important;
+		}
+	}
+
+	// Clicked
+	&.sapMBtnActive,
+	&.sapMBtnActive:not(.sapMBtnDisabled) {
+		border: 1px solid transparent;
+		background-color: transparent !important;
+
+		.sapMBtnIcon,
+		.sapMBtnInner.sapMBtnActive .sapMBtnIcon {
+			color: @energeticRed !important;
+		}
+	}
+} 
+
+.misA2AChartNoDataSection {
+    width: 18rem !important;
+    height: 18rem !important;
+}
+
+.misA2AChartDialog {
+	.misActionButton {
+		color: white;
+		background-color: @unnamedRed03;
+	}
+	.misTileFilterApplied{
+		.sapMBtnIcon {
+			color: @energeticRed !important;
+		}	
+	}
+	.misChartViewExpandButton {
+		.sapMBtnIcon {
+			color: #666 !important;
+		}
+	}
+	.misA2AChartDialogFilterButton {
+		.sapUiIcon {
+			font-size: 2rem;
+			margin-right: 1.2rem;
+		}
+	}
+
+}
+
+.misRiskResponseFindingClassLabelWithColor {
+	color: #1dbd1d !important;
+    font-size: 15px !important;
+}
+
+.misRiskResponseFindingClassLabel {
+	color: #000 !important;
+    font-size: 15px !important;
+}

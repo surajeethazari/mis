@@ -430,10 +430,10 @@ sap.ui.define([], function() {
 					if (!sSaveButton) {
 						d3.selectAll(".oNode").style("cursor", "pointer");
 						fnTogglePopup({
-							ID: d._ui5Object.getID(),
+							ID: d._ui5Object.getID() ? d._ui5Object.getID() : d.riskObject.ID,
 							relatedActions: d.relatedActions ? Number(d.relatedActions) : 0,
 							relatedActionList: d.relatedActionList,
-							trendID: d.trendID,
+							trendID: d.trendID ? d.trendID : d.riskObject.TrendID,
 							description: String(d.description),
 							text: d.name,
 							orgId: d.orgID,

@@ -1,0 +1,281 @@
+{
+    "d": {
+        "results": [
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A5A6-8ECE71792B52',PeriodID='CURRENT',SharedOrgID='00000000')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A5A6-8ECE71792B52',PeriodID='CURRENT',SharedOrgID='00000000')",
+                    "type": "/NEWMIS/MAIN_SRV.Action",
+                    "etag": "W/\"datetime'2016-12-09T15%3A02%3A57'\""
+                },
+                "ChangeProperties": {
+                    "__metadata": {
+                        "type": "/NEWMIS/MAIN_SRV.ChangeProperties"
+                    },
+                    "CanEdit": true,
+                    "CanDelete": true,
+                    "CanChangeStartDate": true,
+                    "CanChangeEndDate": true,
+                    "AuthEdit": true,
+                    "CanEditDetail": true
+                },
+                "MISSolutionID": "A2A",
+                "OriginArea": "",
+                "ID": "E41D2D78-AE40-1ED6-A5A6-8ECE71792B52",
+                "PeriodID": "CURRENT",
+                "Counter": 0,
+                "OrgID": "50000030",
+                "OrgName": "Statoil",
+                "Subject": "Prepare Third Sprint",
+                "StartDate": "/Date(1478131200000)/",
+                "EndDate": "/Date(1478217600000)/",
+                "PersonResp": "RICHTERTHOR",
+                "StatusID": "1",
+                "Status": "Wait",
+                "OutcomeID": "1",
+                "Outcome": "Unknown",
+                "CompletionRate": "025",
+                "Description": "<p>asdasd</p>\n",
+                "PerspectiveID": "1",
+                "Perspective": "Health, Safty and Environment(VALID FROM JULY)",
+                "PerspectiveShort": "HSE",
+                "Grouping": "",
+                "ChangedAt": "/Date(1481295777000)/",
+                "ChangedBy": "KUESTERSE",
+                "ChangedByFirstName": "Elmar",
+                "ChangedByLastName": "Kuesters",
+                "CurrentVersion": true,
+                "SharedOrgID": "00000000",
+                "SharedOrgName": "",
+                "StatusColor": "#F1E945",
+                "StatusIcon": "sap-icon://time-account",
+                "OutcomeColor": "#707E9E",
+                "OutcomeIcon": "sap-icon://status-inactive",
+                "Shared": false,
+                "OverviewPosition": 0,
+                "ActiveTaskCounter": {
+                    "__metadata": {
+                        "id":"https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActiveTextObjCounterSet(MissolutionID='A2A',OrgID='00000000',PeriodID='CURRENT',ObjectGuid=guid'E41D2D78-AE40-1ED6-A5A6-8ECE71792B52')",
+                        "uri":"https://SAPD8401.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ActiveTextObjCounterSet(MissolutionID='A2A',OrgID='00000000',PeriodID='CURRENT',ObjectGuid=guid'E41D2D78-AE40-1ED6-A5A6-8ECE71792B52')",
+                        "type": "NEWMIS/MAIN_SRV.ActiveTextObjCounter"
+                    },
+                    "AccessCounter": 0,
+                    "MissolutionID": "A2A",
+                    "ObjectGuid": "E41D2D78-AE40-1ED6-A5A6-8ECE71792B52",
+                    "ObjectType": "A",
+                    "OrgID": "00000000",
+                    "PeriodID": "CURRENT"
+                },
+                "Breadcrumbs": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A5A6-8ECE71792B52',PeriodID='CURRENT',SharedOrgID='00000000')/Breadcrumbs"
+                    }
+                },
+                "PersonResponsible": {
+                    "__metadata": {
+                        "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/UserVHSet('RICHTERTHOR')",
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/UserVHSet('RICHTERTHOR')",
+                        "type": "/NEWMIS/MAIN_SRV.UserVH"
+                    },
+                    "UserID": "RICHTERTHOR",
+                    "FirstName": "Thorsten",
+                    "LastName": "Richter",
+                    "Email": "thorsten.richter@sap.com",
+                    "OrgName": "Statoil Cost Consciousness",
+                    "ShortName": "ThoRic"
+                },
+                "PersonResponsibles": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A5A6-8ECE71792B53',PeriodID='CURRENT',SharedOrgID='00000000')/PersonResponsibles"
+                    }
+
+                },
+                "Shares": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A5A6-8ECE71792B52',PeriodID='CURRENT',SharedOrgID='00000000')/Shares"
+                    }
+                },
+                "RelatedActions": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A5A6-8ECE71792B52',PeriodID='CURRENT',SharedOrgID='00000000')/RelatedActions"
+                    }
+                },
+                "Restriction": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A5A6-8ECE71792B52',PeriodID='CURRENT',SharedOrgID='00000000')/Restriction"
+                    }
+                },
+                "Attachments": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A5A6-8ECE71792B52',PeriodID='CURRENT',SharedOrgID='00000000')/Attachments"
+                    }
+                },
+                "Versions": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A5A6-8ECE71792B52',PeriodID='CURRENT',SharedOrgID='00000000')/Versions"
+                    }
+                },
+                "Links": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A5A6-8ECE71792B52',PeriodID='CURRENT',SharedOrgID='00000000')/Links"
+                    }
+                },
+                "RelatedRisks": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A5A6-8ECE71792B52',PeriodID='CURRENT',SharedOrgID='00000000')/RelatedRisks"
+                    }
+                },
+                "RelatedRiskIssues": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A5A6-8ECE71792B52',PeriodID='CURRENT',SharedOrgID='00000000')/RelatedRiskIssues"
+                    }
+                },
+                "RelatedIndicators": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A5A6-8ECE71792B52',PeriodID='CURRENT',SharedOrgID='00000000')/RelatedIndicators"
+                    }
+                }
+            },
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A5A6-8ECE71792B53',PeriodID='CURRENT',SharedOrgID='00000000')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A5A6-8ECE71792B53',PeriodID='CURRENT',SharedOrgID='00000000')",
+                    "type": "/NEWMIS/MAIN_SRV.Action",
+                    "etag": "W/\"datetime'2016-12-09T15%3A02%3A57'\""
+                },
+                "ChangeProperties": {
+                    "__metadata": {
+                        "type": "/NEWMIS/MAIN_SRV.ChangeProperties"
+                    },
+                    "CanEdit": true,
+                    "CanDelete": true,
+                    "CanChangeStartDate": true,
+                    "CanChangeEndDate": true,
+                    "AuthEdit": true,
+                    "CanEditDetail": true
+                },
+                "MISSolutionID": "A2A",
+                "OriginArea": "",
+                "ID": "E41D2D78-AE40-1ED6-A5A6-8ECE71792B53",
+                "PeriodID": "CURRENT",
+                "Counter": 0,
+                "OrgID": "50000030",
+                "OrgName": "Statoil",
+                "Subject": "Prepare Third Sprint3",
+                "StartDate": "/Date(1478131200000)/",
+                "EndDate": "/Date(1478217600000)/",
+                "PersonResp": "RICHTERTHOR",
+                "StatusID": "1",
+                "Status": "Wait",
+                "OutcomeID": "1",
+                "Outcome": "Unknown",
+                "CompletionRate": "025",
+                "Description": "<p>asdasd</p>\n",
+                "PerspectiveID": "1",
+                "Perspective": "Health, Safty and Environment(VALID FROM JULY)",
+                "PerspectiveShort": "HSE",
+                "Grouping": "",
+                "ChangedAt": "/Date(1481295777000)/",
+                "ChangedBy": "KUESTERSE",
+                "ChangedByFirstName": "Elmar",
+                "ChangedByLastName": "Kuesters",
+                "CurrentVersion": true,
+                "SharedOrgID": "00000000",
+                "SharedOrgName": "",
+                "StatusColor": "#F1E945",
+                "StatusIcon": "sap-icon://time-account",
+                "OutcomeColor": "#707E9E",
+                "OutcomeIcon": "sap-icon://status-inactive",
+                "Shared": false,
+                "OverviewPosition": 0,
+                "ActiveTaskCounter": {
+                    "__metadata": {
+                        "id":"https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActiveTextObjCounterSet(MissolutionID='A2A',OrgID='00000000',PeriodID='CURRENT',ObjectGuid=guid'E41D2D78-AE40-1ED6-A5A6-8ECE71792B53')",
+                        "uri":"https://SAPD8401.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/ActiveTextObjCounterSet(MissolutionID='A2A',OrgID='00000000',PeriodID='CURRENT',ObjectGuid=guid'E41D2D78-AE40-1ED6-A5A6-8ECE71792B53')",
+                        "type": "NEWMIS/MAIN_SRV.ActiveTextObjCounter"
+                    },
+                    "AccessCounter": 4,
+                    "MissolutionID": "A2A",
+                    "ObjectGuid": "E41D2D78-AE40-1ED6-A5A6-8ECE71792B53",
+                    "ObjectType": "A",
+                    "OrgID": "00000000",
+                    "PeriodID": "CURRENT"
+                },
+                "Breadcrumbs": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A5A6-8ECE71792B53',PeriodID='CURRENT',SharedOrgID='00000000')/Breadcrumbs"
+                    }
+                },
+                "PersonResponsible": {
+                    "__metadata": {
+                        "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/UserVHSet('RICHTERTHOR')",
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/UserVHSet('RICHTERTHOR')",
+                        "type": "/NEWMIS/MAIN_SRV.UserVH"
+                    },
+                    "UserID": "RICHTERTHOR",
+                    "FirstName": "Thorsten",
+                    "LastName": "Richter",
+                    "Email": "thorsten.richter@sap.com",
+                    "OrgName": "Statoil Cost Consciousness",
+                    "ShortName": "ThoRic"
+                },
+                "PersonResponsibles": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A5A6-8ECE71792B53',PeriodID='CURRENT',SharedOrgID='00000000')/PersonResponsibles"
+                    }
+
+                },
+                "Shares": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A5A6-8ECE71792B53',PeriodID='CURRENT',SharedOrgID='00000000')/Shares"
+                    }
+                },
+                "RelatedActions": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A5A6-8ECE71792B53',PeriodID='CURRENT',SharedOrgID='00000000')/RelatedActions"
+                    }
+                },
+                "Restriction": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A5A6-8ECE71792B53',PeriodID='CURRENT',SharedOrgID='00000000')/Restriction"
+                    }
+                },
+                "Attachments": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A5A6-8ECE71792B53',PeriodID='CURRENT',SharedOrgID='00000000')/Attachments"
+                    }
+                },
+                "Versions": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A5A6-8ECE71792B53',PeriodID='CURRENT',SharedOrgID='00000000')/Versions"
+                    }
+                },
+                "Links": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A5A6-8ECE71792B53',PeriodID='CURRENT',SharedOrgID='00000000')/Links"
+                    }
+                },
+                "RelatedRisks": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A5A6-8ECE71792B53',PeriodID='CURRENT',SharedOrgID='00000000')/RelatedRisks"
+                    }
+                },
+                "RelatedRiskIssues": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A5A6-8ECE71792B53',PeriodID='CURRENT',SharedOrgID='00000000')/RelatedRiskIssues"
+                    }
+                },
+				"RelatedIndicators": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A5A6-8ECE71792B53',PeriodID='CURRENT',SharedOrgID='00000000')/RelatedIndicators"
+                    }
+                },
+				"Tasks": {
+					"__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/ActionSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A5A6-8ECE71792B53',PeriodID='CURRENT',SharedOrgID='00000000')/Tasks"
+                    }
+                }
+            }
+        ]
+    }
+}

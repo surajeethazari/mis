@@ -10,8 +10,8 @@ sap.ui.define([
 	"sap/m/DateRangeSelection",
 	"mis/common/controls/ActionButton",
 	"mis/common/dashboard/DashboardLinkUtil",
-	"mis/features/dashboards/Actions/ChartSettings",
-	"mis/features/dashboards/Actions/ChartSublevel.controller",
+	"mis/features/dashboards/dynamicEngine/chartSettings/ActionLiveChartSettings",
+	"mis/features/dashboards/dynamicEngine/chartSublevel/ActionLiveChartSublevel.controller",
 	"mis/common/models/MISServiceHelper",
 	"sap/base/util/uid",
 	"mis/common/util/DashboardFilterHandler",
@@ -357,6 +357,7 @@ sap.ui.define([
 		});
 		this._oDialog.addStyleClass("misA2AChartDialog sapUiSizeCompact");
 		this._oDialog.setModel(this.getModel("i18n"), "i18n");
+		this.getView().getController()._oDialog = this._oDialog;
 		return this._oDialog;
 	};
 

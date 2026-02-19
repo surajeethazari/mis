@@ -1,0 +1,33 @@
+.sapMSwt.sapMSwtHoverable:hover {
+	border-color: @unnamedGrey15;
+}
+
+.sapMSwtOn:not(.sapMSwtAcceptReject) {
+	border-color: @unnamedRed03;
+	background-color: @unnamedRed03;
+}
+
+.sapMSwtHoverable.sapMSwtOn:not(.sapMSwtAcceptReject):hover {
+	border-color: @unnamedRed03;
+	background-color: @unnamedRed03;
+}
+
+.sapMSwtOff:not(.sapMSwtAcceptReject) {
+    border-color: @mediumGrey;
+}
+
+.sapMSwtHoverable.sapMSwtOff:not(.sapMSwtAcceptReject):hover {
+	border-color: @unnamedRed03;
+	background-color: white;
+
+	.sapMSwtHandle {
+		border-color: @unnamedRed03;
+	}
+}
+.sapMSwtOff:not(.sapMSwtAcceptReject):hover {
+    border-color: @mediumGrey;
+}
+
+.misOverviewSwitch {
+	transform: scale(0.8);
+}

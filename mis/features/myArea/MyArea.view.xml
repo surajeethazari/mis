@@ -54,6 +54,10 @@ xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
 					<IconTabFilter key="Actions" text="{i18n>myAreaListView}">
 						<core:Fragment fragmentName="mis.features.myArea.ListView" type="XML" />
 					</IconTabFilter>
+
+					<IconTabFilter key="LiveDashboard" text="{i18n>personalizedDashboard}">
+						<PersonalizedDashboard xmlns="mis.features.dashboards.MyArea" id="personalizedDashboard"/>
+					</IconTabFilter>
 				</items>
 			</IconTabBar>
 		</VBox>

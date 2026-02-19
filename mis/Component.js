@@ -52,7 +52,7 @@ sap.ui.define([
 			//OSS 186084/2019
 			//Required to sign-in the BI server - because POST command in iframe is not able to load without sign-in
 			$.get({
-				url: "https://vheqad84ci.sap.equinor.com:44300/sap/opu/odata/NEWMIS/MAIN_SRV/ServerURL?ReportTechnologyID='DS'&$format=json",
+				url: "/sap/opu/odata/NEWMIS/MAIN_SRV/ServerURL?ReportTechnologyID='DS'&$format=json",
 				success: function(result) {
 					$('<iframe src="' + result.d.ServerURL.ReportTestUrl +
 						'" frameborder="0" width="0" height="0" scrolling="no" style="position: absolute;" />'

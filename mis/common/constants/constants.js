@@ -172,6 +172,7 @@ sap.ui.define([], function() {
 
 			MY_AREA: "myArea",
 			MY_AREA_DASHBOARD: "Dashboard",
+			MY_AREA_PERSONALIZED_DASHBOARD: "LiveDashboard",
 			MY_AREA_ACTION: "Actions",
 			MY_AREA_APPROVAL: "Approvals",
 			MY_AREA_RISK: "Risks",

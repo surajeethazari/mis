@@ -26,7 +26,7 @@ sap.ui.define([
 	"mis/common/routing/RoutingState",
 	"mis/common/util/DashboardFilterHandler",
 	"mis/common/util/DashboardTileSettings",
-	"mis/features/dashboards/MyArea/ChartSettings",
+	"mis/features/dashboards/dynamicEngine/chartSettings/MyAreaChartSettings",
 	"sap/base/util/uid",
 	"mis/common/controls/VizPopover",
 ], function(
@@ -46,7 +46,8 @@ sap.ui.define([
 		"Meetings": [],
 		"Access": ["AccessRoles", "AccessObjects"],
 		"Assurance": ["Activities", "Findings"],
-		"Dashboard": []
+		"Dashboard": [],
+		"LiveDashboard": []
 	};
 
 	return SharedController.extend("mis.features.myArea.MyArea", {
@@ -79,7 +80,6 @@ sap.ui.define([
 			SharedController.apply(this, arguments);
 			this._oTextObjectUtil = new TextObjectUtil();
 		},
-
 
 		onInit: function() {
 			this.aGlobalFilterProps = ["ChangedAt"];
@@ -331,6 +331,7 @@ sap.ui.define([
 			}
 
 			this.getView().setBusy(true);
+			this.getView().setBusyIndicatorDelay(0);
 
 			if (sTab !== constants.ROUTING_ROUTE_NAMES.MY_AREA_DASHBOARD) {
 				// Always fetch all counts
@@ -391,6 +392,17 @@ sap.ui.define([
 						this.getView().setBusy(false);
 					}, 3000);
 
+					break;
+
+				case constants.ROUTING_ROUTE_NAMES.MY_AREA_PERSONALIZED_DASHBOARD:
+					const oPersonalizedDashboard = this.byId("personalizedDashboard");
+					oPersonalizedDashboard.setView(this.getView());
+					oPersonalizedDashboard.setOwnerComponent(this.getOwnerComponent());
+					oPersonalizedDashboard.setUserID(this._getCurrentUserID());
+					oPersonalizedDashboard.setRouter(this.getRouter());
+					setTimeout(function() {
+						oPersonalizedDashboard._loadGraphicalData();
+					}.bind(this), 10);
 					break;
 			}
 		},
@@ -486,12 +498,15 @@ sap.ui.define([
 			//is a valid key and if so then show the correct tab			
 			if (oQuery && _mValidSubTabKeys[oQuery.tab]) {
 				this._oViewModel.setProperty("/sSelectedSubTabKey2", "");
-				if (oQuery.tab !== constants.ROUTING_ROUTE_NAMES.MY_AREA_DASHBOARD) {
-					this._oViewModel.setProperty("/sSelectedTabKey", constants.ROUTING_ROUTE_NAMES.MY_AREA_ACTION);
-					this._oViewModel.setProperty("/sSelectedSubTabKey1", oQuery.tab);
-				} else {
+				if (oQuery.tab === constants.ROUTING_ROUTE_NAMES.MY_AREA_DASHBOARD) {
 					this._oViewModel.setProperty("/sSelectedTabKey", oQuery.tab);
 					this._oViewModel.setProperty("/sSelectedSubTabKey1", "");
+				} else if (oQuery.tab === constants.ROUTING_ROUTE_NAMES.MY_AREA_PERSONALIZED_DASHBOARD) {
+					this._oViewModel.setProperty("/sSelectedTabKey", constants.ROUTING_ROUTE_NAMES.MY_AREA_PERSONALIZED_DASHBOARD);
+					this._oViewModel.setProperty("/sSelectedSubTabKey1", "");
+				} else {
+					this._oViewModel.setProperty("/sSelectedTabKey", constants.ROUTING_ROUTE_NAMES.MY_AREA_ACTION);
+					this._oViewModel.setProperty("/sSelectedSubTabKey1", oQuery.tab);
 				}
 				this._oViewModel.setProperty("/bForceShowAccessTab", false);
 				this._oViewModel.setProperty("/bShowMenuButton", oQuery.tab === _mValidSubTabKeys.DEFAULT);
@@ -938,6 +953,10 @@ sap.ui.define([
 		// /////////////////////////////////////////////////////////////////////////////
 		// /// Formatter
 		// /////////////////////////////////////////////////////////////////////////////
+
+		_formatterLink: function(sMISSolutionID, sObjID) {
+			return this.getRouter().urlForIndicatorVariantDetail(sObjID, sMISSolutionID, constants.PERIODS.FUTURE_ID);
+		},
 
 		_formatterUrlForAction: function(sID, sMISSolutionID, sPeriodID) {
 			return this.getRouter().urlForActionInMISSolution(sID, sMISSolutionID, sPeriodID);

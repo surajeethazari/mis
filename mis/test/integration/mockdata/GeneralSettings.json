@@ -1,0 +1,11 @@
+{
+    "d": {
+        "GeneralSettings": {
+            "__metadata": {
+                "type": "/NEWMIS/MAIN_SRV.GeneralSettings"
+            },
+            "MaxFilesizeMB": 50,
+            "MaxNumCharTextobj": 1000000
+        }
+    }
+}

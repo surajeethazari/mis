@@ -1,0 +1,121 @@
+<!DOCTYPE HTML>
+<html>
+
+	<head>
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta charset="UTF-8">
+
+		<script id="sap-ui-bootstrap"
+			src="/resources/sap-ui-core.js"
+			data-sap-ui-libs="sap.m"
+			data-sap-ui-theme="sap_belize"
+			data-sap-ui-xx-bindingSyntax="complex"
+			data-sap-ui-resourceroots='{
+				"mis": "../",
+				"mis.common.controls": "../mis/common/controls"
+			}'
+		>
+		</script>
+		<style>
+			html, body {
+				margin: 0;
+				padding: 0;
+			}
+			iframe {
+				border-width: 0;
+			}
+			#content {
+				width: 100vw;
+				height: calc(100vh - 3px); /* WTF? */
+			}
+		</style>
+		<link rel="stylesheet" href="../mis/common/controls/themes/mis_equinor/library.css" type="text/css"/>
+		<script src="https://microsoft.github.io/PowerBI-JavaScript/demo/node_modules/powerbi-client/dist/powerbi.js"></script>
+		<script>
+			var models = window['powerbi-client'].models;
+			var reportData = {
+				type: 'report',
+				id: 'bcfdd725-4b38-497d-b441-46d255855635',
+				embedUrl: 'https://app.powerbi.com/reportEmbed',
+				accessToken: 'eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Imk2bEdrM0ZaenhSY1ViMkMzbkVRN3N5SEpsWSIsImtpZCI6Imk2bEdrM0ZaenhSY1ViMkMzbkVRN3N5SEpsWSJ9.eyJhdWQiOiJodHRwczovL2FuYWx5c2lzLndpbmRvd3MubmV0L3Bvd2VyYmkvYXBpIiwiaXNzIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvM2FhNGEyMzUtYjZlMi00OGQ1LTkxOTUtN2ZjZjA1YjQ1OWIwLyIsImlhdCI6MTUzOTI2MzM3MCwibmJmIjoxNTM5MjYzMzcwLCJleHAiOjE1MzkyNjcyNzAsImFjciI6IjEiLCJhaW8iOiI0MlJnWU5CZjZKcnplRXRhanN2L1JwTWIzdzRGK0VwZFc1T2RmSHhpUmhuL3dRMHBGNG9BIiwiYW1yIjpbInB3ZCJdLCJhcHBpZCI6IjVlMzZkNzM5LTFlZDYtNDg0OC1iZGZkLTgwZDFjN2IxZDQ4MyIsImFwcGlkYWNyIjoiMCIsImVfZXhwIjoyNjI4MDAsImZhbWlseV9uYW1lIjoiUmFtYWNoYW5kcmEiLCJnaXZlbl9uYW1lIjoiVmluYXkiLCJpcGFkZHIiOiIxNDMuOTcuMi40MiIsIm5hbWUiOiJWaW5heSBSYW1hY2hhbmRyYSIsIm9pZCI6ImU2ZDYxZGVlLTliZjItNGE3Yy1iMmM1LWE5MGM1NjYzMDQ1OCIsIm9ucHJlbV9zaWQiOiJTLTEtNS0yMS0yMjA1MjMzODgtMTA4NTAzMTIxNC03MjUzNDU1NDMtMjQwNzk1NCIsInB1aWQiOiIxMDAzN0ZGRUFFMTFDMDRFIiwic2NwIjoiQ2FwYWNpdHkuUmVhZC5BbGwgQ2FwYWNpdHkuUmVhZFdyaXRlLkFsbCBDb250ZW50LkNyZWF0ZSBEYXNoYm9hcmQuUmVhZC5BbGwgRGFzaGJvYXJkLlJlYWRXcml0ZS5BbGwgRGF0YS5BbHRlcl9BbnkgRGF0YXBvb2wuUmVhZC5BbGwgRGF0YXBvb2wuUmVhZFdyaXRlLkFsbCBEYXRhc2V0LlJlYWQuQWxsIERhdGFzZXQuUmVhZFdyaXRlLkFsbCBHcm91cC5SZWFkIEdyb3VwLlJlYWQuQWxsIE1ldGFkYXRhLlZpZXdfQW55IFJlcG9ydC5SZWFkLkFsbCBSZXBvcnQuUmVhZFdyaXRlLkFsbCBXb3Jrc3BhY2UuUmVhZC5BbGwgV29ya3NwYWNlLlJlYWRXcml0ZS5BbGwiLCJzdWIiOiJXZUVRSjFIUDZWeHNPUnZ0VXYyeXhydWFlbXlON2VwZkRTblZqUzNQQ1pRIiwidGlkIjoiM2FhNGEyMzUtYjZlMi00OGQ1LTkxOTUtN2ZjZjA1YjQ1OWIwIiwidW5pcXVlX25hbWUiOiJWSVJBQHN0YXRvaWwuY29tIiwidXBuIjoiVklSQUBzdGF0b2lsLmNvbSIsInV0aSI6InlqS3EtWHF0MEVHd2ZhWTZPcEFlQUEiLCJ2ZXIiOiIxLjAifQ.WWd2XBV3lUMGPWgEnZU3aJUv39A-A5dc3R8UjhglCMN1q6V6ek2ptN8upwfNZF1wV5KwNVPPY-gwqoHhs50s32BL4uziXcOKJvwkCIFSaDr_CMwoXE-H-YOsTOnDeiPj8TuBpkSerZ9RKDuiah9ZLdWDRnzXsFKi0lbeMS1f7HsoWgrlAiPvJPA58a_TqCTU07jf96MRihEbks06HjmOv2Y3JA28XZ5w71A2rYFadkieC4eT197QenaCe7bRTr_EpGn7jssj5EN7q2LUAbIlRKVPclsc9aCAQOAo8j8KnrrVcFKfK2kbq_KLbEfS6JY-_960Ug4-PVUqQI0TnyAzJg'
+			};
+ 
+
+			reportData = { // test by MS. Generate at https://microsoft.github.io/PowerBI-JavaScript/demo/v2-demo/index.html#
+				type: 'report',
+				id: 'f6bfd646-b718-44dc-a378-b73e6b528204',
+				embedUrl: 'https://app.powerbi.com/reportEmbed',
+				accessToken: 'H4sIAAAAAAAEACVWx67EWm78l7c9BtTKkoFZtEIr56ydcs5Zhv_d1zP7AkEWi8X6n3_M5OmnJP_nv__pOQ3UT1W3mjwO3ZhhJxS41i3PJ8B8IiWpjiq0H0AMLc5JzrThu3jN_dcjOY1gSs37P78JAFYsTu-43FzvDK_7Jq-z_dizhx3f82wSvQUC7yTpiEZj1BjgAUJtV_T7p0yOb8g0zs9lPApghhQI39y5C6AIZQsUNcWCFLNn1gS7wL51ywufZdLtPlVnx6t2-U0RU1WcPUKV_LHokA-U1OPAVvweaUQd7dYPktaoI8730JWVI7rADDQbaNFrLhC_RzBNR9iM3bLuyo8DgSJItv2UvYgYfdMKyp3NTrEzjtzgfu-Oa3uRQbIyt-ao2oILFPJn-5aEoyxByF_k21UPXWr3jDRxyqf7iSwvwf-agd8ktmPvLRtYy0d8kjyMUsyccnRTwjePl3du_EbTbQzqGlLTRBgiGmsuart7jbGyJ21__d94n2QMHOJJg3ORh8ClGg91uYaST2ZJYWU7UpQrNOFvP7Bv2B7GylOgQW9TKuHh8noEZ7r0YY77t7NQJ9kaL54g8bsSib19gwmSULd0kzMyTNu9dSH2frzvhWJdvedc9mZT-eJPDPSYHJ-1_sXSwwpQuR4wlQXBaNYBIa_mWmn7vXovgcSWpmdZagWiMYvaStI1YqNKG5hdTxZrzFp5bbIWwZ4ASkJ-osf0oHngjU9ihDkrZWa-27c2bc_b2LMI2_YGQdd4QsrGlKp-QWKTNE5hpCF8Kg_vLU6BMgamElbrkTS3GHCNej8fWfxoGBP5ANUx6mRfmumI0oTgXPCwUVsrr4kS5RmHl-De8z1ZHkOMlNbPN3pmBzxHtZazFPpzsWK8VDv5QUhhc7s1mVBRql61M91ZxCIVT3m3veaK5Du1LVzOdFk5XqwDJc7-3d15d9kCfS-Kk6L2LNgpP3RsPD2r5RqiwlvwQClw9n4Wu43F25_pEHoMYRUCKP_UZDUjZtG9ovVEXUbWZcxuFXHVvt-QFebQ9eHCY4LEkhYBoy-0BGnNQjL3U5Jk7VxKeOckXKxt7TpE7Sr7i6w87anoz6ujvtkIO8RAeb_AMEPTvm4OX7_dro7J10M6bTbDuvcMRWd1MyH9iBvdHaBTGGrzbuGdg5LX_MFf49dU5bPRFxZgWSv_ZAkq3UTVQmqBnokhIeF7mP24nAu0KVut2rYycxMZhiQ8pEnUJqqTegoeDWfbB8-zmp4Lme9XLAHR1hAgakcvOVAy_FoSwUfCBqlSdFv5Yw4s5wD9PAQeQkRFxVWEaDEK56TGheD0BDiAZtneiBxtCYhEbzlYpNxm7g_GrK4X6rytSl8V1kV7Cl3G3oWdNz9gubZIyfkeYuiHt9S5k3J3pQPaWVC1aM-USBcyeKHygsq7vR5mWHb7RYU7ubkZ_5zijOG7HEHjZ-4jngUvzHGEIej5gZz07p2c8CAjHIy4M6obLPa-qMNhKOB-z-a7SJ6fPlp-ZGX-3Y09CkK6W_dYBFM8SPy7rFgBAxjHIIZ4w9JrqR2xN3RZhLR65jUmaYo5noPl96IZwQTFXS9RdkhqUqykc80VN6JOYVZw569452-1qUuxyHRFvw6Mf77dGIRz4fU0uZJK0odEZ--hN7_WHWqE1Bwe5HLYOghb1vapDRem3NMl8txsSfpM2XErpebozFcfnhsisGqd0Nd_htpCfLj2AlegeU8ylZYhhgBRm94HCpv2AIbk82wyVe__er_HVdSoXb8iCFtpU6PosMWgNXRZqFbwkmZ2COextnCUj4zlaRh3B-8vN_MDoBZlcFBjpcUqXlPCs7sij9QthOEV2ZaOegqWszX-2KiI3GAjdKUqBU5AESO1vDOB7q9yxaB7CaLbPfzThWKaV_EINxhCpXQbNMbRkBmkosn7Li0r2UC58xiah11kxIB7gnNrXwBHT7gXSKbOmlpBXkeHlpS-6MAE-80Z8qug2FM0c1_6OV-OoSwhbfJdDkrFBwMMAz7yoTSAGgA3-t5IPE0d_yxYGsis-E4Edz-b9JOF6b52HHKmnPmYY8W6ySk70FBs5H7IsyJ6y8nbGqJJw3BaWzKVPyKQaRrc85mqA0rCOSBtQquK5Xu95eeDET4y3aSlsrI-G8DrrFKhM_jVHd3vnWEbz4PaWPZhQJuSsf25FxIve4_i2RfSokcqpen9oAcd05L1r3_981__sOsz75NSPH8xo4Q9qQATCF4gOwMRB7IdIV252JbksinW6HjMTr9-gl6eFj6tgJcfWfJ-UE4tC17jvS7fgRXgskjiy8MuPBYLKfWrWbd6qZKXjHHJ8txXGax4YapERlnebKUQELrrsmSa8XVCmwf9Ez3_FLeNsabElDy-AWVXxMIBDZjvDLhSNmWb1Zf7miN1YOnd9PKLCrbDXIbhZ5VVjn23tdrNOex8CW_hqwddK3DMjZlEMKGlcj72lxlWMp3q3xOCAuBzOpMxiYe_yzkBKOrl9Wj2C59bbQw64hhrF9zL4Wdx059mQ9vwFvHMtthLD1WOR6T0xtaa5P9VncBlEKYnpM0kXAnxVb7_ofmZ62KV_P8PczwejI4T2IDQsUhWF0iIyOrfKKepxmQ_1uIPZgXL0gFNGL60GUTXKNmBcf5pcpu0PMIdgUz0C1lB-GzkUsYvrP84e_2ziBgMF09IKDit6ts0R3Yyj6fIg3zxCOGS3FavoskjIfaykmZe11MvR39h0efJ8yAIYCbpAYpnq5Z0Ck9bOaWqK-8u7cfY9GBH16RRCAhX3tyPi8h-PyKL4x-s6HktD_wgf8_pzucsVJfvw95KWvhcCWY3lDiGZlRW9HcrzZyJSMgPbVeEAK_t3-fCFCc95rxo-n6k8TTR42N25PxuOpWa842TXrh8YsOzlZ8m_JmmUXqMnA6IkTqOtkGpCayKYHZrf00_EtHju57PXbaGqmctvMzUX2A5QgJvrj-a__f_AONm8w5aCwAA'
+			};
+
+
+			sap.ui.getCore().attachInit(function() {
+				sap.ui.require([
+					"sap/ui/model/odata/v2/ODataModel",
+					"sap/ui/model/json/JSONModel",
+					"sap/m/Input"
+				], function (ODataModel, JSONModel, Input) {
+					var oModel = new ODataModel("/sap/opu/odata/NEWMIS/MAIN_SRV", {
+						useBatch: false
+					});
+					var oLocalModel = new JSONModel({
+					});
+
+					sap.ui.getCore().setModel(oModel);
+					sap.ui.getCore().setModel(oModel, "vh");
+					sap.ui.getCore().setModel(oLocalModel, "local");
+
+					var config= {
+						type: reportData.type,
+						accessToken: reportData.accessToken,
+						embedUrl: reportData.embedUrl,
+						id: reportData.id,
+
+						tokenType: models.TokenType.Embed,
+						permissions: models.Permissions.All,
+						settings: {
+							filterPaneEnabled: true,
+							navContentPaneEnabled: true
+						}
+					};
+
+					// Get a reference to the embedded report HTML element
+					var embedContainer = document.querySelector('#content');
+					// Embed the report and display it within the div container.
+					var report = powerbi.embed(embedContainer, config);
+
+					// Report.off removes a given event handler if it exists.
+					report.off("loaded");
+
+					// Report.on will add an event handler which prints to Log window.
+					report.on("loaded", function() {
+						// Yay!
+					});
+
+					report.on("error", function(event) {
+						alert(JSON.stringify(event.detail, null, 4))
+					});
+
+					report.off("saved");
+					report.on("saved", function(event) {
+						debugger;
+					});
+
+				});
+
+			});
+		</script>
+	</head>
+
+	<body class="sapUiBody">
+		<div id="content"></div>
+	</body>
+
+
+</html>
+
+
+
+
+
+

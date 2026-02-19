@@ -1,0 +1,23 @@
+{
+    "d": {
+        "results": [
+            {
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WRSet(PeriodID='CURRENT',OrgID='50000050')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WRSet(PeriodID='CURRENT',OrgID='50000050')",
+                    "type": "/NEWMIS/MAIN_SRV.WR"
+                },
+                "PeriodID": "CURRENT",
+                "OrgID": "50000050",
+                "OrgName": "Statoil",
+                "SharedOrgID": "00000000",
+                "SharedOrgName": "",
+                "SingleFavorite": {
+                    "__deferred": {
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/WRSet(PeriodID='CURRENT',OrgID='50000050')/SingleFavorite"
+                    }
+                }
+            }
+        ]
+    }
+}

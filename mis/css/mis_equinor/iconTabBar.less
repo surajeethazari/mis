@@ -1,0 +1,148 @@
+
+.sapMITH {
+	box-shadow: none;
+	background-color: aliceblue;
+    border-bottom: none;
+}
+.sapMITBHead {
+	margin-top: 0.5rem;
+	padding-left: 0;
+	margin-left: 0px;
+}
+.secondLevelTabBar {
+	margin-top: -0.5rem;
+}
+.secondLevelTabBar .sapMITBHead {
+	margin-top: 0rem;
+}
+.sapMITBContentArrow {
+	border-bottom: 0;
+	position: absolute;
+	top: 1.05rem;
+	left: -@selectionIndicatorWidth;
+}
+.sapMITBInLine.sapMITBTextOnly > .sapMITBVertical {
+	height: 2.1rem;
+}
+.sapMITBInLine .sapMITBFilter > .sapMITBText {
+	margin-top: 0.5rem;
+}
+.sapMITBTextOnly .sapMITBFilter {
+	margin: 0 0 0 0.6rem;
+	padding: 0 ;
+}
+.sapMITBTextOnly .sapMITBFilter:first-child{
+	margin-left:0px;
+}
+.sapMITBTextOnly .sapMITBFilterDefault > .sapMITBText {
+	color: @unnamedGrey29;
+}
+.sapMITBTextOnly .sapMITBFilterDefault:hover > .sapMITBText {
+	color: black;
+}
+.sapMITBTextOnly .sapMITBFilterDefault > .sapMITBText {
+	padding-bottom: 0.2rem;
+	padding-left: 0.1rem;
+	padding-right: 0.5rem;
+}
+.sapMITBTextOnly .sapMITBFilterDefault.sapMITBSelected > .sapMITBText {
+	color: @unnamedGrey16;
+	border-bottom: 3px solid @unnamedRed03;
+	padding-bottom: 0.2rem;
+	padding-left: 0.1rem;
+	padding-right: 0.5rem;
+	font-weight: bold;
+}
+.secondLevelTabBar .sapMITBTextOnly .sapMITBFilterDefault.sapMITBSelected > .sapMITBText {
+	border-bottom-width: 1px;
+}
+html,
+.sapUiMedia-Std-Desktop .sapMITB.sapUiResponsiveContentPadding{
+	.sapMITBScrollContainer {
+		margin-left: 0 !important;
+	}
+}
+.sapMITBContainerContent {
+	border-bottom: 0;
+}
+.sapMITBContent {
+	background-color: transparent;
+}
+
+.misIndicatorDetailsTabBar {
+	.sapMITBContent {
+		padding-top: 0;
+	}
+}
+
+.secondLevelRiskTabBar .sapMITH,
+.secondLevelPRRiskTabBar .sapMITH  {
+	margin-left: 4.9rem;
+}
+
+.secondLevelAssuranceTabBar .sapMITH {
+	margin-left: 25.75rem;
+}
+
+
+.secondLevelRiskTabBar, .secondLevelAssuranceTabBar {
+	.sapMITBItem {
+		margin-left: 0.5rem;
+
+		&[data-spacer="true"] {
+			margin-left: 2rem;
+		}
+
+		&[data-separator="true"]::before {
+			content: "·";
+			font-size: 1.5rem;
+			position: absolute;
+			left: -0.65rem;
+			top: 0.3rem;
+			color: darkgray;
+		}
+	}
+}
+
+.thirdLevelRiskResponseTabBar .sapMITH {
+	margin-left: 47rem;
+}
+
+
+
+/** TODO: The folowing two margin-left values depend on the lenth of the count values in the myArea headers... */
+.secondLevelAccessTabBar .sapMITH {
+	margin-left: 25.5rem;
+}
+.misMyAreaView .secondLevelAssuranceTabBar .sapMITH {
+	margin-left: 16rem;
+}
+
+html[data-sap-ui-browser="ie11"] .secondLevelAccessTabBar .sapMITH {
+	margin-left: 25.68rem;
+}
+
+.sapUiMedia-Std-Phone .sapMITBArrowScrollLeftTextOnly {
+    left: -8px !important;
+    top: 8px !important;
+	padding: 0 !important;
+}
+
+.sapUiMedia-Std-Phone .sapMITBArrowScrollRightTextOnly {
+	top: 8px !important;
+    padding: 0 !important;
+    right: 0.45rem !important;
+
+}
+
+.sapMITBArrowScrollLeftTextOnly {
+    top: 8px !important;
+	padding: 0 !important;
+    left: -1.5rem !important;
+}
+
+.sapMITBArrowScrollRightTextOnly {
+	top: 8px !important;
+	padding: 0 !important;
+    right: 0.5rem !important;
+}

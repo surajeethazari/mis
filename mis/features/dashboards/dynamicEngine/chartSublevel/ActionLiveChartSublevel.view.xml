@@ -1,0 +1,67 @@
+<mvc:View
+	controllerName="mis.features.dashboards.dynamicEngine.chartSublevel.ActionLiveChartSublevel"
+	xmlns:l="sap.ui.layout"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.ui.table"
+	xmlns:mis="mis.common.controls"
+	xmlns:m="sap.m"
+	xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	width="100%"
+	height="93%">
+	<m:Toolbar class="misVariableVHSearchBar sapUiCompFilterBarToolbar">
+		<m:Input change="onFilterOrgHierarchy" class="misVariableVHSearchField"/>		
+		<m:Button text="Go"	press="onFilterOrgHierarchy" type="Emphasized"/>
+    </m:Toolbar>
+	<l:FixFlex fixFirst="false"	fixContentSize="2rem" vertical="true" class="misVariableVHMain">
+		<l:flexContent>
+			<mis:Container>	
+				<m:Text text="{i18n>actionOnlyAssuranceDisclaimer}" class="sapUiSmallMarginBottom misAssuranceForClosureDisclaimer" 
+					visible="{= ${oViewModel>/bShowOnlyAssuranceActions}}"/>			
+				<TreeTable
+					rootLevel="0"
+					threshold="1000"
+					selectionMode="None"
+					id="treeTableId"
+					visibleRowCountMode="Auto">
+					<columns>
+						<Column autoResizable="true" width="200px">
+							<m:Label text="{i18n>unitId}"/>
+							<template>
+								<m:Text	text="{orgHierarchySublevel>OrgNameShort}" class="misRVTreeContent"/>
+							</template>
+						</Column>
+						<Column autoResizable="true" width="400px">
+							<m:Label text="{i18n>orgUnitNameandCountIncludeSublevel}"/>
+							<template>
+								<m:FormattedText
+									htmlText="{parts: ['orgHierarchySublevel>OrgName', 'orgHierarchySublevel>OrgTotalCount', 'orgHierarchySublevel>OrgID'], formatter:'._formatterForHtml'}">
+								</m:FormattedText>
+							</template>
+						</Column>
+						<Column autoResizable="true" >
+							<m:Label text="{i18n>countOrgUnitLevel}"/>
+							<template>
+								<mis:QuickEditTableLink >
+									<mis:link>
+										<m:Link
+											press="onPressA2A"
+											tooltip="{orgHierarchySublevel>OrgName}"
+											text="{orgHierarchySublevel>OrgNotificationCount}"
+											href="{
+												path: 'orgHierarchySublevel>OrgID',
+												formatter: '.onOpenA2A'
+											}"
+											custom:orgData="{orgHierarchySublevel>OrgID}"
+											class="misSublevelLink"	
+											visible= "{= ${oViewModel>/sTextObject} !== 'AsC'}"	/>
+									</mis:link>
+										<m:Text text="{orgHierarchySublevel>OrgNotificationCount}"  visible="{= ${oViewModel>/sTextObject} === 'AsC'}"/>
+								</mis:QuickEditTableLink>
+							</template>
+						</Column>						
+					</columns>
+				</TreeTable>
+			</mis:Container>
+		</l:flexContent>
+	</l:FixFlex>
+</mvc:View>

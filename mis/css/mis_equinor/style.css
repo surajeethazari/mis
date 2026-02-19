@@ -380,6 +380,9 @@ html.sap-tablet .relatedObjectMeetingPopoverToogleButton:hover .sapMToggleBtnPre
 .misRiskIssueRadar .sapUiLocalBusyIndicator {
   background: transparent;
 }
+.misGenericTile {
+  box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
+}
 .misGenericTile .viz-title-label {
   display: none !important;
 }
@@ -1168,6 +1171,22 @@ html[data-sap-ui-browser="ie11"] .secondLevelAccessTabBar .sapMITH {
   height: 20rem !important;
   width: 20rem !important;
 }
+.misGenericTile .sapMGTMoreIcon {
+  top: 45%;
+  left: 0%;
+  right: 0% !important;
+  bottom: 0% !important;
+  cursor: move;
+}
+.misGenericTile .sapMGTMoreIcon::before {
+  content: "\e1e8";
+  font-size: 50px !important;
+  color: #7a7474 !important;
+}
+.misGenericTile .sapMGTRemoveButton .sapMBtnIcon {
+  color: red;
+  cursor: pointer !important;
+}
 .misGenericTile .focusObjectAddNewBtn .sapMBtnInner {
   background: #FF033D;
   font-size: 0.85rem;
@@ -1306,7 +1325,7 @@ html[data-sap-ui-browser="ie11"] .secondLevelAccessTabBar .sapMITH {
 }
 .misAssActivityTile {
   height: 20rem !important;
-  width: 40.5rem !important;
+  width: 41rem !important;
 }
 .misAssActivityTile .sapMTileCntFtrTxt {
   display: none;
@@ -1345,7 +1364,7 @@ html.sap-phone .misAssActivityTile {
 html.sap-desktop .misAssActivityTile,
 html.sap-tablet .misAssActivityTile {
   height: 20rem !important;
-  width: 40.5rem !important;
+  width: 41rem !important;
 }
 html.sap-phone * .AssActivityChart {
   width: 18rem !important;
@@ -1398,6 +1417,46 @@ html.sap-tablet .desktopLabelFav {
 }
 .misGenericTileHighlight {
   border: 2px solid grey;
+}
+.misPersonalizedMyAReaDashboardWrapper {
+  margin-left: 8px;
+}
+.misTileOrgUnitText {
+  font-size: 14px;
+  color: #716c6c;
+}
+.misCustomMessageStrip {
+  background-color: #fff !important;
+}
+.misCustomMessageStrip .sapMText {
+  font-size: 15px !important;
+}
+.misCustomMessageStrip .sapMMsgStripCloseButton {
+  color: #ff033d !important;
+}
+.misMyAReaDynamicChartNoDataSection {
+  width: 18rem !important;
+  height: 15rem !important;
+}
+.misDisableInnerInteraction .sapVizFrame {
+  pointer-events: none;
+}
+.misDisableInnerInteraction.sapMPointer * {
+  cursor: move !important;
+}
+[data-sap-ui-draggable=true] {
+  cursor: move !important;
+}
+.sapUiDnDGridIndicator {
+  border: 0.125rem solid #ff033d !important;
+}
+.sapUiDnDGridIndicator:before {
+  top: 45%;
+  content: "\44\72\6f\70";
+  color: #847f7f;
+  font-size: 20px;
+  left: 40%;
+  position: relative;
 }
 .misObjectLinkingDialog.sapMDialog .sapMDialogScrollCont.sapMDialogStretchContent,
 .misOrgUnitSelectorDialog.sapMDialog .sapMDialogScrollCont.sapMDialogStretchContent {

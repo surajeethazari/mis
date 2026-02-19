@@ -1,0 +1,36 @@
+{
+    "d": {
+        "__metadata": {
+            "type": "Collection(/NEWMIS/MAIN_SRV.TextIDs)"
+        },
+        "results": [{
+            "__metadata": {
+                "type": "/NEWMIS/MAIN_SRV.TextIDs"
+            },
+            "PeriodID": "201649",
+            "TextID": "2",
+            "TextName": "HSE"
+        }, {
+            "__metadata": {
+                "type": "/NEWMIS/MAIN_SRV.TextIDs"
+            },
+            "PeriodID": "201649",
+            "TextID": "3",
+            "TextName": "People and Organization"
+        }, {
+            "__metadata": {
+                "type": "/NEWMIS/MAIN_SRV.TextIDs"
+            },
+            "PeriodID": "201650",
+            "TextID": "2",
+            "TextName": "HSE"
+        }, {
+            "__metadata": {
+                "type": "/NEWMIS/MAIN_SRV.TextIDs"
+            },
+            "PeriodID": "201650",
+            "TextID": "3",
+            "TextName": "People and Organization"
+        }]
+    }
+}

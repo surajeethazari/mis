@@ -1456,8 +1456,8 @@ sap.ui.define([
 		"SafetyMarker": {
 			createFiltersHook: function(oFilterItem, oFilterBar) {
 				let aFilters = [];
-				const aKeys = oFilterItem.getControl().getSelectedKeys();
-
+				let aKeys = oFilterItem.getControl().getSelectedKeys();
+				aKeys = aKeys.filter(item => typeof item !== 'boolean' && item !== 'true');
 				if (aKeys.length > 0) {
 					aFilters = aKeys.map(function(sValue) {
 						return new Filter("MarkerID", "EQ", sValue);
@@ -1481,12 +1481,12 @@ sap.ui.define([
 		"RiskType": {
 			createFiltersHook: function(oFilterItem, oFilterBar) {
 				let aFilters = [];
-				const aKeys = oFilterItem.getControl().getSelectedKeys();
-
+				let aKeys = oFilterItem.getControl().getSelectedKeys();
+				aKeys = aKeys.filter(item => typeof item !== 'boolean' && item !== 'true');
 				if (aKeys.length > 0) {
 					aFilters = aKeys.map(function(sValue) {
 						return new Filter("RiskType", "EQ", sValue);
-					}).concat([new Filter("RiskCategoryMarker", "EQ", true)]);
+					});
 				}
 
 				return aFilters;

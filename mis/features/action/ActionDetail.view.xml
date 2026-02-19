@@ -183,7 +183,7 @@
 								<Select id="perspectiveSelect" forceSelection="false" selectedKey="{editModel>PerspectiveID}"/>
 
 								<Label text="{i18n>generalStrategicPillars}" required="true" visible="{= ${MISSolutionID} === 'A2A'}"/>
-								<Select id="strategicPillarSelect" forceSelection="false" mandatory="true" selectedKey="{editModel>StrategicPillarID}" visible="{= ${MISSolutionID} === 'A2A'}"/>
+								<Select id="strategicPillarSelect" forceSelection="false" selectedKey="{editModel>StrategicPillarID}" visible="{= ${MISSolutionID} === 'A2A'}"/>
 								
 								<Label text="{i18n>actionPurposeAndDesiredOutcome}" visible="{= ${MISSolutionID} === 'A2A'}"/>
 								<TextArea value="{editModel>PurposeDesiredOutcome}" tooltip="{i18n>actionPurposeAndDesiredOutcome}" rows="3" visible="{= ${MISSolutionID} === 'A2A'}"/>
@@ -231,8 +231,7 @@
 							<!-- Action Tasks -->
 							<mis:QuickEditTable
 								id="tasksTable"
-								class="misActionDetailTaskTable"
-								text="{i18n>generalTasks}"
+								class="misActionDetailTaskTable"								
 								allowCreate="{= ${ChangeProperties/AuthEdit} !== false &amp;&amp; ${viewModel>/bEditable}}"
 								enableCreate="{= ${ChangeProperties/CanEdit} === true || ${viewModel>/bEditable} }"
 								allowCreateWhileEditing="true"

@@ -1,0 +1,39 @@
+{
+	"mVersionDependency": {
+		"UI5.sap/zen/commons.sap_belize": "1.71.14",
+		"UI5.sap/zen/commons": "1.71.14",
+		"UI5": "1.71.19"
+	},
+	"sEntity": "Theme",
+	"sId": "mis_equinor",
+	"sLabel": "Equinor Belize",
+	"sVendor": "Equinor",
+	"oExtends": "UI5.sap/zen/commons.sap_belize",
+	"aBundled": [
+		"mis_equinor--Contrast"
+	],
+	"sTextDirections": "LTR",
+	"sType": "STANDARD",
+	"sThemability": "PUBLIC",
+	"mCssScopes": {
+		"library": {
+			"sEmbeddingMethod": "APPEND",
+			"aScopes": [
+				{
+					"sLabel": "Contrast",
+					"sSelector": "sapContrast",
+					"sThemeIdSuffix": "Contrast",
+					"sThemability": "PUBLIC",
+					"aThemabilityFilter": [
+						"Color"
+					],
+					"rExcludeSelector": "\\.sapContrastPlus\\W",
+					"sEmbeddedFile": "mis_equinor--Contrast.library",
+					"sEmbeddedCompareFile": "library"
+				}
+			],
+			"sBaseFile": "library"
+		}
+	},
+	"sReleaseStage": "GENERAL_AVAILABILITY"
+}

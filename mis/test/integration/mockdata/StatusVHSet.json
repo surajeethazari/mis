@@ -1,0 +1,37 @@
+{
+    "d": {
+        "results": [{
+            "__metadata": {
+                "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/StatusVHSet('1')",
+                "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/StatusVHSet('1')",
+                "type": "/NEWMIS/MAIN_SRV.StatusVH"
+            },
+            "StatusID": "1",
+            "Status": "WAIT"
+        }, {
+            "__metadata": {
+                "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/StatusVHSet('2')",
+                "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/StatusVHSet('2')",
+                "type": "/NEWMIS/MAIN_SRV.StatusVH"
+            },
+            "StatusID": "2",
+            "Status": "STARTED"
+        }, {
+            "__metadata": {
+                "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/StatusVHSet('3')",
+                "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/StatusVHSet('3')",
+                "type": "/NEWMIS/MAIN_SRV.StatusVH"
+            },
+            "StatusID": "3",
+            "Status": "DONE"
+        }, {
+            "__metadata": {
+                "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/StatusVHSet('4')",
+                "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/StatusVHSet('4')",
+                "type": "/NEWMIS/MAIN_SRV.StatusVH"
+            },
+            "StatusID": "4",
+            "Status": "CANCELLED"
+        }]
+    }
+}

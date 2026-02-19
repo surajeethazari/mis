@@ -1,0 +1,48 @@
+<m:Dialog xmlns:l="sap.ui.layout" title="{i18n>dashboardSelecterDialogTitle}"
+    xmlns="sap.ui.table"
+    xmlns:core="sap.ui.core"
+    xmlns:mis="mis.common.controls.textobject"
+    xmlns:m="sap.m"
+    xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" contentHeight="60%" contentWidth="30%">
+    <m:buttons>
+        <m:Button text="{i18n>addTiles}" press="onPressAddToScreen"/>
+        <m:Button text="{i18n>generalCancelButtonText}" press="onCancelSelecter" />
+    </m:buttons>
+    <m:content>
+        <TreeTable rowHeight="40" visibleRowCountMode="Fixed" rows="{path:'DashboardTypes>/types', parameters: {arrayNames:['ChartTypes']}}" selectionMode="None" enableSelectAll="false">
+            <columns>
+                <Column width="7rem">
+                    <m:Label text=""/>
+                    <template>
+                        <m:CheckBox visible="{= ${DashboardTypes>ISPARENTNODE} === 'X' ? false : true}" selected="{DashboardTypes>SELECTED}"/>
+                    </template>
+                </Column>
+                <Column autoResizable="true" width="18rem">
+                    <m:Label text="{i18n>dashboardSelecterFirstColumnName}"/>
+                    <template>
+                        <m:Text tooltip="{DashboardTypes>NAME}" text="{DashboardTypes>NAME}" wrapping="true" />
+                    </template>
+                </Column>
+                <Column autoResizable="true">
+                    <m:Label text="{i18n>dashboardSelecterSecondColumnName}"/>
+                    <template>
+                       <m:MultiInput
+                       tokens="{
+                            path: 'DashboardTypes>ORGUNITS',
+                            templateShareable: false
+                        }"
+                        placeholder="Select Org Unit."
+                        visible="{= ${DashboardTypes>ISPARENTNODE} === 'X' ? false : true}"
+						showValueHelp="true"
+						valueHelpOnly="true"
+						valueHelpRequest="onSelectOrgUnitValueHelp">
+                            <m:tokens>
+                                <m:Token key="{DashboardTypes>key}" text="{DashboardTypes>text}"/>
+                            </m:tokens>
+                        </m:MultiInput>
+                    </template>
+                </Column>
+            </columns>
+        </TreeTable>
+    </m:content>
+</m:Dialog>

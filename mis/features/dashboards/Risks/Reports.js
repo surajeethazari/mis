@@ -16,8 +16,8 @@ sap.ui.define([
 	"sap/m/MessageToast",
 	"sap/base/strings/formatMessage",
 	"mis/common/dashboard/DashboardLinkUtil",
-	"mis/features/dashboards/Risks/ChartSettings",
-	"mis/features/dashboards/Risks/ChartSublevel.controller",
+	"mis/features/dashboards/dynamicEngine/chartSettings/RiskLiveChartSettings",
+	"mis/features/dashboards/dynamicEngine/chartSublevel/RiskLiveChartSublevel.controller",
 	"mis/common/models/MISServiceHelper",
 	"mis/common/controls/LevelListItem",
 	"sap/m/DatePicker",
@@ -461,6 +461,7 @@ sap.ui.define([
 		});
 		this._oDialog.addStyleClass("misA2AChartDialog sapUiSizeCompact");
 		this._oDialog.setModel(this.getModel("i18n"), "i18n");
+		this.getView().getController()._oDialog = this._oDialog;
 		return this._oDialog;
 	};
 
@@ -3986,6 +3987,7 @@ sap.ui.define([
 				"NotificationProperties/IsWithoutOverdueAction": "",
 				"ChangedAt": "",
 			}, this.getModel("riskLiveReportModel").getProperty("/aGlobalFilters"))),
+
 
 			aRiskTotalOverviewFilters: this.createFilters(this._calculateFilter({
 				"ChangedAt": "",

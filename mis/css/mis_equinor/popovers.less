@@ -1,0 +1,157 @@
+
+
+.sapUiTheme-mis_equinor .sapUiBody .sapMPopover {
+	box-shadow: 0px 0px 0px 0px @popoverBoxShadowColor;
+	border: 1px @popoverBarColor solid;
+	border-radius: 0;
+
+	.sapMListHdrTBar {
+		background-color: @popoverBarColor;
+		border-bottom-width: 0;
+
+		.sapMTitle.sapMBarChild {
+			text-transform: uppercase;
+			font-size: 1rem;
+			margin-left: 1rem;
+		}
+
+		.sapMBtn .sapMBtnInner {
+			padding-left: 0.4rem;
+			padding-right: 0.4rem;
+			overflow: hidden;
+		}
+
+		.sapMBarChild, .sapMBtn .sapMBtnInner, .sapMBtnTransparent > .sapMBtnIcon {
+			color: white;
+			text-shadow: 0 0 0 white;
+		}
+
+		.sapMBar-CTX :not(.sapMBtnDisabled) > span.sapMBtnInner.sapMBtnTransparent.sapMBtnActive > .sapMBtnContent{
+			background-color: white;
+			color: @unnamedBlue05;
+
+			.sapMBtnIcon {
+				color: @popoverBarColor;
+			}
+		}
+
+		&.sapMTB-Transparent-CTX {
+			&.sapMTB .sapMBtn > .sapMBtnActive,
+			&.sapMTB .sapMBtn:hover > .sapMBtnHoverable, /*For IE*/
+			&.sapMTB .sapMBtn:not(.sapMBtnDisabled) > .sapMBtnInner:not(.sapMToggleBtnPressed):not(.sapMBtnEmphasized):not(.sapMBtnAccept):not(.sapMBtnReject):not(.sapMBtnActive):hover,
+			&.sapMTB .sapMBtn:not(.sapMBtnDisabled):hover > .sapMBtnInner.sapMBtnHoverable:not(.sapMIE):not(.sapMToggleBtnPressed):not(.sapMBtnEmphasized):not(.sapMBtnAccept):not(.sapMBtnReject):not(.sapMBtnActive),
+			&.sapMTB .sapMBtn:not(.sapMBtnDisabled) > .sapMBtnInner.sapMBtnHoverable:not(.sapMToggleBtnPressed):not(.sapMBtnEmphasized):not(.sapMBtnAccept):not(.sapMBtnReject):not(.sapMBtnActive):hover,
+			:not(.sapMBtnDisabled) > span.sapMBtnInner.sapMBtnTransparent.sapMBtnActive > .sapMBtnContent{
+				background-color: white;
+				color: @unnamedBlue05;
+
+				.sapMBtnIcon {
+					color: @popoverBarColor;
+				}
+			}
+		}
+	}
+
+	.sapMGrowingList {
+		.sapMSLITitle {
+			font-size: 0.85rem;
+			margin-top: 0.5rem;
+			margin-bottom: 0.4rem;
+		}
+
+		.sapMSLIDescription {
+			font-size: 0.7rem;
+		}
+	}
+
+	.sapMCLI.sapMLIB:not(.sapMUCItem.sapMUCListItem) {
+		padding: 0;
+	}
+
+	.sapMGrowingListTrigger {
+	    border-top: 1px @popoverBarColor solid;
+
+	    .sapMSLITitle {
+			color: @popoverGrowingTextColor;
+	    }
+	}
+	.sapMSLIDescription {
+		color: @popoverGrowingTextColor;
+	}
+
+	.sapMPopoverArrLeft:after{
+		border: 0.6px solid @popoverBarColor;
+	}
+
+	.sapMList .sapMCLI:last-child {
+		border-bottom-width: 0;
+	}
+
+	.sapMUCList .sapMListNoDataText {
+		margin-top: 0.5rem;
+	}
+}
+
+
+/*Belize theme changes*/
+.sapUiBody .sapMPopover .sapMPopoverArrRight:after{
+	border-width: 1px;
+    border-style: solid;
+    border-color: @popoverBarColor;
+    margin:0.087rem 0 0 -0.375rem;
+}
+
+.sapMPopoverWithoutBar > .sapMPopoverArrUp:after {
+	border-bottom-color: @popoverBarColor;
+	background-color: @popoverBarColor;
+}
+
+.sapMPopoverArrDown:after{
+    border: 0.6px solid @unnamedGrey15;
+}
+
+.sapMMsgPopover.sapUiSizeCompact button.sapMBtn .sapMBtnIcon {
+	margin-right: 0; //Fix strange margin of close button in message popover
+}
+
+
+.sapMPopover.sapMPopoverWithoutBar .sapMPopoverCont {
+    border-radius: 0;
+}
+
+.sapUiSizeCompact .sapMSegB{
+	height: 1.625rem;
+	padding: 0;
+}
+.sapMTB-Transparent-CTX .sapUiFup:active .sapMBtnInner.sapMBtnTransparent:not(.sapMToggleBtnPressed):not(.sapMBtnEmphasized):not(.sapMBtnAccept):not(.sapMBtnReject):not(.sapMBtnActive),
+.sapMTB-Transparent-CTX .sapUiFup:active .sapMBtnInner.sapMBtnTransparent.sapMBtnHoverable:not(.sapMToggleBtnPressed):not(.sapMBtnEmphasized):not(.sapMBtnAccept):not(.sapMBtnReject):not(.sapMBtnActive),
+.sapMTB-Transparent-CTX .sapUiFup:hover .sapMBtnInner.sapMBtnHoverable:not(.sapMToggleBtnPressed):not(.sapMBtnEmphasized):not(.sapMBtnAccept):not(.sapMBtnReject):not(.sapMBtnActive)
+{
+	background-color: white;
+	color: @popoverBarColor;
+	.sapMBtnIcon {
+		color: @popoverBarColor;
+	}
+}
+
+/* no selection styling for list items in attachments popover */
+.sapUiBody .misAttachmentsPopover .sapMLIBHoverable:hover {
+	background-color: transparent;
+}
+
+.sapUiBody .misAttachmentsPopover .sapMLIB.sapMLIBSelected {
+	background-color: transparent;
+    color: black;
+}
+
+.sapUiBody .misAttachmentsPopover .sapMLIB.sapMLIBSelected.sapMLIBHoverable:hover {
+	background-color: transparent;
+    color: black;
+}
+
+.misUploadCollection .sapUiFup:hover {
+	background-color: white;
+}
+.commentPopover.sapMPopover .sapMPopoverScroll {
+	display: block;
+} 

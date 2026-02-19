@@ -1,0 +1,136 @@
+{
+    "d": {
+        "results": [
+            {
+                "__metadata": {
+                    "id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/StatusAdvancedVHSet(ObjectName='Finding',StatusID='DRAFT')",
+                    "uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/StatusAdvancedVHSet(ObjectName='Finding',StatusID='DRAFT')",
+                    "type": "NEWMIS_MAIN_SRV.StatusAdvancedVH"
+                },
+                "ObjectName": "Finding",
+                "StatusID": "DRAFT",
+                "StatusText": "Draft"
+            },
+            {
+                "__metadata": {
+                    "id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/StatusAdvancedVHSet(ObjectName='Finding',StatusID='VALIDATED')",
+                    "uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/StatusAdvancedVHSet(ObjectName='Finding',StatusID='VALIDATED')",
+                    "type": "NEWMIS_MAIN_SRV.StatusAdvancedVH"
+                },
+                "ObjectName": "Finding",
+                "StatusID": "VALIDATED",
+                "StatusText": "Validated"
+            },
+            {
+                "__metadata": {
+                    "id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/StatusAdvancedVHSet(ObjectName='Finding',StatusID='WAIT')",
+                    "uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/StatusAdvancedVHSet(ObjectName='Finding',StatusID='WAIT')",
+                    "type": "NEWMIS_MAIN_SRV.StatusAdvancedVH"
+                },
+                "ObjectName": "Finding",
+                "StatusID": "WAIT",
+                "StatusText": "Wait"
+            },
+            {
+                "__metadata": {
+                    "id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/StatusAdvancedVHSet(ObjectName='Finding',StatusID='STARTED')",
+                    "uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/StatusAdvancedVHSet(ObjectName='Finding',StatusID='STARTED')",
+                    "type": "NEWMIS_MAIN_SRV.StatusAdvancedVH"
+                },
+                "ObjectName": "Finding",
+                "StatusID": "STARTED",
+                "StatusText": "Started"
+            },
+            {
+                "__metadata": {
+                    "id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/StatusAdvancedVHSet(ObjectName='Finding',StatusID='CLOSED')",
+                    "uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/StatusAdvancedVHSet(ObjectName='Finding',StatusID='CLOSED')",
+                    "type": "NEWMIS_MAIN_SRV.StatusAdvancedVH"
+                },
+                "ObjectName": "Finding",
+                "StatusID": "CLOSED",
+                "StatusText": "Closed"
+            },
+            {
+                "__metadata": {
+                    "id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/StatusAdvancedVHSet(ObjectName='Activity',StatusID='DRAFT')",
+                    "uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/StatusAdvancedVHSet(ObjectName='Activity',StatusID='DRAFT')",
+                    "type": "NEWMIS_MAIN_SRV.StatusAdvancedVH"
+                },
+                "ObjectName": "Activity",
+                "StatusID": "DRAFT",
+                "StatusText": "Draft"
+            },
+            {
+                "__metadata": {
+                    "id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/StatusAdvancedVHSet(ObjectName='Activity',StatusID='PROPOSED')",
+                    "uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/StatusAdvancedVHSet(ObjectName='Activity',StatusID='PROPOSED')",
+                    "type": "NEWMIS_MAIN_SRV.StatusAdvancedVH"
+                },
+                "ObjectName": "Activity",
+                "StatusID": "PROPOSED",
+                "StatusText": "Proposed"
+            },
+            {
+                "__metadata": {
+                    "id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/StatusAdvancedVHSet(ObjectName='Activity',StatusID='REJECTED')",
+                    "uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/StatusAdvancedVHSet(ObjectName='Activity',StatusID='REJECTED')",
+                    "type": "NEWMIS_MAIN_SRV.StatusAdvancedVH"
+                },
+                "ObjectName": "Activity",
+                "StatusID": "REJECTED",
+                "StatusText": "Rejected"
+            },
+            {
+                "__metadata": {
+                    "id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/StatusAdvancedVHSet(ObjectName='Activity',StatusID='APPROVED')",
+                    "uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/StatusAdvancedVHSet(ObjectName='Activity',StatusID='APPROVED')",
+                    "type": "NEWMIS_MAIN_SRV.StatusAdvancedVH"
+                },
+                "ObjectName": "Activity",
+                "StatusID": "APPROVED",
+                "StatusText": "Approved"
+            },
+            {
+                "__metadata": {
+                    "id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/StatusAdvancedVHSet(ObjectName='Activity',StatusID='CANCELLED')",
+                    "uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/StatusAdvancedVHSet(ObjectName='Activity',StatusID='CANCELLED')",
+                    "type": "NEWMIS_MAIN_SRV.StatusAdvancedVH"
+                },
+                "ObjectName": "Activity",
+                "StatusID": "CANCELLED",
+                "StatusText": "Cancelled"
+            },
+            {
+                "__metadata": {
+                    "id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/StatusAdvancedVHSet(ObjectName='Activity',StatusID='STARTED')",
+                    "uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/StatusAdvancedVHSet(ObjectName='Activity',StatusID='STARTED')",
+                    "type": "NEWMIS_MAIN_SRV.StatusAdvancedVH"
+                },
+                "ObjectName": "Activity",
+                "StatusID": "STARTED",
+                "StatusText": "Started"
+            },
+            {
+                "__metadata": {
+                    "id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/StatusAdvancedVHSet(ObjectName='Activity',StatusID='SUBMITTED')",
+                    "uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/StatusAdvancedVHSet(ObjectName='Activity',StatusID='SUBMITTED')",
+                    "type": "NEWMIS_MAIN_SRV.StatusAdvancedVH"
+                },
+                "ObjectName": "Activity",
+                "StatusID": "SUBMITTED",
+                "StatusText": "Submitted"
+            },
+            {
+                "__metadata": {
+                    "id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/StatusAdvancedVHSet(ObjectName='Activity',StatusID='CLOSED')",
+                    "uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/StatusAdvancedVHSet(ObjectName='Activity',StatusID='CLOSED')",
+                    "type": "NEWMIS_MAIN_SRV.StatusAdvancedVH"
+                },
+                "ObjectName": "Activity",
+                "StatusID": "CLOSED",
+                "StatusText": "Closed"
+            }
+        ]
+    }
+}

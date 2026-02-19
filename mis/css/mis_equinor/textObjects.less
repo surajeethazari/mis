@@ -1,0 +1,477 @@
+
+
+.sapUiTheme-mis_equinor .textObject-fullUrlLinkButton {
+	padding-right: 2px;
+	padding-left: 2px;
+	margin-right: 0.2rem;
+	padding-top: 0px;
+	padding-bottom: 0px;
+	height: 1.5rem;
+
+	.misActionButtonSingleIcon {
+		margin-right: 0px;
+		color: black;
+	}
+}
+
+.sapUiTheme-mis_equinor .textObject-fullUrlLinkButton.misActionButton {
+	background-color: transparent;
+	padding-left: 0.5rem;
+	
+	&:hover {
+		background-color: transparent;
+
+		.misActionButtonSingleIcon {
+			margin-right: 0px;
+			color: @energeticRed;
+		}
+	}
+	&:active {
+		background-color: transparent;
+
+		.misActionButtonSingleIcon {
+			color: @heritageRed;
+		}
+	}
+}
+
+.textObject-header {
+	margin-top: -5px;
+	margin-bottom: 5px;
+
+	.sapUiRespGrid.sapUiRespGridVSpace1 > div {
+		margin-bottom: 0;
+	}
+	.styledSelect {
+		margin-right: 1rem;
+	}
+}
+
+.textObject-header-breadcrumb {
+	display: block;
+	margin-top: 3px;
+}
+
+.textObject-header-periodSelector {
+	margin-top: 5px;
+}
+
+.textObject-subjectLine {
+	line-height: 180%;
+	margin-left: @contentMargin;
+	border-bottom: 5px solid @unnamedRed03;
+	margin-bottom: 1rem;
+
+	.misLiveIcon {
+		line-height: 100%;
+		font-size: 0.7rem;
+		vertical-align: text-top;
+	}
+
+	.misNotificationIcon {
+		margin-right: 0.25rem;
+		height: 1.25rem;
+		line-height: 1.25rem;
+		margin-bottom: 0.25rem;
+	}
+}
+.textObject-subject {
+	font-size: 1.3rem;
+	&.sapMInputBaseHeightMargin {
+    	padding: 0.1875rem 0;
+	}
+	.sapMInputBaseContentWrapper{
+		height:auto;
+	}
+}
+.textObject-subject-mandatory {
+	vertical-align: bottom;
+	color: @unnamedRed03;
+	margin-right: 0.5rem;
+	margin-bottom: 0.5rem;
+}
+html:not(.misMobile) .textObject-subject.sapMInput {
+	height: 2.5rem;
+	margin-top: 0rem;
+}
+.textObject-subject input.sapMInputBaseInner {
+	font-size: 1.3rem;
+	height: 2rem;
+}
+.textObject-subject.textObject-subjectPrefixEdit {
+	display: block;
+	height: 2.5rem;
+	line-height: 2.4rem;
+}
+.textObject-messageLine {
+	margin-left: @contentMargin;
+	margin-bottom: 0.5rem;
+}
+
+.misDetailView .sapMScrollCont {
+	//padding-left: 2rem;
+}
+
+.misDetailsContent {
+	width: calc(100% - @contentMarginFull);
+	margin-left: @contentMargin;
+	margin-right: 4.2rem;
+
+	.misSecurityClassificationAccessUserIcon {
+		line-height: 100% !important;
+	}
+
+	.misSecurityClassificationAccessUserIcon:hover::before {
+		color: black;
+	}
+	
+}
+.meetingDetails .misDetailsContent {
+	margin-right: 1.5rem;
+}
+
+.misDetailViewDialog .sapMDialogSection{
+	background-color: aliceblue !important;	
+}
+
+.misDetailViewDialog, .misExportDialog, .misIndicatorWizardDialog {
+	border: 0; //Reset borders
+	max-width: 1950px;
+}
+.misDetailViewDialog .sapMDialogScrollCont {
+	padding-top: 0rem;
+	padding-left: 0rem;
+	padding-right: 0rem;
+}
+.misDetailViewDialog .sapMDialogScrollCont.sapMDialogStretchContent {
+	height: 100%; //No padding substracted
+}
+
+.misDetailViewDialogMessageArea {
+	background-color: aliceblue;
+	width: 1.5rem !important;
+}
+
+.misExportDialog .sapMITH {
+	box-shadow: none;
+	margin-left: 1rem;
+	background: white;
+}
+
+// .misExportDialog {
+// 	// .sapMITBContent {
+// 	// 	margin-bottom: -1.5rem;
+// 	// }
+// }
+
+/*
+	the header toolbar buttons are in a grid layout and we
+	have to remove some margins on the left side of the control
+	so that the contained buttons line up with the left side of the page
+ */
+.textObject-headerButtonsGrid {
+	margin-left: @contentMargin;
+	padding: 0rem !important;
+
+	> div:first-child {
+		margin: 0rem !important;
+	}
+
+	.sapMBtnCustomIcon {
+		color: @coloredButtonTextColor;
+	}
+
+	.sapMTB {
+		border-bottom: 0px !important;
+		margin-left: -0.25rem !important;
+	}
+	.sapMBtn:not(.sapMBtnDisabled) > .sapMBtnInner.sapMBtnActive,
+	.sapMBtn:hover > .sapMBtnHoverable {
+		color: @coloredButtonHoverTextColor;
+		background: @coloredButtonHoverBackgroundColor;
+	}
+	.sapMBtnInner {
+		border: 0;
+		font-size: @roundButtonFontSize;
+		color: @coloredButtonTextColor;
+		background: @coloredButtonBackgroundColor;
+
+		&.sapMBtnText {
+			padding-left: @roundButtonPaddingLeft;
+			padding-right: @roundButtonPaddingRight;
+			padding-top: 1px;
+		}
+
+	}
+	.sapMBtnDisabled {
+		.sapMBtnInner {
+			color: black;
+			background-color: @unnamedGrey09;
+		}
+	}
+}
+
+.sharedIndicatorLink {
+	padding-top: 2px;
+}
+.allVersionsLink {
+	margin-left: 0.5rem !important;
+}
+
+.sharedOrgUnit, .sapMListTbl .sharedOrgUnit,
+.sharedOrgUnitPrefixedLink .misPrefixedLinkPrefix {
+	text-transform: uppercase;
+	font-size: 0.6rem;
+	font-weight: bold;
+}
+
+.sharedOrgUnit, .sapMListTbl .sharedOrgUnit,
+.sharedOrgUnitPrefixedLink .misPrefixedLinkPostfixSeparator {
+	font-size: 0.6rem;
+	font-weight: bold;
+	color: @unnamedGrey29;
+}
+
+.sharedOrgUnit, .sapMListTbl .sharedOrgUnit,
+.sharedOrgUnitPrefixedLink .misPrefixedLinkPostfix {
+	font-size: 0.6rem;
+	font-weight: bold;
+	color: @unnamedGrey29;
+}
+
+.sharedOrgUnitPrefixedLink .misPrefixedLinkPrePrefix {
+	color: @unnamedGrey03;
+}
+
+
+
+/*
+	Styling for the Task Panel on the ActionDetail screen
+ */
+.misActionDetailTaskPanel {
+	.sapMPanelWrappingDiv{
+		border-bottom-width: 0px;
+		z-index: 1;
+		margin-left: -12px;
+		// height: 2rem;
+
+		.sapMPanelHdr {
+			font-size: 0.9rem;
+			height: 2rem;
+			line-height: 2rem;
+		}
+	}
+
+	.sapMPanelWrappingDivExpanded {
+		margin-right: 10rem;
+	}
+
+	.sapMPanelContent {
+		border-bottom-width: 0px;
+		margin-top: -2rem;
+	}
+}
+
+.misActionDetailRelatedActionsPanel {
+	.sapMPanelWrappingDivTb {
+		border-bottom-width: 0px;
+		z-index: 1;
+		margin-left: -12px;
+	}
+	
+	.misRelatedActionToolbar.sapMTB {
+		> .sapMBarChild:first-child.misRelatedActionTitle {
+			font-size: 0.9rem;
+			height: 2rem;
+			line-height: 2rem;
+		}
+	}
+
+	.sapMPanelContent {
+		border-bottom-width: 0px;
+	}
+}
+
+/* when the view is busy change the z-index back so that the
+panel text ist grayed out */
+.misDetailView.sapUiLocalBusy {
+	.misActionDetailTaskPanel,
+	.misActionDetailRelatedActionsPanel {
+		.sapMPanelWrappingDiv{
+			z-index: 0;
+		}
+	}
+}
+
+.misActionDetailTaskTable {
+	margin-bottom: 1rem;
+	overflow: hidden;
+}
+
+.misActionDetailRelatedActionsTable {
+	margin-bottom: 2rem;
+}
+
+.misActionDetailRelatedActionsTable {
+	border-top: 1px solid @unnamedGrey12;
+}
+
+/* Extending the end date ob text objects after they are not editable any more */
+
+button.misButtonExtendDate.sapMBtn,
+button.misButtonExtendDate.sapMBtn > div.sapMBtnInner,
+button.misButtonExtendDate.sapMBtn > div.sapMBtnInner > span.sapMBtnIcon {
+	width: 0.5rem;
+	height: 0.5rem;
+	display: inline;
+	margin-top: -2px;
+	margin-left: 3px;
+}
+
+button.misButtonExtendDate.sapMBtn > div > span.sapMBtnIcon {
+	font-size: 0.75rem;
+	padding-left: 4px;
+}
+
+button.misMeetingExportButton .sapMBtnCustomIcon{
+	margin-top: 1px;
+}
+
+html[data-sap-ui-browser=ie11] button.misButtonExtendDate.sapMBtn,
+html[data-sap-ui-browser=ie11] button.misButtonExtendDate.sapMBtn > div.sapMBtnInner,
+html[data-sap-ui-browser=ie11] button.misButtonExtendDate.sapMBtn > div.sapMBtnInner > span.sapMBtnIcon {
+	width: 32px;
+	height: 24px;
+}
+
+.misDetailsSecurityClassification {
+	margin-left: 0.5rem;
+	margin-bottom: 0;
+	padding-top: 0.5rem;
+
+	.sapMLabel {
+		margin-right: 0.5rem;
+	}
+
+	.sapMCb {
+		margin-left: 10.75rem;
+
+		.sapMCbLabel {
+			color: @unnamedGrey16;
+		}
+	}
+}
+
+
+.misRiskTrendInfo {
+	.misInfoIcon {
+		height: 19px;
+		margin-right: 4px;
+		
+	}
+}
+
+.misRiskTrendIconBetter {
+	color: #4BB87C !important;
+}
+
+.misRiskTrendIconNeutral {
+	color: #7a7171 !important;
+}
+
+.misRiskTrendIconWorse {
+	color: #FF1C00 !important;
+}
+
+.misRiskTrendInfoRelatedObjects {
+	.misInfoIcon {
+		margin-right: 4px;
+		color: @mediumGrey;
+	}
+}
+
+.misRiskTrendMissingText {
+	margin-top: 2px;
+}
+
+.misRiskStatusTrendCallout {
+	margin-top: 0.15rem;
+}
+
+.misRiskTrendInfoExport {
+	.misInfoIcon {
+		height: 16px;
+		margin-right: 4px;
+		color: @mediumGrey;
+	}
+}
+
+.misRiskTrendIconOverview {
+	margin-top: -1px;
+	color: @mediumGrey;
+}
+
+.misRiskTrendIcon {
+	color: @mediumGrey;
+}
+
+.misRiskTrendIconRiskCharts {
+	color: @mediumGrey;
+	font-size: 0.8rem !important;
+    vertical-align: top;
+}
+
+.misSecurityClassificationCBNotNew {
+//	margin-top: -8px;
+	margin-bottom: 4px;
+}
+
+.misOverviewStateIcon {
+	margin-top: -4px;
+}
+
+.misOverviewStateIconIndicator {
+	margin-top: -2px;
+}
+
+.misRiskToleranceMarker {
+	margin-top: -4px;
+}
+
+.misRiskToleranceMarkerEditMode {
+	margin-top: 5px;
+}
+
+.misTrimRiskManagers {
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+	
+}
+
+.misRiskEffectivenessMarker {
+	margin-top: -0.2rem;
+}
+
+.misHideRiskChartButton {
+	html.sap-desktop .sapMToggleBtnPressed, .sapMToggleBtnPressed:not(.sapMBtnDisabled), html.sap-desktop .sapMIBar-CTX .sapMToggleBtnPressed, .sapMIBar-CTX .sapMToggleBtnPressed:not(.sapMBtnDisabled), html.sap-desktop .sapMTB-Transparent-CTX .sapMBtnInner.sapMToggleBtnPressed, .sapMTB-Transparent-CTX .sapMBtnInner.sapMToggleBtnPressed:not(.sapMBtnDisabled){
+	background-color: @energeticRed !important;
+    border-color: @heritageRed;
+}}
+
+.misRiskTypeTextDisplay {
+	margin-top: 6px;
+}
+
+.misRiskTypeTextEdit {
+	margin-top: 1px;
+}
+
+.misRiskTypeTextDisplay {
+	margin-top: 6px;
+}
+
+.misRiskTypeTextEdit {
+	margin-top: 1px;
+}

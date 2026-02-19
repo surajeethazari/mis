@@ -1,0 +1,51 @@
+{
+    "d": {
+        "results": [{
+                "__metadata": {
+                    "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/PRSet(PeriodID='CURRENT',OrgID='50000052')",
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/PRSet(PeriodID='CURRENT',OrgID='50000052')",
+                    "type": "/NEWMIS/MAIN_SRV.PR"
+                },
+                "PeriodID": "CURRENT",
+                "OrgID": "50000052",
+                "OrgName": "Statoil",
+                "Breadcrumbs": {
+                    "results": [{
+                        "__metadata": {
+                            "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/BreadcrumbSet(ObjectType='O',ObjectID='50000052')",
+                            "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/BreadcrumbSet(ObjectType='O',ObjectID='50000052')",
+                            "type": "/NEWMIS/MAIN_SRV.Breadcrumb"
+                        },
+                        "ObjectType": "O",
+                        "ObjectID": "50000052",
+                        "Description": "Statoil"
+                    }]
+                }
+            },
+            {
+                    "__metadata": {
+                        "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/PRSet(PeriodID='FUTURE',OrgID='50000052')",
+                        "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/PRSet(PeriodID='FUTURE',OrgID='50000052')",
+                        "type": "/NEWMIS/MAIN_SRV.PR"
+                    },
+                    "PeriodID": "FUTURE",
+                    "OrgID": "50000052",
+                    "OrgName": "Statoil Future",
+                    "Breadcrumbs": {
+                        "results": [{
+                            "__metadata": {
+                                "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/BreadcrumbSet(ObjectType='O',ObjectID='50000052')",
+                                "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/BreadcrumbSet(ObjectType='O',ObjectID='50000052')",
+                                "type": "/NEWMIS/MAIN_SRV.Breadcrumb"
+                            },
+                            "ObjectType": "O",
+                            "ObjectID": "50000052",
+                            "Description": "Statoil"
+                        }]
+                    }
+                }
+
+
+        ]
+    }
+}

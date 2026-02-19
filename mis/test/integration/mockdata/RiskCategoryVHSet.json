@@ -1,0 +1,90 @@
+{
+	"d": {
+		"results": [
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/RiskCategoryVHSet('1')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/RiskCategoryVHSet('1')",
+					"type": "/NEWMIS/MAIN_SRV.RiskCategoryVH"
+				},
+				"RiskCategoryMarker": true,
+				"RiskCategoryID": "1",
+				"RiskCategory": "Safety & Security",
+				"RiskCategoryMonetary": false,
+				"Level": 0
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/RiskCategoryVHSet('2')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/RiskCategoryVHSet('2')",
+					"type": "/NEWMIS/MAIN_SRV.RiskCategoryVH"
+				},
+				"RiskCategoryMarker": true,
+				"RiskCategoryID": "2",
+				"RiskCategory": "Integrity",
+				"RiskCategoryMonetary": false,
+				"Level": 0
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/RiskCategoryVHSet('3')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/RiskCategoryVHSet('3')",
+					"type": "/NEWMIS/MAIN_SRV.RiskCategoryVH"
+				},
+				"RiskCategoryMarker": false,
+				"RiskCategoryID": "3",
+				"RiskCategory": "Access",
+				"RiskCategoryMonetary": true,
+				"Level": 0
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/RiskCategoryVHSet('4')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/RiskCategoryVHSet('4')",
+					"type": "/NEWMIS/MAIN_SRV.RiskCategoryVH"
+				},
+				"RiskCategoryMarker": false,
+				"RiskCategoryID": "4",
+				"RiskCategory": "Maturation",
+				"RiskCategoryMonetary": true,
+				"Level": 0
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/RiskCategoryVHSet('5')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/RiskCategoryVHSet('5')",
+					"type": "/NEWMIS/MAIN_SRV.RiskCategoryVH"
+				},
+				"RiskCategoryMarker": false,
+				"RiskCategoryID": "5",
+				"RiskCategory": "Project Execution",
+				"RiskCategoryMonetary": true,
+				"Level": 0
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/RiskCategoryVHSet('6')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/RiskCategoryVHSet('6')",
+					"type": "/NEWMIS/MAIN_SRV.RiskCategoryVH"
+				},
+				"RiskCategoryMarker": false,
+				"RiskCategoryID": "6",
+				"RiskCategory": "Operation",
+				"RiskCategoryMonetary": true,
+				"Level": 0
+			},
+			{
+				"__metadata": {
+					"id": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/RiskCategoryVHSet('7')",
+					"uri": "https://SAPP3AV05.STATOIL.NO:4316/sap/opu/odata/NEWMIS/MAIN_SRV/RiskCategoryVHSet('7')",
+					"type": "/NEWMIS/MAIN_SRV.RiskCategoryVH"
+				},
+				"RiskCategoryMarker": false,
+				"RiskCategoryID": "7",
+				"RiskCategory": "Market",
+				"RiskCategoryMonetary": true,
+				"Level": 0
+			}
+		]
+	}
+}

@@ -1,0 +1,491 @@
+
+.sapUiBody { //Use body class to make the following rules more specific
+
+	/* table.Tables */
+	div.sapUiTable tr.sapUiTableGroupHeader.sapUiTableRowHvr,
+	div.sapUiTable .sapUiTableRowHdr.sapUiTableGroupHeader.sapUiTableRowHvr,
+	div.sapUiTable .sapUiTableRowHdr div.sapUiTableRowHvr .sapUiTableGroupIcon,
+	div.sapUiTable .sapUiTableCtrl .sapUiTableRowHvr > td {
+		background-color: @misHoverColor;
+	}
+	.sapUiTable .sapUiTableCtrl tr.sapUiTableRowHvr > td {
+		background-color: @misHoverColor;
+	}
+	.sapUiTable .sapUiTableCtrl tr.sapUiTableRowHvr,
+	.sapUiTable .sapUiTableCtrl tr.sapUiTableRowHvr .sapUiTableColHdrCnt {
+		background-color: @misHoverColor;
+	}
+	.sapUiTableRowHdr.sapUiTableRowHvr {
+		background-color: @misHoverColor;
+	}
+	.sapUiTableCtrl tr.sapUiTableRowSel:not(.sapUiTableGroupHeader) > td {
+		background-color: @misSelectionColor;
+		.sapUiTableTreeIcon:before, .sapMText {
+			color: @misSelectionTextColor;
+		}
+	}
+	.sapUiTable .sapUiTableRowHdr.sapUiTableRowSel {
+		background-color: @misSelectionColor;
+		.sapMText{
+			color: @misSelectionTextColor;
+		}
+	}
+	.sapUiTableContentRow.sapUiTableRowSel {
+		background-color:@misSelectionColor;
+	}
+	.sapUiTableContentRow.sapUiTableRowSel .sapUITableRowHvr{
+		background-color:@misHoverSelectionColor;
+	}
+	
+	.sapUiTableCtrl tr.sapUiTableRowSel:not(.sapUiTableGroupHeader).sapUiTableRowHvr > td {
+		background-color: @misHoverSelectionColor;
+		.sapMText{
+			color: @misSelectionTextColor;
+		}
+	}
+	.sapUiTable .sapUiTableRowHdr.sapUiTableRowSel.sapUiTableRowHvr {
+		background-color: @misHoverSelectionColor;
+		.sapMText{
+			color: @misSelectionTextColor;
+		}
+	}
+	.sapMGHLI .sapMGHLITitle { //Table grouping style
+		text-transform: none;
+		color: @misTextColor;
+	}
+	.sapUiSizeCompact .sapUiTableSelModeMultiToggle .sapUiTableColRowHdr.sapUiTableSelAllEnabled::after,
+	.sapUiSizeCozy .sapUiTableSelModeMultiToggle .sapUiTableColRowHdr.sapUiTableSelAllEnabled::after,
+	.sapUiSizeCompact .sapUiTableSelModeMultiToggle .sapUiTableRowHdr::after,
+	.sapUiSizeCozy .sapUiTableSelModeMultiToggle .sapUiTableRowHdr::after {
+		color: @mediumGrey;
+	}
+
+	.sapUiTableCol {
+		background-color: @unnamedGrey22;
+	}
+	.sapUiTableCol, .sapUiTableTr > td {
+		border-right: 1px solid @unnamedGrey26;
+	}
+	.sapUiTableTr {
+		color: black;
+	}
+	.sapUiTableTr > td {
+		border-bottom: 1px solid @unnamedGrey12;
+	}
+
+	//Table borders/lines
+	.sapMListTbl th {
+		background-color: @unnamedGrey22;
+		border-bottom: 1px solid @unnamedGrey26;
+	}
+	.sapMListTbl .sapMText {
+		color: black;
+	}
+	// .sapMListTbl .sapMText, .sapMListTbl .sapMLabel {
+	// 	padding-top: 3px;
+	// }
+
+	// .sapMListTbl .misPrefixedLink {
+	// 	padding-top: 3px;
+	// }
+	.misPrefixedLink{
+		vertical-align: middle;
+	}
+	.sapMLIBShowSeparator > td {
+		border-top: 1px solid @unnamedGrey12;
+	}
+	.sapMListShowSeparatorsAll .sapMLIBShowSeparator:last-child > td,
+	.sapMListShowSeparatorsAll .sapMListTblSubRow:last-child > td {
+		border-bottom: 1px solid @unnamedGrey12;
+	}
+	.sapMList .sapMLIB.sapMGHLI {
+		background-color: @unnamedGrey22;
+	}
+
+	.sapMListTblNavCol {
+		vertical-align: middle;
+	}
+
+	.sapMListTblHasNav .sapMListTblNavCol .sapUiIcon {
+		padding-right: 1rem; //Padding at right side of the table
+	}
+
+	//Toolbars for Lists and Tables
+	.sapMListHdrTBar,
+	.sapMTB-Transparent-CTX.sapMTB {
+		padding-left: 0;
+
+		.sapMBtnInner {
+			font-size: @roundButtonFontSize;
+			padding-left: @roundButtonPaddingLeft;
+			padding-right: @roundButtonPaddingRight;
+			background-color:transparent;
+			&.sapMBtnIconFirst.sapMBtnText {
+				padding-left: 1.7rem;
+			}
+		}
+		.sapMBtnIcon {
+			color: @unnamedGrey03;
+		}
+		.sapMBtn:not(.sapMBtnDisabled) > .sapMBtnActive,
+		.sapMBtn:hover > .sapMBtnHoverable {
+			color: @coloredButtonTextColor;
+			background-color: @coloredButtonBackgroundColor;
+
+			.sapMBtnIcon {
+				color: @coloredButtonTextColor;
+			}
+		}
+
+		/*For hover colors on table header toolbar buttons */
+		.sapMBtn:not(.sapMBtnDisabled)>.sapMBtnHoverable.sapMBtnInner:not(.sapMToggleBtnPressed):not(.sapMBtnEmphasized):not(.sapMBtnAccept):not(.sapMBtnReject):not(.sapMBtnActive):hover{
+			color: @coloredButtonTextColor;
+			background-color: @coloredButtonBackgroundColor;
+		}
+		/*End of insertion*/
+
+		.sapMBtn:active > .sapMBtnHoverable {
+			color: @coloredButtonHoverTextColor;
+			background-color: @coloredButtonHoverBackgroundColor;
+
+			.sapMBtnIcon {
+				color: white;
+			}
+		}
+		.sapMBtnDisabled.sapMBtn:hover > .sapMBtnInner {
+			background-color: @unnamedGrey09;
+			color: black;
+		}
+
+		.sapUiSelectable.sapMBarChild:first-child {
+			font-size: 1rem;
+		}
+	}
+
+	.misRiskTable {
+		margin-top: -10px; //Move table up to compensate "wrong" space of chart
+
+		th, td {
+			overflow: hidden;
+		}
+	}
+	
+	.misRelationTable {
+		margin-top: -10px; //Move table up to compensate "wrong" space of chart
+
+		th, td {
+			overflow: hidden;
+		}
+		td:not(:last-child) {
+			padding-top: 0.4rem;
+			padding-bottom: 0.4rem;
+		}
+		td:nth-child(8) {
+			padding-top: 0rem;
+		}	
+		td:nth-child(2) {
+			padding-left: 1rem;
+		}
+	}
+	
+	.tasksTable, .misRiskTable, .misRiskIssueTable, .misActionTable, .misIndicatorTable, .misMonitoringReportsTable, .misMeetingsTable, .misApprovalsTable, .misLinksTable, .misRelationTable {
+		.sapMTB.sapMListHdrTBar {
+			height: 3rem; //Save space by using a smaller toolbar
+		}
+	}
+
+	//Filterbars for tables
+	.sapUiCompFilterBarToolbar {
+
+		.sapMBtnInner {
+			padding-left: @roundButtonPaddingLeft;
+			padding-right: @roundButtonPaddingRight;
+		}
+
+		.sapMBtn:hover > .sapMBtnTransparent.sapMBtnHoverable {
+			background-color: @unnamedGrey05;
+		}
+
+		.sapMBtn:active > .sapMBtnTransparent.sapMBtnHoverable {
+			color: @coloredButtonHoverTextColor;
+			background: @coloredButtonHoverBackgroundColor;
+		}
+
+		//Go button
+		.sapMBtnEmphasized {
+			border: 0;
+			text-shadow: none;
+			padding-top: 1px;
+			font-size: @roundButtonFontSize;
+
+			color: @coloredButtonTextColor;
+			background: @coloredButtonBackgroundColor;
+		}
+		.sapMBtn:hover > .sapMBtnHoverable.sapMBtnEmphasized {
+			color: @coloredButtonHoverTextColor;
+			background: @coloredButtonHoverBackgroundColor;
+		}
+	}
+
+	//Filter info bar
+	.sapMListInfoTBar {
+		label {
+			padding-right: 0.2rem;
+		}
+	}
+
+	.sapUiSizeCompact .misTableNoLines {
+		.sapUiTableRowHdr {
+			border-bottom-width: 0px;
+			border-right-width: 0px;
+		}
+		.sapUiTableTr > td {
+			border-bottom-width: 0px;
+		}
+	}
+
+	/* Lists */
+	.sapMLIBHoverable:hover {
+		background-color: @misHoverColor;
+	}
+	.sapMLIB.sapMLIBSelected {
+		background-color: @misSelectionColor;
+		color: @misSelectionTextColor;
+
+		.sapMSLITitleOnly {
+			color: @misSelectionTextColor;
+		}
+		.sapMSLIInfoNone{
+			color: @misSelectionTextColor;
+		}
+	}
+	.sapMLIB.sapMLIBSelected.sapMLIBHoverable:hover {
+		background-color: @misHoverSelectionColor;
+		color: @misSelectionTextColor;
+	}
+	.sapMLIB .sapMRbB .sapMRbBOut {
+		margin-top: 0.4rem; //Fix radio button position in lists
+	}
+
+	/* Selection Boxes */
+	.sapMSelectListItemBaseHoverable:hover {
+		background-color: @misHoverColor;
+	}
+	.sapMSelectListItemBaseSelected {
+		background-color: @misSelectionColor;
+		color: @misSelectionTextColor;
+	}
+	.sapMSelectListItemBaseSelected.sapMSelectListItemBaseHoverable:hover {
+		background-color: @misHoverSelectionColor;
+		color: @misSelectionTextColor;
+	}
+
+	/* Label in tables */
+	.sapMLIB .sapMLabel {
+		font-size: 0.55rem;
+		// padding-top: 5px;
+		text-transform: uppercase;
+		color: @unnamedGrey18;
+	}
+
+	.misQuickEditModeEdit .misColumnRequired:before {
+		content: "*";
+		color: @unnamedRed03;
+		font-size: 1rem;
+		line-height: 0.9375rem;
+	}
+
+	/* Trees */
+	.misTreeNoTreeIcon .sapUiTableTreeIcon {
+		display: none;
+	}
+	.sapUiSizeCompact .sapUiTableTreeIconLeaf::before{
+		content:"";
+	}
+	.sapUiSizeCompact .sapUiTableTreeIcon:before {
+		//background-color: @unnamedGrey36;
+		border-radius: 50%;
+		width: 16px;
+		height: 16px;
+		color: black;
+		font-size: 0.6rem;
+		line-height: 160%;
+	}
+
+	.sapUiSizeCompact .sapUiTableTreeIcon:hover:before {
+		background-color: transparent;
+		cursor: default;
+	}
+
+	.sapUiSizeCompact .sapUiTableRowSel .sapUiTableTreeIcon:hover:before {
+		background-color: transparent;
+		cursor: default;
+	}
+	.misOrUnit .sapUiTableRowSelectionCell, .misOrUnit .sapUiTableRowActionCell{
+		border-bottom: 0px;
+		border-right: 0px;
+	}
+	.sapMLIB .misRiskArrowIcons {
+		margin-bottom: 4px;
+	}
+
+	.sapMLIB .misIndicatorLabels {
+		vertical-align: middle;
+	}
+
+	.misRiskActionsRisk {
+		margin-bottom: 0; // Overwrite sap margin class
+		.textObject-riskActionsLayout {
+			margin: auto; // Overwrite sap margin class
+			padding: 0.25rem 0;
+
+			+ .sapMFlexBox {
+				margin: auto; // Overwrite sap margin class
+				padding: 0.25rem 0;
+			}
+		}
+	}
+	
+	.misRiskActivityRisk {
+		margin-bottom: 0; // Overwrite sap margin class
+		.textObject-riskActionsLayout {
+			margin: auto; // Overwrite sap margin class
+			padding: 0.25rem 0;
+			height: 2.1rem;
+			overflow: hidden;
+
+			+ .sapMFlexBox {
+				margin: auto; // Overwrite sap margin class
+				padding: 0.25rem 0;				
+			}
+		}
+	}
+
+	.misRiskResponseList {
+		margin-bottom: 0; // Overwrite sap margin class
+		.textObject-riskResponseLayout {
+			margin: auto; // Overwrite sap margin class
+			padding: 0.25rem 0;
+			height: 4rem;
+			overflow: hidden;
+
+			+ .sapMFlexBox {
+				margin: auto; // Overwrite sap margin class
+				padding: 0.25rem 0;				
+			}
+		}
+	}
+
+	.mis-riskTableRiskTitle {
+		display: inline-block;
+	}
+
+
+	.misAssuranceActionsTable {
+		.misActionFinding > .sapMFlexItem {
+			margin: auto 0.5rem auto 0;
+			padding: 0.25rem 0;
+
+	/*		&:nth-child(1) {
+				width: 11rem;
+			}
+			&:nth-child(2) {
+				width: 9rem;
+			}
+			&:nth-child(3) {
+				width: 5rem;
+			} */
+		}
+		.misRelatedHeight{
+			height: 2.1rem;
+			overflow: hidden;
+		}
+	}
+}
+
+html.misMobile {
+	.sapMListTblCell {
+		vertical-align: middle;
+	}
+
+	.sapUiBody .sapMListTblHasNav .sapMListTblNavCol,
+	.sapUiBody .sapMLIBImgNav {
+		width: 1rem;
+
+		.sapUiIcon {
+			padding-right: 0;
+		}
+	}
+	.indicatorlink .sapMBtnText>.sapMBtnIcon{
+		font-size: 0.8rem;
+	    top: -1px;
+	}
+}
+.misMobileEnabledTableItem {
+	td {
+		vertical-align: middle;
+	}
+}
+.misNumeric, .misNumeric > div, .misNumeric > div > span {
+	line-height: 1.25rem;
+	vertical-align: middle;
+}
+
+.sapUiTableGroupIcon{
+	background-color: #ffffff;
+}
+.sapUiTableGroupMode .sapUiTableGroupHeader.sapUiTableRowHvr, .sapUiTableGroupMode .sapUiTableRowHvr .sapUiTableGroupIcon {
+	background-color: #deedee;
+}
+.sapUiTableGroupIcon::after, .sapUiTableGroupMode .sapUiTableRowHvr .sapUiTableGroupIcon::after {
+	box-shadow: none;
+}
+.sapUiTableGroupHeader.sapUiTableRow{
+	background-color: #ffffff;
+}
+.sapUiTableContentRow.sapUiTableRowIndented {
+	position:initial;
+}
+.misAssuranceRelation {
+		margin-bottom: 0; // Overwrite sap margin class
+		.textObject-assuranceActionsLayout {
+			margin: auto; // Overwrite sap margin class
+			padding: 0.25rem 0;
+			height: 2.1rem;
+			overflow: hidden;
+
+			+ .sapMFlexBox {
+				margin: auto; // Overwrite sap margin class
+				padding: 0.25rem 0;				
+			}
+		}
+			.assuranceActionIcon  {
+   				padding: 0rem !important; 
+   			} 
+	}
+	.misResponseTable  {
+		.sapMListHdr {
+			z-index: 1 !important;
+		}
+		.sapMListInfoTBarContainer {
+					z-index: 1 !important;
+				}
+		.misQuickEditToolbar {
+			background-color: #f0f8ff !important;
+		}
+		table {
+			thead > tr {
+				th:nth-child(2), th:nth-child(3) {
+					border-right: 3px solid #c3b5b5;
+				}
+			}
+			tbody > tr{
+				td:nth-child(2), td:nth-child(3) {
+					border-right: 3px solid #c3b5b5;
+				}
+			}
+		}
+		
+	}
+	
+

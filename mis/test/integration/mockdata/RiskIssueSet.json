@@ -1,0 +1,113 @@
+{
+    "d": {
+        "results": [{
+            "__metadata": {
+                "id": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/RiskIssueSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A6D1-31F0EA3EBFB7',PeriodID='CURRENT',SharedOrgID='00000000')",
+                "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/RiskIssueSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A6D1-31F0EA3EBFB7',PeriodID='CURRENT',SharedOrgID='00000000')",
+                "type": "/NEWMIS/MAIN_SRV.RiskIssue",
+                "etag": "W/\"datetime'2016-10-25T08%3A03%3A49'\""
+            },
+            "ChangeProperties": {
+                "__metadata": {
+                    "type": "/NEWMIS/MAIN_SRV.ChangeProperties"
+                },
+                "CanEdit": true,
+                "CanDelete": false,
+                "CanChangeStartDate": false,
+                "CanChangeEndDate": true,
+                "AuthEdit": true
+            },
+            "MISSolutionID": "A2A",
+            "OriginArea": "",
+            "ID": "E41D2D78-AE40-1ED6-A6D1-31F0EA3EBFB7",
+            "PeriodID": "CURRENT",
+            "Counter": 0,
+            "OrgID": "50000030",
+            "OrgName": "Statoil",
+            "Subject": "My risk issue",
+            "StartDate": "/Date(1476921600000)/",
+            "EndDate": "/Date(1478304000000)/",
+            "Description": "<p>asdf</p>\n",
+            "PerspectiveID": "1",
+            "Perspective": "Health, Safty and Environment(VALID FROM JULY)",
+            "PerspectiveShort": "HSE",
+            "RiskIssueCategory1ID": "2",
+            "RiskIssueCategory1": "Societal",
+            "RiskIssueCategory2ID": "",
+            "RiskIssueCategory2": "",
+            "ChangedAt": "/Date(1477382629000)/",
+            "ChangedBy": "KUESTERSE",
+            "ChangedByFirstName": "Elmar",
+            "ChangedByLastName": "Kuesters",
+            "CurrentVersion": true,
+            "RiskID": "asdf",
+            "SharedOrgID": "00000000",
+            "SharedOrgName": "",
+            "ImpactDescription": "",
+            "Importance": "Important",
+            "ImportanceID": "1",
+            "VerticalPlacement": 0,
+            "HorizontalPlacement": 0,
+            "RiskIssueCategoryColor1": "#1DF3E3",
+            "RiskIssueCategoryColor2": "",
+            "Shared": false,
+            "ShowOnRadarChartFlag": true,
+            "OverviewPosition": 0,
+            "Restriction": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/RiskIssueSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A6D1-31F0EA3EBFB7',PeriodID='CURRENT',SharedOrgID='00000000')/Restriction"
+                }
+            },
+            "Attachments": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/RiskIssueSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A6D1-31F0EA3EBFB7',PeriodID='CURRENT',SharedOrgID='00000000')/Attachments"
+                }
+            },
+            "Breadcrumbs": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/RiskIssueSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A6D1-31F0EA3EBFB7',PeriodID='CURRENT',SharedOrgID='00000000')/Breadcrumbs"
+                }
+            },
+            "Versions": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/RiskIssueSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A6D1-31F0EA3EBFB7',PeriodID='CURRENT',SharedOrgID='00000000')/Versions"
+                }
+            },
+            "Shares": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/RiskIssueSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A6D1-31F0EA3EBFB7',PeriodID='CURRENT',SharedOrgID='00000000')/Shares"
+                }
+            },
+            "RelatedActions": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/RiskIssueSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A6D1-31F0EA3EBFB7',PeriodID='CURRENT',SharedOrgID='00000000')/RelatedActions"
+                }
+            },
+            "RelatedRisks": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/RiskIssueSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A6D1-31F0EA3EBFB7',PeriodID='CURRENT',SharedOrgID='00000000')/RelatedRisks"
+                }
+            },
+            "RelatedRiskIssues": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/RiskIssueSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A6D1-31F0EA3EBFB7',PeriodID='CURRENT',SharedOrgID='00000000')/RelatedRiskIssues"
+                }
+            },
+            "RelatedIndicators": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/RiskIssueSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A6D1-31F0EA3EBFB7',PeriodID='CURRENT',SharedOrgID='00000000')/RelatedIndicators"
+                }
+            },
+            "Links": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/RiskIssueSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A6D1-31F0EA3EBFB7',PeriodID='CURRENT',SharedOrgID='00000000')/Links"
+                }
+            },
+            "RiskManagers": {
+                "__deferred": {
+                    "uri": "https://ldcix3z.wdf.sap.corp:44321/sap/opu/odata/NEWMIS/MAIN_SRV/RiskIssueSet(MISSolutionID='A2A',ID=guid'E41D2D78-AE40-1ED6-A6D1-31F0EA3EBFB7',PeriodID='CURRENT',SharedOrgID='00000000')/RiskManagers"
+                }
+            }
+        }]
+    }
+}

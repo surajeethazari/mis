@@ -137,13 +137,12 @@
 					class="sapUiTinyMarginTop sapUiTinyMarginBottom" visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false }"/>
 					
 				<!-- Trend and Status-->
-				<VBox direction="Column">
+				<VBox direction="Column" alignItems="Center" justifyContent="Start">
 					<core:Icon width="2rem"
 								src="{path: 'TrendID', formatter: '._formatter.riskTrendIDToIcon'}"
 								color="{path: 'TrendID', formatter: '._formatter.riskTrendIDToIconColor'}"
 								class="misRiskTrendIcon sapUiSizeCompact sapUiTinyMarginBottom"
-								visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false &amp;&amp; ${TrendID} > 0 }"
-								alignItems="Center" justifyContent="Start" 
+								visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false &amp;&amp; ${TrendID} > 0 }"								 
 								tooltip="{i18n>generalTrend}" 
 								/>
 					<Text text="{StatusText}" tooltip="{i18n>generalStatus}"/>

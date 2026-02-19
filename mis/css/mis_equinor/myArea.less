@@ -1,0 +1,380 @@
+.misMyAreaVizFramePopover {
+	.sapMBar {
+		height: 0 !important;
+	}
+}
+.myFocusListDisplayButton {
+	.sapMBtnIcon {
+		color: #004146 !important;
+	}
+}
+.misMyFocusTile {
+	.sapMTileCntContent {
+		padding-left: 0.55rem;
+		padding-right: 0.555rem;
+	}
+	.sapMListTblCell {
+		padding-left: 0 !important;
+	}
+}
+.misGenericTile  {
+	height: 20rem !important;
+  	width: 20rem !important;
+	.sapMGTMoreIcon {
+		top: 45%;
+		left: 0%;
+		right: 0% !important;
+		bottom: 0% !important;
+		cursor: move;
+		&::before {
+			content: "\e1e8";
+			font-size: 50px !important;
+			color: #7a7474 !important;
+		}
+	}
+	.sapMGTRemoveButton {
+		.sapMBtnIcon {
+			color: red;
+			cursor: pointer !important;
+		}
+	}
+	.focusObjectAddNewBtn {
+		.sapMBtnInner {
+			background: #FF033D;
+			font-size: 0.85rem;
+    		color: white;
+		}
+		.sapMBtnDisabled {
+			.sapMBtnInner {
+				background: #FF033D;
+				font-size: 0.85rem;
+    			color: white;
+			}
+		}
+	}
+	.myFocusListDisplayButton[data-delete="true"] {
+		.sapMBtnIcon {
+			color: #004146 !important;
+		}
+	}
+	.myFocusListDisplayButton[data-accept="true"] {
+		.sapMBtnIcon {
+			color: green !important;
+		}
+	}
+
+	.misMyFocusTableHeader {
+		border: none !important;
+	  }
+	.misMyAreaFocusTitleTableTitle {
+		font-size: 12px !important;
+	}
+	.sapMTileCntFtrTxt {
+		display: none
+	}
+	.sapMGTHdrContent {
+		display: none
+	}
+	.sapMTileCntContent {
+		height: fit-content;
+	}
+	.sapMGTContent {
+		height: fit-content;
+	}
+	.sapMTileCnt {
+		height: fit-content;
+	}
+	.misChartTitle {
+		span {
+			font-weight: bold;
+			color: '#ccc';
+		}
+	}
+	.v-info::before {
+		border: none !important;
+	}
+	.misChartTitleCount {
+		span {
+			color: red;
+			font-weight: bold;
+			color: '#ccc';
+		}
+	}
+}
+.misMyAreaView {
+
+	.myArea-content {
+		color: @unnamedGrey07;
+		font-size: 13pt;
+	}
+	.myArea-title {
+		color: @unnamedGrey07;
+		font-size: 17pt;
+	}
+	& > .sapMScrollCont > .sapMScrollContScroll > .sapMFlexBox > .sapMFlexItem:second-child {
+		border-bottom: 5px solid @unnamedRed03;		
+	}
+	& > .sapMScrollCont > .sapMScrollContScroll > .sapMFlexBox > .sapMFlexItem {		
+		
+	}	
+	
+	.myAreaTitleColor {
+    	padding: 1rem;
+	}
+	.myAreaContentColor{		
+		background-color: aliceblue;    	
+    	background-image: linear-gradient(to bottom, aliceblue 0%, aliceblue 100%), linear-gradient(to bottom,aliceblue 0%, aliceblue 100%);
+    	background-clip: content-box, padding-box;
+	}
+	.myAreaChartView{
+		padding:0.5rem;
+	}
+	
+	.sapMITH{
+		background-color: aliceblue;
+	}
+	
+}
+
+.sapUiTheme-mis_equinor .misAppLayout .misAppLayoutContent > .misMyAreaView {
+    	padding-left: 0rem;
+}
+	
+.misMyAreaAddMenu {
+	border-radius: 0;
+
+	.sapUiMnuItm.sapUiMnuItmHov:active {
+		background-color: @unnamedRed03;
+	}
+}
+
+.misMyAreaAddMenuButton > .sapMBtn {
+			margin: 0;
+
+			&:not(.sapMBtnDisabled) > .sapMBtnInner {
+				padding-left: 0;
+				// Remove down-arrow from menubutton
+				padding-right: 0;
+				min-width: 0;
+				&::after {
+					display: none;
+				}
+
+				.sapMBtnIcon {
+					margin: 0 0.25rem;
+				}
+
+				&:not(.sapMToggleBtnPressed):not(.sapMBtnEmphasized):not(.sapMBtnAccept):not(.sapMBtnReject):not(.sapMBtnGhost) {
+					padding: 0;
+					border: 1px solid transparent;
+					background-color: transparent;
+
+					.sapMBtnIcon {
+						color: black;
+					}
+
+					&:hover {
+						border: 1px solid @energeticRed;
+						background-color: @energeticRed;
+
+						.sapMBtnIcon {
+							color: white;
+						}
+					}
+
+					// Clicked
+					&.sapMBtnActive {
+						border: 1px solid @unnamedRed04;
+						background-color: @unnamedRed04;
+
+						.sapMBtnIcon {
+							color: white !important;
+						}
+					}
+				}
+			}
+		}
+		.misMyAreaAddMenuButton.misMenuButtonOpenMenu > .sapMBtn:not(.sapMBtnDisabled) > .sapMBtnInner:not(.sapMToggleBtnPressed):not(.sapMBtnEmphasized):not(.sapMBtnAccept):not(.sapMBtnReject):not(.sapMBtnGhost) {
+			border: 1px solid @energeticRed;
+			background-color: @energeticRed;
+
+			.sapMBtnIcon {
+				color: white;
+			}
+		}
+
+.vizPopover .sapMPopoverHeader{
+	visibility: hidden;
+	height: 0;
+}
+.v-info::before {
+	border: none !important;
+}
+
+.misChartViewSectionCountColor {
+	color: red;
+}
+
+.misAssActivityTile  {
+	height: 20rem !important;
+  	width: 41rem !important;
+	.sapMTileCntFtrTxt {
+		display: none
+	}
+	.sapMGTHdrContent {
+		display: none
+	}
+	.sapMTileCntContent {
+		height: fit-content;
+	}
+	.sapMGTContent {
+		height: fit-content;
+	}
+	.sapMTileCnt {
+		height: fit-content;
+	}
+	.misChartTitle {
+		span {
+			font-weight: bold;
+			color: '#ccc';
+		}
+	}
+	.v-info::before {
+		border: none !important;
+	}
+	.misChartTitleCount {
+		span {
+			color: red;
+			font-weight: bold;
+			color: '#ccc';
+		}
+	}
+}
+
+.misFocusColumn{
+	text-align: right !important;
+}
+
+html.sap-phone .misAssActivityTile{
+	height: 20rem !important;
+	width: 20rem !important;
+}
+
+html.sap-desktop .misAssActivityTile,
+html.sap-tablet .misAssActivityTile{
+	height: 20rem !important;
+  	width: 41rem !important;	
+}
+
+html.sap-phone * .AssActivityChart
+{
+	width: 18rem !important;
+    height: 17rem !important;
+}
+.meetingTable{
+	.sapMListBGTranslucent .sapMListTblHeader {
+		height: 0;
+		line-height: 0;
+	}
+	.sapMListTblRow{
+		height: 0;
+		line-height: 0;
+	}
+	.sapMColumnHeader{
+		display: none !important;
+	}
+}
+
+.bookmarkTile .sapMBtnIcon{
+	color: #004146 !important;
+}
+html.sap-desktop .bookmarkTileLink{
+	line-height: 1.4 !important;
+}
+.misAccessITLink,
+	.misAccessITLink.sapMLnk:not(.misPrefixedLinkLink) {
+		color: #FF1243; // TODO: @energeticRed
+}
+html.sap-tablet .desktopLabelFav
+{
+	margin-top: 0.5rem !important;
+    margin-bottom: 0.5rem !important;
+}
+
+.myAreaLastChangedPicker {
+	div {
+		border: 1px solid red !important;
+	}
+	.sapMInputBaseIconContainer {
+		border: none !important;
+	}
+}
+
+.misMyAreaFilterButton {		
+	.sapMBtnActive,
+	&.sapMBtn:hover > .sapMBtnHoverable {
+		background-color: @energeticRed10 !important;
+		text-shadow: none;
+	}
+	.sapMBtnInner {
+		min-width: 5.5rem;
+		color: @unnamedGrey08;
+		background-color:#fff;
+		border: 0.6px solid #ff033d;
+		.sapUiIcon {
+			color: @unnamedGrey08;
+		}
+	}
+}
+
+.misGenericTileHighlight {
+	border: 2px solid grey;
+}
+
+.misPersonalizedMyAReaDashboardWrapper {
+	margin-left: 8px;
+}
+
+.misTileOrgUnitText {
+    font-size: 14px;
+    color: #716c6c;
+}
+.misCustomMessageStrip {
+	background-color: #fff  !important;
+	.sapMText {
+		font-size: 15px !important;
+	}
+	.sapMMsgStripCloseButton {
+		color: #ff033d  !important;
+	}
+}
+
+.misMyAReaDynamicChartNoDataSection {
+	width: 18rem !important;
+    height: 15rem !important;
+}
+
+.misDisableInnerInteraction {
+	.sapVizFrame {
+		pointer-events: none;
+	}
+	&.sapMPointer * {
+		cursor: move !important;
+	}
+}
+
+[data-sap-ui-draggable=true] {
+	cursor: move !important;
+}
+
+.sapUiDnDGridIndicator {
+	border: .125rem solid #ff033d !important;
+	&:before {
+		top: 45%;
+		content: "\44\72\6f\70";
+		color: #847f7f;
+		font-size: 20px;
+		left: 40%;
+		position: relative;
+	}
+}

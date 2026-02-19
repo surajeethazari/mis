@@ -1,0 +1,18 @@
+{
+	"d": {
+		"results": [
+			{
+				"Currency": "NOK",
+				"MISSolutionID": "A2A",
+				"DisplayTotalIndicator": false,
+				"OrgID": "50000558"
+			},
+			{
+				"Currency": "USD",
+				"MISSolutionID": "A2A",
+				"DisplayTotalIndicator": true,
+				"OrgID": "50000030"
+			}
+		]
+	}
+}

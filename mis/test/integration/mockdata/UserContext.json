@@ -1,0 +1,25 @@
+{
+    "d": {
+        "UserContext": {
+            "__metadata": {
+                "type": "/NEWMIS/MAIN_SRV.UserContext"
+            },
+            "UserID": "DUMMYUSERID",
+            "FirstName": "DummyFirstname",
+            "LastName": "DummyLastname",
+            "EmailAddress": "dummyemail@dummyprovider.com",
+			"CanUseA2A": true,
+			"CanUsePR": true,
+			"CanUseWR": true,
+			"AuthEditReportDefinitions": true,
+			"AuthEditReportTemplates": true,
+			"AuthEditStratObjective": true,
+			"AuthEditRisks": true,
+			"AuthEditRiskIssues": true,
+			"AuthEditActions": true,
+			"AuthEditIndicators": true,
+			"CanProcessDeletedItems": true,
+			"UserInactive": false
+        }
+    }
+}

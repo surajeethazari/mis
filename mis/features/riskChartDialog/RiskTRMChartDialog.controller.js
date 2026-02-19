@@ -188,6 +188,7 @@ sap.ui.define([
 			this._oDialog.addStyleClass("sapUiContentPadding");
 			this._oDialog.addStyleClass(MISDevice.getContentDensityClass());
 			oCallerView.addDependent(this._oDialog);
+			oCallerView.getController()._oDialog = this._oDialog;
 		},
 
 		_onCancelPressed: function() {

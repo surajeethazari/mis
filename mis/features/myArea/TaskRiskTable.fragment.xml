@@ -74,7 +74,6 @@
 								color="{path: 'TrendID', formatter: '._formatter.riskTrendIDToIconColor'}"
 								class="misRiskTrendIcon sapUiSizeCompact sapUiTinyMarginBottom"
 								visible="{= ${ChangeProperties/AuthOnlyTitleDisplay} === false &amp;&amp; ${TrendID} > 0 }"
-								alignItems="Center" justifyContent="Start" 
 								tooltip="{i18n>generalTrend}" 
 								/>
 				<Text text="{Status}" tooltip="{i18n>generalStatus}"/>
